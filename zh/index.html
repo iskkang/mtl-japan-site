@@ -51,29 +51,22 @@ nav a:hover{background:var(--soft)}
 .btn.sec{border-color:currentColor;background:transparent;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* hero + map */
-.hero{position:relative;min-height:clamp(520px,82vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#0d2027}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform:scale(1.04)}
-.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
-@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.slides img{transition:none}.slides img.on{animation:none;transform:none}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,28,.82) 0%,rgba(8,22,28,.58) 48%,rgba(8,22,28,.12) 100%),linear-gradient(0deg,rgba(8,22,28,.45),transparent 40%)}
-.htx{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,96px) max(5vw,16px)}
-.htx .kick{color:#ffb27f;letter-spacing:.04em}
-.htx h1{font-size:clamp(34px,5.2vw,64px);max-width:16em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-.htx h1 em{font-style:normal;color:#ff8a45;display:block}
-.htx .lead{color:rgba(255,255,255,.88);max-width:58ch;font-size:clamp(15px,1.4vw,17px)}
-.htx .btn.sec{color:#fff;border-color:rgba(255,255,255,.85)}.htx .btn.sec:hover{background:rgba(255,255,255,.1)}
-.sctl{position:absolute;z-index:2;right:max(5vw,16px);bottom:28px;display:flex;align-items:center;gap:14px}
-.cap{font-size:13px;color:rgba(255,255,255,.85);letter-spacing:.04em}
-.dots{display:flex;gap:8px}.dots button{width:40px;height:24px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:center}
-.dots button::before{content:"";display:block;width:100%;height:3px;background:rgba(255,255,255,.45);border-radius:2px}
-.dots button[aria-current=true]::before{background:var(--acc)}
-.facts{background:var(--ink);color:#fff}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.facts div.f{padding:24px clamp(14px,2vw,28px);border-left:1px solid rgba(255,255,255,.12)}.facts div.f:first-child{border-left:0}
-.facts small{display:block;font:700 12px/1 Archivo,var(--fb);color:#ff9b62;letter-spacing:.12em;margin-bottom:10px}
-.facts b{display:block;font:800 clamp(19px,1.9vw,25px)/1.25 Archivo,var(--fh);color:#fff;margin-bottom:4px}
-.facts span{font-size:13px;color:rgba(255,255,255,.72)}
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.htx{max-width:1240px;margin:0 auto;padding:clamp(44px,6vw,80px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:clamp(24px,4vw,56px);align-items:center}
+.htx .kick{color:var(--acc-ink);letter-spacing:.04em}
+.htx h1{font-size:clamp(32px,4.6vw,56px);max-width:16em}
+.htx h1 em{font-style:normal;color:var(--deep);display:block}
+.htx .lead{max-width:58ch;font-size:clamp(15px,1.4vw,17px)}
+.hcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 6px 30px rgba(0,0,0,.05)}
+.hct{margin:0 0 10px;font-weight:700;font-size:15px}
+.hcard ul{list-style:none;margin:0;padding:0}
+.hcard li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.hcard li b{font-size:15px}.hcard li span{color:var(--mute);white-space:nowrap}
+.hcf{margin:8px 0 12px;font-size:13px;color:var(--mute)}
+.hcl{font-weight:700;color:var(--deep);text-decoration:none}.hcl:hover{text-decoration:underline}
+.fs{grid-column:1/-1;margin:8px 0 -4px;padding-top:8px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
+.fs:first-child{border-top:0;padding-top:0;margin-top:0}
+@media(max-width:900px){.htx{grid-template-columns:minmax(0,1fr)}}
 .lsw{display:flex;gap:2px;align-items:center;font-size:13px}
 .lsw a{text-decoration:none;padding:6px 8px;border-radius:6px;color:var(--mute);white-space:nowrap}
 .lsw a:hover{background:var(--soft);color:var(--ink)}
@@ -199,26 +192,25 @@ html[lang=ru] nav.mn a.mk{display:none}
 
 <main id="top">
 <section class="hero" aria-label="MTL JAPAN 简介">
-<div class="slides" aria-hidden="true">
-<img class="on" src="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" fetchpriority="high">
-<img src="https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" loading="lazy">
-<img src="https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" loading="lazy">
-</div>
 <div class="htx">
+<div class="hl">
 <p class="kick">国际海运·国际空运／中亚·蒙古·俄罗斯运输</p>
 <h1>从日本出发的海运与空运，<em>一站式直达中亚。</em></h1>
 <p class="lead">我们安排FCL·LCL国际海运和国际空运，并一并办理日本的报关与国内运输。发往阿拉木图、比什凯克、塔什干的拼箱每月发运两次。也可提供经中国的铁路运输，以及发往蒙古、俄罗斯的运输。</p>
-<div class="ctas"><a class="btn pri" href="#contact">咨询运输</a><a class="btn sec" href="#lcl">查看拼箱详情</a></div>
+<div class="ctas"><a class="btn pri" href="#contact">咨询运输</a><a class="btn sec" href="#routes">运输线路</a></div>
 </div>
-<div class="sctl"><span class="cap" id="cap" aria-live="off">国际海运</span><div class="dots" role="group" aria-label="选择图片"><button type="button" aria-label="国际海运" aria-current="true"></button><button type="button" aria-label="国际空运"></button><button type="button" aria-label="中亚铁路运输"></button></div></div>
+<aside class="hcard" aria-labelledby="hct">
+<p class="hct" id="hct">中亚拼箱·定期发运</p>
+<ul>
+<li><b>阿拉木图（哈萨克斯坦）</b><span>每月2次</span><span>约40天</span></li>
+<li><b>比什凯克（吉尔吉斯斯坦）</b><span>每月2次</span><span>约40天</span></li>
+<li><b>塔什干（乌兹别克斯坦）</b><span>每月2次</span><span>约40天</span></li>
+</ul>
+<p class="hcf">日本 → 仁川 → 经中国铁路</p>
+<a class="hcl" href="#lcl">查看拼箱详情 &rarr;</a>
+</aside>
+</div>
 </section>
-
-<section class="facts" aria-label="主要业务"><div class="wrap">
-<div class="f"><small>01 / FORWARDING</small><b>海运·空运</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
-<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>中亚·蒙古</b><span>以中亚为主力，拓展至蒙古</span></div>
-<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>日本国内运输·报关</b><span>Drayage / Customs Clearance</span></div>
-<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>集装箱销售·SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
-</div></section>
 
 <section class="band" id="routes">
 <div class="wrap">
@@ -326,16 +318,18 @@ html[lang=ru] nav.mn a.mk{display:none}
 <h2>告知起运地、目的地和品名，即可为您具体说明</h2>
 <p class="lead">请一并告知重量、尺寸及希望发运时间。负责人会通过邮件与您联系。</p>
 <form id="qf" novalidate>
+<p class="fs">货物与运输</p>
+<label><span>运输方式</span><select name="mode"><option>由我们推荐</option><option>海运 FCL</option><option>海运 LCL·拼箱</option><option>空运</option><option>铁路（快线）</option><option>铁路（普通线）</option></select></label>
+<label><span>起运地 <span class="req">必填</span></span><input name="from" required placeholder="例：东京都江东区"></label>
+<label><span>目的地 <span class="req">必填</span></span><input name="to" required list="dests" placeholder="例：阿拉木图、上海、洛杉矶"><datalist id="dests"><option value="阿拉木图（哈萨克斯坦）"><option value="比什凯克（吉尔吉斯斯坦）"><option value="塔什干（乌兹别克斯坦）"><option value="乌兰巴托（蒙古）"><option value="符拉迪沃斯托克（俄罗斯）"><option value="中国"><option value="东南亚"><option value="美洲"></datalist></label>
+<label><span>品名 <span class="req">必填</span></span><input name="item" required placeholder="例：汽车零部件"></label>
+<label><span>包装·数量·重量</span><input name="size" placeholder="例：3托盘、1,200kg、4.5m³"></label>
+<label><span>预计发货时间</span><input name="when" placeholder="例：1月中旬发运"></label>
+<p class="fs">联系方式</p>
 <label><span>公司名称</span><input name="company" autocomplete="organization"></label>
 <label><span>姓名 <span class="req">必填</span></span><input name="name" required autocomplete="name"></label>
 <label><span>邮箱 <span class="req">必填</span></span><input name="email" type="email" required autocomplete="email"></label>
 <label><span>电话</span><input name="tel" type="tel" autocomplete="tel"></label>
-<label><span>起运地·提货地 <span class="req">必填</span></span><input name="from" required placeholder="例：东京都江东区"></label>
-<label><span>目的地 <span class="req">必填</span></span><input name="to" required list="dests" placeholder="例：阿拉木图、上海、洛杉矶"><datalist id="dests"><option value="阿拉木图（哈萨克斯坦）"><option value="比什凯克（吉尔吉斯斯坦）"><option value="塔什干（乌兹别克斯坦）"><option value="乌兰巴托（蒙古）"><option value="符拉迪沃斯托克（俄罗斯）"><option value="中国"><option value="东南亚"><option value="美洲"></datalist></label>
-<label><span>品名 <span class="req">必填</span></span><input name="item" required placeholder="例：汽车零部件"></label>
-<label><span>数量·重量·尺寸</span><input name="size" placeholder="例：3托盘、1,200kg、4.5m³"></label>
-<label><span>希望时间</span><input name="when" placeholder="例：1月中旬发运"></label>
-<label><span>运输方式</span><select name="mode"><option>由我们推荐</option><option>海运 FCL</option><option>海运 LCL·拼箱</option><option>空运</option><option>铁路（快线）</option><option>铁路（普通线）</option></select></label>
 <label class="full"><span>咨询内容</span><textarea name="msg"></textarea></label>
 <label class="agree"><input type="checkbox" name="agree" required><span class="at">我同意个人信息仅用于回复本次咨询</span><span class="req">必填</span></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -361,7 +355,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <script src="/map.js"></script>
 <script>
 {
-const T={"sent_title":"提交成功","ok_btn":"确认","sending":"正在提交…","sent_ok":"已收到您的咨询，确认邮件已发送至您的邮箱。负责人将在2个工作日内与您联系。","send_fail":"提交失败。请将以下内容发送邮件至 sales_japan@mtlship.com。","captcha_wait":"请稍候，安全验证完成后即可提交。","cor":{"lcl":"拼箱","tcr":"铁路（TCR）","mng":"蒙古","rus":"俄罗斯"},"all":"全部","dest":[{"id":"ala","nm":"阿拉木图","ct":"哈萨克斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 阿拉木图","f":"每月2次","t":"约40天"},{"id":"fru","nm":"比什凯克","ct":"吉尔吉斯斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 比什凯克","f":"每月2次","t":"约40天"},{"id":"tas","nm":"塔什干","ct":"乌兹别克斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 比什凯克 → 塔什干","f":"每月2次","t":"约40天"},{"id":"tcr","nm":"中亚各地","ct":"铁路（经中国）","rt":"日本 → 青岛·连云港 → 铁路发往中亚","f":"快线／普通线","t":"运输时间请咨询"},{"id":"uln","nm":"乌兰巴托","ct":"蒙古","rt":"日本 → 天津新港 → 铁路发往乌兰巴托","f":"","t":"运输时间请咨询"},{"id":"vvo","nm":"符拉迪沃斯托克","ct":"俄罗斯","rt":"日本 → 釜山 → 符拉迪沃斯托克（海运）","f":"","t":"运输时间请咨询"}],"lbl":{"tyo":["日本","东京"],"icn":["仁川"],"ala":["阿拉木图"],"fru":["比什凯克"],"tas":["塔什干"],"lyg":["青岛·连云港"],"tsn":["天津新港"],"uln":["乌兰巴托"],"vvo":["符拉迪沃斯托克"],"pus":["釜山"]},"ct":["哈萨克斯坦","乌兹别克斯坦","蒙古","中国","俄罗斯","日本","韩国"],"hk":"香港","sea_india":"东南亚·印度方向","caps":["国际海运","国际空运","中亚铁路运输"],"L":{"company":"公司名称","name":"姓名","email":"邮箱","tel":"电话","from":"起运地·提货地","to":"目的地","item":"品名","size":"数量·重量·尺寸","when":"希望时间","mode":"运输方式","msg":"咨询内容"},"err_missing":"请填写必填项目：","sep":"、","agree_name":"同意个人信息的使用","err_email":"请确认邮箱格式。","subj":"【报价请求】发往{to}・{mode}","colon":"：","copy_to":"收件人：","copied":"已复制。","copy_fail":"无法复制，请选中内容后手动复制。"};
+const T={"sent_title":"提交成功","ok_btn":"确认","sending":"正在提交…","sent_ok":"已收到您的咨询，确认邮件已发送至您的邮箱。负责人将在2个工作日内与您联系。","send_fail":"提交失败。请将以下内容发送邮件至 sales_japan@mtlship.com。","captcha_wait":"请稍候，安全验证完成后即可提交。","cor":{"lcl":"拼箱","tcr":"铁路（TCR）","mng":"蒙古","rus":"俄罗斯"},"all":"全部","dest":[{"id":"ala","nm":"阿拉木图","ct":"哈萨克斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 阿拉木图","f":"每月2次","t":"约40天"},{"id":"fru","nm":"比什凯克","ct":"吉尔吉斯斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 比什凯克","f":"每月2次","t":"约40天"},{"id":"tas","nm":"塔什干","ct":"乌兹别克斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 比什凯克 → 塔什干","f":"每月2次","t":"约40天"},{"id":"tcr","nm":"中亚各地","ct":"铁路（经中国）","rt":"日本 → 青岛·连云港 → 铁路发往中亚","f":"快线／普通线","t":"运输时间请咨询"},{"id":"uln","nm":"乌兰巴托","ct":"蒙古","rt":"日本 → 天津新港 → 铁路发往乌兰巴托","f":"","t":"运输时间请咨询"},{"id":"vvo","nm":"符拉迪沃斯托克","ct":"俄罗斯","rt":"日本 → 釜山 → 符拉迪沃斯托克（海运）","f":"","t":"运输时间请咨询"}],"lbl":{"tyo":["日本","东京"],"icn":["仁川"],"ala":["阿拉木图"],"fru":["比什凯克"],"tas":["塔什干"],"lyg":["青岛·连云港"],"tsn":["天津新港"],"uln":["乌兰巴托"],"vvo":["符拉迪沃斯托克"],"pus":["釜山"]},"ct":["哈萨克斯坦","乌兹别克斯坦","蒙古","中国","俄罗斯","日本","韩国"],"hk":"香港","sea_india":"东南亚·印度方向","caps":["国际海运","国际空运","中亚铁路运输"],"L":{"mode":"运输方式","from":"起运地","to":"目的地","item":"品名","size":"包装·数量·重量","when":"预计发货时间","company":"公司名称","name":"姓名","email":"邮箱","tel":"电话","msg":"咨询内容"},"err_missing":"请填写必填项目：","sep":"、","agree_name":"同意个人信息的使用","err_email":"请确认邮箱格式。","subj":"【报价请求】发往{to}・{mode}","colon":"：","copy_to":"收件人：","copied":"已复制。","copy_fail":"无法复制，请选中内容后手动复制。"};
 const M=window.MTL_MAP;
 const svg=document.getElementById('map');
 const COR={lcl:{n:T.cor.lcl,c:'var(--c-lcl)'},tcr:{n:T.cor.tcr,c:'var(--c-tcr)'},mng:{n:T.cor.mng,c:'var(--c-mng)'},rus:{n:T.cor.rus,c:'var(--c-rus)'}};
@@ -398,13 +392,6 @@ const setF=f=>{chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-p
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setF(b.dataset.f)});
 dl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=DEST.find(x=>x.id===b.dataset.d);dl.querySelectorAll('button').forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));show(d.segs);zoom(d.z)});
 document.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z)});
-
-/* hero slides */
-const imgs=[...document.querySelectorAll('.slides img')],dots=[...document.querySelectorAll('.dots button')],cap=document.getElementById('cap');let si=0,timer;
-const go=i=>{si=(i+imgs.length)%imgs.length;imgs.forEach((im,k)=>{if(k===si){im.loading='eager';im.classList.remove('on');void im.offsetWidth;im.classList.add('on')}else im.classList.remove('on')});dots.forEach((d,k)=>d.setAttribute('aria-current',k===si));cap.textContent=T.caps[si]};
-const play=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(si+1),6500)};
-dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);play()}));
-document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());play();
 
 const f=document.getElementById('qf'),err=document.getElementById('err'),out=document.getElementById('out'),txt=document.getElementById('outtxt'),mail=document.getElementById('mail');
 const L=T.L;

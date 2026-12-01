@@ -51,29 +51,22 @@ nav a:hover{background:var(--soft)}
 .btn.sec{border-color:currentColor;background:transparent;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* hero + map */
-.hero{position:relative;min-height:clamp(520px,82vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#0d2027}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform:scale(1.04)}
-.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
-@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.slides img{transition:none}.slides img.on{animation:none;transform:none}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,28,.82) 0%,rgba(8,22,28,.58) 48%,rgba(8,22,28,.12) 100%),linear-gradient(0deg,rgba(8,22,28,.45),transparent 40%)}
-.htx{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,96px) max(5vw,16px)}
-.htx .kick{color:#ffb27f;letter-spacing:.04em}
-.htx h1{font-size:clamp(34px,5.2vw,64px);max-width:16em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-.htx h1 em{font-style:normal;color:#ff8a45;display:block}
-.htx .lead{color:rgba(255,255,255,.88);max-width:58ch;font-size:clamp(15px,1.4vw,17px)}
-.htx .btn.sec{color:#fff;border-color:rgba(255,255,255,.85)}.htx .btn.sec:hover{background:rgba(255,255,255,.1)}
-.sctl{position:absolute;z-index:2;right:max(5vw,16px);bottom:28px;display:flex;align-items:center;gap:14px}
-.cap{font-size:13px;color:rgba(255,255,255,.85);letter-spacing:.04em}
-.dots{display:flex;gap:8px}.dots button{width:40px;height:24px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:center}
-.dots button::before{content:"";display:block;width:100%;height:3px;background:rgba(255,255,255,.45);border-radius:2px}
-.dots button[aria-current=true]::before{background:var(--acc)}
-.facts{background:var(--ink);color:#fff}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.facts div.f{padding:24px clamp(14px,2vw,28px);border-left:1px solid rgba(255,255,255,.12)}.facts div.f:first-child{border-left:0}
-.facts small{display:block;font:700 12px/1 Archivo,var(--fb);color:#ff9b62;letter-spacing:.12em;margin-bottom:10px}
-.facts b{display:block;font:800 clamp(19px,1.9vw,25px)/1.25 Archivo,var(--fh);color:#fff;margin-bottom:4px}
-.facts span{font-size:13px;color:rgba(255,255,255,.72)}
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.htx{max-width:1240px;margin:0 auto;padding:clamp(44px,6vw,80px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:clamp(24px,4vw,56px);align-items:center}
+.htx .kick{color:var(--acc-ink);letter-spacing:.04em}
+.htx h1{font-size:clamp(32px,4.6vw,56px);max-width:16em}
+.htx h1 em{font-style:normal;color:var(--deep);display:block}
+.htx .lead{max-width:58ch;font-size:clamp(15px,1.4vw,17px)}
+.hcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 6px 30px rgba(0,0,0,.05)}
+.hct{margin:0 0 10px;font-weight:700;font-size:15px}
+.hcard ul{list-style:none;margin:0;padding:0}
+.hcard li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.hcard li b{font-size:15px}.hcard li span{color:var(--mute);white-space:nowrap}
+.hcf{margin:8px 0 12px;font-size:13px;color:var(--mute)}
+.hcl{font-weight:700;color:var(--deep);text-decoration:none}.hcl:hover{text-decoration:underline}
+.fs{grid-column:1/-1;margin:8px 0 -4px;padding-top:8px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
+.fs:first-child{border-top:0;padding-top:0;margin-top:0}
+@media(max-width:900px){.htx{grid-template-columns:minmax(0,1fr)}}
 .lsw{display:flex;gap:2px;align-items:center;font-size:13px}
 .lsw a{text-decoration:none;padding:6px 8px;border-radius:6px;color:var(--mute);white-space:nowrap}
 .lsw a:hover{background:var(--soft);color:var(--ink)}
@@ -199,26 +192,25 @@ html[lang=ru] nav.mn a.mk{display:none}
 
 <main id="top">
 <section class="hero" aria-label="MTL JAPAN 소개">
-<div class="slides" aria-hidden="true">
-<img class="on" src="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" fetchpriority="high">
-<img src="https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" loading="lazy">
-<img src="https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" loading="lazy">
-</div>
 <div class="htx">
+<div class="hl">
 <p class="kick">국제 해상·항공 운송／중앙아시아·몽골·러시아행 운송</p>
 <h1>일본발 해상·항공 운송,<em>중앙아시아까지 한 번에.</em></h1>
 <p class="lead">FCL·LCL 해상 운송과 항공 운송을 일본 측 통관·내륙 운송과 함께 진행합니다. 알마티·비슈케크·타슈켄트행 LCL 혼재는 매월 2회 출항합니다. 중국 경유 철도 운송과 몽골·러시아행 운송도 가능합니다.</p>
-<div class="ctas"><a class="btn pri" href="#contact">운송 상담하기</a><a class="btn sec" href="#lcl">LCL 자세히 보기</a></div>
+<div class="ctas"><a class="btn pri" href="#contact">운송 상담하기</a><a class="btn sec" href="#routes">운송 루트</a></div>
 </div>
-<div class="sctl"><span class="cap" id="cap" aria-live="off">국제 해상 운송</span><div class="dots" role="group" aria-label="사진 선택"><button type="button" aria-label="국제 해상 운송" aria-current="true"></button><button type="button" aria-label="국제 항공 운송"></button><button type="button" aria-label="중앙아시아행 철도 운송"></button></div></div>
+<aside class="hcard" aria-labelledby="hct">
+<p class="hct" id="hct">중앙아시아 LCL 혼재·정기 출하</p>
+<ul>
+<li><b>알마티(카자흐스탄)</b><span>월 2회</span><span>약 40일</span></li>
+<li><b>비슈케크(키르기스스탄)</b><span>월 2회</span><span>약 40일</span></li>
+<li><b>타슈켄트(우즈베키스탄)</b><span>월 2회</span><span>약 40일</span></li>
+</ul>
+<p class="hcf">일본 → 인천 → 중국 경유 철도</p>
+<a class="hcl" href="#lcl">LCL 자세히 보기 &rarr;</a>
+</aside>
+</div>
 </section>
-
-<section class="facts" aria-label="주요 사업"><div class="wrap">
-<div class="f"><small>01 / FORWARDING</small><b>해상·항공 운송</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
-<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>중앙아시아·몽골</b><span>중앙아시아를 주력으로 몽골까지 확장</span></div>
-<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>일본 내륙 운송·통관</b><span>Drayage / Customs Clearance</span></div>
-<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>컨테이너 판매·SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
-</div></section>
 
 <section class="band" id="routes">
 <div class="wrap">
@@ -326,16 +318,18 @@ html[lang=ru] nav.mn a.mk{display:none}
 <h2>출발지와 도착지, 품명을 알려 주시면 구체적으로 안내해 드립니다</h2>
 <p class="lead">중량·치수·희망 시기도 함께 알려 주세요. 담당자가 이메일로 연락드립니다.</p>
 <form id="qf" novalidate>
+<p class="fs">화물·운송 정보</p>
+<label><span>운송 방법</span><select name="mode"><option>추천받기</option><option>해상 FCL</option><option>해상 LCL·혼재</option><option>항공</option><option>철도(익스프레스)</option><option>철도(노멀)</option></select></label>
+<label><span>출발지 <span class="req">필수</span></span><input name="from" required placeholder="예: 도쿄도 고토구"></label>
+<label><span>도착지 <span class="req">필수</span></span><input name="to" required list="dests" placeholder="예: 알마티, 상하이, 로스앤젤레스"><datalist id="dests"><option value="알마티(카자흐스탄)"><option value="비슈케크(키르기스스탄)"><option value="타슈켄트(우즈베키스탄)"><option value="울란바토르(몽골)"><option value="블라디보스토크(러시아)"><option value="중국"><option value="동남아시아"><option value="미주"></datalist></label>
+<label><span>품명 <span class="req">필수</span></span><input name="item" required placeholder="예: 자동차 부품"></label>
+<label><span>포장·수량·중량</span><input name="size" placeholder="예: 3팔레트, 1,200kg, 4.5m³"></label>
+<label><span>출하 예정</span><input name="when" placeholder="예: 1월 중순 출고"></label>
+<p class="fs">연락처</p>
 <label><span>회사명</span><input name="company" autocomplete="organization"></label>
 <label><span>성함 <span class="req">필수</span></span><input name="name" required autocomplete="name"></label>
 <label><span>이메일 <span class="req">필수</span></span><input name="email" type="email" required autocomplete="email"></label>
 <label><span>전화번호</span><input name="tel" type="tel" autocomplete="tel"></label>
-<label><span>출발지·픽업지 <span class="req">필수</span></span><input name="from" required placeholder="예: 도쿄도 고토구"></label>
-<label><span>도착지 <span class="req">필수</span></span><input name="to" required list="dests" placeholder="예: 알마티, 상하이, 로스앤젤레스"><datalist id="dests"><option value="알마티(카자흐스탄)"><option value="비슈케크(키르기스스탄)"><option value="타슈켄트(우즈베키스탄)"><option value="울란바토르(몽골)"><option value="블라디보스토크(러시아)"><option value="중국"><option value="동남아시아"><option value="미주"></datalist></label>
-<label><span>품명 <span class="req">필수</span></span><input name="item" required placeholder="예: 자동차 부품"></label>
-<label><span>수량·중량·치수</span><input name="size" placeholder="예: 3팔레트, 1,200kg, 4.5m³"></label>
-<label><span>희망 시기</span><input name="when" placeholder="예: 1월 중순 출고"></label>
-<label><span>운송 방법</span><select name="mode"><option>추천받기</option><option>해상 FCL</option><option>해상 LCL·혼재</option><option>항공</option><option>철도(익스프레스)</option><option>철도(노멀)</option></select></label>
 <label class="full"><span>문의 내용</span><textarea name="msg"></textarea></label>
 <label class="agree"><input type="checkbox" name="agree" required><span class="at">개인정보를 문의 답변 목적으로만 이용하는 데 동의합니다</span><span class="req">필수</span></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -361,7 +355,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <script src="/map.js"></script>
 <script>
 {
-const T={"sent_title":"전송이 완료되었습니다","ok_btn":"확인","sending":"보내는 중…","sent_ok":"문의가 접수되었습니다. 입력하신 이메일로 접수 확인 메일을 보내 드렸습니다. 담당자가 2영업일 이내에 연락드리겠습니다.","send_fail":"전송하지 못했습니다. 번거로우시겠지만 아래 내용을 sales_japan@mtlship.com으로 메일 보내 주세요.","captcha_wait":"보안 확인이 끝날 때까지 잠시만 기다려 주세요.","cor":{"lcl":"LCL 혼재","tcr":"철도(TCR)","mng":"몽골","rus":"러시아"},"all":"전체","dest":[{"id":"ala","nm":"알마티","ct":"카자흐스탄","rt":"일본 → 인천 → 중국(철도) → 알마티","f":"월 2회","t":"약 40일"},{"id":"fru","nm":"비슈케크","ct":"키르기스스탄","rt":"일본 → 인천 → 중국(철도) → 비슈케크","f":"월 2회","t":"약 40일"},{"id":"tas","nm":"타슈켄트","ct":"우즈베키스탄","rt":"일본 → 인천 → 중국(철도) → 비슈케크 → 타슈켄트","f":"월 2회","t":"약 40일"},{"id":"tcr","nm":"중앙아시아 각지","ct":"철도(중국 경유)","rt":"일본 → 칭다오·롄윈강 → 철도로 중앙아시아","f":"익스프레스／노멀","t":"소요 기간은 문의해 주세요"},{"id":"uln","nm":"울란바토르","ct":"몽골","rt":"일본 → 톈진신강 → 철도로 울란바토르","f":"","t":"소요 기간은 문의해 주세요"},{"id":"vvo","nm":"블라디보스토크","ct":"러시아","rt":"일본 → 부산 → 블라디보스토크(해상)","f":"","t":"소요 기간은 문의해 주세요"}],"lbl":{"tyo":["일본","도쿄"],"icn":["인천"],"ala":["알마티"],"fru":["비슈케크"],"tas":["타슈켄트"],"lyg":["칭다오·롄윈강"],"tsn":["톈진신강"],"uln":["울란바토르"],"vvo":["블라디보스토크"],"pus":["부산"]},"ct":["카자흐스탄","우즈베키스탄","몽골","중국","러시아","일본","한국"],"hk":"홍콩","sea_india":"동남아·인도 방면","caps":["국제 해상 운송","국제 항공 운송","중앙아시아행 철도 운송"],"L":{"company":"회사명","name":"성함","email":"이메일","tel":"전화번호","from":"출발지·픽업지","to":"도착지","item":"품명","size":"수량·중량·치수","when":"희망 시기","mode":"운송 방법","msg":"문의 내용"},"err_missing":"필수 항목을 입력해 주세요: ","sep":", ","agree_name":"개인정보 이용 동의","err_email":"이메일 형식을 확인해 주세요.","subj":"[견적 요청] {to}행 · {mode}","colon":": ","copy_to":"받는 사람: ","copied":"복사했습니다.","copy_fail":"복사하지 못했습니다. 내용을 선택해 직접 복사해 주세요."};
+const T={"sent_title":"전송이 완료되었습니다","ok_btn":"확인","sending":"보내는 중…","sent_ok":"문의가 접수되었습니다. 입력하신 이메일로 접수 확인 메일을 보내 드렸습니다. 담당자가 2영업일 이내에 연락드리겠습니다.","send_fail":"전송하지 못했습니다. 번거로우시겠지만 아래 내용을 sales_japan@mtlship.com으로 메일 보내 주세요.","captcha_wait":"보안 확인이 끝날 때까지 잠시만 기다려 주세요.","cor":{"lcl":"LCL 혼재","tcr":"철도(TCR)","mng":"몽골","rus":"러시아"},"all":"전체","dest":[{"id":"ala","nm":"알마티","ct":"카자흐스탄","rt":"일본 → 인천 → 중국(철도) → 알마티","f":"월 2회","t":"약 40일"},{"id":"fru","nm":"비슈케크","ct":"키르기스스탄","rt":"일본 → 인천 → 중국(철도) → 비슈케크","f":"월 2회","t":"약 40일"},{"id":"tas","nm":"타슈켄트","ct":"우즈베키스탄","rt":"일본 → 인천 → 중국(철도) → 비슈케크 → 타슈켄트","f":"월 2회","t":"약 40일"},{"id":"tcr","nm":"중앙아시아 각지","ct":"철도(중국 경유)","rt":"일본 → 칭다오·롄윈강 → 철도로 중앙아시아","f":"익스프레스／노멀","t":"소요 기간은 문의해 주세요"},{"id":"uln","nm":"울란바토르","ct":"몽골","rt":"일본 → 톈진신강 → 철도로 울란바토르","f":"","t":"소요 기간은 문의해 주세요"},{"id":"vvo","nm":"블라디보스토크","ct":"러시아","rt":"일본 → 부산 → 블라디보스토크(해상)","f":"","t":"소요 기간은 문의해 주세요"}],"lbl":{"tyo":["일본","도쿄"],"icn":["인천"],"ala":["알마티"],"fru":["비슈케크"],"tas":["타슈켄트"],"lyg":["칭다오·롄윈강"],"tsn":["톈진신강"],"uln":["울란바토르"],"vvo":["블라디보스토크"],"pus":["부산"]},"ct":["카자흐스탄","우즈베키스탄","몽골","중국","러시아","일본","한국"],"hk":"홍콩","sea_india":"동남아·인도 방면","caps":["국제 해상 운송","국제 항공 운송","중앙아시아행 철도 운송"],"L":{"mode":"운송 방법","from":"출발지","to":"도착지","item":"품명","size":"포장·수량·중량","when":"출하 예정","company":"회사명","name":"성함","email":"이메일","tel":"전화번호","msg":"문의 내용"},"err_missing":"필수 항목을 입력해 주세요: ","sep":", ","agree_name":"개인정보 이용 동의","err_email":"이메일 형식을 확인해 주세요.","subj":"[견적 요청] {to}행 · {mode}","colon":": ","copy_to":"받는 사람: ","copied":"복사했습니다.","copy_fail":"복사하지 못했습니다. 내용을 선택해 직접 복사해 주세요."};
 const M=window.MTL_MAP;
 const svg=document.getElementById('map');
 const COR={lcl:{n:T.cor.lcl,c:'var(--c-lcl)'},tcr:{n:T.cor.tcr,c:'var(--c-tcr)'},mng:{n:T.cor.mng,c:'var(--c-mng)'},rus:{n:T.cor.rus,c:'var(--c-rus)'}};
@@ -398,13 +392,6 @@ const setF=f=>{chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-p
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setF(b.dataset.f)});
 dl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=DEST.find(x=>x.id===b.dataset.d);dl.querySelectorAll('button').forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));show(d.segs);zoom(d.z)});
 document.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z)});
-
-/* hero slides */
-const imgs=[...document.querySelectorAll('.slides img')],dots=[...document.querySelectorAll('.dots button')],cap=document.getElementById('cap');let si=0,timer;
-const go=i=>{si=(i+imgs.length)%imgs.length;imgs.forEach((im,k)=>{if(k===si){im.loading='eager';im.classList.remove('on');void im.offsetWidth;im.classList.add('on')}else im.classList.remove('on')});dots.forEach((d,k)=>d.setAttribute('aria-current',k===si));cap.textContent=T.caps[si]};
-const play=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(si+1),6500)};
-dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);play()}));
-document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());play();
 
 const f=document.getElementById('qf'),err=document.getElementById('err'),out=document.getElementById('out'),txt=document.getElementById('outtxt'),mail=document.getElementById('mail');
 const L=T.L;
