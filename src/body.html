@@ -1,0 +1,236 @@
+<body>
+<header><div class="hd">
+<a class="logo" href="{{home}}#top" aria-label="{{logo_aria}}"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>{{co_sub}}</small></span></a>
+<nav class="mn" aria-label="{{nav_aria}}"><a href="#services">{{nav_services}}</a><a href="#areas">{{nav_areas}}</a><a href="#routes">{{nav_routes}}</a><a href="#lcl">{{nav_lcl}}</a><a href="#strength">{{nav_strength}}</a><a href="#company">{{nav_company}}</a></nav>
+<details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>{{lang_name}}</span></summary><nav aria-label="Language">{{langs}}</nav></details>
+<a class="btn pri" href="#contact">{{cta_contact}}</a>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-label="{{hero_aria}}">
+<div class="slides" aria-hidden="true">
+<img class="on" src="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" fetchpriority="high">
+<img src="https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" loading="lazy">
+<img src="https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" loading="lazy">
+</div>
+<div class="htx">
+<p class="kick">{{hero_kick}}</p>
+<h1>{{h1a}}<em>{{h1b}}</em></h1>
+<p class="lead">{{hero_lead}}</p>
+<div class="ctas"><a class="btn pri" href="#contact">{{hero_cta1}}</a><a class="btn sec" href="#lcl">{{hero_cta2}}</a></div>
+</div>
+<div class="sctl"><span class="cap" id="cap" aria-live="off">{{cap1}}</span><div class="dots" role="group" aria-label="{{dots_aria}}"><button type="button" aria-label="{{cap1}}" aria-current="true"></button><button type="button" aria-label="{{cap2}}"></button><button type="button" aria-label="{{cap3}}"></button></div></div>
+</section>
+
+<section class="facts" aria-label="{{facts_aria}}"><div class="wrap">
+<div class="f"><small>01 / FORWARDING</small><b>{{f1b}}</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
+<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>{{f2b}}</b><span>{{f2s}}</span></div>
+<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>{{f3b}}</b><span>Drayage / Customs Clearance</span></div>
+<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>{{f4b}}</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
+</div></section>
+
+<section class="band" id="routes">
+<div class="wrap">
+<p class="kick">{{rt_kick}}</p>
+<h2>{{rt_h2}}</h2>
+<div class="mapbox">
+<div class="fig" id="fig">
+<div class="zoom" role="group" aria-label="{{zoom_aria}}"><button type="button" data-z="all">{{z_all}}</button><button type="button" data-z="ca">{{z_ca}}</button><button type="button" data-z="east">{{z_east}}</button></div>
+<svg id="map" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{{map_aria}}"></svg>
+<div class="legend"><span><svg viewBox="0 0 28 6"><line x1="2" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>{{lg_sea}}</span><span><svg viewBox="0 0 28 6"><line x1="2" y1="3" x2="26" y2="3" stroke="#9aa3ab" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/></svg>{{lg_ghost}}</span></div>
+</div>
+<div class="mapside">
+<div class="chips" role="group" aria-label="{{chips_aria}}" id="chips"></div>
+<ul class="dest" id="dest"></ul>
+<p class="mapnote">{{mapnote}}</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="services" style="background:var(--soft)">
+<div class="wrap">
+<p class="kick">{{sv_kick}}</p>
+<h2>{{sv_h2}}</h2>
+<p class="lead">{{sv_lead}}</p>
+<div class="grid3">
+<article class="card" style="background:var(--bg)"><span class="tag">{{c1tag}}</span><h3>{{c1h}}</h3><p>{{c1p}}</p></article>
+<article class="card" style="background:var(--bg)"><span class="tag">{{c2tag}}</span><h3>{{c2h}}</h3><p>{{c2p}}</p></article>
+<article class="card" style="background:var(--bg)"><span class="tag">{{c3tag}}</span><h3>{{c3h}}</h3><p>{{c3p}}</p></article>
+<article class="card" style="background:var(--bg)"><span class="tag">{{c4tag}}</span><h3>{{c4h}}</h3><ul><li>{{c4li1}}</li><li>{{c4li2}}</li></ul></article>
+<article class="card" style="background:var(--bg)"><span class="tag">{{c5tag}}</span><h3>{{c5h}}</h3><p>{{c5p}}</p></article>
+<article class="card" style="background:var(--bg)"><span class="tag">{{c6tag}}</span><h3>{{c6h}}</h3><p>{{c6p}}</p></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="areas">
+<div class="wrap">
+<p class="kick">{{ar_kick}}</p>
+<h2>{{ar_h2}}</h2>
+<div class="areas">
+<div><h3>{{a1h}}</h3><p>{{a1p}}</p></div>
+<div><h3>{{a2h}}</h3><p>{{a2p}}</p></div>
+<div><h3>{{a3h}}</h3><p>{{a3p}}</p></div>
+<div><h3>{{a4h}}</h3><p>{{a4p}}</p></div>
+<div><h3>{{a5h}}</h3><p>{{a5p}}</p></div>
+<div><h3>{{a6h}}</h3><p>{{a6p}}</p></div>
+</div>
+</div>
+</section>
+
+<section class="band lcl" id="lcl" style="background:var(--soft)">
+<div class="wrap">
+<p class="kick">{{lcl_kick}}</p>
+<h2>{{lcl_h2}}</h2>
+<table>
+<thead><tr><th>{{th_dest}}</th><th>{{th_route}}</th><th>{{th_ship}}</th><th>{{th_tt}}</th></tr></thead>
+<tbody>
+<tr><td data-l="{{th_dest}}" class="n">{{d_ala}}</td><td data-l="{{th_route}}">{{r_ala}}</td><td data-l="{{th_ship}}" class="n">{{twice}}</td><td data-l="{{th_tt}}" class="n">{{days40}}</td></tr>
+<tr><td data-l="{{th_dest}}" class="n">{{d_fru}}</td><td data-l="{{th_route}}">{{r_fru}}</td><td data-l="{{th_ship}}" class="n">{{twice}}</td><td data-l="{{th_tt}}" class="n">{{days40}}</td></tr>
+<tr><td data-l="{{th_dest}}" class="n">{{d_tas}}</td><td data-l="{{th_route}}">{{r_tas}}</td><td data-l="{{th_ship}}" class="n">{{twice}}</td><td data-l="{{th_tt}}" class="n">{{days40}}</td></tr>
+</tbody>
+</table>
+<p class="note">{{lcl_note}}</p>
+</div>
+</section>
+
+<section class="band" id="strength">
+<div class="wrap">
+<p class="kick">{{st_kick}}</p>
+<h2>{{st_h2}}</h2>
+<div class="str">
+<div><h3>{{s1h}}</h3><p>{{s1p}}</p></div>
+<div><h3>{{s2h}}</h3><p>{{s2p}}</p></div>
+<div><h3>{{s3h}}</h3><p>{{s3p}}</p></div>
+<div><h3>{{s4h}}</h3><p>{{s4p}}</p></div>
+</div>
+<div class="partner">
+<div><h3 style="font-size:24px">{{pt_h}}</h3><p>{{pt_p}}</p></div>
+<a class="btn pri" href="#contact">{{pt_btn}}</a>
+</div>
+</div>
+</section>
+
+<section class="band" id="company" style="background:var(--soft)">
+<div class="wrap co">
+<div><p class="kick">{{co_kick}}</p><h2>MTL JAPAN</h2><p class="lead">{{co_lead}}</p></div>
+<dl>
+<dt>{{dt_name}}</dt><dd>{{dd_name}}</dd>
+<dt>{{dt_addr}}</dt><dd>{{dd_addr}}</dd>
+<dt>{{dt_tel}}</dt><dd><a href="tel:+81362844506">{{dd_tel}}</a></dd>
+<dt>{{dt_mail}}</dt><dd><a href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></dd>
+<dt>{{dt_biz}}</dt><dd>{{dd_biz}}</dd>
+<dt>{{dt_dest}}</dt><dd>{{dd_dest}}</dd>
+<dt>{{dt_lang}}</dt><dd>{{dd_lang}}</dd>
+</dl>
+</div>
+</section>
+
+<section class="band ct" id="contact">
+<div class="wrap">
+<p class="kick">{{ct_kick}}</p>
+<h2>{{ct_h2}}</h2>
+<p class="lead">{{ct_lead}}</p>
+<form id="qf" novalidate>
+<label><span>{{l_company}}</span><input name="company" autocomplete="organization"></label>
+<label><span>{{l_name}} <span class="req">{{req}}</span></span><input name="name" required autocomplete="name"></label>
+<label><span>{{l_email}} <span class="req">{{req}}</span></span><input name="email" type="email" required autocomplete="email"></label>
+<label><span>{{l_tel}}</span><input name="tel" type="tel" autocomplete="tel"></label>
+<label><span>{{l_from}} <span class="req">{{req}}</span></span><input name="from" required placeholder="{{ph_from}}"></label>
+<label><span>{{l_to}} <span class="req">{{req}}</span></span><input name="to" required list="dests" placeholder="{{ph_to}}"><datalist id="dests"><option value="{{d_ala}}"><option value="{{d_fru}}"><option value="{{d_tas}}"><option value="{{o_uln}}"><option value="{{o_vvo}}"><option value="{{o_cn}}"><option value="{{o_sea}}"><option value="{{o_am}}"></datalist></label>
+<label><span>{{l_item}} <span class="req">{{req}}</span></span><input name="item" required placeholder="{{ph_item}}"></label>
+<label><span>{{l_size}}</span><input name="size" placeholder="{{ph_size}}"></label>
+<label><span>{{l_when}}</span><input name="when" placeholder="{{ph_when}}"></label>
+<label><span>{{l_mode}}</span><select name="mode"><option>{{m1}}</option><option>{{m2}}</option><option>{{m3}}</option><option>{{m4}}</option><option>{{m5}}</option><option>{{m6}}</option></select></label>
+<label class="full"><span>{{l_msg}}</span><textarea name="msg"></textarea></label>
+<label class="agree"><input type="checkbox" name="agree" required><span class="at">{{agree}}</span><span class="req">{{req}}</span></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="full"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGa4npTg6KXWVQ1L" data-language="{{ts_lang}}"></div></div>
+<p class="err" id="err" role="alert"></p>
+<div class="fm"><button class="btn pri" type="submit" id="send">{{btn_send}}</button><span class="note" style="margin:0">{{send_note2}}</span></div>
+<div class="okmsg" id="okmsg" role="status" hidden></div>
+<div class="out" id="out" aria-live="polite"><b id="outt">{{out_title}}</b><pre id="outtxt"></pre><div class="fm"><a class="btn pri" id="mail" href="#">{{btn_mail}}</a><button class="btn sec" type="button" id="copy">{{btn_copy}}</button><span id="cmsg" class="note" style="margin:0"></span></div></div>
+</form>
+</div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+<div><b>{{dd_name}}</b><br>{{dd_addr}}<br>TEL {{dd_tel}} ／ sales_japan@mtlship.com</div>
+<div><nav class="lsw" aria-label="Language">{{langs}}</nav>© MTL JAPAN CO., LTD.</div>
+</div></footer>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="/map.js"></script>
+<script>
+{
+const T=__T__;
+const M=window.MTL_MAP;
+const svg=document.getElementById('map');
+const COR={lcl:{n:T.cor.lcl,c:'var(--c-lcl)'},tcr:{n:T.cor.tcr,c:'var(--c-tcr)'},mng:{n:T.cor.mng,c:'var(--c-mng)'},rus:{n:T.cor.rus,c:'var(--c-rus)'}};
+const N=M.nodes,R=M.routes;
+const smooth=p=>{let d=`M${p[0][0]} ${p[0][1]}`;for(let i=0;i<p.length-1;i++){const p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]} ${p2[1]}`}return d};
+const SEG={lcl_sea:{d:smooth(R.lcl_sea),c:'lcl'},lcl_cn:{d:smooth(R.lcl_cn),c:'lcl'},lcl_rail:{d:smooth(R.lcl_rail.map(p=>[p[0],p[1]-2.5])),c:'lcl'},lcl_fru:{d:smooth(R.lcl_fru),c:'lcl'},lcl_tas:{d:smooth(R.lcl_tas),c:'lcl'},
+tcr_sea:{d:smooth(R.tcr_sea),c:'tcr'},tcr_rail:{d:smooth(R.tcr_rail.map(p=>[p[0],p[1]+2.5])),c:'tcr'},tcr_tas:{d:smooth(R.tcr_tas),c:'tcr'},
+mng_sea:{d:smooth(R.mng_sea),c:'mng'},mng_rail:{d:smooth(R.mng_rail),c:'mng'},rus_sea:{d:smooth(R.rus_sea),c:'rus'},rus_sea2:{d:smooth(R.rus_sea2),c:'rus'}};
+const DS={ala:{c:'lcl',segs:['lcl_sea','lcl_cn','lcl_rail'],z:'ca'},fru:{c:'lcl',segs:['lcl_sea','lcl_cn','lcl_rail','lcl_fru'],z:'ca'},tas:{c:'lcl',segs:['lcl_sea','lcl_cn','lcl_rail','lcl_fru','lcl_tas'],z:'ca'},tcr:{c:'tcr',segs:['tcr_sea','tcr_rail','tcr_tas'],z:'all'},uln:{c:'mng',segs:['mng_sea','mng_rail'],z:'east'},vvo:{c:'rus',segs:['rus_sea','rus_sea2'],z:'east'}};
+const DEST=T.dest.map(d=>Object.assign({},DS[d.id],d));
+const LP={tyo:[10,-12,'start'],icn:[-10,22,'end'],ala:[6,-12,'start'],fru:[-2,22,'middle'],tas:[-10,5,'end'],lyg:[8,22,'start'],tsn:[-10,-8,'end'],uln:[0,-14,'middle'],vvo:[10,-6,'start'],pus:[10,4,'start']};
+const CTP=[[260,200],[120,335],[560,190],[470,360],[600,70],[880,350],[735,362]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let h='<rect width="1000" height="560" fill="var(--sea)"/>';
+for(const k of M.countries){const f=k.id==='o'?'var(--land-o)':'var(--land-f)';h+=`<path d="${k.d}" fill="${f}" stroke="var(--bord)" stroke-width="${k.id==='o'?0.6:0.9}"/>`}
+T.ct.forEach((t,i)=>{const [x,y]=CTP[i];h+=`<text class="ctry" x="${x}" y="${y}">${esc(t)}</text>`});
+h+=`<g class="ghost"><path d="${smooth(R.pus_hk)}"/><path d="${smooth(R.hk_sea)}"/></g><g class="gl"><circle cx="${N.hkg[0]}" cy="${N.hkg[1]}" r="3.5"/><text x="${N.hkg[0]+8}" y="${N.hkg[1]-6}">${esc(T.hk)}</text><text x="${N.hkg[0]-60}" y="552" text-anchor="end">${esc(T.sea_india)}</text></g>`;h+='<g id="rts">';
+for(const [k,s] of Object.entries(SEG))h+=`<path class="route" data-k="${k}" data-c="${s.c}" d="${s.d}" stroke="${COR[s.c].c}" stroke-width="3.2"/>`;
+h+='</g><g id="nds">';
+for(const [k,[dx,dy,an]] of Object.entries(LP)){const [x,y]=N[k];const [t,sub]=T.lbl[k];h+=`<g class="nd"><circle data-r="${k==='tyo'?7:5}" cx="${x}" cy="${y}" r="${k==='tyo'?7:5}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/><text x="${x+dx}" y="${y+dy}" text-anchor="${an}">${esc(t)}${sub?`<tspan class="sub"> ${esc(sub)}</tspan>`:''}</text></g>`}
+svg.innerHTML=h+'</g>';
+const rts=[...svg.querySelectorAll('.route')];
+const chips=document.getElementById('chips'),dl=document.getElementById('dest');
+const filters=[['all',T.all,''],...Object.entries(COR).map(([k,v])=>[k,v.n,v.c])];
+chips.innerHTML=filters.map(([k,n,c])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${k==='all'}">${c?`<i style="background:${c}"></i>`:''}${esc(n)}</button>`).join('');
+dl.innerHTML=DEST.map(d=>`<li><button type="button" data-d="${d.id}"><span class="nm"><i style="background:${COR[d.c].c}"></i>${esc(d.nm)}<span class="rt" style="font-weight:400">${esc(d.ct)}</span></span><span class="rt">${esc(d.rt)}</span><span class="mt">${d.f?`<span>${esc(d.f)}</span>`:''}<span>${esc(d.t)}</span></span></button></li>`).join('');
+const VB={all:innerWidth<600?[170,130,720,420]:[0,0,1000,560],ca:[130,150,420,236],east:[600,180,330,186]};
+let cur=VB.all.slice(),anim;svg.setAttribute('viewBox',cur.join(' '));svg.style.setProperty('--k',(cur[2]/1000).toFixed(3));
+const zoom=z=>{const to=VB[z],from=cur.slice(),t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:450;cancelAnimationFrame(anim);const step=t=>{const p=dur?Math.min(1,(t-t0)/dur):1,e=1-(1-p)**3;cur=from.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',cur.join(' '));svg.style.setProperty('--k',(cur[2]/1000).toFixed(3));svg.querySelectorAll('.nd circle').forEach(c=>c.setAttribute('r',(c.dataset.r*cur[2]/1000).toFixed(2)));if(p<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+const show=(segs)=>rts.forEach(r=>{const on=!segs||segs.includes(r.dataset.k);r.classList.toggle('dim',!on);r.classList.toggle('on',!!segs&&on);r.setAttribute('stroke-width',segs&&on?4.4:3.2)});
+const setF=f=>{chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));dl.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));
+ dl.querySelectorAll('li').forEach((li,i)=>li.hidden=f!=='all'&&DEST[i].c!==f);
+ show(f==='all'?null:Object.keys(SEG).filter(k=>SEG[k].c===f));zoom(f==='lcl'||f==='tcr'||f==='all'?'all':'east')};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setF(b.dataset.f)});
+dl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=DEST.find(x=>x.id===b.dataset.d);dl.querySelectorAll('button').forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));show(d.segs);zoom(d.z)});
+document.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z)});
+
+/* hero slides */
+const imgs=[...document.querySelectorAll('.slides img')],dots=[...document.querySelectorAll('.dots button')],cap=document.getElementById('cap');let si=0,timer;
+const go=i=>{si=(i+imgs.length)%imgs.length;imgs.forEach((im,k)=>{if(k===si){im.loading='eager';im.classList.remove('on');void im.offsetWidth;im.classList.add('on')}else im.classList.remove('on')});dots.forEach((d,k)=>d.setAttribute('aria-current',k===si));cap.textContent=T.caps[si]};
+const play=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(si+1),6500)};
+dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);play()}));
+document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());play();
+
+const f=document.getElementById('qf'),err=document.getElementById('err'),out=document.getElementById('out'),txt=document.getElementById('outtxt'),mail=document.getElementById('mail');
+const L=T.L;
+try{const s=JSON.parse(localStorage.getItem('mtljp-q')||'{}');for(const k in s)if(f.elements[k]&&k!=='agree'&&k!=='mode')f.elements[k].value=s[k]}catch(e){}
+f.addEventListener('input',()=>{try{const o={};for(const k in L)o[k]=f.elements[k].value;localStorage.setItem('mtljp-q',JSON.stringify(o))}catch(e){}});
+const GAS='https://script.google.com/macros/s/AKfycbxXoAfDhu4LmwEertLf4fRS-s0JIvJ84Y6dygIhjnM8vD-E8XpPEOnSfkeWaDREiBw54w/exec';const sendBtn=document.getElementById('send'),okm=document.getElementById('okmsg');
+const fallback=(body)=>{txt.textContent=body;mail.href='mailto:sales_japan@mtlship.com?subject='+encodeURIComponent(T.subj.replace('{to}',f.elements.to.value).replace('{mode}',f.elements.mode.value))+'&body='+encodeURIComponent(body);document.getElementById('outt').textContent=T.send_fail;out.classList.add('show');out.scrollIntoView({block:'nearest'})};
+f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.querySelectorAll('[required]')].filter(x=>x.type==='checkbox'?!x.checked:!x.value.trim());
+ if(miss.length){err.textContent=T.err_missing+miss.map(x=>x.name==='agree'?T.agree_name:L[x.name]).join(T.sep);miss[0].focus();out.classList.remove('show');return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.elements.email.value)){err.textContent=T.err_email;f.elements.email.focus();return}
+ const token=(window.turnstile&&turnstile.getResponse())||(f.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
+ if(!token){err.textContent=T.captcha_wait;return}
+ err.textContent='';out.classList.remove('show');const body=Object.keys(L).map(k=>`${L[k]}${T.colon}${f.elements[k].value||'-'}`).join('\n');
+ const data={lang:document.documentElement.lang.slice(0,2),f:{},labels:L,token,hp:f.elements.website.value};for(const k in L)data.f[k]=f.elements[k].value;
+ sendBtn.disabled=true;const lbl=sendBtn.textContent;sendBtn.textContent=T.sending;
+ try{const r=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();
+  if(!j.ok)throw new Error(j.err||'fail');
+  okm.textContent=T.sent_ok;okm.hidden=false;f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){};okm.scrollIntoView({block:'nearest'})}
+ catch(x){fallback(body)}
+ finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
+document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(T.copy_to+'sales_japan@mtlship.com\n\n'+txt.textContent);m.textContent=T.copied}catch(e){m.textContent=T.copy_fail}});
+}
+</script>
+</body>
+</html>
