@@ -29,7 +29,8 @@ nav a:hover{background:var(--soft)}
 .btn.sec{border-color:currentColor;background:transparent;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* hero + map */
-.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.hero{border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(244,245,246,.96) 0%,rgba(244,245,246,.88) 48%,rgba(244,245,246,.62) 100%),url("https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1920&q=70&auto=format&fit=crop") center/cover no-repeat var(--soft)}
+@media(max-width:900px){.hero{background:linear-gradient(rgba(244,245,246,.9),rgba(244,245,246,.94)),url("https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=900&q=70&auto=format&fit=crop") center/cover no-repeat var(--soft)}}
 .htx{max-width:1240px;margin:0 auto;padding:clamp(44px,6vw,80px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:clamp(24px,4vw,56px);align-items:center}
 .htx .kick{color:var(--acc-ink);letter-spacing:.04em}
 .htx h1{font-size:clamp(32px,4.6vw,56px);max-width:16em}
