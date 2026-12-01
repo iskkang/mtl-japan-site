@@ -53,17 +53,17 @@ nav a:hover{background:var(--soft)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* hero + map */
 .hero{position:relative;overflow:hidden;background:var(--soft);border-bottom:1px solid var(--line)}
-.hbg{position:absolute;top:0;bottom:0;left:26%;right:0}
+.hbg{position:absolute;inset:0}
 .hbg i{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover}
-.hbg .s1{background-image:url("/hero-rail.jpg");background-position:50% 60%;animation:hx1 21s ease-in-out infinite}
-.hbg .s2{background-image:url("/hero-ship.jpg");background-position:38% 55%;opacity:0;animation:hx2 21s ease-in-out infinite}
-.hbg .s3{background-image:url("/hero-truck.jpg");background-size:125% auto;background-position:74% 90%;opacity:0;animation:hx3 21s ease-in-out infinite}
+.hbg .s1{background-image:url("/hero-rail-w.jpg");background-position:50% 60%;animation:hx1 21s ease-in-out infinite}
+.hbg .s2{background-image:url("/hero-ship-w.jpg");background-position:46% 55%;opacity:0;animation:hx2 21s ease-in-out infinite}
+.hbg .s3{background-image:url("/hero-truck-w.jpg");background-size:125% auto;background-position:80% 90%;opacity:0;animation:hx3 21s ease-in-out infinite}
 @keyframes hx1{0%,28.6%{opacity:1}33.3%,95.2%{opacity:0}100%{opacity:1}}
 @keyframes hx2{0%,28.6%{opacity:0}33.3%,61.9%{opacity:1}66.7%,100%{opacity:0}}
 @keyframes hx3{0%,61.9%{opacity:0}66.7%,95.2%{opacity:1}100%{opacity:0}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--soft) 28%,rgba(244,245,246,.9) 40%,rgba(244,245,246,.45) 52%,rgba(244,245,246,.1) 66%,rgba(244,245,246,0) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,245,246,.8) 0%,rgba(244,245,246,.74) 34%,rgba(244,245,246,.4) 48%,rgba(244,245,246,.1) 62%,rgba(244,245,246,0) 100%)}
 .hero .htx{position:relative;z-index:1}
-@media(max-width:900px){.hbg{left:0;bottom:auto;height:210px}.hbg .s1{background-position:32% 62%}.hbg .s3{background-size:cover;background-position:52% 88%}.hero::after{background:linear-gradient(180deg,rgba(244,245,246,0) 0,rgba(244,245,246,0) 150px,var(--soft) 210px)}.hero .htx{padding-top:226px}}
+@media(max-width:900px){.hbg{bottom:auto;height:210px}.hbg .s1{background-image:url("/hero-rail.jpg");background-position:32% 62%}.hbg .s2{background-image:url("/hero-ship.jpg");background-position:38% 55%}.hbg .s3{background-image:url("/hero-truck.jpg");background-size:cover;background-position:52% 88%}.hero::after{background:linear-gradient(180deg,rgba(244,245,246,0) 0,rgba(244,245,246,0) 150px,var(--soft) 210px)}.hero .htx{padding-top:226px}}
 .htx{max-width:1240px;margin:0 auto;padding:clamp(44px,6vw,80px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:clamp(24px,4vw,56px);align-items:center}
 .htx .kick{color:var(--acc-ink);letter-spacing:.04em}
 .htx h1{font-size:clamp(32px,4.6vw,56px);max-width:16em}
