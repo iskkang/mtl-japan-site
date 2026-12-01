@@ -52,10 +52,16 @@ nav a:hover{background:var(--soft)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* hero + map */
 .hero{position:relative;overflow:hidden;background:var(--soft);border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;top:0;bottom:0;left:26%;right:0;background:url("/hero-ship-rail.jpg") 38% 55%/cover no-repeat}
+.hbg{position:absolute;top:0;bottom:0;left:26%;right:0}
+.hbg i{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover}
+.hbg .s1{background-image:url("/hero-ship.jpg");background-position:38% 55%;animation:hx1 14s ease-in-out infinite}
+.hbg .s2{background-image:url("/hero-rail.jpg");background-position:80% 62%;opacity:0;animation:hx2 14s ease-in-out infinite}
+@keyframes hx1{0%,43%{opacity:1}50%,93%{opacity:0}100%{opacity:1}}
+@keyframes hx2{0%,43%{opacity:0}50%,93%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hbg i{animation:none}.hbg .s2{opacity:0}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--soft) 28%,rgba(244,245,246,.9) 40%,rgba(244,245,246,.45) 52%,rgba(244,245,246,.1) 66%,rgba(244,245,246,0) 100%)}
 .hero .htx{position:relative;z-index:1}
-@media(max-width:900px){.hero::before{left:0;bottom:auto;height:210px;background-position:50% 50%}.hero::after{background:linear-gradient(180deg,rgba(244,245,246,0) 0,rgba(244,245,246,0) 150px,var(--soft) 210px)}.hero .htx{padding-top:226px}}
+@media(max-width:900px){.hbg{left:0;bottom:auto;height:210px}.hero::after{background:linear-gradient(180deg,rgba(244,245,246,0) 0,rgba(244,245,246,0) 150px,var(--soft) 210px)}.hero .htx{padding-top:226px}}
 .htx{max-width:1240px;margin:0 auto;padding:clamp(44px,6vw,80px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:clamp(24px,4vw,56px);align-items:center}
 .htx .kick{color:var(--acc-ink);letter-spacing:.04em}
 .htx h1{font-size:clamp(32px,4.6vw,56px);max-width:16em}
@@ -198,6 +204,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 
 <main id="top">
 <section class="hero" aria-label="MTL JAPAN 소개">
+<div class="hbg" aria-hidden="true"><i class="s1"></i><i class="s2"></i></div>
 <div class="htx">
 <div class="hl">
 <p class="kick">국제 해상·항공 운송／중앙아시아·몽골·러시아행 운송</p>
