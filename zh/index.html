@@ -176,12 +176,23 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 .rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;background:var(--bg)}
 .rel a:hover{border-color:var(--deep);color:var(--deep)}
 
+.mkt{background:var(--bg)}
+.mk-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:clamp(24px,4vw,44px)}
+.mk-card .kick{color:#ffb27a}.mk-card .lead{color:rgba(255,255,255,.82);margin:12px 0 22px}
+.mk-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mk-card li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 16px;font-weight:700;font-size:15px}
+.mk-note{font-size:13px;color:rgba(255,255,255,.7);margin-left:8px}
+@media(max-width:900px){.mk-card{grid-template-columns:minmax(0,1fr)}}
+.mk-note{white-space:nowrap}
+html[lang=ru] nav.mn a.mk{display:none}
+@media(max-width:1319px){nav.mn a.mk{display:none}}
+
 </style>
 </head>
 <body>
 <header><div class="hd">
 <a class="logo" href="/zh/#top" aria-label="MTL JAPAN 首页"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>东京国际货运代理</small></span></a>
-<nav class="mn" aria-label="主菜单"><a href="#services">服务</a><a href="#areas">服务区域</a><a href="#routes">运输线路</a><a href="#lcl">中亚拼箱</a><a href="#strength">优势</a><a href="#company">公司简介</a></nav>
+<nav class="mn" aria-label="主菜单"><a href="#services">服务</a><a href="#areas">服务区域</a><a href="#routes">运输线路</a><a href="#lcl">中亚拼箱</a><a href="#strength">优势</a><a href="#company">公司简介</a><a class="mk" href="https://jpn.logisight.net/" target="_blank" rel="noopener">市场数据↗</a></nav>
 <details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>中文</span></summary><nav aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav></details>
 <a class="btn pri" href="#contact">联系我们</a>
 </div></header>
@@ -274,6 +285,8 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 <p class="note">运输时间仅供参考。运价、下次截货日及不可承运品类，将在了解货物情况后为您说明。</p>
 </div>
 </section>
+
+<section class="band mkt" id="market"><div class="wrap"><div class="mk-card"><div><p class="kick">MARKET DATA · Logisight Japan</p><h2>用公开统计数据，掌握日本物流成本动态</h2><p class="lead">本集团运营的物流市场媒体「Logisight Japan」，每月根据日本银行、国土交通省、财务省的公开统计，整理运价、港口与贸易动态。询价前可先了解市场行情。</p><a class="btn pri" href="https://jpn.logisight.net/" target="_blank" rel="noopener">访问 Logisight Japan ↗</a> <span class="mk-note">免费 · 日文</span></div><ul><li>运价走势（企业服务价格指数）</li><li>港口统计与贸易统计</li><li>物流新闻与月度报告</li></ul></div></div></section>
 
 <section class="band" id="strength">
 <div class="wrap">

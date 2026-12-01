@@ -176,12 +176,23 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 .rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;background:var(--bg)}
 .rel a:hover{border-color:var(--deep);color:var(--deep)}
 
+.mkt{background:var(--bg)}
+.mk-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:clamp(24px,4vw,44px)}
+.mk-card .kick{color:#ffb27a}.mk-card .lead{color:rgba(255,255,255,.82);margin:12px 0 22px}
+.mk-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mk-card li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 16px;font-weight:700;font-size:15px}
+.mk-note{font-size:13px;color:rgba(255,255,255,.7);margin-left:8px}
+@media(max-width:900px){.mk-card{grid-template-columns:minmax(0,1fr)}}
+.mk-note{white-space:nowrap}
+html[lang=ru] nav.mn a.mk{display:none}
+@media(max-width:1319px){nav.mn a.mk{display:none}}
+
 </style>
 </head>
 <body>
 <header><div class="hd">
 <a class="logo" href="/ru/#top" aria-label="MTL JAPAN — главная"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>Экспедитор, Токио</small></span></a>
-<nav class="mn" aria-label="Главное меню"><a href="#services">Услуги</a><a href="#areas">География</a><a href="#routes">Маршруты</a><a href="#lcl">LCL в Центральную Азию</a><a href="#strength">Преимущества</a><a href="#company">О компании</a></nav>
+<nav class="mn" aria-label="Главное меню"><a href="#services">Услуги</a><a href="#areas">География</a><a href="#routes">Маршруты</a><a href="#lcl">Сборные грузы</a><a href="#strength">Преимущества</a><a href="#company">О компании</a><a class="mk" href="https://jpn.logisight.net/" target="_blank" rel="noopener">Рынок↗</a></nav>
 <details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Русский</span></summary><nav aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ru/" hreflang="ru" lang="ru" aria-current="page">Русский</a></nav></details>
 <a class="btn pri" href="#contact">Связаться</a>
 </div></header>
@@ -274,6 +285,8 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 <p class="note">Сроки ориентировочные. Ставки, ближайший cut-off и запрещённые к перевозке товары сообщим, когда узнаем детали груза.</p>
 </div>
 </section>
+
+<section class="band mkt" id="market"><div class="wrap"><div class="mk-card"><div><p class="kick">MARKET DATA · Logisight Japan</p><h2>Логистические расходы в Японии — по открытой статистике</h2><p class="lead">Logisight Japan — отраслевое издание нашей группы. Каждый месяц оно публикует данные о ставках, портах и торговле на основе статистики Банка Японии, MLIT и Минфина Японии. Удобно, чтобы оценить рынок перед запросом ставки.</p><a class="btn pri" href="https://jpn.logisight.net/" target="_blank" rel="noopener">Открыть Logisight Japan ↗</a> <span class="mk-note">Бесплатно · на японском</span></div><ul><li>Динамика ставок (индекс цен на услуги для бизнеса, Банк Японии)</li><li>Портовая и торговая статистика</li><li>Новости логистики и ежемесячные отчёты</li></ul></div></div></section>
 
 <section class="band" id="strength">
 <div class="wrap">

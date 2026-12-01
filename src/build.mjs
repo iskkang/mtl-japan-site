@@ -53,12 +53,22 @@ ${css}
 </head>
 `;
   const dest = lg === 'ja' ? `<div class="rel" style="margin-top:28px"><b style="align-self:center;margin-right:6px">仕向地別のご案内：</b>${DEST_PAGES.map(p => `<a href="/${p.slug}/">${p.nav}向け輸送</a>`).join('')}</div>` : '';
-  const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物流市场数据', ko: '물류 시황 데이터', ru: 'Данные о рынке логистики' };
+  const MK = {
+  ja: { nav: '市況データ', h2: '公的統計で見る、物流コストの相場', p: 'グループで運営する物流市況メディア「Logisight Japan」では、日本銀行・国土交通省・財務省の公的統計をもとに、運賃・港湾・貿易の動きを毎月まとめています。お見積りの前の相場確認にご活用ください。', items: ['運賃の動き（企業向けサービス価格指数）', '港湾統計・貿易統計', '物流ニュース・月次レポート'], btn: 'Logisight Japan を見る', note: '無料・日本語' },
+  en: { nav: 'Market data', h2: 'Check Japan’s logistics costs with public statistics', p: 'Logisight Japan, a logistics market publication run within our group, compiles freight, port and trade figures every month from Bank of Japan, MLIT and Ministry of Finance statistics. Use it to check the market before you request a quote.', items: ['Freight cost trends (BOJ Services Producer Price Index)', 'Port and trade statistics', 'Logistics news and monthly reports'], btn: 'Visit Logisight Japan', note: 'Free · in Japanese' },
+  zh: { nav: '市场数据', h2: '用公开统计数据，掌握日本物流成本动态', p: '本集团运营的物流市场媒体「Logisight Japan」，每月根据日本银行、国土交通省、财务省的公开统计，整理运价、港口与贸易动态。询价前可先了解市场行情。', items: ['运价走势（企业服务价格指数）', '港口统计与贸易统计', '物流新闻与月度报告'], btn: '访问 Logisight Japan', note: '免费 · 日文' },
+  ko: { nav: '시황 데이터', h2: '일본 물류비 흐름을 공공 통계로 확인하세요', p: '그룹에서 운영하는 물류 시황 매체 「Logisight Japan」은 일본은행·국토교통성·재무성 공공 통계를 바탕으로 운임·항만·무역 동향을 매달 정리합니다. 견적 요청 전에 시세 확인용으로 활용해 보세요.', items: ['운임 동향(기업용 서비스 가격지수)', '항만 통계·무역 통계', '물류 뉴스·월간 리포트'], btn: 'Logisight Japan 보기', note: '무료 · 일본어' },
+  ru: { nav: 'Рынок', h2: 'Логистические расходы в Японии — по открытой статистике', p: 'Logisight Japan — отраслевое издание нашей группы. Каждый месяц оно публикует данные о ставках, портах и торговле на основе статистики Банка Японии, MLIT и Минфина Японии. Удобно, чтобы оценить рынок перед запросом ставки.', items: ['Динамика ставок (индекс цен на услуги для бизнеса, Банк Японии)', 'Портовая и торговая статистика', 'Новости логистики и ежемесячные отчёты'], btn: 'Открыть Logisight Japan', note: 'Бесплатно · на японском' },
+};
+const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物流市场数据', ko: '물류 시황 데이터', ru: 'Данные о рынке логистики' };
   const lgs = `${LG[lg]}: <a href="https://jpn.logisight.net/" target="_blank" rel="noopener">Logisight Japan</a>`;
-  const vals = { ...d, home: m.path, langs, dest, lgs, lang_name: m.name, ts_lang: m.ts_lang };
+  const k = MK[lg];
+  const mkt = `<section class="band mkt" id="market"><div class="wrap"><div class="mk-card"><div><p class="kick">MARKET DATA · Logisight Japan</p><h2>${esc(k.h2)}</h2><p class="lead">${esc(k.p)}</p><a class="btn pri" href="https://jpn.logisight.net/" target="_blank" rel="noopener">${esc(k.btn)} ↗</a> <span class="mk-note">${esc(k.note)}</span></div><ul>${k.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></div></section>`;
+  const mknav = `<a class="mk" href="https://jpn.logisight.net/" target="_blank" rel="noopener">${esc(k.nav)}↗</a>`;
+  const vals = { ...d, home: m.path, langs, dest, lgs, mkt, mknav, lang_name: m.name, ts_lang: m.ts_lang };
   let html = body.replace(/\{\{(\w+)\}\}/g, (all, k) => {
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
-    return (k === 'langs' || k === 'dest' || k === 'lgs') ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
+    return ['langs', 'dest', 'lgs', 'mkt', 'mknav'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
   });
   html = html.replace('__T__', JSON.stringify(d.js).replace(/</g, '\\u003c'));
   const dir = lg === 'ja' ? out : path.join(out, lg);

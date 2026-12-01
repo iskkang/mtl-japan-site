@@ -153,3 +153,14 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 .rel{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;background:var(--bg)}
 .rel a:hover{border-color:var(--deep);color:var(--deep)}
+
+.mkt{background:var(--bg)}
+.mk-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:clamp(24px,4vw,44px)}
+.mk-card .kick{color:#ffb27a}.mk-card .lead{color:rgba(255,255,255,.82);margin:12px 0 22px}
+.mk-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mk-card li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 16px;font-weight:700;font-size:15px}
+.mk-note{font-size:13px;color:rgba(255,255,255,.7);margin-left:8px}
+@media(max-width:900px){.mk-card{grid-template-columns:minmax(0,1fr)}}
+.mk-note{white-space:nowrap}
+html[lang=ru] nav.mn a.mk{display:none}
+@media(max-width:1319px){nav.mn a.mk{display:none}}
