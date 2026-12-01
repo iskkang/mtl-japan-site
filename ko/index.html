@@ -315,7 +315,7 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 <label class="full"><span>문의 내용</span><textarea name="msg"></textarea></label>
 <label class="agree"><input type="checkbox" name="agree" required><span class="at">개인정보를 문의 답변 목적으로만 이용하는 데 동의합니다</span><span class="req">필수</span></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<div class="full"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGa4npTg6KXWVQ1L" data-language="ko"></div></div>
+<div class="full"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGa4npTg6KXWVQ1L" data-language="ko" data-error-callback="mtlTsErr" data-unsupported-callback="mtlTsErr"></div></div>
 <p class="err" id="err" role="alert"></p>
 <div class="fm"><button class="btn pri" type="submit" id="send">보내기</button><span class="note" style="margin:0">보내시면 입력하신 이메일로 접수 확인 메일이 자동으로 발송됩니다.</span></div>
 <div class="okmsg" id="okmsg" role="status" hidden></div>
@@ -330,6 +330,7 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 <div><nav class="lsw" aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav>© MTL JAPAN CO., LTD.</div>
 </div></footer>
 
+<script>window.mtlTsErr=function(){window.__tsErr=true;return true};</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="/map.js"></script>
 <script>
@@ -389,7 +390,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  if(miss.length){err.textContent=T.err_missing+miss.map(x=>x.name==='agree'?T.agree_name:L[x.name]).join(T.sep);miss[0].focus();out.classList.remove('show');return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.elements.email.value)){err.textContent=T.err_email;f.elements.email.focus();return}
  const token=(window.turnstile&&turnstile.getResponse())||(f.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
- if(!token){err.textContent=T.captcha_wait;return}
+ if(!token){if(window.__tsErr){err.textContent='';fallback(Object.keys(L).map(k=>`${L[k]}${T.colon}${f.elements[k].value||'-'}`).join('\n'));return}err.textContent=T.captcha_wait;return}
  err.textContent='';out.classList.remove('show');const body=Object.keys(L).map(k=>`${L[k]}${T.colon}${f.elements[k].value||'-'}`).join('\n');
  const data={lang:document.documentElement.lang.slice(0,2),f:{},labels:L,token,hp:f.elements.website.value};for(const k in L)data.f[k]=f.elements[k].value;
  sendBtn.disabled=true;const lbl=sendBtn.textContent;sendBtn.textContent=T.sending;
