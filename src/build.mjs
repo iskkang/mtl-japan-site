@@ -65,7 +65,8 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
   const k = MK[lg];
   const mkt = `<section class="band mkt" id="market"><div class="wrap"><div class="mk-card"><div><p class="kick">MARKET DATA · Logisight Japan</p><h2>${esc(k.h2)}</h2><p class="lead">${esc(k.p)}</p><a class="btn pri" href="https://jpn.logisight.net/" target="_blank" rel="noopener">${esc(k.btn)} ↗</a> <span class="mk-note">${esc(k.note)}</span></div><ul>${k.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></div></section>`;
   const mknav = `<a class="mk" href="https://jpn.logisight.net/" target="_blank" rel="noopener">${esc(k.nav)}↗</a>`;
-  const vals = { ...d, home: m.path, langs, dest, lgs, mkt, mknav, lang_name: m.name, ts_lang: m.ts_lang };
+  const ja = lg === 'ja';
+  const vals = { ...d, home: m.path, langs, dest, lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', lang_name: m.name, ts_lang: m.ts_lang };
   let html = body.replace(/\{\{(\w+)\}\}/g, (all, k) => {
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
     return ['langs', 'dest', 'lgs', 'mkt', 'mknav'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
