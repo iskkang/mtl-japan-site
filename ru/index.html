@@ -16,6 +16,8 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1200&h=630&q=70&auto=format&fit=crop">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800;900&family=Archivo:wght@600;800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5CF86XEKJY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-5CF86XEKJY');</script>
 <style>
 :root{--fb:"Noto Sans",system-ui,sans-serif;--fh:"Noto Sans",system-ui,sans-serif}
 :root{color-scheme:light only;
@@ -407,7 +409,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  sendBtn.disabled=true;const lbl=sendBtn.textContent;sendBtn.textContent=T.sending;
  try{const r=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();
   if(!j.ok)throw new Error(j.err||'fail');
-  const dlg=document.getElementById('done');document.getElementById('doneT').textContent=T.sent_title;document.getElementById('doneP').textContent=T.sent_ok;document.getElementById('doneOk').textContent=T.ok_btn;if(dlg.showModal)dlg.showModal();else{okm.textContent=T.sent_ok;okm.hidden=false};f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){}}
+  try{gtag('event','generate_lead',{form:'contact',language:document.documentElement.lang})}catch(_){}const dlg=document.getElementById('done');document.getElementById('doneT').textContent=T.sent_title;document.getElementById('doneP').textContent=T.sent_ok;document.getElementById('doneOk').textContent=T.ok_btn;if(dlg.showModal)dlg.showModal();else{okm.textContent=T.sent_ok;okm.hidden=false};f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){}}
  catch(x){fallback(body)}
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
 document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
