@@ -144,3 +144,9 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 .okmsg{grid-column:1/-1;background:#e9f6ef;border:1px solid #b7e0c8;color:#14532d;border-radius:12px;padding:16px 18px;font-weight:500}
 #send[disabled]{opacity:.7;cursor:wait}
 .full{grid-column:1/-1}
+.done{border:0;border-radius:18px;padding:36px 32px 28px;max-width:440px;width:calc(100% - 32px);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25);color:var(--ink)}
+.done::backdrop{background:rgba(8,22,28,.55)}
+.done .dck{width:64px;height:64px;border-radius:50%;background:#1f9d55;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.done h3{font-size:22px;margin-bottom:10px}
+.done p{color:var(--mute);margin:0 0 24px;font-size:15px}
+.done .btn{min-width:160px}

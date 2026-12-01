@@ -156,6 +156,8 @@
 </section>
 </main>
 
+<dialog id="done" class="done" aria-labelledby="doneT"><div class="dck" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 id="doneT"></h3><p id="doneP"></p><button type="button" class="btn pri" id="doneOk"></button></dialog>
+
 <footer class="band"><div class="wrap">
 <div><b>{{dd_name}}</b><br>{{dd_addr}}<br>TEL {{dd_tel}} ／ sales_japan@mtlship.com</div>
 <div><nav class="lsw" aria-label="Language">{{langs}}</nav>© MTL JAPAN CO., LTD.</div>
@@ -227,9 +229,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  sendBtn.disabled=true;const lbl=sendBtn.textContent;sendBtn.textContent=T.sending;
  try{const r=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();
   if(!j.ok)throw new Error(j.err||'fail');
-  okm.textContent=T.sent_ok;okm.hidden=false;f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){};okm.scrollIntoView({block:'nearest'})}
+  const dlg=document.getElementById('done');document.getElementById('doneT').textContent=T.sent_title;document.getElementById('doneP').textContent=T.sent_ok;document.getElementById('doneOk').textContent=T.ok_btn;if(dlg.showModal)dlg.showModal();else{okm.textContent=T.sent_ok;okm.hidden=false};f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){}}
  catch(x){fallback(body)}
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
+document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
 document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(T.copy_to+'sales_japan@mtlship.com\n\n'+txt.textContent);m.textContent=T.copied}catch(e){m.textContent=T.copy_fail}});
 }
 </script>

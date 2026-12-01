@@ -164,6 +164,12 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 .okmsg{grid-column:1/-1;background:#e9f6ef;border:1px solid #b7e0c8;color:#14532d;border-radius:12px;padding:16px 18px;font-weight:500}
 #send[disabled]{opacity:.7;cursor:wait}
 .full{grid-column:1/-1}
+.done{border:0;border-radius:18px;padding:36px 32px 28px;max-width:440px;width:calc(100% - 32px);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25);color:var(--ink)}
+.done::backdrop{background:rgba(8,22,28,.55)}
+.done .dck{width:64px;height:64px;border-radius:50%;background:#1f9d55;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.done h3{font-size:22px;margin-bottom:10px}
+.done p{color:var(--mute);margin:0 0 24px;font-size:15px}
+.done .btn{min-width:160px}
 
 </style>
 </head>
@@ -325,6 +331,8 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 </section>
 </main>
 
+<dialog id="done" class="done" aria-labelledby="doneT"><div class="dck" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 id="doneT"></h3><p id="doneP"></p><button type="button" class="btn pri" id="doneOk"></button></dialog>
+
 <footer class="band"><div class="wrap">
 <div><b>MTL JAPAN CO., LTD.</b><br>日本东京都千代田区九段北1-4-4 九段下ASN大厦7楼（邮编102-0073）<br>TEL +81-3-6284-4506 ／ sales_japan@mtlship.com</div>
 <div><nav class="lsw" aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav>© MTL JAPAN CO., LTD.</div>
@@ -335,7 +343,7 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 <script src="/map.js"></script>
 <script>
 {
-const T={"sending":"正在提交…","sent_ok":"已收到您的咨询，确认邮件已发送至您的邮箱。负责人将在2个工作日内与您联系。","send_fail":"提交失败。请将以下内容发送邮件至 sales_japan@mtlship.com。","captcha_wait":"请稍候，安全验证完成后即可提交。","cor":{"lcl":"拼箱","tcr":"铁路（TCR）","mng":"蒙古","rus":"俄罗斯"},"all":"全部","dest":[{"id":"ala","nm":"阿拉木图","ct":"哈萨克斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 阿拉木图","f":"每月2次","t":"约40天"},{"id":"fru","nm":"比什凯克","ct":"吉尔吉斯斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 比什凯克","f":"每月2次","t":"约40天"},{"id":"tas","nm":"塔什干","ct":"乌兹别克斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 比什凯克 → 塔什干","f":"每月2次","t":"约40天"},{"id":"tcr","nm":"中亚各地","ct":"铁路（经中国）","rt":"日本 → 青岛·连云港 → 铁路发往中亚","f":"快线／普通线","t":"运输时间请咨询"},{"id":"uln","nm":"乌兰巴托","ct":"蒙古","rt":"日本 → 天津新港 → 铁路发往乌兰巴托","f":"","t":"运输时间请咨询"},{"id":"vvo","nm":"符拉迪沃斯托克","ct":"俄罗斯","rt":"日本 → 釜山 → 符拉迪沃斯托克（海运）","f":"","t":"运输时间请咨询"}],"lbl":{"tyo":["日本","东京"],"icn":["仁川"],"ala":["阿拉木图"],"fru":["比什凯克"],"tas":["塔什干"],"lyg":["青岛·连云港"],"tsn":["天津新港"],"uln":["乌兰巴托"],"vvo":["符拉迪沃斯托克"],"pus":["釜山"]},"ct":["哈萨克斯坦","乌兹别克斯坦","蒙古","中国","俄罗斯","日本","韩国"],"hk":"香港","sea_india":"东南亚·印度方向","caps":["国际海运","国际空运","中亚铁路运输"],"L":{"company":"公司名称","name":"姓名","email":"邮箱","tel":"电话","from":"起运地·提货地","to":"目的地","item":"品名","size":"数量·重量·尺寸","when":"希望时间","mode":"运输方式","msg":"咨询内容"},"err_missing":"请填写必填项目：","sep":"、","agree_name":"同意个人信息的使用","err_email":"请确认邮箱格式。","subj":"【报价请求】发往{to}・{mode}","colon":"：","copy_to":"收件人：","copied":"已复制。","copy_fail":"无法复制，请选中内容后手动复制。"};
+const T={"sent_title":"提交成功","ok_btn":"确认","sending":"正在提交…","sent_ok":"已收到您的咨询，确认邮件已发送至您的邮箱。负责人将在2个工作日内与您联系。","send_fail":"提交失败。请将以下内容发送邮件至 sales_japan@mtlship.com。","captcha_wait":"请稍候，安全验证完成后即可提交。","cor":{"lcl":"拼箱","tcr":"铁路（TCR）","mng":"蒙古","rus":"俄罗斯"},"all":"全部","dest":[{"id":"ala","nm":"阿拉木图","ct":"哈萨克斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 阿拉木图","f":"每月2次","t":"约40天"},{"id":"fru","nm":"比什凯克","ct":"吉尔吉斯斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 比什凯克","f":"每月2次","t":"约40天"},{"id":"tas","nm":"塔什干","ct":"乌兹别克斯坦","rt":"日本 → 仁川 → 中国（铁路）→ 比什凯克 → 塔什干","f":"每月2次","t":"约40天"},{"id":"tcr","nm":"中亚各地","ct":"铁路（经中国）","rt":"日本 → 青岛·连云港 → 铁路发往中亚","f":"快线／普通线","t":"运输时间请咨询"},{"id":"uln","nm":"乌兰巴托","ct":"蒙古","rt":"日本 → 天津新港 → 铁路发往乌兰巴托","f":"","t":"运输时间请咨询"},{"id":"vvo","nm":"符拉迪沃斯托克","ct":"俄罗斯","rt":"日本 → 釜山 → 符拉迪沃斯托克（海运）","f":"","t":"运输时间请咨询"}],"lbl":{"tyo":["日本","东京"],"icn":["仁川"],"ala":["阿拉木图"],"fru":["比什凯克"],"tas":["塔什干"],"lyg":["青岛·连云港"],"tsn":["天津新港"],"uln":["乌兰巴托"],"vvo":["符拉迪沃斯托克"],"pus":["釜山"]},"ct":["哈萨克斯坦","乌兹别克斯坦","蒙古","中国","俄罗斯","日本","韩国"],"hk":"香港","sea_india":"东南亚·印度方向","caps":["国际海运","国际空运","中亚铁路运输"],"L":{"company":"公司名称","name":"姓名","email":"邮箱","tel":"电话","from":"起运地·提货地","to":"目的地","item":"品名","size":"数量·重量·尺寸","when":"希望时间","mode":"运输方式","msg":"咨询内容"},"err_missing":"请填写必填项目：","sep":"、","agree_name":"同意个人信息的使用","err_email":"请确认邮箱格式。","subj":"【报价请求】发往{to}・{mode}","colon":"：","copy_to":"收件人：","copied":"已复制。","copy_fail":"无法复制，请选中内容后手动复制。"};
 const M=window.MTL_MAP;
 const svg=document.getElementById('map');
 const COR={lcl:{n:T.cor.lcl,c:'var(--c-lcl)'},tcr:{n:T.cor.tcr,c:'var(--c-tcr)'},mng:{n:T.cor.mng,c:'var(--c-mng)'},rus:{n:T.cor.rus,c:'var(--c-rus)'}};
@@ -396,9 +404,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  sendBtn.disabled=true;const lbl=sendBtn.textContent;sendBtn.textContent=T.sending;
  try{const r=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();
   if(!j.ok)throw new Error(j.err||'fail');
-  okm.textContent=T.sent_ok;okm.hidden=false;f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){};okm.scrollIntoView({block:'nearest'})}
+  const dlg=document.getElementById('done');document.getElementById('doneT').textContent=T.sent_title;document.getElementById('doneP').textContent=T.sent_ok;document.getElementById('doneOk').textContent=T.ok_btn;if(dlg.showModal)dlg.showModal();else{okm.textContent=T.sent_ok;okm.hidden=false};f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){}}
  catch(x){fallback(body)}
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
+document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
 document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(T.copy_to+'sales_japan@mtlship.com\n\n'+txt.textContent);m.textContent=T.copied}catch(e){m.textContent=T.copy_fail}});
 }
 </script>

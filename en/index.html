@@ -164,6 +164,12 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 .okmsg{grid-column:1/-1;background:#e9f6ef;border:1px solid #b7e0c8;color:#14532d;border-radius:12px;padding:16px 18px;font-weight:500}
 #send[disabled]{opacity:.7;cursor:wait}
 .full{grid-column:1/-1}
+.done{border:0;border-radius:18px;padding:36px 32px 28px;max-width:440px;width:calc(100% - 32px);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25);color:var(--ink)}
+.done::backdrop{background:rgba(8,22,28,.55)}
+.done .dck{width:64px;height:64px;border-radius:50%;background:#1f9d55;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.done h3{font-size:22px;margin-bottom:10px}
+.done p{color:var(--mute);margin:0 0 24px;font-size:15px}
+.done .btn{min-width:160px}
 
 </style>
 </head>
@@ -325,6 +331,8 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 </section>
 </main>
 
+<dialog id="done" class="done" aria-labelledby="doneT"><div class="dck" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 id="doneT"></h3><p id="doneP"></p><button type="button" class="btn pri" id="doneOk"></button></dialog>
+
 <footer class="band"><div class="wrap">
 <div><b>MTL JAPAN CO., LTD.</b><br>7F Kudanshita ASN Bldg., 1-4-4 Kudankita, Chiyoda-ku, Tokyo 102-0073, Japan<br>TEL +81-3-6284-4506 ／ sales_japan@mtlship.com</div>
 <div><nav class="lsw" aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en" aria-current="page">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav>© MTL JAPAN CO., LTD.</div>
@@ -335,7 +343,7 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 <script src="/map.js"></script>
 <script>
 {
-const T={"sending":"Sending…","sent_ok":"Thank you. We have received your inquiry and sent a confirmation to your email. Our team will contact you within 2 business days.","send_fail":"Your inquiry could not be sent. Please email the details below to sales_japan@mtlship.com.","captcha_wait":"Please wait a moment for the security check to finish.","cor":{"lcl":"LCL consolidation","tcr":"Rail (TCR)","mng":"Mongolia","rus":"Russia"},"all":"All","dest":[{"id":"ala","nm":"Almaty","ct":"Kazakhstan","rt":"Japan → Incheon → China (rail) → Almaty","f":"Twice a month","t":"~40 days"},{"id":"fru","nm":"Bishkek","ct":"Kyrgyzstan","rt":"Japan → Incheon → China (rail) → Bishkek","f":"Twice a month","t":"~40 days"},{"id":"tas","nm":"Tashkent","ct":"Uzbekistan","rt":"Japan → Incheon → China (rail) → Bishkek → Tashkent","f":"Twice a month","t":"~40 days"},{"id":"tcr","nm":"Across Central Asia","ct":"Rail (via China)","rt":"Japan → Qingdao / Lianyungang → rail to Central Asia","f":"Express / Normal","t":"Ask us for transit time"},{"id":"uln","nm":"Ulaanbaatar","ct":"Mongolia","rt":"Japan → Tianjin Xingang → rail to Ulaanbaatar","f":"","t":"Ask us for transit time"},{"id":"vvo","nm":"Vladivostok","ct":"Russia","rt":"Japan → Busan → Vladivostok (sea)","f":"","t":"Ask us for transit time"}],"lbl":{"tyo":["Japan","Tokyo"],"icn":["Incheon"],"ala":["Almaty"],"fru":["Bishkek"],"tas":["Tashkent"],"lyg":["Qingdao / Lianyungang"],"tsn":["Tianjin Xingang"],"uln":["Ulaanbaatar"],"vvo":["Vladivostok"],"pus":["Busan"]},"ct":["Kazakhstan","Uzbekistan","Mongolia","China","Russia","Japan","Korea"],"hk":"Hong Kong","sea_india":"To Southeast Asia & India","caps":["Ocean freight","Air freight","Rail to Central Asia"],"L":{"company":"Company","name":"Name","email":"Email","tel":"Phone","from":"Origin / pickup","to":"Destination","item":"Commodity","size":"Quantity / weight / size","when":"Preferred timing","mode":"Mode","msg":"Message"},"err_missing":"Please fill in the required fields: ","sep":", ","agree_name":"consent to use of personal information","err_email":"Please check the email address format.","subj":"[Quote request] To {to} / {mode}","colon":": ","copy_to":"To: ","copied":"Copied.","copy_fail":"Could not copy. Please select the text and copy it."};
+const T={"sent_title":"Your inquiry has been sent","ok_btn":"OK","sending":"Sending…","sent_ok":"Thank you. We have received your inquiry and sent a confirmation to your email. Our team will contact you within 2 business days.","send_fail":"Your inquiry could not be sent. Please email the details below to sales_japan@mtlship.com.","captcha_wait":"Please wait a moment for the security check to finish.","cor":{"lcl":"LCL consolidation","tcr":"Rail (TCR)","mng":"Mongolia","rus":"Russia"},"all":"All","dest":[{"id":"ala","nm":"Almaty","ct":"Kazakhstan","rt":"Japan → Incheon → China (rail) → Almaty","f":"Twice a month","t":"~40 days"},{"id":"fru","nm":"Bishkek","ct":"Kyrgyzstan","rt":"Japan → Incheon → China (rail) → Bishkek","f":"Twice a month","t":"~40 days"},{"id":"tas","nm":"Tashkent","ct":"Uzbekistan","rt":"Japan → Incheon → China (rail) → Bishkek → Tashkent","f":"Twice a month","t":"~40 days"},{"id":"tcr","nm":"Across Central Asia","ct":"Rail (via China)","rt":"Japan → Qingdao / Lianyungang → rail to Central Asia","f":"Express / Normal","t":"Ask us for transit time"},{"id":"uln","nm":"Ulaanbaatar","ct":"Mongolia","rt":"Japan → Tianjin Xingang → rail to Ulaanbaatar","f":"","t":"Ask us for transit time"},{"id":"vvo","nm":"Vladivostok","ct":"Russia","rt":"Japan → Busan → Vladivostok (sea)","f":"","t":"Ask us for transit time"}],"lbl":{"tyo":["Japan","Tokyo"],"icn":["Incheon"],"ala":["Almaty"],"fru":["Bishkek"],"tas":["Tashkent"],"lyg":["Qingdao / Lianyungang"],"tsn":["Tianjin Xingang"],"uln":["Ulaanbaatar"],"vvo":["Vladivostok"],"pus":["Busan"]},"ct":["Kazakhstan","Uzbekistan","Mongolia","China","Russia","Japan","Korea"],"hk":"Hong Kong","sea_india":"To Southeast Asia & India","caps":["Ocean freight","Air freight","Rail to Central Asia"],"L":{"company":"Company","name":"Name","email":"Email","tel":"Phone","from":"Origin / pickup","to":"Destination","item":"Commodity","size":"Quantity / weight / size","when":"Preferred timing","mode":"Mode","msg":"Message"},"err_missing":"Please fill in the required fields: ","sep":", ","agree_name":"consent to use of personal information","err_email":"Please check the email address format.","subj":"[Quote request] To {to} / {mode}","colon":": ","copy_to":"To: ","copied":"Copied.","copy_fail":"Could not copy. Please select the text and copy it."};
 const M=window.MTL_MAP;
 const svg=document.getElementById('map');
 const COR={lcl:{n:T.cor.lcl,c:'var(--c-lcl)'},tcr:{n:T.cor.tcr,c:'var(--c-tcr)'},mng:{n:T.cor.mng,c:'var(--c-mng)'},rus:{n:T.cor.rus,c:'var(--c-rus)'}};
@@ -396,9 +404,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  sendBtn.disabled=true;const lbl=sendBtn.textContent;sendBtn.textContent=T.sending;
  try{const r=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();
   if(!j.ok)throw new Error(j.err||'fail');
-  okm.textContent=T.sent_ok;okm.hidden=false;f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){};okm.scrollIntoView({block:'nearest'})}
+  const dlg=document.getElementById('done');document.getElementById('doneT').textContent=T.sent_title;document.getElementById('doneP').textContent=T.sent_ok;document.getElementById('doneOk').textContent=T.ok_btn;if(dlg.showModal)dlg.showModal();else{okm.textContent=T.sent_ok;okm.hidden=false};f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){}}
  catch(x){fallback(body)}
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
+document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
 document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(T.copy_to+'sales_japan@mtlship.com\n\n'+txt.textContent);m.textContent=T.copied}catch(e){m.textContent=T.copy_fail}});
 }
 </script>

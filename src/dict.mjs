@@ -67,6 +67,7 @@ ja: {
  btn_send: '送信する', send_note2: '送信後、ご入力のメールアドレスに受付確認メールが自動で届きます。',
  out_title: '送信内容', btn_mail: 'メールアプリで送る', btn_copy: '内容をコピー',
  js: {
+  sent_title: '送信が完了しました', ok_btn: '確認',
   sending: '送信中…', sent_ok: 'お問い合わせを受け付けました。ご入力のメールアドレスに受付確認メールをお送りしました。担当者より2営業日以内にご連絡いたします。', send_fail: '送信できませんでした。お手数ですが、下記の内容をメールで sales_japan@mtlship.com へお送りください。', captcha_wait: '確認が完了するまで少々お待ちください。',
   cor: { lcl: 'LCL混載', tcr: '鉄道（TCR）', mng: 'モンゴル', rus: 'ロシア' }, all: 'すべて',
   dest: [
@@ -140,6 +141,7 @@ en: {
  btn_send: 'Send inquiry', send_note2: 'After sending, a confirmation email is sent automatically to the address you entered.',
  out_title: 'Your inquiry', btn_mail: 'Send with email app', btn_copy: 'Copy details',
  js: {
+  sent_title: 'Your inquiry has been sent', ok_btn: 'OK',
   sending: 'Sending…', sent_ok: 'Thank you. We have received your inquiry and sent a confirmation to your email. Our team will contact you within 2 business days.', send_fail: 'Your inquiry could not be sent. Please email the details below to sales_japan@mtlship.com.', captcha_wait: 'Please wait a moment for the security check to finish.',
   cor: { lcl: 'LCL consolidation', tcr: 'Rail (TCR)', mng: 'Mongolia', rus: 'Russia' }, all: 'All',
   dest: [
@@ -213,6 +215,7 @@ zh: {
  btn_send: '提交', send_note2: '提交后，系统将自动向您填写的邮箱发送受理确认邮件。',
  out_title: '提交内容', btn_mail: '用邮件应用发送', btn_copy: '复制内容',
  js: {
+  sent_title: '提交成功', ok_btn: '确认',
   sending: '正在提交…', sent_ok: '已收到您的咨询，确认邮件已发送至您的邮箱。负责人将在2个工作日内与您联系。', send_fail: '提交失败。请将以下内容发送邮件至 sales_japan@mtlship.com。', captcha_wait: '请稍候，安全验证完成后即可提交。',
   cor: { lcl: '拼箱', tcr: '铁路（TCR）', mng: '蒙古', rus: '俄罗斯' }, all: '全部',
   dest: [
@@ -286,6 +289,7 @@ ko: {
  btn_send: '보내기', send_note2: '보내시면 입력하신 이메일로 접수 확인 메일이 자동으로 발송됩니다.',
  out_title: '보낼 내용', btn_mail: '메일 앱으로 보내기', btn_copy: '내용 복사',
  js: {
+  sent_title: '전송이 완료되었습니다', ok_btn: '확인',
   sending: '보내는 중…', sent_ok: '문의가 접수되었습니다. 입력하신 이메일로 접수 확인 메일을 보내 드렸습니다. 담당자가 2영업일 이내에 연락드리겠습니다.', send_fail: '전송하지 못했습니다. 번거로우시겠지만 아래 내용을 sales_japan@mtlship.com으로 메일 보내 주세요.', captcha_wait: '보안 확인이 끝날 때까지 잠시만 기다려 주세요.',
   cor: { lcl: 'LCL 혼재', tcr: '철도(TCR)', mng: '몽골', rus: '러시아' }, all: '전체',
   dest: [
@@ -359,6 +363,7 @@ ru: {
  btn_send: 'Отправить', send_note2: 'После отправки на указанный адрес автоматически придёт письмо-подтверждение.',
  out_title: 'Ваш запрос', btn_mail: 'Отправить через почту', btn_copy: 'Скопировать',
  js: {
+  sent_title: 'Запрос отправлен', ok_btn: 'OK',
   sending: 'Отправка…', sent_ok: 'Спасибо! Мы получили ваш запрос и отправили подтверждение на вашу почту. Наш специалист свяжется с вами в течение 2 рабочих дней.', send_fail: 'Не удалось отправить запрос. Пожалуйста, отправьте данные ниже на sales_japan@mtlship.com.', captcha_wait: 'Подождите, пока завершится проверка безопасности.',
   cor: { lcl: 'Сборные (LCL)', tcr: 'Ж/д (TCR)', mng: 'Монголия', rus: 'Россия' }, all: 'Все',
   dest: [

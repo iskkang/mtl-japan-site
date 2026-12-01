@@ -164,6 +164,12 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 .okmsg{grid-column:1/-1;background:#e9f6ef;border:1px solid #b7e0c8;color:#14532d;border-radius:12px;padding:16px 18px;font-weight:500}
 #send[disabled]{opacity:.7;cursor:wait}
 .full{grid-column:1/-1}
+.done{border:0;border-radius:18px;padding:36px 32px 28px;max-width:440px;width:calc(100% - 32px);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.25);color:var(--ink)}
+.done::backdrop{background:rgba(8,22,28,.55)}
+.done .dck{width:64px;height:64px;border-radius:50%;background:#1f9d55;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.done h3{font-size:22px;margin-bottom:10px}
+.done p{color:var(--mute);margin:0 0 24px;font-size:15px}
+.done .btn{min-width:160px}
 
 </style>
 </head>
@@ -325,6 +331,8 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 </section>
 </main>
 
+<dialog id="done" class="done" aria-labelledby="doneT"><div class="dck" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 id="doneT"></h3><p id="doneP"></p><button type="button" class="btn pri" id="doneOk"></button></dialog>
+
 <footer class="band"><div class="wrap">
 <div><b>MTL JAPAN CO., LTD.</b><br>(우)102-0073 일본 도쿄도 지요다구 구단키타 1-4-4 구단시타 ASN빌딩 7층<br>TEL +81-3-6284-4506 ／ sales_japan@mtlship.com</div>
 <div><nav class="lsw" aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav>© MTL JAPAN CO., LTD.</div>
@@ -335,7 +343,7 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 <script src="/map.js"></script>
 <script>
 {
-const T={"sending":"보내는 중…","sent_ok":"문의가 접수되었습니다. 입력하신 이메일로 접수 확인 메일을 보내 드렸습니다. 담당자가 2영업일 이내에 연락드리겠습니다.","send_fail":"전송하지 못했습니다. 번거로우시겠지만 아래 내용을 sales_japan@mtlship.com으로 메일 보내 주세요.","captcha_wait":"보안 확인이 끝날 때까지 잠시만 기다려 주세요.","cor":{"lcl":"LCL 혼재","tcr":"철도(TCR)","mng":"몽골","rus":"러시아"},"all":"전체","dest":[{"id":"ala","nm":"알마티","ct":"카자흐스탄","rt":"일본 → 인천 → 중국(철도) → 알마티","f":"월 2회","t":"약 40일"},{"id":"fru","nm":"비슈케크","ct":"키르기스스탄","rt":"일본 → 인천 → 중국(철도) → 비슈케크","f":"월 2회","t":"약 40일"},{"id":"tas","nm":"타슈켄트","ct":"우즈베키스탄","rt":"일본 → 인천 → 중국(철도) → 비슈케크 → 타슈켄트","f":"월 2회","t":"약 40일"},{"id":"tcr","nm":"중앙아시아 각지","ct":"철도(중국 경유)","rt":"일본 → 칭다오·롄윈강 → 철도로 중앙아시아","f":"익스프레스／노멀","t":"소요 기간은 문의해 주세요"},{"id":"uln","nm":"울란바토르","ct":"몽골","rt":"일본 → 톈진신강 → 철도로 울란바토르","f":"","t":"소요 기간은 문의해 주세요"},{"id":"vvo","nm":"블라디보스토크","ct":"러시아","rt":"일본 → 부산 → 블라디보스토크(해상)","f":"","t":"소요 기간은 문의해 주세요"}],"lbl":{"tyo":["일본","도쿄"],"icn":["인천"],"ala":["알마티"],"fru":["비슈케크"],"tas":["타슈켄트"],"lyg":["칭다오·롄윈강"],"tsn":["톈진신강"],"uln":["울란바토르"],"vvo":["블라디보스토크"],"pus":["부산"]},"ct":["카자흐스탄","우즈베키스탄","몽골","중국","러시아","일본","한국"],"hk":"홍콩","sea_india":"동남아·인도 방면","caps":["국제 해상 운송","국제 항공 운송","중앙아시아행 철도 운송"],"L":{"company":"회사명","name":"성함","email":"이메일","tel":"전화번호","from":"출발지·픽업지","to":"도착지","item":"품명","size":"수량·중량·치수","when":"희망 시기","mode":"운송 방법","msg":"문의 내용"},"err_missing":"필수 항목을 입력해 주세요: ","sep":", ","agree_name":"개인정보 이용 동의","err_email":"이메일 형식을 확인해 주세요.","subj":"[견적 요청] {to}행 · {mode}","colon":": ","copy_to":"받는 사람: ","copied":"복사했습니다.","copy_fail":"복사하지 못했습니다. 내용을 선택해 직접 복사해 주세요."};
+const T={"sent_title":"전송이 완료되었습니다","ok_btn":"확인","sending":"보내는 중…","sent_ok":"문의가 접수되었습니다. 입력하신 이메일로 접수 확인 메일을 보내 드렸습니다. 담당자가 2영업일 이내에 연락드리겠습니다.","send_fail":"전송하지 못했습니다. 번거로우시겠지만 아래 내용을 sales_japan@mtlship.com으로 메일 보내 주세요.","captcha_wait":"보안 확인이 끝날 때까지 잠시만 기다려 주세요.","cor":{"lcl":"LCL 혼재","tcr":"철도(TCR)","mng":"몽골","rus":"러시아"},"all":"전체","dest":[{"id":"ala","nm":"알마티","ct":"카자흐스탄","rt":"일본 → 인천 → 중국(철도) → 알마티","f":"월 2회","t":"약 40일"},{"id":"fru","nm":"비슈케크","ct":"키르기스스탄","rt":"일본 → 인천 → 중국(철도) → 비슈케크","f":"월 2회","t":"약 40일"},{"id":"tas","nm":"타슈켄트","ct":"우즈베키스탄","rt":"일본 → 인천 → 중국(철도) → 비슈케크 → 타슈켄트","f":"월 2회","t":"약 40일"},{"id":"tcr","nm":"중앙아시아 각지","ct":"철도(중국 경유)","rt":"일본 → 칭다오·롄윈강 → 철도로 중앙아시아","f":"익스프레스／노멀","t":"소요 기간은 문의해 주세요"},{"id":"uln","nm":"울란바토르","ct":"몽골","rt":"일본 → 톈진신강 → 철도로 울란바토르","f":"","t":"소요 기간은 문의해 주세요"},{"id":"vvo","nm":"블라디보스토크","ct":"러시아","rt":"일본 → 부산 → 블라디보스토크(해상)","f":"","t":"소요 기간은 문의해 주세요"}],"lbl":{"tyo":["일본","도쿄"],"icn":["인천"],"ala":["알마티"],"fru":["비슈케크"],"tas":["타슈켄트"],"lyg":["칭다오·롄윈강"],"tsn":["톈진신강"],"uln":["울란바토르"],"vvo":["블라디보스토크"],"pus":["부산"]},"ct":["카자흐스탄","우즈베키스탄","몽골","중국","러시아","일본","한국"],"hk":"홍콩","sea_india":"동남아·인도 방면","caps":["국제 해상 운송","국제 항공 운송","중앙아시아행 철도 운송"],"L":{"company":"회사명","name":"성함","email":"이메일","tel":"전화번호","from":"출발지·픽업지","to":"도착지","item":"품명","size":"수량·중량·치수","when":"희망 시기","mode":"운송 방법","msg":"문의 내용"},"err_missing":"필수 항목을 입력해 주세요: ","sep":", ","agree_name":"개인정보 이용 동의","err_email":"이메일 형식을 확인해 주세요.","subj":"[견적 요청] {to}행 · {mode}","colon":": ","copy_to":"받는 사람: ","copied":"복사했습니다.","copy_fail":"복사하지 못했습니다. 내용을 선택해 직접 복사해 주세요."};
 const M=window.MTL_MAP;
 const svg=document.getElementById('map');
 const COR={lcl:{n:T.cor.lcl,c:'var(--c-lcl)'},tcr:{n:T.cor.tcr,c:'var(--c-tcr)'},mng:{n:T.cor.mng,c:'var(--c-mng)'},rus:{n:T.cor.rus,c:'var(--c-rus)'}};
@@ -396,9 +404,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  sendBtn.disabled=true;const lbl=sendBtn.textContent;sendBtn.textContent=T.sending;
  try{const r=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();
   if(!j.ok)throw new Error(j.err||'fail');
-  okm.textContent=T.sent_ok;okm.hidden=false;f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){};okm.scrollIntoView({block:'nearest'})}
+  const dlg=document.getElementById('done');document.getElementById('doneT').textContent=T.sent_title;document.getElementById('doneP').textContent=T.sent_ok;document.getElementById('doneOk').textContent=T.ok_btn;if(dlg.showModal)dlg.showModal();else{okm.textContent=T.sent_ok;okm.hidden=false};f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){}}
  catch(x){fallback(body)}
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
+document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
 document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(T.copy_to+'sales_japan@mtlship.com\n\n'+txt.textContent);m.textContent=T.copied}catch(e){m.textContent=T.copy_fail}});
 }
 </script>
