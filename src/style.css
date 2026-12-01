@@ -150,3 +150,6 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 .done h3{font-size:22px;margin-bottom:10px}
 .done p{color:var(--mute);margin:0 0 24px;font-size:15px}
 .done .btn{min-width:160px}
+.rel{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;background:var(--bg)}
+.rel a:hover{border-color:var(--deep);color:var(--deep)}
