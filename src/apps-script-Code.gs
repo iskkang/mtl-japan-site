@@ -66,7 +66,7 @@ function doPost(e){
     const rows = keys.map(k => cut_(labels[k] || JA_LABEL[k], 60) + t.sep + (cut_(f[k], k==='msg'?5000:300) || '-')).join('\n');
     const co = cut_(f.company,100).trim();
     const text = (co ? co + '\n' : '') + t.hi(name) + '\n\n' + t.body.join('\n') + '\n\n――――――――――――――――\n' + t.head + '\n' + rows + '\n――――――――――――――――\n\n' + t.foot + '\n\n' + SIG[lang];
-    GmailApp.sendEmail(email, t.subj, text, {htmlBody: html_(text, FONT[lang]), name: 'MTL JAPAN', replyTo: TO});
+    GmailApp.sendEmail(email, t.subj, text, {htmlBody: html_(text, FONT[lang]), name: 'MTL JAPAN', replyTo: TO, cc: CC});
     return out_({ok:true});
   } catch (err) {
     return out_({ok:false, err:String(err).slice(0,200)});
