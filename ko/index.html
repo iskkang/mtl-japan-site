@@ -57,13 +57,15 @@ nav a:hover{background:var(--soft)}
 .htx h1{font-size:clamp(32px,4.6vw,56px);max-width:16em}
 .htx h1 em{font-style:normal;color:var(--deep);display:block}
 .htx .lead{max-width:58ch;font-size:clamp(15px,1.4vw,17px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 6px 30px rgba(0,0,0,.05)}
 .hct{margin:0 0 10px;font-weight:700;font-size:15px}
 .hcard ul{list-style:none;margin:0;padding:0}
-.hcard li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
-.hcard li b{font-size:15px}.hcard li span{color:var(--mute);white-space:nowrap}
-.hcf{margin:8px 0 12px;font-size:13px;color:var(--mute)}
-.hcl{font-weight:700;color:var(--deep);text-decoration:none}.hcl:hover{text-decoration:underline}
+.hcard li{border-top:1px solid var(--line)}
+.hcard li a{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 0;text-decoration:none;color:inherit;font-size:14px}
+.hcard li a:hover b{color:var(--deep)}
+.hcard li b{font-size:14px;font-weight:700}.hcard li span{color:var(--mute)}
+.hcl{display:inline-block;margin-top:12px;font-weight:700;color:var(--deep);text-decoration:none}.hcl:hover{text-decoration:underline}
 .fs{grid-column:1/-1;margin:8px 0 -4px;padding-top:8px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
 .fs:first-child{border-top:0;padding-top:0;margin-top:0}
 @media(max-width:900px){.htx{grid-template-columns:minmax(0,1fr)}}
@@ -200,14 +202,16 @@ html[lang=ru] nav.mn a.mk{display:none}
 <div class="ctas"><a class="btn pri" href="#contact">운송 상담하기</a><a class="btn sec" href="#routes">운송 루트</a></div>
 </div>
 <aside class="hcard" aria-labelledby="hct">
-<p class="hct" id="hct">중앙아시아 LCL 혼재·정기 출하</p>
+<p class="hct" id="hct">취급 서비스</p>
 <ul>
-<li><b>알마티(카자흐스탄)</b><span>월 2회</span><span>약 40일</span></li>
-<li><b>비슈케크(키르기스스탄)</b><span>월 2회</span><span>약 40일</span></li>
-<li><b>타슈켄트(우즈베키스탄)</b><span>월 2회</span><span>약 40일</span></li>
+<li><a href="#services"><b>국제 해상 운송</b><span>FCL·LCL</span></a></li>
+<li><a href="#services"><b>국제 항공 운송</b><span>긴급 화물·중량물</span></a></li>
+<li><a href="#lcl"><b>중앙아시아 LCL</b><span>소량 화물도 정기편으로</span></a></li>
+<li><a href="#services"><b>철도(TCR)</b><span>중국 경유 철도 운송</span></a></li>
+<li><a href="#services"><b>몽골·러시아</b><span>울란바토르·블라디보스토크</span></a></li>
+<li><a href="#services"><b>일본 내</b><span>통관·내륙 운송</span></a></li>
 </ul>
-<p class="hcf">일본 → 인천 → 중국 경유 철도</p>
-<a class="hcl" href="#lcl">LCL 자세히 보기 &rarr;</a>
+<a class="hcl" href="#services">서비스 &rarr;</a>
 </aside>
 </div>
 </section>

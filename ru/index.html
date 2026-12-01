@@ -57,13 +57,15 @@ nav a:hover{background:var(--soft)}
 .htx h1{font-size:clamp(32px,4.6vw,56px);max-width:16em}
 .htx h1 em{font-style:normal;color:var(--deep);display:block}
 .htx .lead{max-width:58ch;font-size:clamp(15px,1.4vw,17px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 6px 30px rgba(0,0,0,.05)}
 .hct{margin:0 0 10px;font-weight:700;font-size:15px}
 .hcard ul{list-style:none;margin:0;padding:0}
-.hcard li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
-.hcard li b{font-size:15px}.hcard li span{color:var(--mute);white-space:nowrap}
-.hcf{margin:8px 0 12px;font-size:13px;color:var(--mute)}
-.hcl{font-weight:700;color:var(--deep);text-decoration:none}.hcl:hover{text-decoration:underline}
+.hcard li{border-top:1px solid var(--line)}
+.hcard li a{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 0;text-decoration:none;color:inherit;font-size:14px}
+.hcard li a:hover b{color:var(--deep)}
+.hcard li b{font-size:14px;font-weight:700}.hcard li span{color:var(--mute)}
+.hcl{display:inline-block;margin-top:12px;font-weight:700;color:var(--deep);text-decoration:none}.hcl:hover{text-decoration:underline}
 .fs{grid-column:1/-1;margin:8px 0 -4px;padding-top:8px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
 .fs:first-child{border-top:0;padding-top:0;margin-top:0}
 @media(max-width:900px){.htx{grid-template-columns:minmax(0,1fr)}}
@@ -200,14 +202,16 @@ html[lang=ru] nav.mn a.mk{display:none}
 <div class="ctas"><a class="btn pri" href="#contact">Обсудить перевозку</a><a class="btn sec" href="#routes">Маршруты</a></div>
 </div>
 <aside class="hcard" aria-labelledby="hct">
-<p class="hct" id="hct">LCL в Центральную Азию — регулярные отправки</p>
+<p class="hct" id="hct">Наши услуги</p>
 <ul>
-<li><b>Алматы (Казахстан)</b><span>2 раза в месяц</span><span>~40 дней</span></li>
-<li><b>Бишкек (Кыргызстан)</b><span>2 раза в месяц</span><span>~40 дней</span></li>
-<li><b>Ташкент (Узбекистан)</b><span>2 раза в месяц</span><span>~40 дней</span></li>
+<li><a href="#services"><b>Морские перевозки</b><span>FCL и LCL</span></a></li>
+<li><a href="#services"><b>Авиаперевозки</b><span>Срочные и тяжеловесные грузы</span></a></li>
+<li><a href="#lcl"><b>LCL в Центральную Азию</b><span>Небольшие партии — по расписанию</span></a></li>
+<li><a href="#services"><b>Ж/д (TCR)</b><span>Железная дорога через Китай</span></a></li>
+<li><a href="#services"><b>Монголия и Россия</b><span>Улан-Батор и Владивосток</span></a></li>
+<li><a href="#services"><b>В Японии</b><span>Таможня и автодоставка</span></a></li>
 </ul>
-<p class="hcf">Япония → Инчхон → ж/д через Китай</p>
-<a class="hcl" href="#lcl">Подробнее о LCL &rarr;</a>
+<a class="hcl" href="#services">Услуги &rarr;</a>
 </aside>
 </div>
 </section>

@@ -57,13 +57,15 @@ nav a:hover{background:var(--soft)}
 .htx h1{font-size:clamp(32px,4.6vw,56px);max-width:16em}
 .htx h1 em{font-style:normal;color:var(--deep);display:block}
 .htx .lead{max-width:58ch;font-size:clamp(15px,1.4vw,17px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 6px 30px rgba(0,0,0,.05)}
 .hct{margin:0 0 10px;font-weight:700;font-size:15px}
 .hcard ul{list-style:none;margin:0;padding:0}
-.hcard li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
-.hcard li b{font-size:15px}.hcard li span{color:var(--mute);white-space:nowrap}
-.hcf{margin:8px 0 12px;font-size:13px;color:var(--mute)}
-.hcl{font-weight:700;color:var(--deep);text-decoration:none}.hcl:hover{text-decoration:underline}
+.hcard li{border-top:1px solid var(--line)}
+.hcard li a{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 0;text-decoration:none;color:inherit;font-size:14px}
+.hcard li a:hover b{color:var(--deep)}
+.hcard li b{font-size:14px;font-weight:700}.hcard li span{color:var(--mute)}
+.hcl{display:inline-block;margin-top:12px;font-weight:700;color:var(--deep);text-decoration:none}.hcl:hover{text-decoration:underline}
 .fs{grid-column:1/-1;margin:8px 0 -4px;padding-top:8px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
 .fs:first-child{border-top:0;padding-top:0;margin-top:0}
 @media(max-width:900px){.htx{grid-template-columns:minmax(0,1fr)}}
@@ -200,14 +202,16 @@ html[lang=ru] nav.mn a.mk{display:none}
 <div class="ctas"><a class="btn pri" href="#contact">咨询运输</a><a class="btn sec" href="#routes">运输线路</a></div>
 </div>
 <aside class="hcard" aria-labelledby="hct">
-<p class="hct" id="hct">中亚拼箱·定期发运</p>
+<p class="hct" id="hct">业务范围</p>
 <ul>
-<li><b>阿拉木图（哈萨克斯坦）</b><span>每月2次</span><span>约40天</span></li>
-<li><b>比什凯克（吉尔吉斯斯坦）</b><span>每月2次</span><span>约40天</span></li>
-<li><b>塔什干（乌兹别克斯坦）</b><span>每月2次</span><span>约40天</span></li>
+<li><a href="#services"><b>国际海运</b><span>FCL·LCL</span></a></li>
+<li><a href="#services"><b>国际空运</b><span>急件·重货</span></a></li>
+<li><a href="#lcl"><b>中亚拼箱</b><span>小批量也有定期班</span></a></li>
+<li><a href="#services"><b>铁路（TCR）</b><span>经中国的铁路运输</span></a></li>
+<li><a href="#services"><b>蒙古·俄罗斯</b><span>乌兰巴托·符拉迪沃斯托克</span></a></li>
+<li><a href="#services"><b>日本国内</b><span>报关·国内运输</span></a></li>
 </ul>
-<p class="hcf">日本 → 仁川 → 经中国铁路</p>
-<a class="hcl" href="#lcl">查看拼箱详情 &rarr;</a>
+<a class="hcl" href="#services">服务 &rarr;</a>
 </aside>
 </div>
 </section>
