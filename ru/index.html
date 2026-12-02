@@ -51,35 +51,32 @@ nav a:hover{background:var(--soft)}
 .btn.sec{border-color:currentColor;background:transparent;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* hero + map */
-.hero{position:relative;overflow:hidden;background:var(--soft);border-bottom:1px solid var(--line)}
-.hbg{position:absolute;inset:0}
-.hbg i{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover}
-.hbg .s1{background-image:url("/hero-rail-w.jpg");background-position:50% 60%;animation:hx1 21s ease-in-out infinite}
-.hbg .s2{background-image:url("/hero-ship-w.jpg");background-position:46% 55%;opacity:0;animation:hx2 21s ease-in-out infinite}
-.hbg .s3{background-image:url("/hero-truck-w.jpg");background-size:125% auto;background-position:80% 90%;opacity:0;animation:hx3 21s ease-in-out infinite}
-@keyframes hx1{0%,28.6%{opacity:1}33.3%,95.2%{opacity:0}100%{opacity:1}}
-@keyframes hx2{0%,28.6%{opacity:0}33.3%,61.9%{opacity:1}66.7%,100%{opacity:0}}
-@keyframes hx3{0%,61.9%{opacity:0}66.7%,95.2%{opacity:1}100%{opacity:0}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,245,246,.8) 0%,rgba(244,245,246,.74) 34%,rgba(244,245,246,.4) 48%,rgba(244,245,246,.1) 62%,rgba(244,245,246,0) 100%)}
-.hero .htx{position:relative;z-index:1}
-@media(max-width:900px){.hbg{bottom:auto;height:210px}.hbg .s1{background-image:url("/hero-rail.jpg");background-position:32% 62%}.hbg .s2{background-image:url("/hero-ship.jpg");background-position:38% 55%}.hbg .s3{background-image:url("/hero-truck.jpg");background-size:cover;background-position:52% 88%}.hero::after{background:linear-gradient(180deg,rgba(244,245,246,0) 0,rgba(244,245,246,0) 150px,var(--soft) 210px)}.hero .htx{padding-top:226px}}
-.htx{max-width:1240px;margin:0 auto;padding:clamp(44px,6vw,80px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:clamp(24px,4vw,56px);align-items:center}
-.htx .kick{color:var(--acc-ink);letter-spacing:.04em}
-.htx h1{font-size:clamp(32px,4.6vw,56px);max-width:16em}
-.htx h1 em{font-style:normal;color:var(--deep);display:block}
-.htx .lead{max-width:46ch;font-size:clamp(15px,1.4vw,17px)}
+.hero{position:relative;min-height:clamp(520px,82vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#0d2027}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform:scale(1.04)}
+.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.slides img{transition:none}.slides img.on{animation:none;transform:none}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,22,28,.82) 0%,rgba(8,22,28,.58) 48%,rgba(8,22,28,.12) 100%),linear-gradient(0deg,rgba(8,22,28,.45),transparent 40%)}
+.htx{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,96px) max(5vw,16px)}
+.htx .kick{color:#ffb27f;letter-spacing:.04em}
+.htx h1{font-size:clamp(34px,5.2vw,64px);max-width:16em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.htx h1 em{font-style:normal;color:#ff8a45;display:block}
+.htx .lead{color:rgba(255,255,255,.88);max-width:58ch;font-size:clamp(15px,1.4vw,17px)}
+.htx .btn.sec{color:#fff;border-color:rgba(255,255,255,.85)}.htx .btn.sec:hover{background:rgba(255,255,255,.1)}
+.sctl{position:absolute;z-index:2;right:max(5vw,16px);bottom:28px;display:flex;align-items:center;gap:14px}
+.cap{font-size:13px;color:rgba(255,255,255,.85);letter-spacing:.04em}
+.dots{display:flex;gap:8px}.dots button{width:40px;height:24px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:center}
+.dots button::before{content:"";display:block;width:100%;height:3px;background:rgba(255,255,255,.45);border-radius:2px}
+.dots button[aria-current=true]::before{background:var(--acc)}
+.facts{background:var(--ink);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div.f{padding:24px clamp(14px,2vw,28px);border-left:1px solid rgba(255,255,255,.12)}.facts div.f:first-child{border-left:0}
+.facts small{display:block;font:700 12px/1 Archivo,var(--fb);color:#ff9b62;letter-spacing:.12em;margin-bottom:10px}
+.facts b{display:block;font:800 clamp(19px,1.9vw,25px)/1.25 Archivo,var(--fh);color:#fff;margin-bottom:4px}
+.facts span{font-size:13px;color:rgba(255,255,255,.72)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.hcard{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 6px 30px rgba(0,0,0,.05)}
-.hct{margin:0 0 10px;font-weight:700;font-size:15px}
-.hcard ul{list-style:none;margin:0;padding:0}
-.hcard li{border-top:1px solid var(--line)}
-.hcard li a{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 0;text-decoration:none;color:inherit;font-size:14px}
-.hcard li a:hover b{color:var(--deep)}
-.hcard li b{font-size:14px;font-weight:700}.hcard li span{color:var(--mute)}
-.hcl{display:inline-block;margin-top:12px;font-weight:700;color:var(--deep);text-decoration:none}.hcl:hover{text-decoration:underline}
 .fs{grid-column:1/-1;margin:8px 0 -4px;padding-top:8px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
 .fs:first-child{border-top:0;padding-top:0;margin-top:0}
-@media(max-width:900px){.htx{grid-template-columns:minmax(0,1fr)}}
 .lsw{display:flex;gap:2px;align-items:center;font-size:13px}
 .lsw a{text-decoration:none;padding:6px 8px;border-radius:6px;color:var(--mute);white-space:nowrap}
 .lsw a:hover{background:var(--soft);color:var(--ink)}
@@ -205,28 +202,26 @@ html[lang=ru] nav.mn a.mk{display:none}
 
 <main id="top">
 <section class="hero" aria-label="О компании MTL JAPAN">
-<div class="hbg" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+<div class="slides" aria-hidden="true">
+<img class="on" src="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" fetchpriority="high">
+<img src="https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1775449053619-89b5265f611a?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" loading="lazy">
+<img src="https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=1920&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=900&q=65&auto=format&fit=crop 900w,https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=1920&q=70&auto=format&fit=crop 1920w" sizes="100vw" alt="" loading="lazy">
+</div>
 <div class="htx">
-<div class="hl">
 <p class="kick">Морские и авиаперевозки / Центральная Азия, Монголия, Россия</p>
 <h1>Морем и по воздуху из Японии —<em>до Центральной Азии.</em></h1>
 <p class="lead">Организуем морские перевозки FCL/LCL и авиаперевозки вместе с таможенным оформлением и автодоставкой по Японии. Сборные грузы в Алматы, Бишкек и Ташкент отправляем два раза в месяц. Также — ж/д перевозки через Китай и доставка в Монголию и Россию.</p>
-<div class="ctas"><a class="btn pri" href="#contact">Обсудить перевозку</a><a class="btn sec" href="#routes">Маршруты</a></div>
+<div class="ctas"><a class="btn pri" href="#contact">Обсудить перевозку</a><a class="btn sec" href="#lcl">Подробнее о LCL</a></div>
 </div>
-<aside class="hcard" aria-labelledby="hct">
-<p class="hct" id="hct">Наши услуги</p>
-<ul>
-<li><a href="#services"><b>Морские перевозки</b><span>FCL и LCL</span></a></li>
-<li><a href="#services"><b>Авиаперевозки</b><span>Срочные и тяжеловесные грузы</span></a></li>
-<li><a href="#lcl"><b>LCL в Центральную Азию</b><span>Небольшие партии — по расписанию</span></a></li>
-<li><a href="#services"><b>Ж/д (TCR)</b><span>Железная дорога через Китай</span></a></li>
-<li><a href="#services"><b>Монголия и Россия</b><span>Улан-Батор и Владивосток</span></a></li>
-<li><a href="#services"><b>В Японии</b><span>Таможня и автодоставка</span></a></li>
-</ul>
-<a class="hcl" href="#services">Услуги &rarr;</a>
-</aside>
-</div>
+<div class="sctl"><span class="cap" id="cap" aria-live="off">Морские перевозки</span><div class="dots" role="group" aria-label="Выбор фото"><button type="button" aria-label="Морские перевозки" aria-current="true"></button><button type="button" aria-label="Авиаперевозки"></button><button type="button" aria-label="Ж/д в Центральную Азию"></button></div></div>
 </section>
+
+<section class="facts" aria-label="Направления работы"><div class="wrap">
+<div class="f"><small>01 / FORWARDING</small><b>Море и авиа</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
+<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>Центральная Азия и Монголия</b><span>Центральная Азия — основное направление, развиваем Монголию</span></div>
+<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>Доставка и таможня</b><span>Drayage / Customs Clearance</span></div>
+<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>Продажа контейнеров и SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
+</div></section>
 
 <section class="band" id="routes">
 <div class="wrap">
@@ -408,6 +403,13 @@ const setF=f=>{chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-p
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setF(b.dataset.f)});
 dl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=DEST.find(x=>x.id===b.dataset.d);dl.querySelectorAll('button').forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));show(d.segs);zoom(d.z)});
 document.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z)});
+
+/* hero slides */
+const imgs=[...document.querySelectorAll('.slides img')],dots=[...document.querySelectorAll('.dots button')],cap=document.getElementById('cap');let si=0,timer;
+const go=i=>{si=(i+imgs.length)%imgs.length;imgs.forEach((im,k)=>{if(k===si){im.loading='eager';im.classList.remove('on');void im.offsetWidth;im.classList.add('on')}else im.classList.remove('on')});dots.forEach((d,k)=>d.setAttribute('aria-current',k===si));cap.textContent=T.caps[si]};
+const play=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(si+1),6500)};
+dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);play()}));
+document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());play();
 
 const f=document.getElementById('qf'),err=document.getElementById('err'),out=document.getElementById('out'),txt=document.getElementById('outtxt'),mail=document.getElementById('mail');
 const L=T.L;
