@@ -26,13 +26,13 @@ const S = DATA.sections || {};
 
 // ── Labels ──────────────────────────────────────────────────────────────────
 const IDX = {
-  SCFI: { ja: '上海輸出コンテナ運賃指数', en: 'Shanghai Containerized Freight Index', unit: 'pt', pub: 'Shanghai Shipping Exchange', url: 'https://en.sse.net.cn/indices/scfinew.jsp' },
-  CCFI: { ja: '中国輸出コンテナ運賃指数', en: 'China Containerized Freight Index', unit: 'pt', pub: 'Shanghai Shipping Exchange', url: 'https://en.sse.net.cn/indices/ccfinew.jsp' },
-  WCI: { ja: 'ドルーリー世界コンテナ指数', en: 'Drewry World Container Index', unit: 'USD/40ft', pub: 'Drewry', url: 'https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry' },
-  FBX: { ja: 'フレイトス・バルチック指数（グローバル）', en: 'Freightos Baltic Index (Global)', unit: 'USD/40ft', pub: 'Freightos', url: 'https://fbx.freightos.com/' },
+  SCFI: { ja: '上海輸出コンテナ運賃指数', en: 'Shanghai Containerized Freight Index', unit: 'pt', pub: 'Shanghai Shipping Exchange', url: 'https://en.sse.net.cn/indices/scfinew.jsp', when: ['毎週金曜発表', 'Published Fridays'] },
+  CCFI: { ja: '中国輸出コンテナ運賃指数', en: 'China Containerized Freight Index', unit: 'pt', pub: 'Shanghai Shipping Exchange', url: 'https://en.sse.net.cn/indices/ccfinew.jsp', when: ['毎週金曜発表', 'Published Fridays'] },
+  WCI: { ja: 'ドルーリー世界コンテナ指数', en: 'Drewry World Container Index', unit: 'USD/40ft', pub: 'Drewry', url: 'https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry', when: ['毎週木曜発表', 'Published Thursdays'] },
+  FBX: { ja: 'フレイトス・バルチック指数（グローバル）', en: 'Freightos Baltic Index (Global)', unit: 'USD/40ft', pub: 'Freightos', url: 'https://fbx.freightos.com/', when: ['週次', 'Weekly'] },
   SPPI_OCEAN: { ja: '日銀 外航貨物輸送 価格指数', en: 'BOJ international ocean freight price index', unit: '2020=100', pub: 'Bank of Japan (SPPI)', url: 'https://www.stat-search.boj.or.jp/' },
   SPPI_AIR: { ja: '日銀 国際航空貨物輸送 価格指数', en: 'BOJ international air freight price index', unit: '2020=100', pub: 'Bank of Japan (SPPI)', url: 'https://www.stat-search.boj.or.jp/' },
-  BDI: { ja: 'バルチック海運指数（ドライバルク）', en: 'Baltic Dry Index', unit: 'pt', pub: 'Baltic Exchange', url: 'https://www.balticexchange.com/' },
+  BDI: { ja: 'バルチック海運指数（ドライバルク）', en: 'Baltic Dry Index', unit: 'pt', pub: 'Baltic Exchange', url: 'https://www.balticexchange.com/', when: ['日次（週1回掲載）', 'Daily (shown weekly)'] },
   ERAI: { ja: 'ユーラシア鉄道運賃指数（中国⇔欧州）', en: 'Eurasian Rail Alliance Index (China–Europe)', unit: 'USD/40ft', pub: 'UTLC ERA (index1520)', url: 'https://index1520.com/en/index/quotes/' },
   ERAI_TRANSIT_DAYS: { ja: 'ERAI公表の輸送日数', en: 'ERAI published transit days', unit: 'days', pub: 'UTLC ERA (index1520)', url: 'https://index1520.com/en/index/' },
 };
@@ -66,10 +66,10 @@ const T = {
     desc: 'SCFI・WCI・FBXなどの海上運賃指数、日本銀行の物流サービス価格指数、日本の主要港コンテナ取扱量、中国⇔欧州の鉄道輸送、日本の貿易統計を毎朝更新。出典と基準日を明記した、日本の荷主・フォワーダー向けの物流市況データです。',
     crumb: '物流マーケット・インテリジェンス', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: '国際物流マーケット・インテリジェンス',
     lead: '海上運賃、港湾、ユーラシア鉄道、貿易の公開データをひとつの画面にまとめました。すべての数値に出典と基準日を表示しています。',
-    upd: 'データ更新', updNote: '毎朝8時（日本時間）に自動更新',
+    upd: 'ページ更新', updNote: '毎朝8時（日本時間）に自動更新。各指標の基準日（対象週・対象月）は数値の横に表示しています。',
     toc: [['inland', '国内物流コスト'], ['congestion', '港湾の混雑'], ['activity', '港湾活動指数'], ['freight', '海上運賃'], ['ports', '港湾'], ['rail', 'ユーラシア鉄道'], ['trade', '貿易'], ['news', 'ニュース'], ['method', '出典・算出方法']],
     prevCmp: d => `前回（${d}）比`, stale: '更新遅延', failed: 'このデータは最新の取得に失敗しました。表示は前回取得時点の数値です。', nodata: 'データを取得できませんでした。',
-    asof: '基準日', src: '出典', unit: '単位',
+    asof: '基準日', pubd: '発表', src: '出典', unit: '単位', wk: d => `${d}週`,
     in_kick: 'JAPAN INLAND COSTS', in_h2: '日本国内の物流コストはどれだけ上がったか',
     in_lead: '日本銀行「企業向けサービス価格指数」（円ベース、2020年＝100）で、トラック・鉄道・港湾・倉庫の料金水準を見ます。企業間で実際に取引された価格の動きです。',
     in_since: '2020年比', in_yoy: '前年同月比', in_chart: '2020年＝100 の推移',
@@ -84,6 +84,17 @@ const T = {
     mj_now: 'MJPI（過去3年平均＝100）', mj_yoy: '前年同期比', mj_4w: '4週間前との差', mj_val: '検証（国交省の月次実績と比較）',
     mj_corr: '相関', mj_valtxt: (h, n) => `増減方向の一致 ${h}%（${n}か月）`, mj_chart: 'MJPIの推移（過去3年平均＝100）', mj_pt: 'pt',
     mj_note: '元データはIMF PortWatch（衛星AISによる港湾別のコンテナ船取扱量推計）で、MTL JAPANが集計・算出しています。取扱量は港の活動量であり、混雑の度合いを示すものではありません。試験公開中のため、算出方法や過去の数値は予告なく見直すことがあります。PortWatchの公表に合わせ、基準日は1〜2週間ほど遅れます。',
+    pt_h2: '今週のポイント', pt_sub: '日本の荷主・フォワーダー向けに、公開データから自動で要約しています。', pt_chk: '確認すること', pt_more: '詳しく見る',
+    pt_cg_hi: (ps, w) => `${ps}のヤード滞留が、平常範囲の上限を超えています（${w}）。`,
+    pt_cg_ok: w => `日本の主要港のヤード滞留は、平常範囲内です（${w}）。`,
+    pt_cg_chk_hi: '滞留が多いことは本船の遅延と同じではありません。船積み前に、ターミナルの搬入締切（CUT）と本船スケジュールを船社・フォワーダーに確認してください。',
+    pt_cg_chk_ok: '大きな混雑は見られません。年末年始や大型連休の前は搬入締切が早まることがあるため、早めに確認してください。',
+    pt_fr: (v, c, w) => `ドルーリー世界コンテナ指数（WCI）は 40ftあたり${v}ドル、前週比${c}（${w}）。`,
+    pt_fr_chk_mv: '運賃が動いている局面です。見積の有効期限と、サーチャージ（GRI・PSSなど）の適用日を確認してください。',
+    pt_fr_chk_flat: '前週から大きな変動はありません。長めの見積は有効期限を確認しておくと安心です。',
+    pt_in: (y, s2, m) => `国内のトラック輸送料金は前年同月比${y}、2020年比${s2}です（日本銀行 SPPI、${m}）。`,
+    pt_in_chk_up: '港と工場・倉庫の間の国内配送費は上がり続けています。ドア・ツー・ドアの見積では、国内輸送費の改定時期を確認してください。',
+    pt_in_chk_dn: '国内配送費の上昇は落ち着いています。ドア・ツー・ドアの見積は最新の料金表で確認してください。',
     fr_kick: 'OCEAN FREIGHT', fr_h2: '海上コンテナ運賃の推移', fr_lead: '主要な運賃指数の週次推移です。指数ごとに対象航路や算出方法が異なるため、水準ではなく方向感の比較にお使いください。',
     periods: [['3m', '3ヶ月'], ['6m', '6ヶ月'], ['1y', '1年'], ['2y', '2年']], chartFail: 'グラフを表示できませんでした。数値は下の表をご覧ください。',
     wci_h3: '上海発 主要航路（WCI）', sppi_h3: '日本の物流サービス価格（日本銀行 SPPI）', sppi_note: '2020年=100、円ベース。日本企業が支払う輸送・保管サービスの価格です。前月比・前年同月比は掲載値から算出しています。', cat: '区分', mom: '前月比', route: '航路', latest: '最新', prev: '前回', chg: '前回比',
@@ -95,7 +106,8 @@ const T = {
     calc: '算出', jp6_chart: '日本 主要6港計の月次取扱量（東京・横浜・川崎・名古屋・大阪・神戸）',
     cg_h3: '港湾混雑指標（MPCI）', cg_p: 'EconDBのデータをもとにした港湾混雑指標は、データ収集を再開したところです。指標として十分な期間のデータがそろい、算出方法を検証できるまで公開しません。',
     cg_ports: '収集対象の港', cg_jobs: '収集済みデータ', cg_last: '最終収集',
-    ra_kick: 'EURASIAN RAIL', ra_h2: 'ユーラシア鉄道輸送（中国⇔欧州）', ra_lead: 'カザフスタン・ロシア・ベラルーシを経由する1520mm軌間ルートの運賃指数と、国別の輸送実績です。中央アジア向け輸送の目安としてもご覧ください。',
+    ra_kick: 'EURASIAN RAIL', ra_h2: 'ユーラシア鉄道輸送（中国⇔欧州）', ra_lead: 'カザフスタン・ロシア・ベラルーシを経由する1520mm軌間ルートの運賃指数と、国別の輸送実績です。中国⇔欧州の鉄道市場の動向としてご覧ください。',
+    ra_svc_h3: '日本発 中央アジア向けLCL（MTL JAPANのサービス）', ra_svc_p: 'このセクションの運賃指数と輸送実績は中国⇔欧州の鉄道市場の参考値で、当社サービスの運賃ではありません。アルマティ・ビシュケク・タシケント向けは、日本から仁川を経由し、中国経由の鉄道で運ぶ混載（LCL）便です。毎月2回出荷、所要日数は約40日（目安）です。', ra_svc_cta: '日本発LCLの日程・見積を問い合わせる', ra_svc_more: 'LCLの詳細', ra_svc_lcl: '/#lcl',
     from: '発', to: '着', vol: '輸送量（TEU）', vol_yoy: '前年同期比', days: '輸送日数', days_yoy: '前年同期比（日数）', period: '集計期間',
     ra_links: '中央アジア向け輸送のご案内',
     tr_kick: 'TRADE', tr_h2: '日本の貿易（地域別）', tr_lead: '財務省貿易統計による月次の輸出入額です。',
@@ -104,8 +116,9 @@ const T = {
     me_kick: 'SOURCES & METHOD', me_h2: 'データの出典と算出方法',
     me_cols: ['データ', '発行元', '頻度', '備考'],
     me_rows: [
-      ['SCFI・CCFI', '上海航運交易所', '週次', '指数（ポイント）。上海発の運賃。'],
-      ['WCI', 'Drewry', '週次', 'USD/40ft。主要8航路の加重平均と航路別運賃。'],
+      ['SCFI', '上海航運交易所', '週次（金曜発表）', '指数（ポイント）。上海港発のスポット運賃。'],
+      ['CCFI', '上海航運交易所', '週次（金曜発表）', '指数（ポイント）。中国の主要港発、中国全体の輸出コンテナ運賃（契約運賃を含む）。'],
+      ['WCI', 'Drewry', '週次（木曜発表）', 'USD/40ft。主要8航路の加重平均と航路別運賃。'],
       ['FBX', 'Freightos', '週次', 'USD/40ft。グローバル総合値。'],
       ['企業向けサービス価格指数（SPPI）', '日本銀行', '月次', '2020年=100、円ベース。外航・航空・港湾・道路・倉庫の価格動向。'],
       ['BDI', 'Baltic Exchange', '日次（週次で掲載）', 'ドライバルク船の用船料指数。コンテナ運賃とは別の市場です。'],
@@ -118,6 +131,8 @@ const T = {
     ],
     me_notes: [
       '運賃指数・統計は各発行元のものです。MTL JAPANの独自指数は「港湾活動指数（MJPI）」のみで、その旨を明記しています。',
+      '週次の指標は「11/30週」のように対象週の初日（月曜）で表示しています。発表日は指標ごとに異なり（WCIは木曜、SCFI・CCFIは金曜）、祝日などで前後することがあります。',
+      'ページ上部の「ページ更新」はこのページを作成した日時で、各指標の基準日とは異なります。',
       '前回比・前年比は、掲載している数値から算出しています（発行元が公表する変化率と異なる場合があります）。',
       '最新データの取得に失敗した場合や、発行元の更新が遅れている場合は「更新遅延」と表示し、古い数値を最新値として扱いません。',
       '港湾活動指数（MJPI）は過去データとの検証を経て試験公開しています。その他の独自指数（運賃・リスク・輸送日数・定時性）は、十分なデータがそろい検証が済むまで公開しません。',
@@ -136,10 +151,10 @@ const T = {
     desc: 'Ocean freight indices (SCFI, WCI, FBX), Bank of Japan logistics price indices, container volumes at Japan’s major ports, China–Europe rail and Japan’s trade statistics, updated every morning with sources and reference dates.',
     crumb: 'Logistics Market Intelligence', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: 'Logistics Market Intelligence',
     lead: 'Public data on ocean freight, ports, Eurasian rail and trade in one place. Every figure shows its source and reference date.',
-    upd: 'Data updated', updNote: 'Refreshed automatically every morning at 8:00 JST',
+    upd: 'Page updated', updNote: 'Refreshed automatically every morning at 8:00 JST. The reference period of each indicator (week or month) is shown next to its figure.',
     toc: [['inland', 'Japan inland costs'], ['congestion', 'Port congestion'], ['activity', 'Port activity index'], ['freight', 'Ocean freight'], ['ports', 'Ports'], ['rail', 'Eurasian rail'], ['trade', 'Trade'], ['news', 'News'], ['method', 'Sources & method']],
     prevCmp: d => `vs previous (${d})`, stale: 'Delayed', failed: 'The latest update of this data failed. Figures shown are from the previous successful update.', nodata: 'Data could not be retrieved.',
-    asof: 'As of', src: 'Source', unit: 'Unit',
+    asof: 'As of', pubd: 'Release', src: 'Source', unit: 'Unit', wk: d => `wk of ${d}`,
     in_kick: 'JAPAN INLAND COSTS', in_h2: 'How much have logistics costs in Japan risen?',
     in_lead: 'Bank of Japan Services Producer Price Index (yen basis, 2020 = 100) for trucking, rail freight, port handling and warehousing — prices actually charged between companies.',
     in_since: 'vs 2020', in_yoy: 'YoY', in_chart: 'Trend, 2020 = 100',
@@ -154,6 +169,17 @@ const T = {
     mj_now: 'MJPI (3-year average = 100)', mj_yoy: 'YoY', mj_4w: 'vs 4 weeks earlier', mj_val: 'Validation (vs MLIT monthly volumes)',
     mj_corr: 'r =', mj_valtxt: (h, n) => `direction match ${h}% (${n} months)`, mj_chart: 'MJPI trend (3-year average = 100)', mj_pt: 'pt',
     mj_note: 'Based on IMF PortWatch (satellite AIS estimates of container ship volumes by port), aggregated and calculated by MTL JAPAN. Volume shows port activity, not congestion. As a trial index, the method and past values may be revised without notice. The reference date lags by one to two weeks, in line with PortWatch releases.',
+    pt_h2: 'This week at a glance', pt_sub: 'Automatically summarised from public data for shippers and forwarders in Japan.', pt_chk: 'What to check', pt_more: 'Details',
+    pt_cg_hi: (ps, w) => `Yard dwell at ${ps} is above the top of its normal range (${w}).`,
+    pt_cg_ok: w => `Yard dwell at Japan’s major ports is within the normal range (${w}).`,
+    pt_cg_chk_hi: 'A busy yard is not the same as a delayed vessel. Before shipping, confirm the terminal cut-off and the vessel schedule with your carrier or forwarder.',
+    pt_cg_chk_ok: 'No major congestion. Cut-offs can come earlier before year-end and long holidays, so check them in good time.',
+    pt_fr: (v, c, w) => `The Drewry World Container Index (WCI) is USD ${v} per 40ft, ${c} on the previous week (${w}).`,
+    pt_fr_chk_mv: 'Rates are moving. Check how long quotes are valid and when surcharges (GRI, PSS, etc.) take effect.',
+    pt_fr_chk_flat: 'Little change on the previous week. For longer-term quotes, check the validity period.',
+    pt_in: (y, s2, m) => `Trucking prices in Japan are ${y} year on year and ${s2} versus 2020 (Bank of Japan SPPI, ${m}).`,
+    pt_in_chk_up: 'Domestic delivery between ports and factories or warehouses keeps getting more expensive. For door-to-door quotes, check when domestic trucking rates are next revised.',
+    pt_in_chk_dn: 'Domestic delivery costs have levelled off. Check door-to-door quotes against the latest tariff.',
     fr_kick: 'OCEAN FREIGHT', fr_h2: 'Container freight rate trends', fr_lead: 'Weekly movements of the main freight indices. Each index covers different lanes and uses its own method, so compare direction rather than level.',
     periods: [['3m', '3M'], ['6m', '6M'], ['1y', '1Y'], ['2y', '2Y']], chartFail: 'The chart could not be displayed. See the table below for the figures.',
     wci_h3: 'Main lanes from Shanghai (WCI)', sppi_h3: 'Logistics service prices in Japan (BOJ SPPI)', sppi_note: '2020 = 100, yen basis: prices Japanese companies pay for transport and storage. Month-on-month and YoY changes are calculated from the figures shown.', cat: 'Category', mom: 'MoM', route: 'Lane', latest: 'Latest', prev: 'Previous', chg: 'Change',
@@ -165,7 +191,8 @@ const T = {
     calc: 'calc.', jp6_chart: 'Japan, monthly volume of 6 major ports (Tokyo, Yokohama, Kawasaki, Nagoya, Osaka, Kobe)',
     cg_h3: 'Port congestion indicator (MPCI)', cg_p: 'Data collection for our EconDB-based port congestion indicator has just restarted. It will not be published until enough history is available and the method has been validated.',
     cg_ports: 'Ports tracked', cg_jobs: 'Data collected', cg_last: 'Last collected',
-    ra_kick: 'EURASIAN RAIL', ra_h2: 'Eurasian rail (China ⇔ Europe)', ra_lead: 'Rate index and shipment volumes by country on the 1520 mm gauge route via Kazakhstan, Russia and Belarus — also a useful reference for Central Asia shipments.',
+    ra_kick: 'EURASIAN RAIL', ra_h2: 'Eurasian rail (China ⇔ Europe)', ra_lead: 'Rate index and shipment volumes by country on the 1520 mm gauge route via Kazakhstan, Russia and Belarus — a view of the China ⇔ Europe rail market.',
+    ra_svc_h3: 'Central Asia LCL from Japan (MTL JAPAN service)', ra_svc_p: 'The rate index and volumes in this section describe the China ⇔ Europe rail market; they are not the rates of our service. Our LCL to Almaty, Bishkek and Tashkent is a consolidated service from Japan via Incheon, then by rail through China — twice a month, about 40 days in transit (approximate).', ra_svc_cta: 'Ask about LCL schedules and rates from Japan', ra_svc_more: 'LCL details', ra_svc_lcl: '/en/#lcl',
     from: 'From', to: 'To', vol: 'Volume (TEU)', vol_yoy: 'YoY', days: 'Transit days', days_yoy: 'YoY (days)', period: 'Period',
     ra_links: 'Shipping to Central Asia',
     tr_kick: 'TRADE', tr_h2: 'Japan’s trade by region', tr_lead: 'Monthly export and import values from the Ministry of Finance Trade Statistics.',
@@ -174,8 +201,9 @@ const T = {
     me_kick: 'SOURCES & METHOD', me_h2: 'Data sources and method',
     me_cols: ['Data', 'Publisher', 'Frequency', 'Notes'],
     me_rows: [
-      ['SCFI, CCFI', 'Shanghai Shipping Exchange', 'Weekly', 'Index points. Rates from Shanghai / China.'],
-      ['WCI', 'Drewry', 'Weekly', 'USD per 40ft. Weighted average of 8 lanes plus lane rates.'],
+      ['SCFI', 'Shanghai Shipping Exchange', 'Weekly (Fridays)', 'Index points. Spot rates from the port of Shanghai.'],
+      ['CCFI', 'Shanghai Shipping Exchange', 'Weekly (Fridays)', 'Index points. China’s export container market as a whole, from major Chinese ports (including contract rates).'],
+      ['WCI', 'Drewry', 'Weekly (Thursdays)', 'USD per 40ft. Weighted average of 8 lanes plus lane rates.'],
       ['FBX', 'Freightos', 'Weekly', 'USD per 40ft. Global composite.'],
       ['Services Producer Price Index (SPPI)', 'Bank of Japan', 'Monthly', '2020 = 100, yen basis. Ocean, air, port, road and warehouse prices.'],
       ['BDI', 'Baltic Exchange', 'Daily (shown weekly)', 'Dry bulk charter index — a separate market from containers.'],
@@ -188,6 +216,8 @@ const T = {
     ],
     me_notes: [
       'Indices and statistics belong to their publishers. The only MTL JAPAN index on this page is the port activity index (MJPI), which is labelled as such.',
+      'Weekly indicators are labelled by the first day (Monday) of the week they cover, e.g. “wk of Nov 30”. Release days differ (WCI on Thursdays, SCFI and CCFI on Fridays) and may shift around holidays.',
+      '“Page updated” at the top is when this page was generated, not the reference date of each indicator.',
       'Changes vs previous period and YoY are calculated from the figures shown and may differ from changes published by the source.',
       'If an update fails or a publisher is late, the figure is marked “Delayed” and is never presented as current.',
       'The port activity index (MJPI) is published as a trial after back-testing against historical data. Our other indices (freight, risk, transit time, schedule reliability) will only be published once enough data is available and the method has been validated.',
@@ -277,6 +307,14 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .bandbar i{position:absolute;top:-3px;width:4px;height:20px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
 .bandbar+small{display:block;font-size:12px;margin-top:4px}
 .trial{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border:1px solid var(--acc-ink);border-radius:999px;color:var(--acc-ink);font:700 13px/1.4 var(--fb);letter-spacing:.02em}
+.pts{padding-top:clamp(22px,3vw,40px);padding-bottom:clamp(22px,3vw,40px)}.pts h2{font-size:clamp(22px,2.4vw,28px);margin:0}
+.ptl{list-style:none;counter-reset:pt;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ptl li{counter-increment:pt;position:relative;border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px 56px;background:var(--bg)}
+.ptl li::before{content:counter(pt);position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;font:800 14px/26px Archivo,var(--fh);text-align:center}
+.ptl .obs{margin:0;font-weight:700;line-height:1.6}.ptl .chk{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.7}.ptl .chk b{display:block;color:var(--acc-ink);font-size:12px;letter-spacing:.04em;margin-bottom:2px}
+.ptl a{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--deep);text-decoration:none}.ptl a:hover{text-decoration:underline}
+@media(max-width:980px){.ptl{grid-template-columns:minmax(0,1fr)}}
+.svc{border:2px solid var(--deep);background:var(--bg)}.svc h3{color:var(--deep)}
 .cg-a{color:var(--acc-ink);font-weight:700}.cg-w{color:var(--deep);font-weight:700}.cg-b{color:var(--mute);font-weight:700}
 .news{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 .news li{border-bottom:1px solid var(--line);padding:14px 0}
@@ -305,7 +343,8 @@ for (const lg of ['ja', 'en']) {
   if (SP.OCEAN) ix.SPPI_OCEAN = { s: SP.OCEAN.s.map(([mo, v]) => [mo + '-01', v]) };
   if (SP.AIR) ix.SPPI_AIR = { s: SP.AIR.s.map(([mo, v]) => [mo + '-01', v]) };
   const isMonthly = c => c.startsWith('ERAI') || c.startsWith('SPPI');
-  const dlab = (c, d) => (isMonthly(c) ? dfmt(d.slice(0, 7), lg) : dshort(d, lg));
+  const wkl = d => t.wk(dshort(d, lg));
+  const dlab = (c, d) => (isMonthly(c) ? dfmt(d.slice(0, 7), lg) : wkl(d));
   const genStr = lg === 'ja'
     ? GEN.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' JST'
     : GEN.toLocaleString('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' JST';
@@ -364,7 +403,7 @@ for (const lg of ['ja', 'en']) {
     const x = pos === null ? null : Math.max(0, Math.min(100, 16.6 + pos * 66.7));
     const br = o.berth_ratio;
     const brTxt = br === null || br === undefined ? '—' : br > 3 ? '>+200%' : chgHtml(pct((br - 1) * 100));
-    return `<tr><td data-l="${esc(t.cg_cols[0])}"><b>${name}</b></td><td data-l="${esc(t.cg_cols[1])}">${dfmt(d, lg)}${staleTag(d, lg)}</td>` +
+    return `<tr><td data-l="${esc(t.cg_cols[0])}"><b>${name}</b></td><td data-l="${esc(t.cg_cols[1])}">${wkl(d)}${staleTag(d, lg)}</td>` +
       `<td class="r" data-l="${esc(t.cg_cols[2])}">${nf(tot)}<br><small class="note">${lg === 'ja' ? '平常' : 'normal'} ${nf(mn)}–${nf(mx)}</small></td>` +
       `<td data-l="${esc(t.cg_cols[3])}">${x === null ? '—' : `<div class="bandbar" role="img" aria-label="${esc(lab)}"><i style="left:${x.toFixed(1)}%"></i></div><small class="${cls}">${esc(lab)}</small>`}</td>` +
       `<td class="r" data-l="${esc(t.cg_cols[4])}">${brTxt}</td></tr>`;
@@ -383,7 +422,38 @@ for (const lg of ['ja', 'en']) {
       `<span class="sub"><span>${val && val.hit !== null ? esc(t.mj_valtxt(nf(val.hit * 100, 0), val.n)) : ''}</span></span></div>`;
   })() : '';
   const mjChart = MJ?.s?.length ? MJ.s.map(r => [r[0], r[1]]) : null;
-  const routeDate = codes => { const ds = codes.map(c => ix[c[0]]?.s?.at(-1)?.[0]).filter(Boolean).sort(); return ds.length ? dfmt(ds.at(-1), lg) : '—'; };
+  const routeDate = codes => { const ds = codes.map(c => ix[c[0]]?.s?.at(-1)?.[0]).filter(Boolean).sort(); return ds.length ? wkl(ds.at(-1)) + (lg === 'ja' ? '・木曜発表' : ', released Thursday') : '—'; };
+
+  // This week's key points (rule-based, from the data on this page)
+  const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + nf(Math.abs(v), 1) + '%';
+  const points = [];
+  {
+    const jp = YARD.filter(p => p[0].startsWith('JP '));
+    const wks = jp.map(p => Y[p[0]]?.weeks?.at(-1)).filter(Boolean);
+    if (wks.length) {
+      const w = wks.map(x => x[0]).sort().at(-1);
+      const hi = jp.filter(p => { const x = Y[p[0]]?.weeks?.at(-1); return x && x[0] === w && x[3] > x[2] && x[1] > x[3]; });
+      const names = hi.map(p => lbl(p, lg)).join(lg === 'ja' ? '・' : ', ');
+      points.push({ id: 'congestion', obs: hi.length ? t.pt_cg_hi(names, wkl(w)) : t.pt_cg_ok(wkl(w)), chk: hi.length ? t.pt_cg_chk_hi : t.pt_cg_chk_ok, stale: isStale(w) });
+    }
+    const wci = ix.WCI?.s;
+    if (wci?.length > 1) {
+      const [a, b] = last2(wci); const c = change(a, b);
+      if (c !== null) points.push({ id: 'freight', obs: t.pt_fr(nf(a[1]), sgn(c), wkl(a[0]) + (lg === 'ja' ? '・木曜発表' : ', released Thursday')), chk: Math.abs(c) >= 3 ? t.pt_fr_chk_mv : t.pt_fr_chk_flat, stale: isStale(a[0]) });
+    }
+    const rd = SP.ROAD?.s;
+    if (rd?.length) {
+      const a = rd.at(-1); const [y, mo] = a[0].split('-');
+      const py = rd.find(x => x[0] === `${+y - 1}-${mo}`);
+      const b20 = rd.filter(x => x[0].startsWith('2020')); const base20 = b20.length ? b20.reduce((q, x) => q + x[1], 0) / b20.length : null;
+      const yoy = py ? pct((a[1] - py[1]) / py[1] * 100) : null; const since = base20 ? pct((a[1] - base20) / base20 * 100) : null;
+      if (yoy !== null && since !== null) points.push({ id: 'inland', obs: t.pt_in(sgn(yoy), sgn(since), dfmt(a[0], lg)), chk: yoy > 0 ? t.pt_in_chk_up : t.pt_in_chk_dn, stale: isStale(a[0], true) });
+    }
+  }
+  const pointsHtml = points.length ? `<section class="band t pts" aria-labelledby="ptH"><div class="wrap">
+<h2 id="ptH">${esc(t.pt_h2)}</h2><p class="note" style="margin:6px 0 0">${esc(t.pt_sub)}</p>
+<ol class="ptl">${points.map(p => `<li><p class="obs">${esc(p.obs)}${p.stale ? ` <span class="stl">${t.stale}</span>` : ''}</p><p class="chk"><b>${esc(t.pt_chk)}</b>${esc(p.chk)}</p><a href="#${p.id}">${esc(t.pt_more)} →</a></li>`).join('')}</ol>
+</div></section>` : '';
 
   // Blank sailings
   const blank = (sec('blank').data || []).slice(-8).reverse();
@@ -506,6 +576,8 @@ ${extra}
 <nav class="toc" aria-label="${lg === 'ja' ? 'ページ内目次' : 'On this page'}">${t.toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('')}</nav>
 </div></section>
 
+${pointsHtml}
+
 <section class="facts ix" aria-label="${lg === 'ja' ? '主要指標' : 'Key indicators'}"><div class="wrap">${['SPPI_OCEAN', 'SPPI_AIR'].map(tickCell).join('')}${jp6cell}${['SCFI', 'CCFI', 'WCI', 'FBX', 'ERAI'].map(tickCell).join('')}</div></section>
 
 <section class="band t" id="inland"><div class="wrap">
@@ -565,8 +637,8 @@ ${failBox('blank', lg)}
 <table><thead><tr><th>${t.week}</th><th class="r">${t.blanked}</th><th class="r">${t.planned}</th><th class="r">${t.rate}</th></tr></thead><tbody>${blankRows}</tbody></table>
 <p class="note">${t.src}: Drewry Cancelled Sailings Tracker</p></div>
 <div class="panel"><h3>${lg === 'ja' ? '指数一覧' : 'Index overview'}</h3>
-<table><thead><tr><th>${lg === 'ja' ? '指数' : 'Index'}</th><th>${t.unit}</th><th class="r">${t.asof}</th></tr></thead><tbody>
-${['SCFI', 'CCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'].filter(c => ix[c]?.s?.length).map(c => `<tr><td data-l="${lg === 'ja' ? '指数' : 'Index'}"><b>${CHIP[c] ? CHIP[c][lg === 'ja' ? 0 : 1] : c}</b> ${esc(IDX[c][lg])}</td><td data-l="${t.unit}">${IDX[c].unit}</td><td class="r" data-l="${t.asof}">${isMonthly(c) ? dfmt(ix[c].s.at(-1)[0].slice(0, 7), lg) : dfmt(ix[c].s.at(-1)[0], lg)}${staleTag(ix[c].s.at(-1)[0], lg, isMonthly(c))}</td></tr>`).join('')}
+<table><thead><tr><th>${lg === 'ja' ? '指数' : 'Index'}</th><th>${t.unit}</th><th class="r">${t.asof}</th><th>${t.pubd}</th></tr></thead><tbody>
+${['SCFI', 'CCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'].filter(c => ix[c]?.s?.length).map(c => `<tr><td data-l="${lg === 'ja' ? '指数' : 'Index'}"><b>${CHIP[c] ? CHIP[c][lg === 'ja' ? 0 : 1] : c}</b> ${esc(IDX[c][lg])}</td><td data-l="${t.unit}">${IDX[c].unit}</td><td class="r" data-l="${t.asof}">${dlab(c, ix[c].s.at(-1)[0])}${staleTag(ix[c].s.at(-1)[0], lg, isMonthly(c))}</td><td data-l="${t.pubd}">${esc(IDX[c].when ? IDX[c].when[lg === 'ja' ? 0 : 1] : (lg === 'ja' ? '月次' : 'Monthly'))}</td></tr>`).join('')}
 </tbody></table>
 <p class="note">${t.src}: ${srcLine(['SCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'])}</p></div>
 </div>
@@ -599,7 +671,9 @@ ${failBox('rail', lg)}
 <div>
 <div class="panel"><h3>ERAI</h3><div class="kpi" style="grid-template-columns:repeat(2,minmax(0,1fr));border-top:0">${eraiKpi}</div>
 <p class="note">${t.src}: <a href="https://index1520.com/en/index/quotes/" target="_blank" rel="noopener">UTLC ERA (index1520)</a></p></div>
-<div class="cg" style="margin-top:20px"><h3>${esc(t.ra_links)}</h3><div class="rel">${t.dest.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}</div></div>
+<div class="cg svc" style="margin-top:20px"><h3>${esc(t.ra_svc_h3)}</h3><p>${esc(t.ra_svc_p)}</p>
+<div class="ctas" style="margin-top:16px"><a class="btn pri" href="${t.contactHref}">${esc(t.ra_svc_cta)}</a><a class="btn sec" href="${t.ra_svc_lcl}">${esc(t.ra_svc_more)}</a></div>
+<p class="note" style="margin-top:14px">${esc(t.ra_links)}: ${t.dest.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join(lg === 'ja' ? '・' : ' · ')}</p></div>
 </div>
 </div>
 </div></section>
