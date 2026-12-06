@@ -15,7 +15,9 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
   LANGS.map(l => `<url><loc>${BASE}${META[l].path}</loc><lastmod>${today}</lastmod>` + LANGS.map(a => `<xhtml:link rel="alternate" hreflang="${META[a].html}" href="${BASE}${META[a].path}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/"/></url>`).join('\n') + '\n' +
-  DEST_PAGES.map(p => `<url><loc>${BASE}/${p.slug}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+  DEST_PAGES.map(p => `<url><loc>${BASE}/${p.slug}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
+  ['/intelligence/', '/en/intelligence/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="ja" href="${BASE}/intelligence/"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}/en/intelligence/"/><xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/intelligence/"/></url>`).join('\n') + '\n' +
+  '</urlset>\n');
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
 fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n\n' + AI_BOTS.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n') + '\nSitemap: ' + BASE + '/sitemap.xml\n');
 fs.copyFileSync(path.join(here, 'llms.txt'), path.join(out, 'llms.txt'));
@@ -66,10 +68,13 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
   const mkt = `<section class="band mkt" id="market"><div class="wrap"><div class="mk-card"><div><p class="kick">MARKET DATA · Logisight Japan</p><h2>${esc(k.h2)}</h2><p class="lead">${esc(k.p)}</p><a class="btn pri" href="https://jpn.logisight.net/" target="_blank" rel="noopener">${esc(k.btn)} ↗</a> <span class="mk-note">${esc(k.note)}</span></div><ul>${k.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></div></section>`;
   const mknav = `<a class="mk" href="https://jpn.logisight.net/" target="_blank" rel="noopener">${esc(k.nav)}↗</a>`;
   const ja = lg === 'ja';
-  const vals = { ...d, home: m.path, langs, dest, lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', lang_name: m.name, ts_lang: m.ts_lang };
+  // Hero button to the market intelligence page (ja/en only), opens in a new tab
+  const INTEL = { ja: ['/intelligence/', '物流マーケット情報'], en: ['/en/intelligence/', 'Market intelligence'] };
+  const intel = INTEL[lg] ? `<a class="btn sec" href="${INTEL[lg][0]}" target="_blank" rel="noopener">${esc(INTEL[lg][1])} <span aria-hidden="true">↗</span><span class="hp">${lg === 'ja' ? '（新しいタブで開きます）' : ' (opens in a new tab)'}</span></a>` : '';
+  const vals = { ...d, home: m.path, langs, dest, lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', intel, lang_name: m.name, ts_lang: m.ts_lang };
   let html = body.replace(/\{\{(\w+)\}\}/g, (all, k) => {
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
-    return ['langs', 'dest', 'lgs', 'mkt', 'mknav'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
+    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
   });
   html = html.replace('__T__', JSON.stringify(d.js).replace(/</g, '\\u003c'));
   const dir = lg === 'ja' ? out : path.join(out, lg);
@@ -79,3 +84,4 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
 }
 
 await import('./build-dest.mjs');
+await import('./build-intel.mjs');

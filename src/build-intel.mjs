@@ -1,0 +1,514 @@
+// Builds /intelligence/ (ja) and /en/intelligence/ (en) from src/intel-data.json.
+// Same header, footer, fonts and style.css as the rest of jpn.mtlship.com.
+// Every number is rendered into the HTML at build time (readable by search engines);
+// JavaScript only draws the interactive charts.
+import fs from 'fs';
+import path from 'path';
+import { META } from './dict.mjs';
+
+const here = path.dirname(new URL(import.meta.url).pathname);
+const out = path.join(here, '..');
+const DATA_FILE = process.env.INTEL_DATA || path.join(here, 'intel-data.json');
+const OUT_DIR = process.env.INTEL_OUT_DIR || out;
+if (!fs.existsSync(DATA_FILE)) {
+  console.log('intelligence: no intel-data.json yet, skipped (run node src/intel-fetch.mjs)');
+} else {
+  build(JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')));
+}
+
+function build(DATA) {
+const css = fs.readFileSync(path.join(here, 'style.css'), 'utf8');
+const BASE = 'https://jpn.mtlship.com';
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ld = o => JSON.stringify(o).replace(/</g, '\\u003c');
+const GEN = new Date(DATA.generated_at);
+const S = DATA.sections || {};
+
+// ── Labels ──────────────────────────────────────────────────────────────────
+const IDX = {
+  SCFI: { ja: '上海輸出コンテナ運賃指数', en: 'Shanghai Containerized Freight Index', unit: 'pt', pub: 'Shanghai Shipping Exchange', url: 'https://en.sse.net.cn/indices/scfinew.jsp' },
+  CCFI: { ja: '中国輸出コンテナ運賃指数', en: 'China Containerized Freight Index', unit: 'pt', pub: 'Shanghai Shipping Exchange', url: 'https://en.sse.net.cn/indices/ccfinew.jsp' },
+  WCI: { ja: 'ドルーリー世界コンテナ指数', en: 'Drewry World Container Index', unit: 'USD/40ft', pub: 'Drewry', url: 'https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry' },
+  FBX: { ja: 'フレイトス・バルチック指数（グローバル）', en: 'Freightos Baltic Index (Global)', unit: 'USD/40ft', pub: 'Freightos', url: 'https://fbx.freightos.com/' },
+  KCCI: { ja: '韓国発コンテナ運賃指数（総合）', en: 'Korea Containerized Freight Index (composite)', unit: 'pt', pub: 'Korea Ocean Business Corporation (KOBC)', url: 'https://www.kobc.or.kr/' },
+  BDI: { ja: 'バルチック海運指数（ドライバルク）', en: 'Baltic Dry Index', unit: 'pt', pub: 'Baltic Exchange', url: 'https://www.balticexchange.com/' },
+  ERAI: { ja: 'ユーラシア鉄道運賃指数（中国⇔欧州）', en: 'Eurasian Rail Alliance Index (China–Europe)', unit: 'USD/40ft', pub: 'UTLC ERA (index1520)', url: 'https://index1520.com/en/index/quotes/' },
+  ERAI_TRANSIT_DAYS: { ja: 'ERAI公表の輸送日数', en: 'ERAI published transit days', unit: 'days', pub: 'UTLC ERA (index1520)', url: 'https://index1520.com/en/index/' },
+};
+const WCI_ROUTES = [['WCI_SHA_RTM', '上海 → ロッテルダム', 'Shanghai → Rotterdam'], ['WCI_SHA_GOA', '上海 → ジェノバ', 'Shanghai → Genoa'],
+  ['WCI_SHA_LAX', '上海 → ロサンゼルス', 'Shanghai → Los Angeles'], ['WCI_SHA_NYC', '上海 → ニューヨーク', 'Shanghai → New York']];
+const KCCI_ROUTES = [['KCCI_JP', '釜山 → 日本', 'Busan → Japan'], ['KCCI_CN', '釜山 → 中国', 'Busan → China'], ['KCCI_SEA', '釜山 → 東南アジア', 'Busan → Southeast Asia'],
+  ['KCCI_USWC', '釜山 → 北米西岸', 'Busan → US West Coast'], ['KCCI_NEU', '釜山 → 北欧州', 'Busan → North Europe']];
+const PORTS = [['JPTYO', '東京', 'Tokyo'], ['JPYOK', '横浜', 'Yokohama'], ['JPKWS', '川崎', 'Kawasaki'], ['JPNGO', '名古屋', 'Nagoya'],
+  ['JPOSA', '大阪', 'Osaka'], ['JPUKB', '神戸', 'Kobe'], ['JPHKT', '博多', 'Hakata']];
+const ASIA = [['JP_MAJOR6', '日本 主要6港計', 'Japan, 6 major ports'], ['KR_ALL', '韓国 全港計', 'Korea, all ports'],
+  ['HK_ALL', '香港', 'Hong Kong'], ['TW_ALL', '台湾 全港計', 'Taiwan, all ports']];
+const REGION = { 'Grand Total': ['総額', 'Total'], ASIA: ['アジア', 'Asia'], 'ASIA NIES': ['アジアNIEs', 'Asian NIEs'], ASEAN: ['ASEAN', 'ASEAN'],
+  'NORTH AMERICA': ['北米', 'North America'], 'WESTERN EUROPE': ['西欧', 'Western Europe'], EU: ['EU', 'EU'], 'MIDDLE EAST': ['中東', 'Middle East'],
+  'C&E EURO': ['中東欧・ロシア等', 'Central & Eastern Europe, Russia etc.'], 'MIDDLE SOUTH AMERICA': ['中南米', 'Latin America'],
+  OCEANIA: ['大洋州', 'Oceania'], AFRICA: ['アフリカ', 'Africa'] };
+const COUNTRY = { China: ['中国', 'China'], Poland: ['ポーランド', 'Poland'], Germany: ['ドイツ', 'Germany'], Belgium: ['ベルギー', 'Belgium'],
+  France: ['フランス', 'France'], Netherlands: ['オランダ', 'Netherlands'], Italy: ['イタリア', 'Italy'], Spain: ['スペイン', 'Spain'],
+  Hungary: ['ハンガリー', 'Hungary'], 'Czech Republic': ['チェコ', 'Czech Republic'], Kazakhstan: ['カザフスタン', 'Kazakhstan'], Russia: ['ロシア', 'Russia'] };
+
+const T = {
+  ja: {
+    path: '/intelligence/', other: '/en/intelligence/', home: '/', html: 'ja', og: 'ja_JP',
+    title: '国際物流マーケット・インテリジェンス｜海上運賃・港湾・鉄道・貿易データ｜MTL JAPAN',
+    desc: 'SCFI・WCI・FBXなどの海上運賃指数、日本の主要港コンテナ取扱量、中国⇔欧州の鉄道輸送、日本の貿易統計を毎朝更新。出典と基準日を明記した、日本の荷主・フォワーダー向けの物流市況データです。',
+    crumb: '物流マーケット・インテリジェンス', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: '国際物流マーケット・インテリジェンス',
+    lead: '海上運賃、港湾、ユーラシア鉄道、貿易の公開データをひとつの画面にまとめました。すべての数値に出典と基準日を表示しています。',
+    upd: 'データ更新', updNote: '毎朝8時（日本時間）に自動更新',
+    toc: [['freight', '海上運賃'], ['ports', '港湾'], ['rail', 'ユーラシア鉄道'], ['trade', '貿易'], ['news', 'ニュース'], ['method', '出典・算出方法']],
+    prevCmp: d => `前回（${d}）比`, stale: '更新遅延', failed: 'このデータは最新の取得に失敗しました。表示は前回取得時点の数値です。', nodata: 'データを取得できませんでした。',
+    asof: '基準日', src: '出典', unit: '単位',
+    fr_kick: 'OCEAN FREIGHT', fr_h2: '海上コンテナ運賃の推移', fr_lead: '主要な運賃指数の週次推移です。指数ごとに対象航路や算出方法が異なるため、水準ではなく方向感の比較にお使いください。',
+    periods: [['3m', '3ヶ月'], ['6m', '6ヶ月'], ['1y', '1年'], ['2y', '2年']], chartFail: 'グラフを表示できませんでした。数値は下の表をご覧ください。',
+    wci_h3: '上海発 主要航路（WCI）', kcci_h3: '釜山発 航路別（KCCI）', route: '航路', latest: '最新', prev: '前回', chg: '前回比',
+    blank_h3: '東西基幹航路の欠航（ブランクセーリング）', blank_lead: '週ごとの欠航便数と予定便数（太平洋・アジア欧州・大西洋航路）。',
+    week: '週', blanked: '欠航便数', planned: '予定便数', rate: '欠航率',
+    po_kick: 'PORTS', po_h2: '日本の主要港　コンテナ取扱量', po_lead: '国土交通省の港湾調査による月次の取扱量（TEU）です。取扱量は港の活動量を示すもので、混雑の度合いとは別の指標です。',
+    port: '港', month: '月', teu: '取扱量（TEU）', yoy: '前年同月比', prelim: '速報',
+    asia_h3: 'アジア主要港との比較', asia_note: '国・地域ごとに集計範囲が異なります（日本は主要6港の合計、韓国・台湾は全港合計）。前年同月比が公表されていない場合は、前年同月の数値から算出しています（「算出」と表示）。',
+    calc: '算出', jp6_chart: '日本 主要6港計の月次取扱量（東京・横浜・川崎・名古屋・大阪・神戸）',
+    cg_h3: '港湾混雑指標（MPCI）', cg_p: 'EconDBのデータをもとにした港湾混雑指標は、データ収集を再開したところです。指標として十分な期間のデータがそろい、算出方法を検証できるまで公開しません。',
+    cg_ports: '収集対象の港', cg_jobs: '収集済みデータ', cg_last: '最終収集',
+    ra_kick: 'EURASIAN RAIL', ra_h2: 'ユーラシア鉄道輸送（中国⇔欧州）', ra_lead: 'カザフスタン・ロシア・ベラルーシを経由する1520mm軌間ルートの運賃指数と、国別の輸送実績です。中央アジア向け輸送の目安としてもご覧ください。',
+    from: '発', to: '着', vol: '輸送量（TEU）', vol_yoy: '前年同期比', days: '輸送日数', days_yoy: '前年同期比（日数）', period: '集計期間',
+    ra_links: '中央アジア向け輸送のご案内',
+    tr_kick: 'TRADE', tr_h2: '日本の貿易（地域別）', tr_lead: '財務省貿易統計による月次の輸出入額です。',
+    region: '地域', ex: '輸出（億円）', im: '輸入（億円）', ex_yoy: '輸出 前年比', im_yoy: '輸入 前年比', tr_chart: '輸出入総額の推移（億円）', exL: '輸出', imL: '輸入',
+    nw_kick: 'NEWS', nw_h2: '物流ニュース', nw_lead: '海外の物流専門メディアの記事見出しを日本語でまとめています。本文は各メディアの記事でご確認ください。', nw_empty: '現在表示できるニュースはありません。',
+    me_kick: 'SOURCES & METHOD', me_h2: 'データの出典と算出方法',
+    me_cols: ['データ', '発行元', '頻度', '備考'],
+    me_rows: [
+      ['SCFI・CCFI', '上海航運交易所', '週次', '指数（ポイント）。上海発の運賃。'],
+      ['WCI', 'Drewry', '週次', 'USD/40ft。主要8航路の加重平均と航路別運賃。'],
+      ['FBX', 'Freightos', '週次', 'USD/40ft。グローバル総合値。'],
+      ['KCCI', '韓国海洋振興公社（KOBC）', '週次', '釜山発の航路別指数。'],
+      ['BDI', 'Baltic Exchange', '日次（週次で掲載）', 'ドライバルク船の用船料指数。コンテナ運賃とは別の市場です。'],
+      ['欠航（ブランクセーリング）', 'Drewry Cancelled Sailings Tracker', '週次', '東西基幹航路の欠航便数。'],
+      ['港湾取扱量', '国土交通省 港湾調査（e-Stat）ほか各国港湾当局', '月次', '速報値を含みます。取扱量は活動量であり、混雑度ではありません。'],
+      ['ユーラシア鉄道', 'UTLC ERA（index1520）', '月次', 'ERAI運賃指数と国別の輸送実績。'],
+      ['貿易統計', '財務省貿易統計', '月次', '金額は千円単位の公表値を億円に換算。'],
+    ],
+    me_notes: [
+      '運賃指数・統計は各発行元のものです。MTL JAPANの独自指数ではありません。',
+      '前回比・前年比は、掲載している数値から算出しています（発行元が公表する変化率と異なる場合があります）。',
+      '最新データの取得に失敗した場合や、発行元の更新が遅れている場合は「更新遅延」と表示し、古い数値を最新値として扱いません。',
+      'MTL JAPAN独自の指数（港湾活動・運賃・リスク・輸送日数・定時性）は、十分なデータがそろい検証が済むまで公開しません。',
+      '掲載内容は情報提供を目的としたもので、実際の運賃・所要日数は貨物や時期により異なります。',
+    ],
+    cta_h2: '運賃や所要日数を、貨物に合わせてご案内します', cta_p: '出発地・品名・数量（重量・寸法）・希望時期をお知らせください。日本発の中国・韓国・東南アジア向け、中央アジア向けの鉄道・LCL、FCL/LCL、航空輸送まで対応します。',
+    cta1: '見積りを依頼する', cta2: 'サービス一覧',
+    nav: [['/#services', 'サービス'], ['/#routes', '輸送ルート'], ['/#lcl', '中央アジアLCL'], ['/#company', '会社概要']], contact: 'お問い合わせ', contactHref: '/#contact',
+    logoSub: '株式会社脈日通運', logoAria: 'MTL JAPAN トップ',
+    foot: '<b>株式会社脈日通運（MTL JAPAN CO., LTD.）</b><br>〒102-0073 東京都千代田区九段北1-4-4 九段下ASNビル7F<br>TEL 03-6284-4506 ／ sales_japan@mtlship.com<br>物流市況データ: <a href="https://jpn.logisight.net/" target="_blank" rel="noopener">Logisight Japan</a>',
+    dest: [['/kazakhstan/', 'カザフスタン'], ['/uzbekistan/', 'ウズベキスタン'], ['/kyrgyzstan/', 'キルギス'], ['/russia/', 'ロシア'], ['/mongolia/', 'モンゴル']],
+  },
+  en: {
+    path: '/en/intelligence/', other: '/intelligence/', home: '/en/', html: 'en', og: 'en_US',
+    title: 'Logistics Market Intelligence | Ocean freight, ports, Eurasian rail and trade data | MTL JAPAN',
+    desc: 'Ocean freight indices (SCFI, WCI, FBX), container volumes at Japan’s major ports, China–Europe rail and Japan’s trade statistics, updated every morning with sources and reference dates.',
+    crumb: 'Logistics Market Intelligence', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: 'Logistics Market Intelligence',
+    lead: 'Public data on ocean freight, ports, Eurasian rail and trade in one place. Every figure shows its source and reference date.',
+    upd: 'Data updated', updNote: 'Refreshed automatically every morning at 8:00 JST',
+    toc: [['freight', 'Ocean freight'], ['ports', 'Ports'], ['rail', 'Eurasian rail'], ['trade', 'Trade'], ['news', 'News'], ['method', 'Sources & method']],
+    prevCmp: d => `vs previous (${d})`, stale: 'Delayed', failed: 'The latest update of this data failed. Figures shown are from the previous successful update.', nodata: 'Data could not be retrieved.',
+    asof: 'As of', src: 'Source', unit: 'Unit',
+    fr_kick: 'OCEAN FREIGHT', fr_h2: 'Container freight rate trends', fr_lead: 'Weekly movements of the main freight indices. Each index covers different lanes and uses its own method, so compare direction rather than level.',
+    periods: [['3m', '3M'], ['6m', '6M'], ['1y', '1Y'], ['2y', '2Y']], chartFail: 'The chart could not be displayed. See the table below for the figures.',
+    wci_h3: 'Main lanes from Shanghai (WCI)', kcci_h3: 'Lanes from Busan (KCCI)', route: 'Lane', latest: 'Latest', prev: 'Previous', chg: 'Change',
+    blank_h3: 'Blank sailings on East–West main lanes', blank_lead: 'Cancelled and scheduled sailings per week (Transpacific, Asia–Europe, Transatlantic).',
+    week: 'Week', blanked: 'Cancelled', planned: 'Scheduled', rate: 'Share cancelled',
+    po_kick: 'PORTS', po_h2: 'Container volumes at Japan’s major ports', po_lead: 'Monthly volumes (TEU) from the MLIT Port Statistics. Volume shows how busy a port is, not how congested it is.',
+    port: 'Port', month: 'Month', teu: 'Volume (TEU)', yoy: 'YoY', prelim: 'Prelim.',
+    asia_h3: 'Comparison with major Asian ports', asia_note: 'Coverage differs by country (Japan: total of 6 major ports; Korea and Taiwan: all ports). Where no YoY change is published, it is calculated from the same month a year earlier (marked “calc.”).',
+    calc: 'calc.', jp6_chart: 'Japan, monthly volume of 6 major ports (Tokyo, Yokohama, Kawasaki, Nagoya, Osaka, Kobe)',
+    cg_h3: 'Port congestion indicator (MPCI)', cg_p: 'Data collection for our EconDB-based port congestion indicator has just restarted. It will not be published until enough history is available and the method has been validated.',
+    cg_ports: 'Ports tracked', cg_jobs: 'Data collected', cg_last: 'Last collected',
+    ra_kick: 'EURASIAN RAIL', ra_h2: 'Eurasian rail (China ⇔ Europe)', ra_lead: 'Rate index and shipment volumes by country on the 1520 mm gauge route via Kazakhstan, Russia and Belarus — also a useful reference for Central Asia shipments.',
+    from: 'From', to: 'To', vol: 'Volume (TEU)', vol_yoy: 'YoY', days: 'Transit days', days_yoy: 'YoY (days)', period: 'Period',
+    ra_links: 'Shipping to Central Asia',
+    tr_kick: 'TRADE', tr_h2: 'Japan’s trade by region', tr_lead: 'Monthly export and import values from the Ministry of Finance Trade Statistics.',
+    region: 'Region', ex: 'Exports (¥100m)', im: 'Imports (¥100m)', ex_yoy: 'Exports YoY', im_yoy: 'Imports YoY', tr_chart: 'Total exports and imports (¥100m)', exL: 'Exports', imL: 'Imports',
+    nw_kick: 'NEWS', nw_h2: 'Logistics news', nw_lead: 'Headlines from specialist logistics media. Read the full stories on each publisher’s site.', nw_empty: 'No news to show right now.',
+    me_kick: 'SOURCES & METHOD', me_h2: 'Data sources and method',
+    me_cols: ['Data', 'Publisher', 'Frequency', 'Notes'],
+    me_rows: [
+      ['SCFI, CCFI', 'Shanghai Shipping Exchange', 'Weekly', 'Index points. Rates from Shanghai / China.'],
+      ['WCI', 'Drewry', 'Weekly', 'USD per 40ft. Weighted average of 8 lanes plus lane rates.'],
+      ['FBX', 'Freightos', 'Weekly', 'USD per 40ft. Global composite.'],
+      ['KCCI', 'Korea Ocean Business Corporation (KOBC)', 'Weekly', 'Lane indices from Busan.'],
+      ['BDI', 'Baltic Exchange', 'Daily (shown weekly)', 'Dry bulk charter index — a separate market from containers.'],
+      ['Blank sailings', 'Drewry Cancelled Sailings Tracker', 'Weekly', 'Cancelled sailings on East–West main lanes.'],
+      ['Port volumes', 'MLIT Port Statistics (e-Stat) and national port authorities', 'Monthly', 'Includes preliminary figures. Volume is activity, not congestion.'],
+      ['Eurasian rail', 'UTLC ERA (index1520)', 'Monthly', 'ERAI rate index and volumes by country.'],
+      ['Trade', 'Ministry of Finance Trade Statistics', 'Monthly', 'Published in ¥ thousand, shown in ¥100 million.'],
+    ],
+    me_notes: [
+      'Indices and statistics belong to their publishers. They are not MTL JAPAN indices.',
+      'Changes vs previous period and YoY are calculated from the figures shown and may differ from changes published by the source.',
+      'If an update fails or a publisher is late, the figure is marked “Delayed” and is never presented as current.',
+      'MTL JAPAN’s own indices (port activity, freight, risk, transit time, schedule reliability) will only be published once enough data is available and the method has been validated.',
+      'For information only. Actual rates and transit times depend on the cargo and timing.',
+    ],
+    cta_h2: 'Get rates and transit times for your cargo', cta_p: 'Tell us the origin, commodity, quantity (weight and dimensions) and timing. We handle shipments from Japan to China, Korea and Southeast Asia, rail and LCL to Central Asia, FCL/LCL and air cargo.',
+    cta1: 'Request a quote', cta2: 'Our services',
+    nav: [['/en/#services', 'Services'], ['/en/#routes', 'Routes'], ['/en/#lcl', 'Central Asia LCL'], ['/en/#company', 'Company']], contact: 'Contact us', contactHref: '/en/#contact',
+    logoSub: 'MTL JAPAN CO., LTD.', logoAria: 'MTL JAPAN home',
+    foot: '<b>MTL JAPAN CO., LTD.</b><br>7F Kudanshita ASN Bldg., 1-4-4 Kudankita, Chiyoda-ku, Tokyo 102-0073, Japan<br>TEL +81-3-6284-4506 ／ sales_japan@mtlship.com',
+    dest: [['/en/#lcl', 'Central Asia LCL'], ['/en/#routes', 'Route map']],
+  },
+};
+
+// ── Helpers ─────────────────────────────────────────────────────────────────
+const nf = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v) ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }));
+const vfmt = v => nf(v, Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2);
+const pct = v => (v === null || v === undefined || !isFinite(v) ? null : Math.round(v * 10) / 10);
+const chgHtml = (v, extra = '') => {
+  if (v === null) return '<span class="ch">—</span>';
+  const cls = v > 0 ? 'up' : v < 0 ? 'dn' : 'fl';
+  const mark = v > 0 ? '▲' : v < 0 ? '▼' : '±';
+  return `<span class="ch ${cls}">${mark}${nf(Math.abs(v), 1)}%${extra}</span>`;
+};
+const dfmt = (s, lg) => {
+  const d = new Date(s.length === 7 ? s + '-01' : s);
+  if (s.length === 7) return lg === 'ja' ? `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月` : d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return lg === 'ja' ? `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}` : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+};
+const dshort = (s, lg) => { const d = new Date(s); return lg === 'ja' ? `${d.getUTCMonth() + 1}/${d.getUTCDate()}` : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+const ageDays = s => (GEN - new Date(s.length === 7 ? s + '-28' : s)) / 864e5;
+// weekly series: stale after 14 days; monthly (YYYY-MM or 1st-of-month dates): after ~4 months
+const isStale = (s, monthly) => ageDays(s) > (monthly ? 125 : 14);
+const staleTag = (s, lg, monthly) => (isStale(s, monthly) ? ` <span class="stl">${T[lg].stale}</span>` : '');
+const sec = name => S[name] || { ok: false, data: null };
+const failBox = (name, lg) => {
+  const s = sec(name);
+  if (s.ok) return '';
+  return `<p class="warn" role="status">${esc(s.data ? T[lg].failed : T[lg].nodata)}</p>`;
+};
+const last2 = arr => (arr && arr.length ? [arr[arr.length - 1], arr.length > 1 ? arr[arr.length - 2] : null] : [null, null]);
+const change = (a, b) => (a && b && b[1] ? pct((a[1] - b[1]) / b[1] * 100) : null);
+const lbl = (o, lg) => (lg === 'ja' ? o[1] : o[2]);
+
+// ── Page ────────────────────────────────────────────────────────────────────
+const extra = `
+.crumb{font-size:13px;color:var(--mute);margin:0 0 14px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.dhero{background:var(--soft);border-bottom:1px solid var(--line)}
+.dhero h1{font-size:clamp(28px,3.8vw,44px)}
+.band.t{padding:clamp(28px,3.6vw,56px) max(5vw,16px)}
+.upd{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:18px}.upd b{color:var(--ink)}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;background:var(--bg)}.toc a:hover{border-color:var(--deep);color:var(--deep)}
+.facts.ix .wrap{grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts.ix div.f{padding:18px clamp(14px,2vw,24px);border-top:1px solid rgba(255,255,255,.12)}
+.facts.ix div.f:nth-child(-n+4){border-top:0}.facts.ix div.f:nth-child(4n+1){border-left:0}
+.facts.ix small{letter-spacing:.06em;margin-bottom:8px}.facts.ix b{font-size:clamp(20px,2vw,26px)}
+.facts.ix .nm{display:block;font-size:12px;color:rgba(255,255,255,.6);margin-bottom:6px;line-height:1.4}
+.facts .ch.up{color:#ffb27f}.facts .ch.dn{color:#8fd3dc}.facts .ch.fl{color:rgba(255,255,255,.7)}
+.ch{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.ch.up{color:var(--acc-ink)}.ch.dn{color:var(--deep)}.ch.fl{color:var(--mute)}
+.stl{display:inline-block;font:700 11px/1 var(--fb);padding:3px 6px;border-radius:4px;background:#fff1e6;color:var(--acc-ink);vertical-align:middle;margin-left:4px}
+.facts .stl{background:rgba(255,255,255,.14);color:#ffb27f}
+.warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:12px 14px;font-size:14px;margin:16px 0 0}
+.ig{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+.ig2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:32px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.panel h3{font-size:16px;padding:14px 16px;border-bottom:1px solid var(--line);margin:0}
+.panel table{margin:0;border-radius:0}.panel th,.panel td{padding:10px 14px;font-size:14px}
+.panel .note{padding:0 16px 14px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.chart{height:340px;width:100%}.chart.s{height:260px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ctrl .chips{padding:0;border:0}.ctrl .chip{min-height:36px;font-size:13px;padding:0 12px}
+.pd{display:flex;gap:4px}.pd button{min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px var(--fb);cursor:pointer}
+.pd button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cmeta{font-size:12px;color:var(--mute);padding:8px 14px 12px;margin:0}
+.nofig{padding:28px 16px;color:var(--mute);font-size:14px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.kpi div{padding:14px 16px;border-left:1px solid var(--line)}.kpi div:first-child{border-left:0}
+.kpi small{display:block;font-size:12px;color:var(--mute)}.kpi b{font:800 20px/1.3 Archivo,var(--fh)}
+.cg{background:var(--soft);border-radius:14px;padding:20px 22px;margin-top:28px}.cg p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.cg .kpi{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:16px}
+.news{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.news li{border-bottom:1px solid var(--line);padding:14px 0}
+.news a{text-decoration:none;font-weight:700;line-height:1.55;display:block}.news a:hover{color:var(--deep);text-decoration:underline}
+.news small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.mnotes{margin:18px 0 0;padding-left:1.2em;color:var(--mute);font-size:14px}.mnotes li{margin:4px 0}
+.ctab{background:var(--ink);color:#fff}.ctab .lead{color:rgba(255,255,255,.8)}
+.hd .lsw{margin-right:4px}
+@media(max-width:980px){.facts.ix .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.facts.ix div.f:nth-child(n){border-top:1px solid rgba(255,255,255,.12);border-left:1px solid rgba(255,255,255,.12)}.facts.ix div.f:nth-child(-n+2){border-top:0}.facts.ix div.f:nth-child(2n+1){border-left:0}.ig,.ig2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.news{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:minmax(0,1fr)}.kpi div{border-left:0;border-top:1px solid var(--line)}.kpi div:first-child{border-top:0}.chart{height:280px}}
+@media(max-width:600px){.hd .lsw{display:none}
+.panel{overflow-x:auto}.panel table:not(.stk){font-size:13px;min-width:100%}
+.panel table:not(.stk) thead{display:table-header-group}.panel table:not(.stk) tr{display:table-row;padding:0}
+.panel table:not(.stk) td{display:table-cell;border-bottom:1px solid var(--line);padding:9px 8px;font-size:13px}
+.panel table:not(.stk) th{padding:9px 8px;font-size:12px}.panel table:not(.stk) td::before{content:none}
+.panel table:not(.stk) td:first-child,.panel table:not(.stk) th:first-child{padding-left:14px}
+.panel table.stk td::before{width:7.5em}}
+`;
+
+for (const lg of ['ja', 'en']) {
+  const t = T[lg], m = META[lg];
+  const url = BASE + t.path;
+  const ix = sec('indices').data || {};
+  const genStr = lg === 'ja'
+    ? GEN.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' JST'
+    : GEN.toLocaleString('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' JST';
+
+  // Ticker
+  const tick = ['SCFI', 'CCFI', 'WCI', 'FBX', 'KCCI', 'BDI', 'ERAI'].map(code => {
+    const o = ix[code]; if (!o || !o.s.length) return '';
+    const [a, b] = last2(o.s); const monthly = code.startsWith('ERAI');
+    return `<div class="f"><small>${code} · ${dshort(a[0], lg)}${staleTag(a[0], lg, monthly)}</small><span class="nm">${esc(IDX[code][lg])}</span><b>${vfmt(a[1])}</b><span>${chgHtml(change(a, b))} <span>${esc(b ? t.prevCmp(dshort(b[0], lg)) : '')}</span></span></div>`;
+  }).join('');
+  const jp6 = sec('ports').data?.JP_MAJOR6;
+  const jp6cell = jp6 && jp6.s.length ? (() => {
+    const a = jp6.s[jp6.s.length - 1];
+    return `<div class="f"><small>JAPAN PORTS · ${dfmt(a[0], lg)}${staleTag(a[0], lg, true)}</small><span class="nm">${esc(lg === 'ja' ? '日本 主要6港 コンテナ取扱量' : 'Japan, 6 major ports, container volume')}</span><b>${nf(a[1])} TEU</b><span>${chgHtml(a[2])} <span>${lg === 'ja' ? '前年同月比' : 'YoY'}</span></span></div>`;
+  })() : '';
+
+  // Freight chart data
+  const chartCodes = ['SCFI', 'CCFI', 'WCI', 'FBX', 'KCCI', 'BDI'].filter(c => ix[c]?.s?.length);
+  const chartData = Object.fromEntries(chartCodes.map(c => [c, { n: IDX[c][lg], u: IDX[c].unit, s: ix[c].s }]));
+
+  const routeRows = (list, unitNote) => list.map(r => {
+    const o = ix[r[0]]; if (!o?.s?.length) return '';
+    const [a, b] = last2(o.s);
+    return `<tr><td data-l="${esc(t.route)}">${esc(lbl(r, lg))}</td><td class="r" data-l="${esc(t.latest)}">${vfmt(a[1])}${staleTag(a[0], lg)}</td><td class="r" data-l="${esc(t.prev)}">${b ? vfmt(b[1]) : '—'}</td><td class="r" data-l="${esc(t.chg)}">${chgHtml(change(a, b))}</td></tr>`;
+  }).join('');
+  const routeDate = codes => { const ds = codes.map(c => ix[c[0]]?.s?.at(-1)?.[0]).filter(Boolean).sort(); return ds.length ? dfmt(ds.at(-1), lg) : '—'; };
+
+  // Blank sailings
+  const blank = (sec('blank').data || []).slice(-8).reverse();
+  const blankRows = blank.map(r => `<tr><td data-l="${esc(t.week)}">${dfmt(r[0], lg)}</td><td class="r" data-l="${esc(t.blanked)}">${nf(r[2])}</td><td class="r" data-l="${esc(t.planned)}">${r[3] ? nf(r[3]) : '—'}</td><td class="r" data-l="${esc(t.rate)}">${nf(r[1], 1)}%</td></tr>`).join('');
+
+  // Ports
+  const P = sec('ports').data || {};
+  const portRows = PORTS.map(p => {
+    const o = P[p[0]]; if (!o?.s?.length) return '';
+    const a = o.s.at(-1);
+    return `<tr><td data-l="${esc(t.port)}">${esc(lbl(p, lg))}</td><td data-l="${esc(t.month)}">${dfmt(a[0], lg)}${a[3] ? ` <small class="note">(${t.prelim})</small>` : ''}${staleTag(a[0], lg, true)}</td><td class="r" data-l="${esc(t.teu)}">${nf(a[1])}</td><td class="r" data-l="${esc(t.yoy)}">${chgHtml(a[2])}</td></tr>`;
+  }).join('');
+  const yoyOf = (o, a) => {
+    if (a[2] !== null && a[2] !== undefined) return [a[2], false];
+    const [y, mo] = a[0].split('-'); const prevKey = `${+y - 1}-${mo}`;
+    const p = o.s.find(x => x[0] === prevKey);
+    return p && p[1] ? [pct((a[1] - p[1]) / p[1] * 100), true] : [null, false];
+  };
+  const asiaRows = ASIA.map(p => {
+    const o = P[p[0]]; if (!o?.s?.length) return '';
+    const a = o.s.at(-1); const [y, calc] = yoyOf(o, a);
+    return `<tr><td data-l="${esc(t.port)}">${esc(lbl(p, lg))}</td><td data-l="${esc(t.month)}">${dfmt(a[0], lg)}${staleTag(a[0], lg, true)}</td><td class="r" data-l="${esc(t.teu)}">${nf(a[1])}</td><td class="r" data-l="${esc(t.yoy)}">${chgHtml(y, calc ? ` <small>(${t.calc})</small>` : '')}</td></tr>`;
+  }).join('');
+  const jp6Chart = jp6 ? { s: jp6.s.map(x => [x[0], x[1]]), yoy: jp6.s.map(x => x[2]) } : null;
+  const portSrc = [...new Set(Object.values(P).map(o => o.source).filter(Boolean))];
+
+  // Congestion status
+  const cg = sec('congestion').data;
+  const cgBox = `<div class="cg"><h3>${esc(t.cg_h3)}</h3><p>${esc(t.cg_p)}</p>${cg ? `<div class="kpi"><div><small>${t.cg_ports}</small><b>${nf(cg.ports)}</b></div><div><small>${t.cg_jobs}</small><b>${nf(cg.done)} / ${nf(cg.total)}</b></div><div><small>${t.cg_last}</small><b>${cg.last_finished ? dfmt(cg.last_finished.slice(0, 10), lg) : '—'}</b></div></div>` : ''}</div>`;
+
+  // Rail
+  const rail = sec('rail').data;
+  const cn = c => (COUNTRY[c] ? COUNTRY[c][lg === 'ja' ? 0 : 1] : c);
+  const periodLabel = p => {
+    if (!p) return '—';
+    const [a, b] = p.split('-');
+    const f = s => dfmt(`${s.slice(0, 4)}-${s.slice(4, 6)}`, lg);
+    return b ? `${f(a)} – ${f(b)}` : f(a);
+  };
+  const railRows = (rail?.routes || []).slice(0, 10).map(r => `<tr><td data-l="${esc(t.from)}">${esc(cn(r.from))}</td><td data-l="${esc(t.to)}">${esc(cn(r.to))}</td><td class="r" data-l="${esc(t.vol)}">${nf(r.teu)}</td><td class="r" data-l="${esc(t.vol_yoy)}">${chgHtml(r.teu_yoy)}</td><td class="r" data-l="${esc(t.days)}">${r.days === null ? '—' : nf(r.days, 1)}</td></tr>`).join('');
+  const eraiKpi = ['ERAI', 'ERAI_TRANSIT_DAYS'].map(c => {
+    const o = ix[c]; if (!o?.s?.length) return '';
+    const [a, b] = last2(o.s);
+    return `<div><small>${esc(IDX[c][lg])} · ${dfmt(a[0].slice(0, 7), lg)}${staleTag(a[0], lg, true)}</small><b>${c === 'ERAI' ? vfmt(a[1]) + ' <small style="display:inline;font:500 12px var(--fb)">USD/40ft</small>' : nf(a[1], 1) + (lg === 'ja' ? ' 日' : ' days')}</b>${c === 'ERAI' ? chgHtml(change(a, b)) : ''}</div>`;
+  }).join('');
+
+  // Trade
+  const TR = sec('trade').data?.countries || {};
+  const latestTrade = Object.values(TR).flatMap(o => o.s.map(x => x[0])).sort().at(-1);
+  const tradeRows = Object.keys(REGION).filter(k => TR[k]).map(k => {
+    const a = TR[k].s.find(x => x[0] === latestTrade); if (!a) return '';
+    const name = REGION[k][lg === 'ja' ? 0 : 1];
+    return `<tr${k === 'Grand Total' ? ' style="font-weight:700"' : ''}><td data-l="${esc(t.region)}">${esc(name)}</td><td class="r" data-l="${esc(t.ex)}">${nf(a[1])}</td><td class="r" data-l="${esc(t.ex_yoy)}">${chgHtml(a[3])}</td><td class="r" data-l="${esc(t.im)}">${nf(a[2])}</td><td class="r" data-l="${esc(t.im_yoy)}">${chgHtml(a[4])}</td></tr>`;
+  }).join('');
+  const tradeChart = TR['Grand Total'] ? TR['Grand Total'].s.map(x => [x[0], x[1], x[2]]) : null;
+
+  // News
+  const news = (sec('news').data || {})[lg] || [];
+  const newsList = news.length ? `<ul class="news">${news.slice(0, 10).map(n => `<li><a href="${esc(n.u)}" target="_blank" rel="noopener nofollow">${esc(n.t)}</a><small>${esc(n.s)} · ${dfmt(n.d.slice(0, 10), lg)}</small></li>`).join('')}</ul>` : `<p class="note">${esc(t.nw_empty)}</p>`;
+
+  const srcLine = codes => [...new Set(codes.map(c => IDX[c] && `<a href="${esc(IDX[c].url)}" target="_blank" rel="noopener">${esc(IDX[c].pub)}</a>`).filter(Boolean))].join('、');
+
+  const alt = `<link rel="alternate" hreflang="ja" href="${BASE}${T.ja.path}"><link rel="alternate" hreflang="en" href="${BASE}${T.en.path}"><link rel="alternate" hreflang="x-default" href="${BASE}${T.en.path}">`;
+  const jsonld = [
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'MTL JAPAN', item: BASE + t.home },
+      { '@type': 'ListItem', position: 2, name: t.crumb, item: url }] },
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: t.h1, description: t.desc, url, inLanguage: m.html, dateModified: DATA.generated_at,
+      publisher: { '@type': 'Organization', name: 'MTL JAPAN CO., LTD.', url: BASE + '/', logo: BASE + '/logo.png' } },
+  ];
+
+  const html = `<!DOCTYPE html>
+<html lang="${m.html}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(t.title)}</title>
+<meta name="description" content="${esc(t.desc)}">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="canonical" href="${url}">
+${alt}
+<meta property="og:title" content="${esc(t.title)}">
+<meta property="og:description" content="${esc(t.desc)}">
+<meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:locale" content="${t.og}">
+<meta property="og:image" content="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1200&h=630&q=70&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+${jsonld.map(o => `<script type="application/ld+json">${ld(o)}</script>`).join('\n')}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?${m.fonts}&family=Archivo:wght@600;800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5CF86XEKJY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-5CF86XEKJY');</script>
+<style>
+:root{--fb:${m.fb};--fh:${m.fh}}
+${css}
+${extra}
+</style>
+</head>
+<body>
+<header><div class="hd">
+<a class="logo" href="${t.home}" aria-label="${esc(t.logoAria)}"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>${esc(t.logoSub)}</small></span></a>
+<nav class="mn" aria-label="${lg === 'ja' ? 'メイン' : 'Main'}">${t.nav.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}</nav>
+<nav class="lsw" aria-label="Language"><a href="${T.ja.path}" hreflang="ja" lang="ja"${lg === 'ja' ? ' aria-current="page"' : ''}>日本語</a><a href="${T.en.path}" hreflang="en" lang="en"${lg === 'en' ? ' aria-current="page"' : ''}>English</a></nav>
+<a class="btn pri" href="${t.contactHref}">${esc(t.contact)}</a>
+</div></header>
+<main>
+<section class="band t dhero"><div class="wrap">
+<p class="crumb"><a href="${t.home}">MTL JAPAN</a> ／ ${esc(t.crumb)}</p>
+<p class="kick">${esc(t.kick)}</p>
+<h1>${esc(t.h1)}</h1>
+<p class="lead">${esc(t.lead)}</p>
+<p class="upd"><span>${esc(t.upd)}: <b>${esc(genStr)}</b></span><span>${esc(t.updNote)}</span></p>
+<nav class="toc" aria-label="${lg === 'ja' ? 'ページ内目次' : 'On this page'}">${t.toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('')}</nav>
+</div></section>
+
+<section class="facts ix" aria-label="${lg === 'ja' ? '主要指標' : 'Key indicators'}"><div class="wrap">${tick}${jp6cell}</div></section>
+
+<section class="band t" id="freight"><div class="wrap">
+<p class="kick">${t.fr_kick}</p>
+<h2>${esc(t.fr_h2)}</h2>
+<p class="lead">${esc(t.fr_lead)}</p>
+${failBox('indices', lg)}
+<div class="ig">
+<div class="panel">
+<div class="ctrl"><div class="chips" role="group" aria-label="${lg === 'ja' ? '指数' : 'Index'}" id="fxChips">${chartCodes.map((c, i) => `<button type="button" class="chip" data-c="${c}" aria-pressed="${i === 0}">${c}</button>`).join('')}</div>
+<div class="pd" role="group" aria-label="${lg === 'ja' ? '期間' : 'Period'}" id="fxPd">${t.periods.map(([k, n]) => `<button type="button" data-p="${k}" aria-pressed="${k === '1y'}">${n}</button>`).join('')}</div></div>
+<div class="chart" id="fxChart" role="img" aria-label="${esc(t.fr_h2)}"><p class="nofig">${esc(t.chartFail)}</p></div>
+<p class="cmeta" id="fxMeta"></p>
+</div>
+<div>
+<div class="panel"><h3>${esc(t.wci_h3)} <small class="note" style="font-weight:500">USD/40ft · ${routeDate(WCI_ROUTES)}</small></h3>
+<table><thead><tr><th>${t.route}</th><th class="r">${t.latest}</th><th class="r">${t.prev}</th><th class="r">${t.chg}</th></tr></thead><tbody>${routeRows(WCI_ROUTES)}</tbody></table></div>
+<div class="panel" style="margin-top:20px"><h3>${esc(t.kcci_h3)} <small class="note" style="font-weight:500">pt · ${routeDate(KCCI_ROUTES)}</small></h3>
+<table><thead><tr><th>${t.route}</th><th class="r">${t.latest}</th><th class="r">${t.prev}</th><th class="r">${t.chg}</th></tr></thead><tbody>${routeRows(KCCI_ROUTES)}</tbody></table></div>
+</div>
+</div>
+<div class="ig2">
+<div class="panel"><h3>${esc(t.blank_h3)}</h3>
+${failBox('blank', lg)}
+<p class="note" style="padding:12px 16px 0;margin:0">${esc(t.blank_lead)}</p>
+<table><thead><tr><th>${t.week}</th><th class="r">${t.blanked}</th><th class="r">${t.planned}</th><th class="r">${t.rate}</th></tr></thead><tbody>${blankRows}</tbody></table>
+<p class="note">${t.src}: Drewry Cancelled Sailings Tracker</p></div>
+<div class="panel"><h3>${lg === 'ja' ? '指数一覧' : 'Index overview'}</h3>
+<table><thead><tr><th>${lg === 'ja' ? '指数' : 'Index'}</th><th>${t.unit}</th><th class="r">${t.asof}</th></tr></thead><tbody>
+${['SCFI', 'CCFI', 'WCI', 'FBX', 'KCCI', 'BDI'].filter(c => ix[c]?.s?.length).map(c => `<tr><td data-l="${lg === 'ja' ? '指数' : 'Index'}"><b>${c}</b> ${esc(IDX[c][lg])}</td><td data-l="${t.unit}">${IDX[c].unit}</td><td class="r" data-l="${t.asof}">${dfmt(ix[c].s.at(-1)[0], lg)}${staleTag(ix[c].s.at(-1)[0], lg)}</td></tr>`).join('')}
+</tbody></table>
+<p class="note">${t.src}: ${srcLine(['SCFI', 'WCI', 'FBX', 'KCCI', 'BDI'])}</p></div>
+</div>
+</div></section>
+
+<section class="band t" id="ports" style="background:var(--soft)"><div class="wrap">
+<p class="kick">${t.po_kick}</p>
+<h2>${esc(t.po_h2)}</h2>
+<p class="lead">${esc(t.po_lead)}</p>
+${failBox('ports', lg)}
+<div class="ig">
+<div class="panel"><h3>${esc(t.jp6_chart)}</h3><div class="chart s" id="jpChart" role="img" aria-label="${esc(t.jp6_chart)}"><p class="nofig">${esc(t.chartFail)}</p></div></div>
+<div class="panel"><table><thead><tr><th>${t.port}</th><th>${t.month}</th><th class="r">${t.teu}</th><th class="r">${t.yoy}</th></tr></thead><tbody>${portRows}</tbody></table></div>
+</div>
+<div class="panel" style="margin-top:28px"><h3>${esc(t.asia_h3)}</h3>
+<table><thead><tr><th>${t.port}</th><th>${t.month}</th><th class="r">${t.teu}</th><th class="r">${t.yoy}</th></tr></thead><tbody>${asiaRows}</tbody></table>
+<p class="note">${esc(t.asia_note)}<br>${t.src}: ${esc(portSrc.join(' / '))}</p></div>
+${cgBox}
+</div></section>
+
+<section class="band t" id="rail"><div class="wrap">
+<p class="kick">${t.ra_kick}</p>
+<h2>${esc(t.ra_h2)}</h2>
+<p class="lead">${esc(t.ra_lead)}</p>
+${failBox('rail', lg)}
+<div class="ig">
+<div class="panel"><h3>${esc(lg === 'ja' ? '国別の輸送実績' : 'Volumes by country')} <small class="note" style="font-weight:500">${t.period}: ${periodLabel(rail?.period)}</small></h3>
+<table><thead><tr><th>${t.from}</th><th>${t.to}</th><th class="r">${t.vol}</th><th class="r">${t.vol_yoy}</th><th class="r">${t.days}</th></tr></thead><tbody>${railRows}</tbody></table>
+<p class="note">${t.src}: <a href="https://index1520.com/en/" target="_blank" rel="noopener">UTLC ERA (index1520)</a></p></div>
+<div>
+<div class="panel"><h3>ERAI</h3><div class="kpi" style="grid-template-columns:repeat(2,minmax(0,1fr));border-top:0">${eraiKpi}</div>
+<p class="note">${t.src}: <a href="https://index1520.com/en/index/quotes/" target="_blank" rel="noopener">UTLC ERA (index1520)</a></p></div>
+<div class="cg" style="margin-top:20px"><h3>${esc(t.ra_links)}</h3><div class="rel">${t.dest.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}</div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band t" id="trade" style="background:var(--soft)"><div class="wrap">
+<p class="kick">${t.tr_kick}</p>
+<h2>${esc(t.tr_h2)}</h2>
+<p class="lead">${esc(t.tr_lead)}</p>
+${failBox('trade', lg)}
+<div class="ig">
+<div class="panel"><h3>${latestTrade ? dfmt(latestTrade, lg) : '—'}${latestTrade ? staleTag(latestTrade, lg, true) : ''}</h3>
+<table><thead><tr><th>${t.region}</th><th class="r">${t.ex}</th><th class="r">${t.ex_yoy}</th><th class="r">${t.im}</th><th class="r">${t.im_yoy}</th></tr></thead><tbody>${tradeRows}</tbody></table>
+<p class="note">${t.src}: ${lg === 'ja' ? '財務省貿易統計' : 'Ministry of Finance, Trade Statistics of Japan'}</p></div>
+<div class="panel"><h3>${esc(t.tr_chart)}</h3><div class="chart s" id="trChart" role="img" aria-label="${esc(t.tr_chart)}"><p class="nofig">${esc(t.chartFail)}</p></div></div>
+</div>
+</div></section>
+
+<section class="band t" id="news"><div class="wrap">
+<p class="kick">${t.nw_kick}</p>
+<h2>${esc(t.nw_h2)}</h2>
+<p class="lead">${esc(t.nw_lead)}</p>
+${failBox('news', lg)}
+${newsList}
+</div></section>
+
+<section class="band t" id="method" style="background:var(--soft)"><div class="wrap">
+<p class="kick">${t.me_kick}</p>
+<h2>${esc(t.me_h2)}</h2>
+<div class="panel" style="margin-top:24px"><table class="stk"><thead><tr>${t.me_cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>
+${t.me_rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(t.me_cols[i])}">${esc(c)}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></div>
+<ul class="mnotes">${t.me_notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+</div></section>
+
+<section class="band ctab"><div class="wrap">
+<h2>${esc(t.cta_h2)}</h2>
+<p class="lead">${esc(t.cta_p)}</p>
+<div class="ctas"><a class="btn pri" href="${t.contactHref}">${esc(t.cta1)}</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="${t.home}#services">${esc(t.cta2)}</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+<div>${t.foot}</div>
+<div><nav class="lsw" aria-label="Language"><a href="/">日本語</a><a href="/en/">English</a><a href="/zh/">中文</a><a href="/ko/">한국어</a><a href="/ru/">Русский</a></nav>© MTL JAPAN CO., LTD.</div>
+</div></footer>
+<script type="application/json" id="intelData">${JSON.stringify({ lg, fx: chartData, jp: jp6Chart, tr: tradeChart, l: { exL: t.exL, imL: t.imL, yoy: t.yoy, teu: 'TEU' } }).replace(/</g, '\\u003c')}</script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+<script defer src="/intelligence/charts.js"></script>
+</body>
+</html>
+`;
+  const dir = path.join(OUT_DIR, t.path);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  console.log(t.path, (Buffer.byteLength(html) / 1024).toFixed(1) + 'KB');
+}
+fs.mkdirSync(path.join(OUT_DIR, 'intelligence'), { recursive: true });
+fs.copyFileSync(path.join(here, 'intel-charts.js'), path.join(OUT_DIR, 'intelligence', 'charts.js'));
+}

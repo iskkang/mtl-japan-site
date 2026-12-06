@@ -1,0 +1,212 @@
+// Fetches public market data for /intelligence/ and writes src/intel-data.json.
+//
+// Runs in GitHub Actions (see .github/workflows/intel-daily.yml). Each section is fetched
+// independently: if one source fails, the previous snapshot of that section is kept but
+// marked ok:false, so the page shows a warning instead of passing old numbers off as new.
+//
+// Only data that is public and safe to show is read here (anon/publishable key, RLS read-only).
+// MTL internal tables (shipment tracking, delay index, disruption log) are never read.
+//
+// Local test without network: INTEL_RAW_DIR=dir node src/intel-fetch.mjs
+//   (dir holds <section>.json files with the raw REST rows)
+import fs from 'fs';
+import path from 'path';
+
+const here = path.dirname(new URL(import.meta.url).pathname);
+const OUT = process.env.INTEL_OUT || path.join(here, 'intel-data.json');
+const SB_URL = process.env.SUPABASE_URL || 'https://hmgbvqczmyjixkqbruzp.supabase.co';
+// Publishable key: designed to be public; RLS limits it to read-only public tables.
+const SB_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_t8HZvA0zBelbTFQlIezEjg__EzjadG0';
+const RAW_DIR = process.env.INTEL_RAW_DIR || '';
+
+const now = new Date();
+const iso = d => d.toISOString().slice(0, 10);
+const daysAgo = n => iso(new Date(now.getTime() - n * 864e5));
+
+// Weekly / monthly indices shown on the page. Codes must exist in freight_indices.
+export const INDEX_CODES = [
+  'SCFI', 'CCFI', 'WCI', 'FBX', 'KCCI', 'BDI',
+  'WCI_SHA_RTM', 'WCI_SHA_GOA', 'WCI_SHA_LAX', 'WCI_SHA_NYC',
+  'KCCI_JP', 'KCCI_CN', 'KCCI_SEA', 'KCCI_USWC', 'KCCI_NEU',
+  'ERAI', 'ERAI_TRANSIT_DAYS',
+];
+
+export const EN_SOURCES = ['The Loadstar', 'Splash247', 'FreightWaves', 'Supply Chain Dive', 'Air Cargo News',
+  'Air Cargo Week', 'RailFreight', 'RailFreight BeltAndRoad', 'PortSEurope', 'Cargo Forwarder', 'gCaptain', 'JOC'];
+
+async function rest(table, query, { retries = 3, count = false } = {}) {
+  const url = `${SB_URL}/rest/v1/${table}?${query}`;
+  let lastErr;
+  for (let i = 0; i < retries; i++) {
+    try {
+      const r = await fetch(url, {
+        headers: { apikey: SB_KEY, Accept: 'application/json', ...(count ? { Prefer: 'count=exact', Range: '0-0' } : {}) },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (r.status === 429 || r.status >= 500) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`);
+      if (count) return Number((r.headers.get('content-range') || '').split('/')[1] || 0);
+      return await r.json();
+    } catch (e) {
+      lastErr = e;
+      await new Promise(res => setTimeout(res, 1500 * 2 ** i)); // 1.5s, 3s, 6s
+    }
+  }
+  throw new Error(`${table}: ${lastErr?.message || lastErr}`);
+}
+
+// PostgREST caps responses (1000 rows by default), so page through with limit/offset.
+async function restAll(table, query, page = 1000) {
+  const rows = [];
+  for (let off = 0; ; off += page) {
+    const part = await rest(table, `${query}&limit=${page}&offset=${off}`);
+    rows.push(...part);
+    if (part.length < page) return rows;
+  }
+}
+
+const raw = name => JSON.parse(fs.readFileSync(path.join(RAW_DIR, name + '.json'), 'utf8'));
+
+// ── Section fetchers: each returns raw rows ─────────────────────────────────
+const FETCH = {
+  async indices() {
+    const since = daysAgo(800);
+    const out = [];
+    for (const code of INDEX_CODES) {
+      out.push(...await restAll('freight_indices',
+        `select=index_code,week_date,value,change_pct,source,source_url&index_code=eq.${code}&week_date=gte.${since}&order=week_date.asc`));
+    }
+    return out;
+  },
+  ports: () => restAll('port_throughput',
+    `select=port_code,country,year,month,teu,yoy_pct,is_preliminary,source,source_url&country=in.(JP,KR,HK,TW)&year=gte.${now.getUTCFullYear() - 3}&order=year.asc,month.asc`),
+  trade: () => restAll('jp_trade_stats',
+    `select=country_name,region,year,month,export_jpy,import_jpy,yoy_export_pct,yoy_import_pct,unit,source,source_url&is_aggregate=is.true&year=gte.${now.getUTCFullYear() - 2}&order=year.asc,month.asc`),
+  blank: () => rest('blank_sailings',
+    `select=week_start,blank_pct,blanked_teu,planned_teu,source&region=eq.${encodeURIComponent('Drewry East-West')}&order=week_start.desc&limit=26`),
+  rail: () => rest('index1520_route_statistics',
+    'select=period,departure_name,destination_name,current_teu,relative_teu,current_transit_time,relative_transit_time&order=period.desc,current_teu.desc.nullslast&limit=80'),
+  async news() {
+    const q = (lang, extra = '') => rest('maritime_news',
+      `select=title,url,source,published_at,category,lang&lang=eq.${lang}&published_at=not.is.null${extra}&order=published_at.desc&limit=40`);
+    // The English feed also contains politics and scraper noise, so only trade-press sources are used.
+    const src = EN_SOURCES.map(s => `"${s}"`).join(',');
+    const [ja, en] = await Promise.all([q('ja'), q('en', `&source=in.(${encodeURIComponent(src)})`)]);
+    return [...ja, ...en];
+  },
+  async congestion() {
+    const [ports, done, total, last] = await Promise.all([
+      rest('econdb_ports', 'select=locode', { count: true }),
+      rest('econdb_fetch_jobs', 'select=id&status=eq.done', { count: true }),
+      rest('econdb_fetch_jobs', 'select=id', { count: true }),
+      rest('econdb_fetch_jobs', 'select=finished_at&status=eq.done&order=finished_at.desc&limit=1'),
+    ]);
+    return [{ ports, done, total, last_finished: last[0]?.finished_at || null }];
+  },
+};
+
+// ── Transforms: raw rows → compact page data ────────────────────────────────
+const num = v => (v === null || v === undefined || v === '' ? null : Number(v));
+const r1 = v => (v === null ? null : Math.round(v * 10) / 10);
+
+const TRANSFORM = {
+  indices(rows) {
+    const out = {};
+    for (const r of rows) {
+      const v = num(r.value);
+      if (v === null) continue;
+      const o = (out[r.index_code] ||= { source: r.source, source_url: r.source_url, s: [] });
+      o.s.push([r.week_date, v]);
+      o.source = r.source || o.source;
+      o.source_url = r.source_url || o.source_url;
+    }
+    for (const o of Object.values(out)) {
+      o.s.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+      // de-duplicate same-date rows (keep the last)
+      o.s = o.s.filter((p, i, a) => i === a.length - 1 || a[i + 1][0] !== p[0]);
+    }
+    return out;
+  },
+  ports(rows) {
+    const out = {};
+    for (const r of rows) {
+      const teu = num(r.teu);
+      if (teu === null) continue;
+      const o = (out[r.port_code] ||= { country: r.country, source: r.source, source_url: r.source_url, s: [] });
+      o.s.push([`${r.year}-${String(r.month).padStart(2, '0')}`, teu, r1(num(r.yoy_pct)), !!r.is_preliminary]);
+    }
+    return out;
+  },
+  trade(rows) {
+    const out = {};
+    for (const r of rows) {
+      const o = (out[r.country_name] ||= { region: r.region, s: [] });
+      // export_jpy / import_jpy are in thousand JPY → store as 億円 (1e8 JPY)
+      o.s.push([`${r.year}-${String(r.month).padStart(2, '0')}`,
+        r.export_jpy === null ? null : Math.round(num(r.export_jpy) / 1e5),
+        r.import_jpy === null ? null : Math.round(num(r.import_jpy) / 1e5),
+        r1(num(r.yoy_export_pct)), r1(num(r.yoy_import_pct))]);
+    }
+    return { source: rows[0]?.source || '財務省貿易統計', source_url: rows[0]?.source_url || null, countries: out };
+  },
+  blank(rows) {
+    return rows.map(r => [r.week_start, r1(num(r.blank_pct)), num(r.blanked_teu), num(r.planned_teu)])
+      .filter(r => r[1] !== null).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  },
+  rail(rows) {
+    const latest = rows[0]?.period;
+    return {
+      period: latest || null,
+      routes: rows.filter(r => r.period === latest).map(r => ({
+        from: r.departure_name, to: r.destination_name, teu: num(r.current_teu),
+        teu_yoy: r1(num(r.relative_teu)), days: r1(num(r.current_transit_time)), days_yoy: r1(num(r.relative_transit_time)),
+      })),
+    };
+  },
+  news(rows) {
+    // Headline + source + link to the original only. Article bodies are never copied.
+    const ent = s => String(s).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+      .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+      .replace(/&quot;/g, '"').replace(/&apos;|&#039;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    const pick = lang => {
+      const seen = new Set();
+      return rows
+        .filter(r => r.lang === lang && r.title && r.published_at && /^https?:\/\//.test(r.url || ''))
+        .map(r => ({ ...r, title: ent(r.title).trim() }))
+        .filter(r => r.title.length > 12 && !/(\.\.\.|…)$/.test(r.title) && !seen.has(r.url) && seen.add(r.url))
+        .sort((a, b) => (a.published_at < b.published_at ? 1 : -1))
+        .slice(0, 12).map(r => ({ t: r.title, u: r.url, s: r.source, d: r.published_at }));
+    };
+    const out = { ja: pick('ja'), en: pick('en') };
+    return out.ja.length || out.en.length ? out : {};
+  },
+  congestion: rows => rows[0],
+};
+
+// ── Run ─────────────────────────────────────────────────────────────────────
+const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { sections: {} };
+const result = { generated_at: now.toISOString(), sections: {} };
+const failed = [];
+
+for (const name of Object.keys(FETCH)) {
+  try {
+    const rows = RAW_DIR ? raw(name) : await FETCH[name]();
+    const data = TRANSFORM[name](rows);
+    const empty = data === undefined || (Array.isArray(data) ? !data.length : !Object.keys(data || {}).length);
+    if (empty) throw new Error('no rows returned');
+    result.sections[name] = { ok: true, fetched_at: now.toISOString(), data };
+    console.log(`ok   ${name}`);
+  } catch (e) {
+    failed.push(name);
+    const old = prev.sections?.[name];
+    // Keep last good data for reference, but flag it so the page never shows it as current.
+    result.sections[name] = { ok: false, error: String(e.message || e).slice(0, 300),
+      fetched_at: old?.ok ? old.fetched_at : old?.fetched_at || null, data: old?.data ?? null };
+    console.error(`FAIL ${name}: ${e.message || e}`);
+  }
+}
+
+fs.writeFileSync(OUT, JSON.stringify(result));
+console.log(`wrote ${path.relative(process.cwd(), OUT)} (${(fs.statSync(OUT).size / 1024).toFixed(1)}KB)` + (failed.length ? `, failed: ${failed.join(', ')}` : ''));
+if (failed.length) fs.writeFileSync(path.join(here, '.intel-failed'), failed.join('\n'));
+else if (fs.existsSync(path.join(here, '.intel-failed'))) fs.unlinkSync(path.join(here, '.intel-failed'));
