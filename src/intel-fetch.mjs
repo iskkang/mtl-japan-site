@@ -114,6 +114,14 @@ const FETCH = {
   yard: () => restAll('econdb_widget_timeseries',
     `select=locode,endpoint_type,series_code,observed_at,value&locode=in.(${YARD_PORTS.map(p => `"${p}"`).join(',')})` +
     `&endpoint_type=in.(containers_in_terminal,weekly_schedule_profile)&observed_at=gte.${daysAgo(120)}&order=observed_at.asc`),
+  // MJPI (MTL JAPAN port activity index, trial). Computed by mpci-engine/scripts/mjpi.py; only scope JP5 is readable by anon.
+  async mjpi() {
+    const [d, v] = await Promise.all([
+      restAll('mjpi_daily', 'select=obs_date,mjpi,yoy_pct&scope=eq.JP5&mjpi=not.is.null&order=obs_date.asc'),
+      rest('mjpi_validation', 'select=run_at,n_months,r_level,r_yoy,direction_hit,mape_nowcast&scope=eq.JP5&order=run_at.desc&limit=1'),
+    ]);
+    return { d, v: v[0] || null };
+  },
   async congestion() {
     const [ports, done, total, last] = await Promise.all([
       rest('econdb_ports', 'select=locode', { count: true }),
@@ -239,6 +247,19 @@ const TRANSFORM = {
     return res;
   },
   congestion: rows => rows[0],
+  mjpi({ d, v }) {
+    if (Array.isArray(v)) v = v[0] || null;
+    const s = (d || []).map(r => [r.obs_date, r1(num(r.mjpi)), r1(num(r.yoy_pct))]).filter(r => r[1] !== null);
+    if (!s.length) return undefined;
+    // weekly points for the chart + the latest day; the page also needs the value 28 days earlier
+    const last = s.at(-1);
+    // chart from 2022: earlier values rest on a baseline of fewer than 3 years (PortWatch starts in 2019)
+    const wk = s.filter((r, i) => (s.length - 1 - i) % 7 === 0 && r[0] >= '2022-01-01');
+    const d28 = s.find(r => r[0] === new Date(Date.parse(last[0]) - 28 * 864e5).toISOString().slice(0, 10)) || null;
+    const val = v ? { run_at: v.run_at, n: v.n_months, r_level: num(v.r_level), r_yoy: num(v.r_yoy),
+      hit: num(v.direction_hit), mape: num(v.mape_nowcast) } : null;
+    return { last, d28, s: wk, val };
+  },
 };
 
 // ── Run ─────────────────────────────────────────────────────────────────────
