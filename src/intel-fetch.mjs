@@ -25,11 +25,20 @@ const daysAgo = n => iso(new Date(now.getTime() - n * 864e5));
 
 // Weekly / monthly indices shown on the page. Codes must exist in freight_indices.
 export const INDEX_CODES = [
-  'SCFI', 'CCFI', 'WCI', 'FBX', 'KCCI', 'BDI',
+  'SCFI', 'CCFI', 'WCI', 'FBX', 'BDI',
   'WCI_SHA_RTM', 'WCI_SHA_GOA', 'WCI_SHA_LAX', 'WCI_SHA_NYC',
-  'KCCI_JP', 'KCCI_CN', 'KCCI_SEA', 'KCCI_USWC', 'KCCI_NEU',
   'ERAI', 'ERAI_TRANSIT_DAYS',
 ];
+
+// Bank of Japan Services Producer Price Index (2020=100), yen basis: what Japanese companies pay.
+export const SPPI_SERIES = {
+  PRCS20_5200730001: 'OCEAN', // 外航貨物輸送
+  PRCS20_5200750001: 'OCEAN_XT', // 外航貨物輸送（除外航タンカー）
+  PRCS20_5200830001: 'AIR', // 国際航空貨物輸送
+  PRCS20_5200730003: 'PORT', // 港湾運送
+  PRCS20_5200630002: 'ROAD', // 道路貨物輸送
+  PRCS20_5200930001: 'WAREHOUSE', // 倉庫
+};
 
 export const EN_SOURCES = ['The Loadstar', 'Splash247', 'FreightWaves', 'Supply Chain Dive', 'Air Cargo News',
   'Air Cargo Week', 'RailFreight', 'RailFreight BeltAndRoad', 'PortSEurope', 'Cargo Forwarder', 'gCaptain', 'JOC'];
@@ -78,6 +87,8 @@ const FETCH = {
     }
     return out;
   },
+  sppi: () => restAll('jp_price_indices',
+    `select=series_code,series_name,year,month,value,base_year,source,source_url&series_code=in.(${Object.keys(SPPI_SERIES).join(',')})&year=gte.${now.getUTCFullYear() - 3}&order=year.asc,month.asc`),
   ports: () => restAll('port_throughput',
     `select=port_code,country,year,month,teu,yoy_pct,is_preliminary,source,source_url&country=in.(JP,KR,HK,TW)&year=gte.${now.getUTCFullYear() - 3}&order=year.asc,month.asc`),
   trade: () => restAll('jp_trade_stats',
@@ -125,6 +136,17 @@ const TRANSFORM = {
       // de-duplicate same-date rows (keep the last)
       o.s = o.s.filter((p, i, a) => i === a.length - 1 || a[i + 1][0] !== p[0]);
     }
+    return out;
+  },
+  sppi(rows) {
+    const out = {};
+    for (const r of rows) {
+      const key = SPPI_SERIES[r.series_code]; const v = num(r.value);
+      if (!key || v === null) continue;
+      const o = (out[key] ||= { name: r.series_name, base: r.base_year, source: r.source, source_url: r.source_url, s: [] });
+      o.s.push([`${r.year}-${String(r.month).padStart(2, '0')}`, v]);
+    }
+    for (const o of Object.values(out)) o.s.sort((a, b) => (a[0] < b[0] ? -1 : 1));
     return out;
   },
   ports(rows) {
