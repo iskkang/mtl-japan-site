@@ -301,7 +301,15 @@ for (const lg of ['ja', 'en']) {
     return `<tr><td data-l="${esc(t.port)}">${esc(lbl(p, lg))}</td><td data-l="${esc(t.month)}">${dfmt(a[0], lg)}${staleTag(a[0], lg, true)}</td><td class="r" data-l="${esc(t.teu)}">${nf(a[1])}</td><td class="r" data-l="${esc(t.yoy)}">${chgHtml(y, calc ? ` <small>(${t.calc})</small>` : '')}</td></tr>`;
   }).join('');
   const jp6Chart = jp6 ? { s: jp6.s.map(x => [x[0], x[1]]), yoy: jp6.s.map(x => x[2]) } : null;
-  const portSrc = [...new Set(Object.values(P).map(o => o.source).filter(Boolean))];
+  const SRCNAME = s => {
+    const k = lg === 'ja' ? 0 : 1;
+    if (/해양수산부|수출입컨테이너/.test(s)) return ['韓国 海洋水産部（輸出入コンテナ処理実績）', 'Korea Ministry of Oceans and Fisheries (container throughput)'][k];
+    if (/臺灣港務|Taiwan International Ports/.test(s)) return ['台湾港務公司', 'Taiwan International Ports Corporation'][k];
+    if (/Hong Kong Maritime/.test(s)) return ['香港海事及港口局', 'Hong Kong Maritime and Port Board'][k];
+    if (/国土交通省/.test(s)) return ['国土交通省 港湾統計', 'MLIT Port Statistics, Japan'][k];
+    return s;
+  };
+  const portSrc = [...new Set(Object.values(P).map(o => o.source).filter(Boolean).map(SRCNAME))];
 
   // Congestion status
   const cg = sec('congestion').data;

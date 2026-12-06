@@ -169,12 +169,14 @@ const TRANSFORM = {
       .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
       .replace(/&quot;/g, '"').replace(/&apos;|&#039;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
     const pick = lang => {
-      const seen = new Set();
+      const seen = new Set(), perSource = {};
       return rows
         .filter(r => r.lang === lang && r.title && r.published_at && /^https?:\/\//.test(r.url || ''))
         .map(r => ({ ...r, title: ent(r.title).trim() }))
         .filter(r => r.title.length > 12 && !/(\.\.\.|…)$/.test(r.title) && !seen.has(r.url) && seen.add(r.url))
         .sort((a, b) => (a.published_at < b.published_at ? 1 : -1))
+        // at most 3 headlines per outlet so one feed doesn't fill the list
+        .filter(r => (perSource[r.source] = (perSource[r.source] || 0) + 1) <= 3)
         .slice(0, 12).map(r => ({ t: r.title, u: r.url, s: r.source, d: r.published_at }));
     };
     const out = { ja: pick('ja'), en: pick('en') };

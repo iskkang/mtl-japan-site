@@ -77,7 +77,8 @@
     opt.grid.right = 48;
     opt.xAxis.type = 'category'; opt.xAxis.data = s.map(function (x) { return mlabel(x[0]); });
     opt.yAxis = [opt.yAxis, { type: 'value', axisLabel: { color: MUTE, fontSize: 11, formatter: '{value}%' }, splitLine: { show: false } }];
-    opt.yAxis[0].axisLabel.formatter = function (v) { return (v / 1e6).toFixed(2) + 'M'; };
+    opt.yAxis[0].scale = false; opt.yAxis[0].min = 0; // bars must start at zero
+    opt.yAxis[0].axisLabel.formatter = function (v) { return (v / 1e6).toFixed(1) + 'M'; };
     opt.tooltip.formatter = function (ps) {
       var i = ps[0].dataIndex;
       return s[i][0] + '<br>' + nf(s[i][1]) + ' TEU' + (y[i] != null ? '<br>' + D.l.yoy + ' ' + (y[i] > 0 ? '+' : '') + y[i] + '%' : '');
