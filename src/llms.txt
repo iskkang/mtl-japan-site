@@ -29,6 +29,8 @@
 - [日本からウズベキスタン（タシケント）への輸送](https://jpn.mtlship.com/uzbekistan/)
 - [日本からモンゴル（ウランバートル）への輸送](https://jpn.mtlship.com/mongolia/)
 - [日本からロシア（ウラジオストク）への輸送](https://jpn.mtlship.com/russia/)
+- [国際物流マーケット・インテリジェンス](https://jpn.mtlship.com/intelligence/): ocean freight indices (SCFI, CCFI, WCI, FBX, KCCI, BDI), Japan major-port container volumes, China–Europe rail (ERAI), Japan trade by region; refreshed daily with sources and reference dates
+- [Logistics Market Intelligence (English)](https://jpn.mtlship.com/en/intelligence/)
 
 ## Related
 - [Logisight Japan](https://jpn.logisight.net/): logistics market data for Japan (freight, ports, trade statistics), operated by the MTL group

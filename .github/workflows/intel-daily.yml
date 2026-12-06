@@ -1,0 +1,53 @@
+name: Intelligence data refresh
+
+# Rebuilds /intelligence/ and /en/intelligence/ with the latest public market data.
+# 23:00 UTC = 08:00 JST, after the Logisight / MPCI collectors have run.
+# Pushing to a feature/intelligence-* branch also runs it, so the Cloudflare preview shows real data.
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+  push:
+    branches: ['feature/intelligence-*']
+    paths: ['src/intel-fetch.mjs', 'src/build-intel.mjs', 'src/intel-charts.js', '.github/workflows/intel-daily.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intel-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch data
+        run: node src/intel-fetch.mjs
+
+      - name: Build pages
+        run: node src/build-intel.mjs
+
+      - name: Commit if changed
+        run: |
+          git config user.name "mtl-intel-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/intel-data.json intelligence en/intelligence
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "chore(intel): data refresh $(TZ=Asia/Tokyo date +%F)"
+          git push
+
+      # Fails the run (GitHub then emails the repo owner) if any source could not be fetched.
+      # The pages are still published, with the affected sections marked as not updated.
+      - name: Report failed sources
+        run: |
+          if [ -f src/.intel-failed ]; then
+            echo "::error::Sources that failed to update: $(tr '\n' ' ' < src/.intel-failed)"
+            exit 1
+          fi
