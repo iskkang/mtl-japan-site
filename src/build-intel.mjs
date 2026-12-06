@@ -30,15 +30,17 @@ const IDX = {
   CCFI: { ja: '中国輸出コンテナ運賃指数', en: 'China Containerized Freight Index', unit: 'pt', pub: 'Shanghai Shipping Exchange', url: 'https://en.sse.net.cn/indices/ccfinew.jsp' },
   WCI: { ja: 'ドルーリー世界コンテナ指数', en: 'Drewry World Container Index', unit: 'USD/40ft', pub: 'Drewry', url: 'https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry' },
   FBX: { ja: 'フレイトス・バルチック指数（グローバル）', en: 'Freightos Baltic Index (Global)', unit: 'USD/40ft', pub: 'Freightos', url: 'https://fbx.freightos.com/' },
-  KCCI: { ja: '韓国発コンテナ運賃指数（総合）', en: 'Korea Containerized Freight Index (composite)', unit: 'pt', pub: 'Korea Ocean Business Corporation (KOBC)', url: 'https://www.kobc.or.kr/' },
+  SPPI_OCEAN: { ja: '日銀 外航貨物輸送 価格指数', en: 'BOJ international ocean freight price index', unit: '2020=100', pub: 'Bank of Japan (SPPI)', url: 'https://www.stat-search.boj.or.jp/' },
+  SPPI_AIR: { ja: '日銀 国際航空貨物輸送 価格指数', en: 'BOJ international air freight price index', unit: '2020=100', pub: 'Bank of Japan (SPPI)', url: 'https://www.stat-search.boj.or.jp/' },
   BDI: { ja: 'バルチック海運指数（ドライバルク）', en: 'Baltic Dry Index', unit: 'pt', pub: 'Baltic Exchange', url: 'https://www.balticexchange.com/' },
   ERAI: { ja: 'ユーラシア鉄道運賃指数（中国⇔欧州）', en: 'Eurasian Rail Alliance Index (China–Europe)', unit: 'USD/40ft', pub: 'UTLC ERA (index1520)', url: 'https://index1520.com/en/index/quotes/' },
   ERAI_TRANSIT_DAYS: { ja: 'ERAI公表の輸送日数', en: 'ERAI published transit days', unit: 'days', pub: 'UTLC ERA (index1520)', url: 'https://index1520.com/en/index/' },
 };
 const WCI_ROUTES = [['WCI_SHA_RTM', '上海 → ロッテルダム', 'Shanghai → Rotterdam'], ['WCI_SHA_GOA', '上海 → ジェノバ', 'Shanghai → Genoa'],
   ['WCI_SHA_LAX', '上海 → ロサンゼルス', 'Shanghai → Los Angeles'], ['WCI_SHA_NYC', '上海 → ニューヨーク', 'Shanghai → New York']];
-const KCCI_ROUTES = [['KCCI_JP', '釜山 → 日本', 'Busan → Japan'], ['KCCI_CN', '釜山 → 中国', 'Busan → China'], ['KCCI_SEA', '釜山 → 東南アジア', 'Busan → Southeast Asia'],
-  ['KCCI_USWC', '釜山 → 北米西岸', 'Busan → US West Coast'], ['KCCI_NEU', '釜山 → 北欧州', 'Busan → North Europe']];
+const SPPI_ROWS = [['OCEAN', '外航貨物輸送', 'International ocean freight'], ['OCEAN_XT', '外航貨物輸送（除タンカー）', 'Ocean freight excl. tankers'],
+  ['AIR', '国際航空貨物輸送', 'International air freight'], ['PORT', '港湾運送', 'Port handling'], ['ROAD', '道路貨物輸送', 'Road freight'], ['WAREHOUSE', '倉庫', 'Warehousing']];
+const CHIP = { SPPI_OCEAN: ['日銀・外航', 'BOJ ocean'] };
 const PORTS = [['JPTYO', '東京', 'Tokyo'], ['JPYOK', '横浜', 'Yokohama'], ['JPKWS', '川崎', 'Kawasaki'], ['JPNGO', '名古屋', 'Nagoya'],
   ['JPOSA', '大阪', 'Osaka'], ['JPUKB', '神戸', 'Kobe'], ['JPHKT', '博多', 'Hakata']];
 const ASIA = [['JP_MAJOR6', '日本 主要6港計', 'Japan, 6 major ports'], ['KR_ALL', '韓国 全港計', 'Korea, all ports'],
@@ -55,7 +57,7 @@ const T = {
   ja: {
     path: '/intelligence/', other: '/en/intelligence/', home: '/', html: 'ja', og: 'ja_JP',
     title: '国際物流マーケット・インテリジェンス｜海上運賃・港湾・鉄道・貿易データ｜MTL JAPAN',
-    desc: 'SCFI・WCI・FBXなどの海上運賃指数、日本の主要港コンテナ取扱量、中国⇔欧州の鉄道輸送、日本の貿易統計を毎朝更新。出典と基準日を明記した、日本の荷主・フォワーダー向けの物流市況データです。',
+    desc: 'SCFI・WCI・FBXなどの海上運賃指数、日本銀行の物流サービス価格指数、日本の主要港コンテナ取扱量、中国⇔欧州の鉄道輸送、日本の貿易統計を毎朝更新。出典と基準日を明記した、日本の荷主・フォワーダー向けの物流市況データです。',
     crumb: '物流マーケット・インテリジェンス', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: '国際物流マーケット・インテリジェンス',
     lead: '海上運賃、港湾、ユーラシア鉄道、貿易の公開データをひとつの画面にまとめました。すべての数値に出典と基準日を表示しています。',
     upd: 'データ更新', updNote: '毎朝8時（日本時間）に自動更新',
@@ -64,7 +66,7 @@ const T = {
     asof: '基準日', src: '出典', unit: '単位',
     fr_kick: 'OCEAN FREIGHT', fr_h2: '海上コンテナ運賃の推移', fr_lead: '主要な運賃指数の週次推移です。指数ごとに対象航路や算出方法が異なるため、水準ではなく方向感の比較にお使いください。',
     periods: [['3m', '3ヶ月'], ['6m', '6ヶ月'], ['1y', '1年'], ['2y', '2年']], chartFail: 'グラフを表示できませんでした。数値は下の表をご覧ください。',
-    wci_h3: '上海発 主要航路（WCI）', kcci_h3: '釜山発 航路別（KCCI）', route: '航路', latest: '最新', prev: '前回', chg: '前回比',
+    wci_h3: '上海発 主要航路（WCI）', sppi_h3: '日本の物流サービス価格（日本銀行 SPPI）', sppi_note: '2020年=100、円ベース。日本企業が支払う輸送・保管サービスの価格です。前月比・前年同月比は掲載値から算出しています。', cat: '区分', mom: '前月比', route: '航路', latest: '最新', prev: '前回', chg: '前回比',
     blank_h3: '東西基幹航路の欠航（ブランクセーリング）', blank_lead: '週ごとの欠航便数と予定便数（太平洋・アジア欧州・大西洋航路）。',
     week: '週', blanked: '欠航便数', planned: '予定便数', rate: '欠航率',
     po_kick: 'PORTS', po_h2: '日本の主要港　コンテナ取扱量', po_lead: '国土交通省の港湾調査による月次の取扱量（TEU）です。取扱量は港の活動量を示すもので、混雑の度合いとは別の指標です。',
@@ -85,7 +87,7 @@ const T = {
       ['SCFI・CCFI', '上海航運交易所', '週次', '指数（ポイント）。上海発の運賃。'],
       ['WCI', 'Drewry', '週次', 'USD/40ft。主要8航路の加重平均と航路別運賃。'],
       ['FBX', 'Freightos', '週次', 'USD/40ft。グローバル総合値。'],
-      ['KCCI', '韓国海洋振興公社（KOBC）', '週次', '釜山発の航路別指数。'],
+      ['企業向けサービス価格指数（SPPI）', '日本銀行', '月次', '2020年=100、円ベース。外航・航空・港湾・道路・倉庫の価格動向。'],
       ['BDI', 'Baltic Exchange', '日次（週次で掲載）', 'ドライバルク船の用船料指数。コンテナ運賃とは別の市場です。'],
       ['欠航（ブランクセーリング）', 'Drewry Cancelled Sailings Tracker', '週次', '東西基幹航路の欠航便数。'],
       ['港湾取扱量', '国土交通省 港湾調査（e-Stat）ほか各国港湾当局', '月次', '速報値を含みます。取扱量は活動量であり、混雑度ではありません。'],
@@ -109,7 +111,7 @@ const T = {
   en: {
     path: '/en/intelligence/', other: '/intelligence/', home: '/en/', html: 'en', og: 'en_US',
     title: 'Logistics Market Intelligence | Ocean freight, ports, Eurasian rail and trade data | MTL JAPAN',
-    desc: 'Ocean freight indices (SCFI, WCI, FBX), container volumes at Japan’s major ports, China–Europe rail and Japan’s trade statistics, updated every morning with sources and reference dates.',
+    desc: 'Ocean freight indices (SCFI, WCI, FBX), Bank of Japan logistics price indices, container volumes at Japan’s major ports, China–Europe rail and Japan’s trade statistics, updated every morning with sources and reference dates.',
     crumb: 'Logistics Market Intelligence', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: 'Logistics Market Intelligence',
     lead: 'Public data on ocean freight, ports, Eurasian rail and trade in one place. Every figure shows its source and reference date.',
     upd: 'Data updated', updNote: 'Refreshed automatically every morning at 8:00 JST',
@@ -118,7 +120,7 @@ const T = {
     asof: 'As of', src: 'Source', unit: 'Unit',
     fr_kick: 'OCEAN FREIGHT', fr_h2: 'Container freight rate trends', fr_lead: 'Weekly movements of the main freight indices. Each index covers different lanes and uses its own method, so compare direction rather than level.',
     periods: [['3m', '3M'], ['6m', '6M'], ['1y', '1Y'], ['2y', '2Y']], chartFail: 'The chart could not be displayed. See the table below for the figures.',
-    wci_h3: 'Main lanes from Shanghai (WCI)', kcci_h3: 'Lanes from Busan (KCCI)', route: 'Lane', latest: 'Latest', prev: 'Previous', chg: 'Change',
+    wci_h3: 'Main lanes from Shanghai (WCI)', sppi_h3: 'Logistics service prices in Japan (BOJ SPPI)', sppi_note: '2020 = 100, yen basis: prices Japanese companies pay for transport and storage. Month-on-month and YoY changes are calculated from the figures shown.', cat: 'Category', mom: 'MoM', route: 'Lane', latest: 'Latest', prev: 'Previous', chg: 'Change',
     blank_h3: 'Blank sailings on East–West main lanes', blank_lead: 'Cancelled and scheduled sailings per week (Transpacific, Asia–Europe, Transatlantic).',
     week: 'Week', blanked: 'Cancelled', planned: 'Scheduled', rate: 'Share cancelled',
     po_kick: 'PORTS', po_h2: 'Container volumes at Japan’s major ports', po_lead: 'Monthly volumes (TEU) from the MLIT Port Statistics. Volume shows how busy a port is, not how congested it is.',
@@ -139,7 +141,7 @@ const T = {
       ['SCFI, CCFI', 'Shanghai Shipping Exchange', 'Weekly', 'Index points. Rates from Shanghai / China.'],
       ['WCI', 'Drewry', 'Weekly', 'USD per 40ft. Weighted average of 8 lanes plus lane rates.'],
       ['FBX', 'Freightos', 'Weekly', 'USD per 40ft. Global composite.'],
-      ['KCCI', 'Korea Ocean Business Corporation (KOBC)', 'Weekly', 'Lane indices from Busan.'],
+      ['Services Producer Price Index (SPPI)', 'Bank of Japan', 'Monthly', '2020 = 100, yen basis. Ocean, air, port, road and warehouse prices.'],
       ['BDI', 'Baltic Exchange', 'Daily (shown weekly)', 'Dry bulk charter index — a separate market from containers.'],
       ['Blank sailings', 'Drewry Cancelled Sailings Tracker', 'Weekly', 'Cancelled sailings on East–West main lanes.'],
       ['Port volumes', 'MLIT Port Statistics (e-Stat) and national port authorities', 'Monthly', 'Includes preliminary figures. Volume is activity, not congestion.'],
@@ -250,17 +252,23 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 for (const lg of ['ja', 'en']) {
   const t = T[lg], m = META[lg];
   const url = BASE + t.path;
-  const ix = sec('indices').data || {};
+  const SP = sec('sppi').data || {};
+  const ix = { ...(sec('indices').data || {}) };
+  if (SP.OCEAN) ix.SPPI_OCEAN = { s: SP.OCEAN.s.map(([mo, v]) => [mo + '-01', v]) };
+  if (SP.AIR) ix.SPPI_AIR = { s: SP.AIR.s.map(([mo, v]) => [mo + '-01', v]) };
+  const isMonthly = c => c.startsWith('ERAI') || c.startsWith('SPPI');
+  const dlab = (c, d) => (isMonthly(c) ? dfmt(d.slice(0, 7), lg) : dshort(d, lg));
   const genStr = lg === 'ja'
     ? GEN.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' JST'
     : GEN.toLocaleString('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' JST';
 
   // Ticker
-  const tick = ['SCFI', 'CCFI', 'WCI', 'FBX', 'KCCI', 'BDI', 'ERAI'].map(code => {
+  const tickCell = code => {
     const o = ix[code]; if (!o || !o.s.length) return '';
-    const [a, b] = last2(o.s); const monthly = code.startsWith('ERAI');
-    return `<div class="f"><small>${code} · ${dshort(a[0], lg)}${staleTag(a[0], lg, monthly)}</small><span class="nm">${esc(IDX[code][lg])}</span><b>${vfmt(a[1])}</b><span>${chgHtml(change(a, b))} <span>${esc(b ? t.prevCmp(dshort(b[0], lg)) : '')}</span></span></div>`;
-  }).join('');
+    const [a, b] = last2(o.s); const monthly = isMonthly(code);
+    const tag = code.startsWith('SPPI') ? (lg === 'ja' ? '日本銀行 SPPI' : 'BOJ SPPI') : code;
+    return `<div class="f"><small>${tag} · ${dlab(code, a[0])}${staleTag(a[0], lg, monthly)}</small><span class="nm">${esc(IDX[code][lg])}</span><b>${vfmt(a[1])}</b><span>${chgHtml(change(a, b))} <span>${esc(b ? (monthly ? (lg === 'ja' ? '前月比' : 'vs previous month') : t.prevCmp(dlab(code, b[0]))) : '')}</span></span></div>`;
+  };
   const jp6 = sec('ports').data?.JP_MAJOR6;
   const jp6cell = jp6 && jp6.s.length ? (() => {
     const a = jp6.s[jp6.s.length - 1];
@@ -268,13 +276,20 @@ for (const lg of ['ja', 'en']) {
   })() : '';
 
   // Freight chart data
-  const chartCodes = ['SCFI', 'CCFI', 'WCI', 'FBX', 'KCCI', 'BDI'].filter(c => ix[c]?.s?.length);
+  const chartCodes = ['SCFI', 'CCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'].filter(c => ix[c]?.s?.length);
   const chartData = Object.fromEntries(chartCodes.map(c => [c, { n: IDX[c][lg], u: IDX[c].unit, s: ix[c].s }]));
 
   const routeRows = (list, unitNote) => list.map(r => {
     const o = ix[r[0]]; if (!o?.s?.length) return '';
     const [a, b] = last2(o.s);
     return `<tr><td data-l="${esc(t.route)}">${esc(lbl(r, lg))}</td><td class="r" data-l="${esc(t.latest)}">${vfmt(a[1])}${staleTag(a[0], lg)}</td><td class="r" data-l="${esc(t.prev)}">${b ? vfmt(b[1]) : '—'}</td><td class="r" data-l="${esc(t.chg)}">${chgHtml(change(a, b))}</td></tr>`;
+  }).join('');
+  const sppiRows = SPPI_ROWS.map(r => {
+    const o = SP[r[0]]; if (!o?.s?.length) return '';
+    const a = o.s.at(-1), b = o.s.at(-2) || null;
+    const [y, mo] = a[0].split('-'); const py = o.s.find(x => x[0] === `${+y - 1}-${mo}`);
+    const yoy = py && py[1] ? pct((a[1] - py[1]) / py[1] * 100) : null;
+    return `<tr><td data-l="${esc(t.cat)}">${esc(lbl(r, lg))}${staleTag(a[0], lg, true)}</td><td class="r" data-l="2020=100">${nf(a[1], 1)}</td><td class="r" data-l="${esc(t.mom)}">${chgHtml(change(a, b))}</td><td class="r" data-l="${esc(t.yoy)}">${chgHtml(yoy)}</td></tr>`;
   }).join('');
   const routeDate = codes => { const ds = codes.map(c => ix[c[0]]?.s?.at(-1)?.[0]).filter(Boolean).sort(); return ds.length ? dfmt(ds.at(-1), lg) : '—'; };
 
@@ -399,7 +414,7 @@ ${extra}
 <nav class="toc" aria-label="${lg === 'ja' ? 'ページ内目次' : 'On this page'}">${t.toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('')}</nav>
 </div></section>
 
-<section class="facts ix" aria-label="${lg === 'ja' ? '主要指標' : 'Key indicators'}"><div class="wrap">${tick}${jp6cell}</div></section>
+<section class="facts ix" aria-label="${lg === 'ja' ? '主要指標' : 'Key indicators'}"><div class="wrap">${['SPPI_OCEAN', 'SPPI_AIR'].map(tickCell).join('')}${jp6cell}${['SCFI', 'CCFI', 'WCI', 'FBX', 'ERAI'].map(tickCell).join('')}</div></section>
 
 <section class="band t" id="freight"><div class="wrap">
 <p class="kick">${t.fr_kick}</p>
@@ -408,7 +423,7 @@ ${extra}
 ${failBox('indices', lg)}
 <div class="ig">
 <div class="panel">
-<div class="ctrl"><div class="chips" role="group" aria-label="${lg === 'ja' ? '指数' : 'Index'}" id="fxChips">${chartCodes.map((c, i) => `<button type="button" class="chip" data-c="${c}" aria-pressed="${i === 0}">${c}</button>`).join('')}</div>
+<div class="ctrl"><div class="chips" role="group" aria-label="${lg === 'ja' ? '指数' : 'Index'}" id="fxChips">${chartCodes.map((c, i) => `<button type="button" class="chip" data-c="${c}" aria-pressed="${i === 0}">${CHIP[c] ? CHIP[c][lg === 'ja' ? 0 : 1] : c}</button>`).join('')}</div>
 <div class="pd" role="group" aria-label="${lg === 'ja' ? '期間' : 'Period'}" id="fxPd">${t.periods.map(([k, n]) => `<button type="button" data-p="${k}" aria-pressed="${k === '1y'}">${n}</button>`).join('')}</div></div>
 <div class="chart" id="fxChart" role="img" aria-label="${esc(t.fr_h2)}"><p class="nofig">${esc(t.chartFail)}</p></div>
 <p class="cmeta" id="fxMeta"></p>
@@ -416,8 +431,10 @@ ${failBox('indices', lg)}
 <div>
 <div class="panel"><h3>${esc(t.wci_h3)} <small class="note" style="font-weight:500">USD/40ft · ${routeDate(WCI_ROUTES)}</small></h3>
 <table><thead><tr><th>${t.route}</th><th class="r">${t.latest}</th><th class="r">${t.prev}</th><th class="r">${t.chg}</th></tr></thead><tbody>${routeRows(WCI_ROUTES)}</tbody></table></div>
-<div class="panel" style="margin-top:20px"><h3>${esc(t.kcci_h3)} <small class="note" style="font-weight:500">pt · ${routeDate(KCCI_ROUTES)}</small></h3>
-<table><thead><tr><th>${t.route}</th><th class="r">${t.latest}</th><th class="r">${t.prev}</th><th class="r">${t.chg}</th></tr></thead><tbody>${routeRows(KCCI_ROUTES)}</tbody></table></div>
+<div class="panel" style="margin-top:20px"><h3>${esc(t.sppi_h3)} <small class="note" style="font-weight:500">${SP.OCEAN?.s?.length ? dfmt(SP.OCEAN.s.at(-1)[0], lg) : ''}</small></h3>
+${failBox('sppi', lg)}
+<table><thead><tr><th>${t.cat}</th><th class="r">2020=100</th><th class="r">${t.mom}</th><th class="r">${t.yoy}</th></tr></thead><tbody>${sppiRows}</tbody></table>
+<p class="note">${esc(t.sppi_note)}<br>${t.src}: ${lg === 'ja' ? '日本銀行「企業向けサービス価格指数」' : 'Bank of Japan, Services Producer Price Index'}</p></div>
 </div>
 </div>
 <div class="ig2">
@@ -428,9 +445,9 @@ ${failBox('blank', lg)}
 <p class="note">${t.src}: Drewry Cancelled Sailings Tracker</p></div>
 <div class="panel"><h3>${lg === 'ja' ? '指数一覧' : 'Index overview'}</h3>
 <table><thead><tr><th>${lg === 'ja' ? '指数' : 'Index'}</th><th>${t.unit}</th><th class="r">${t.asof}</th></tr></thead><tbody>
-${['SCFI', 'CCFI', 'WCI', 'FBX', 'KCCI', 'BDI'].filter(c => ix[c]?.s?.length).map(c => `<tr><td data-l="${lg === 'ja' ? '指数' : 'Index'}"><b>${c}</b> ${esc(IDX[c][lg])}</td><td data-l="${t.unit}">${IDX[c].unit}</td><td class="r" data-l="${t.asof}">${dfmt(ix[c].s.at(-1)[0], lg)}${staleTag(ix[c].s.at(-1)[0], lg)}</td></tr>`).join('')}
+${['SCFI', 'CCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'].filter(c => ix[c]?.s?.length).map(c => `<tr><td data-l="${lg === 'ja' ? '指数' : 'Index'}"><b>${CHIP[c] ? CHIP[c][lg === 'ja' ? 0 : 1] : c}</b> ${esc(IDX[c][lg])}</td><td data-l="${t.unit}">${IDX[c].unit}</td><td class="r" data-l="${t.asof}">${isMonthly(c) ? dfmt(ix[c].s.at(-1)[0].slice(0, 7), lg) : dfmt(ix[c].s.at(-1)[0], lg)}${staleTag(ix[c].s.at(-1)[0], lg, isMonthly(c))}</td></tr>`).join('')}
 </tbody></table>
-<p class="note">${t.src}: ${srcLine(['SCFI', 'WCI', 'FBX', 'KCCI', 'BDI'])}</p></div>
+<p class="note">${t.src}: ${srcLine(['SCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'])}</p></div>
 </div>
 </div></section>
 
