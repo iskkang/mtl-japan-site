@@ -40,6 +40,12 @@ const WCI_ROUTES = [['WCI_SHA_RTM', '上海 → ロッテルダム', 'Shanghai �
   ['WCI_SHA_LAX', '上海 → ロサンゼルス', 'Shanghai → Los Angeles'], ['WCI_SHA_NYC', '上海 → ニューヨーク', 'Shanghai → New York']];
 const SPPI_ROWS = [['OCEAN', '外航貨物輸送', 'International ocean freight'], ['OCEAN_XT', '外航貨物輸送（除タンカー）', 'Ocean freight excl. tankers'],
   ['AIR', '国際航空貨物輸送', 'International air freight'], ['PORT', '港湾運送', 'Port handling'], ['ROAD', '道路貨物輸送', 'Road freight'], ['WAREHOUSE', '倉庫', 'Warehousing']];
+const INLAND = [['ROAD', '道路貨物輸送（トラック）', 'Road freight (trucking)'], ['RAIL', '鉄道貨物輸送', 'Rail freight'],
+  ['PORT', '港湾運送', 'Port handling'], ['WAREHOUSE', '倉庫', 'Warehousing']];
+const YARD = [['JP TYO', '東京', 'Tokyo'], ['JP YOK', '横浜', 'Yokohama'], ['JP NGO', '名古屋', 'Nagoya'],
+  ['JP OSA', '大阪', 'Osaka'], ['JP UKB', '神戸', 'Kobe'], ['JP HKT', '博多', 'Hakata'], ['JP SMZ', '清水', 'Shimizu'],
+  ['KR PUS', '釜山', 'Busan'], ['KR INC', '仁川', 'Incheon'], ['CN SHA', '上海', 'Shanghai'], ['CN NGB', '寧波', 'Ningbo'],
+  ['CN TAO', '青島', 'Qingdao'], ['SG SIN', 'シンガポール', 'Singapore']];
 const CHIP = { SPPI_OCEAN: ['日銀・外航', 'BOJ ocean'] };
 const PORTS = [['JPTYO', '東京', 'Tokyo'], ['JPYOK', '横浜', 'Yokohama'], ['JPKWS', '川崎', 'Kawasaki'], ['JPNGO', '名古屋', 'Nagoya'],
   ['JPOSA', '大阪', 'Osaka'], ['JPUKB', '神戸', 'Kobe'], ['JPHKT', '博多', 'Hakata']];
@@ -61,9 +67,18 @@ const T = {
     crumb: '物流マーケット・インテリジェンス', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: '国際物流マーケット・インテリジェンス',
     lead: '海上運賃、港湾、ユーラシア鉄道、貿易の公開データをひとつの画面にまとめました。すべての数値に出典と基準日を表示しています。',
     upd: 'データ更新', updNote: '毎朝8時（日本時間）に自動更新',
-    toc: [['freight', '海上運賃'], ['ports', '港湾'], ['rail', 'ユーラシア鉄道'], ['trade', '貿易'], ['news', 'ニュース'], ['method', '出典・算出方法']],
+    toc: [['inland', '国内物流コスト'], ['congestion', '港湾の混雑'], ['freight', '海上運賃'], ['ports', '港湾'], ['rail', 'ユーラシア鉄道'], ['trade', '貿易'], ['news', 'ニュース'], ['method', '出典・算出方法']],
     prevCmp: d => `前回（${d}）比`, stale: '更新遅延', failed: 'このデータは最新の取得に失敗しました。表示は前回取得時点の数値です。', nodata: 'データを取得できませんでした。',
     asof: '基準日', src: '出典', unit: '単位',
+    in_kick: 'JAPAN INLAND COSTS', in_h2: '日本国内の物流コストはどれだけ上がったか',
+    in_lead: '日本銀行「企業向けサービス価格指数」（円ベース、2020年＝100）で、トラック・鉄道・港湾・倉庫の料金水準を見ます。企業間で実際に取引された価格の動きです。',
+    in_since: '2020年比', in_yoy: '前年同月比', in_chart: '2020年＝100 の推移',
+    in_note: '個々の運賃・料金ではなく、サービス価格全体の動きを示す指数です。',
+    cg_kick: 'PORT CONGESTION', cg_h2: '港湾の混雑状況（コンテナヤード滞留）',
+    cg_lead: 'コンテナヤードに滞留している実入りコンテナの量を、EconDBが示すその時期の平常範囲と比べます。平常範囲を上回るほどヤードが混んでいる状態です。',
+    cg_cols: ['港', '基準週', 'ヤード滞留（TEU）', '平常範囲との比較', '本船予定（前年比）'],
+    cg_above: '平常より多い', cg_within: '平常範囲内', cg_below: '平常より少ない', cg_wait: 'データ収集中',
+    cg_note: 'EconDBのAISデータに基づく推計値です（実入りコンテナ、輸入・輸出・積替の合計）。平常範囲は同じ時期の過去の変動幅です。本船予定は直近7日間の予定入港船の積載能力（TEU）を前年同期と比べたものです。',
     fr_kick: 'OCEAN FREIGHT', fr_h2: '海上コンテナ運賃の推移', fr_lead: '主要な運賃指数の週次推移です。指数ごとに対象航路や算出方法が異なるため、水準ではなく方向感の比較にお使いください。',
     periods: [['3m', '3ヶ月'], ['6m', '6ヶ月'], ['1y', '1年'], ['2y', '2年']], chartFail: 'グラフを表示できませんでした。数値は下の表をご覧ください。',
     wci_h3: '上海発 主要航路（WCI）', sppi_h3: '日本の物流サービス価格（日本銀行 SPPI）', sppi_note: '2020年=100、円ベース。日本企業が支払う輸送・保管サービスの価格です。前月比・前年同月比は掲載値から算出しています。', cat: '区分', mom: '前月比', route: '航路', latest: '最新', prev: '前回', chg: '前回比',
@@ -90,6 +105,7 @@ const T = {
       ['企業向けサービス価格指数（SPPI）', '日本銀行', '月次', '2020年=100、円ベース。外航・航空・港湾・道路・倉庫の価格動向。'],
       ['BDI', 'Baltic Exchange', '日次（週次で掲載）', 'ドライバルク船の用船料指数。コンテナ運賃とは別の市場です。'],
       ['欠航（ブランクセーリング）', 'Drewry Cancelled Sailings Tracker', '週次', '東西基幹航路の欠航便数。'],
+      ['ヤード滞留・本船予定', 'EconDB', '週次（毎時収集）', 'AISに基づく推計値。平常範囲はEconDBが示す同時期の変動幅。'],
       ['港湾取扱量', '国土交通省 港湾調査（e-Stat）ほか各国港湾当局', '月次', '速報値を含みます。取扱量は活動量であり、混雑度ではありません。'],
       ['ユーラシア鉄道', 'UTLC ERA（index1520）', '月次', 'ERAI運賃指数と国別の輸送実績。'],
       ['貿易統計', '財務省貿易統計', '月次', '金額は千円単位の公表値を億円に換算。'],
@@ -115,9 +131,18 @@ const T = {
     crumb: 'Logistics Market Intelligence', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: 'Logistics Market Intelligence',
     lead: 'Public data on ocean freight, ports, Eurasian rail and trade in one place. Every figure shows its source and reference date.',
     upd: 'Data updated', updNote: 'Refreshed automatically every morning at 8:00 JST',
-    toc: [['freight', 'Ocean freight'], ['ports', 'Ports'], ['rail', 'Eurasian rail'], ['trade', 'Trade'], ['news', 'News'], ['method', 'Sources & method']],
+    toc: [['inland', 'Japan inland costs'], ['congestion', 'Port congestion'], ['freight', 'Ocean freight'], ['ports', 'Ports'], ['rail', 'Eurasian rail'], ['trade', 'Trade'], ['news', 'News'], ['method', 'Sources & method']],
     prevCmp: d => `vs previous (${d})`, stale: 'Delayed', failed: 'The latest update of this data failed. Figures shown are from the previous successful update.', nodata: 'Data could not be retrieved.',
     asof: 'As of', src: 'Source', unit: 'Unit',
+    in_kick: 'JAPAN INLAND COSTS', in_h2: 'How much have logistics costs in Japan risen?',
+    in_lead: 'Bank of Japan Services Producer Price Index (yen basis, 2020 = 100) for trucking, rail freight, port handling and warehousing — prices actually charged between companies.',
+    in_since: 'vs 2020', in_yoy: 'YoY', in_chart: 'Trend, 2020 = 100',
+    in_note: 'An index of overall service prices, not individual rates or tariffs.',
+    cg_kick: 'PORT CONGESTION', cg_h2: 'Port congestion (container yard dwell)',
+    cg_lead: 'Laden containers dwelling in the yard, compared with the normal range for the time of year published by EconDB. The further above the range, the more crowded the yard.',
+    cg_cols: ['Port', 'Week', 'Yard dwell (TEU)', 'vs normal range', 'Scheduled calls (YoY)'],
+    cg_above: 'Above normal', cg_within: 'Within normal', cg_below: 'Below normal', cg_wait: 'Collecting data',
+    cg_note: 'EconDB estimates based on AIS data (laden containers: imports, exports and transshipments). The normal range is the past variation for the same time of year. Scheduled calls compare the capacity (TEU) of vessels scheduled in the last 7 days with the same period a year earlier.',
     fr_kick: 'OCEAN FREIGHT', fr_h2: 'Container freight rate trends', fr_lead: 'Weekly movements of the main freight indices. Each index covers different lanes and uses its own method, so compare direction rather than level.',
     periods: [['3m', '3M'], ['6m', '6M'], ['1y', '1Y'], ['2y', '2Y']], chartFail: 'The chart could not be displayed. See the table below for the figures.',
     wci_h3: 'Main lanes from Shanghai (WCI)', sppi_h3: 'Logistics service prices in Japan (BOJ SPPI)', sppi_note: '2020 = 100, yen basis: prices Japanese companies pay for transport and storage. Month-on-month and YoY changes are calculated from the figures shown.', cat: 'Category', mom: 'MoM', route: 'Lane', latest: 'Latest', prev: 'Previous', chg: 'Change',
@@ -144,6 +169,7 @@ const T = {
       ['Services Producer Price Index (SPPI)', 'Bank of Japan', 'Monthly', '2020 = 100, yen basis. Ocean, air, port, road and warehouse prices.'],
       ['BDI', 'Baltic Exchange', 'Daily (shown weekly)', 'Dry bulk charter index — a separate market from containers.'],
       ['Blank sailings', 'Drewry Cancelled Sailings Tracker', 'Weekly', 'Cancelled sailings on East–West main lanes.'],
+      ['Yard dwell, scheduled calls', 'EconDB', 'Weekly (collected hourly)', 'AIS-based estimates; normal range as published by EconDB.'],
       ['Port volumes', 'MLIT Port Statistics (e-Stat) and national port authorities', 'Monthly', 'Includes preliminary figures. Volume is activity, not congestion.'],
       ['Eurasian rail', 'UTLC ERA (index1520)', 'Monthly', 'ERAI rate index and volumes by country.'],
       ['Trade', 'Ministry of Finance Trade Statistics', 'Monthly', 'Published in ¥ thousand, shown in ¥100 million.'],
@@ -231,6 +257,14 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .kpi small{display:block;font-size:12px;color:var(--mute)}.kpi b{font:800 20px/1.3 Archivo,var(--fh)}
 .cg{background:var(--soft);border-radius:14px;padding:20px 22px;margin-top:28px}.cg p{margin:8px 0 0;color:var(--mute);font-size:15px}
 .cg .kpi{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:16px}
+.kpi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.kpi4>div{padding:18px 20px;border-left:1px solid var(--line)}.kpi4>div:first-child{border-left:0}
+.kpi4 small{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}.kpi4 b{display:block;font:800 30px/1.1 Archivo,var(--fh)}
+.kpi4 .sub{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mute)}
+.bandbar{position:relative;height:14px;min-width:150px;background:linear-gradient(90deg,#eef0f2 0,#eef0f2 16.6%,#dff1f3 16.6%,#dff1f3 83.3%,#fde7d9 83.3%);border-radius:7px}
+.bandbar i{position:absolute;top:-3px;width:4px;height:20px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.bandbar+small{display:block;font-size:12px;margin-top:4px}
+.cg-a{color:var(--acc-ink);font-weight:700}.cg-w{color:var(--deep);font-weight:700}.cg-b{color:var(--mute);font-weight:700}
 .news{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 .news li{border-bottom:1px solid var(--line);padding:14px 0}
 .news a{text-decoration:none;font-weight:700;line-height:1.55;display:block}.news a:hover{color:var(--deep);text-decoration:underline}
@@ -239,6 +273,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .ctab{background:var(--ink);color:#fff}.ctab .lead{color:rgba(255,255,255,.8)}
 .hd .lsw{margin-right:4px}
 @media(max-width:980px){.facts.ix .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.facts.ix div.f:nth-child(n){border-top:1px solid rgba(255,255,255,.12);border-left:1px solid rgba(255,255,255,.12)}.facts.ix div.f:nth-child(-n+2){border-top:0}.facts.ix div.f:nth-child(2n+1){border-left:0}.ig,.ig2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.kpi4{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi4>div:nth-child(3){border-left:0}.kpi4>div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:720px){.news{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:minmax(0,1fr)}.kpi div{border-left:0;border-top:1px solid var(--line)}.kpi div:first-child{border-top:0}.chart{height:280px}}
 @media(max-width:600px){.hd .lsw{display:none}
 .panel{overflow-x:auto}.panel table:not(.stk){font-size:13px;min-width:100%}
@@ -290,6 +325,36 @@ for (const lg of ['ja', 'en']) {
     const [y, mo] = a[0].split('-'); const py = o.s.find(x => x[0] === `${+y - 1}-${mo}`);
     const yoy = py && py[1] ? pct((a[1] - py[1]) / py[1] * 100) : null;
     return `<tr><td data-l="${esc(t.cat)}">${esc(lbl(r, lg))}${staleTag(a[0], lg, true)}</td><td class="r" data-l="2020=100">${nf(a[1], 1)}</td><td class="r" data-l="${esc(t.mom)}">${chgHtml(change(a, b))}</td><td class="r" data-l="${esc(t.yoy)}">${chgHtml(yoy)}</td></tr>`;
+  }).join('');
+  // Inland costs (SPPI)
+  const inlandCards = INLAND.map(r => {
+    const o = SP[r[0]]; if (!o?.s?.length) return '';
+    const a = o.s.at(-1); const [y, mo] = a[0].split('-');
+    const py = o.s.find(x => x[0] === `${+y - 1}-${mo}`);
+    const b20 = o.s.filter(x => x[0].startsWith('2020')); const base20 = b20.length ? b20.reduce((s, x) => s + x[1], 0) / b20.length : null;
+    const yoy = py ? pct((a[1] - py[1]) / py[1] * 100) : null;
+    const since = base20 ? pct((a[1] - base20) / base20 * 100) : null;
+    return `<div><small>${esc(lbl(r, lg))} · ${dfmt(a[0], lg)}${staleTag(a[0], lg, true)}</small><b>${since === null ? '—' : (since > 0 ? '+' : '') + nf(since, 1) + '%'}</b><span class="sub"><span>${t.in_since}</span><span>${t.in_yoy} ${chgHtml(yoy)}</span><span>${nf(a[1], 1)}</span></span></div>`;
+  }).join('');
+  const inlandChart = Object.fromEntries(INLAND.filter(r => SP[r[0]]?.s?.length).map(r => [lbl(r, lg), SP[r[0]].s.map(([m, v]) => [m + '-01', v])]));
+  // Yard congestion (EconDB)
+  const Y = sec('yard').data || {};
+  const yardRows = YARD.map(p => {
+    const o = Y[p[0]]; const w = o?.weeks?.at(-1);
+    const name = esc(lbl(p, lg));
+    if (!w) return `<tr><td data-l="${esc(t.cg_cols[0])}">${name}</td><td colspan="4" class="note" data-l="">${t.cg_wait}</td></tr>`;
+    const [d, tot, mn, mx] = w;
+    const pos = mx > mn ? (tot - mn) / (mx - mn) : null; // 0 = bottom of normal range, 1 = top
+    const cls = pos === null ? '' : pos > 1 ? 'cg-a' : pos < 0 ? 'cg-b' : 'cg-w';
+    const lab = pos === null ? '—' : pos > 1 ? t.cg_above : pos < 0 ? t.cg_below : t.cg_within;
+    // bar: 0..1 of the normal range drawn at 16.6%..83.3% of the bar width
+    const x = pos === null ? null : Math.max(0, Math.min(100, 16.6 + pos * 66.7));
+    const br = o.berth_ratio;
+    const brTxt = br === null || br === undefined ? '—' : br > 3 ? '>+200%' : chgHtml(pct((br - 1) * 100));
+    return `<tr><td data-l="${esc(t.cg_cols[0])}"><b>${name}</b></td><td data-l="${esc(t.cg_cols[1])}">${dfmt(d, lg)}${staleTag(d, lg)}</td>` +
+      `<td class="r" data-l="${esc(t.cg_cols[2])}">${nf(tot)}<br><small class="note">${lg === 'ja' ? '平常' : 'normal'} ${nf(mn)}–${nf(mx)}</small></td>` +
+      `<td data-l="${esc(t.cg_cols[3])}">${x === null ? '—' : `<div class="bandbar" role="img" aria-label="${esc(lab)}"><i style="left:${x.toFixed(1)}%"></i></div><small class="${cls}">${esc(lab)}</small>`}</td>` +
+      `<td class="r" data-l="${esc(t.cg_cols[4])}">${brTxt}</td></tr>`;
   }).join('');
   const routeDate = codes => { const ds = codes.map(c => ix[c[0]]?.s?.at(-1)?.[0]).filter(Boolean).sort(); return ds.length ? dfmt(ds.at(-1), lg) : '—'; };
 
@@ -416,6 +481,25 @@ ${extra}
 
 <section class="facts ix" aria-label="${lg === 'ja' ? '主要指標' : 'Key indicators'}"><div class="wrap">${['SPPI_OCEAN', 'SPPI_AIR'].map(tickCell).join('')}${jp6cell}${['SCFI', 'CCFI', 'WCI', 'FBX', 'ERAI'].map(tickCell).join('')}</div></section>
 
+<section class="band t" id="inland"><div class="wrap">
+<p class="kick">${t.in_kick}</p>
+<h2>${esc(t.in_h2)}</h2>
+<p class="lead">${esc(t.in_lead)}</p>
+${failBox('sppi', lg)}
+<div class="kpi4" style="margin-top:24px">${inlandCards}</div>
+<div class="panel" style="margin-top:20px"><h3>${esc(t.in_chart)}</h3><div class="chart s" id="inChart" role="img" aria-label="${esc(t.in_chart)}"><p class="nofig">${esc(t.chartFail)}</p></div>
+<p class="note">${esc(t.in_note)} ${t.src}: ${lg === 'ja' ? '日本銀行「企業向けサービス価格指数」' : 'Bank of Japan, Services Producer Price Index'}</p></div>
+</div></section>
+
+<section class="band t" id="congestion" style="background:var(--soft)"><div class="wrap">
+<p class="kick">${t.cg_kick}</p>
+<h2>${esc(t.cg_h2)}</h2>
+<p class="lead">${esc(t.cg_lead)}</p>
+${failBox('yard', lg)}
+<div class="panel" style="margin-top:24px"><table><thead><tr>${t.cg_cols.map((c, i) => `<th${i === 2 || i === 4 ? ' class="r"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${yardRows}</tbody></table>
+<p class="note">${esc(t.cg_note)} ${t.src}: <a href="https://www.econdb.com/maritime/" target="_blank" rel="noopener">EconDB</a></p></div>
+</div></section>
+
 <section class="band t" id="freight"><div class="wrap">
 <p class="kick">${t.fr_kick}</p>
 <h2>${esc(t.fr_h2)}</h2>
@@ -523,7 +607,7 @@ ${t.me_rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(t.me_cols[i])}">$
 <div>${t.foot}</div>
 <div><nav class="lsw" aria-label="Language"><a href="/">日本語</a><a href="/en/">English</a><a href="/zh/">中文</a><a href="/ko/">한국어</a><a href="/ru/">Русский</a></nav>© MTL JAPAN CO., LTD.</div>
 </div></footer>
-<script type="application/json" id="intelData">${JSON.stringify({ lg, fx: chartData, jp: jp6Chart, tr: tradeChart, l: { exL: t.exL, imL: t.imL, yoy: t.yoy, teu: 'TEU' } }).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="intelData">${JSON.stringify({ lg, fx: chartData, jp: jp6Chart, tr: tradeChart, inl: inlandChart, l: { exL: t.exL, imL: t.imL, yoy: t.yoy, teu: 'TEU' } }).replace(/</g, '\\u003c')}</script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
 <script defer src="/intelligence/charts.js"></script>
 </body>

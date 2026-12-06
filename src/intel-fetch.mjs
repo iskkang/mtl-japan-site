@@ -38,7 +38,12 @@ export const SPPI_SERIES = {
   PRCS20_5200730003: 'PORT', // 港湾運送
   PRCS20_5200630002: 'ROAD', // 道路貨物輸送
   PRCS20_5200930001: 'WAREHOUSE', // 倉庫
+  PRCS20_5200630001: 'RAIL', // 鉄道貨物輸送
 };
+
+// Ports for the yard-congestion table (EconDB locode format 'JP TYO').
+export const YARD_PORTS = ['JP TYO', 'JP YOK', 'JP NGO', 'JP OSA', 'JP UKB', 'JP HKT', 'JP SMZ',
+  'KR PUS', 'KR INC', 'CN SHA', 'CN NGB', 'CN TAO', 'SG SIN'];
 
 export const EN_SOURCES = ['The Loadstar', 'Splash247', 'FreightWaves', 'Supply Chain Dive', 'Air Cargo News',
   'Air Cargo Week', 'RailFreight', 'RailFreight BeltAndRoad', 'PortSEurope', 'Cargo Forwarder', 'gCaptain', 'JOC'];
@@ -88,7 +93,7 @@ const FETCH = {
     return out;
   },
   sppi: () => restAll('jp_price_indices',
-    `select=series_code,series_name,year,month,value,base_year,source,source_url&series_code=in.(${Object.keys(SPPI_SERIES).join(',')})&year=gte.${now.getUTCFullYear() - 3}&order=year.asc,month.asc`),
+    `select=series_code,series_name,year,month,value,base_year,source,source_url&series_code=in.(${Object.keys(SPPI_SERIES).join(',')})&year=gte.2020&order=year.asc,month.asc`),
   ports: () => restAll('port_throughput',
     `select=port_code,country,year,month,teu,yoy_pct,is_preliminary,source,source_url&country=in.(JP,KR,HK,TW)&year=gte.${now.getUTCFullYear() - 3}&order=year.asc,month.asc`),
   trade: () => restAll('jp_trade_stats',
@@ -105,6 +110,10 @@ const FETCH = {
     const [ja, en] = await Promise.all([q('ja'), q('en', `&source=in.(${encodeURIComponent(src)})`)]);
     return [...ja, ...en];
   },
+  // EconDB estimates collected hourly by mpci-engine (econdb-collector.yml)
+  yard: () => restAll('econdb_widget_timeseries',
+    `select=locode,endpoint_type,series_code,observed_at,value&locode=in.(${YARD_PORTS.map(p => `"${p}"`).join(',')})` +
+    `&endpoint_type=in.(containers_in_terminal,weekly_schedule_profile)&observed_at=gte.${daysAgo(120)}&order=observed_at.asc`),
   async congestion() {
     const [ports, done, total, last] = await Promise.all([
       rest('econdb_ports', 'select=locode', { count: true }),
@@ -203,6 +212,31 @@ const TRANSFORM = {
     };
     const out = { ja: pick('ja'), en: pick('en') };
     return out.ja.length || out.en.length ? out : {};
+  },
+  yard(rows) {
+    const cut = daysAgo(7), d7 = new Date(now.getTime() - 7 * 864e5).toISOString();
+    const out = {};
+    for (const p of YARD_PORTS) out[p] = { weeks: {}, teu7: 0, ly7: 0, pts: 0 };
+    for (const r of rows) {
+      const o = out[r.locode]; const v = num(r.value);
+      if (!o || v === null) continue;
+      if (r.endpoint_type === 'containers_in_terminal') {
+        const d = r.observed_at.slice(0, 10);
+        if (d <= cut) (o.weeks[d] ||= {})[r.series_code] = v;  // complete weeks only
+      } else if (r.observed_at >= d7 && r.observed_at <= now.toISOString()) {
+        if (r.series_code === 'TEU') { o.teu7 += v; o.pts++; } else if (r.series_code === 'TEU_Last_Year') o.ly7 += v;
+      }
+    }
+    const res = {};
+    for (const [p, o] of Object.entries(out)) {
+      const weeks = Object.entries(o.weeks)
+        .filter(([, s]) => ['imports', 'exports', 'transshipments', 'min', 'max'].every(k => k in s))
+        .map(([d, s]) => [d, Math.round(s.imports + s.exports + s.transshipments), Math.round(s.min), Math.round(s.max)])
+        .sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-16);
+      res[p] = { weeks, berth_ratio: o.pts && o.ly7 > 0 ? Math.round(o.teu7 / o.ly7 * 1000) / 1000 : null };
+    }
+    // keep the section 'ok' even when ports are still being collected; the page shows that per port
+    return res;
   },
   congestion: rows => rows[0],
 };

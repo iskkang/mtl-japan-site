@@ -108,7 +108,26 @@
     c.setOption(opt, true);
   }
 
+  // Japan inland logistics prices (SPPI, 2020 = 100)
+  function inland() {
+    var c = mount('inChart');
+    if (!c || !D.inl) return;
+    var names = Object.keys(D.inl); if (!names.length) return;
+    var COLORS = [ACC, DEEP, '#4057c8', '#8a939b'];
+    var opt = base();
+    opt.legend = { top: 0, right: 0, textStyle: { color: MUTE, fontSize: 12 }, itemWidth: 14 };
+    opt.grid.top = 32;
+    opt.xAxis.type = 'time';
+    opt.tooltip.valueFormatter = function (v) { return nf(v, 1); };
+    opt.series = names.map(function (n, i) {
+      return { name: n, type: 'line', data: D.inl[n], showSymbol: false, lineStyle: { width: i === 0 ? 2.8 : 1.8, color: COLORS[i % 4] }, itemStyle: { color: COLORS[i % 4] },
+        markLine: i === 0 ? { silent: true, symbol: 'none', lineStyle: { color: LINE, type: 'dashed' }, data: [{ yAxis: 100 }], label: { show: false } } : undefined };
+    });
+    c.setOption(opt, true);
+  }
+
   function init() {
+    try { inland(); } catch (e) { console.error(e); }
     try { freight(); } catch (e) { console.error(e); }
     try { ports(); } catch (e) { console.error(e); }
     try { trade(); } catch (e) { console.error(e); }
