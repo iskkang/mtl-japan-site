@@ -42,7 +42,7 @@ export const SPPI_SERIES = {
 };
 
 // Ports for the yard-congestion table (EconDB locode format 'JP TYO').
-export const YARD_PORTS = ['JP TYO', 'JP YOK', 'JP KWS', 'JP NGO', 'JP OSA', 'JP UKB', 'JP HKT', 'JP SMZ',
+export const YARD_PORTS = ['JP TYO', 'JP YOK', 'JP NGO', 'JP OSA', 'JP UKB', 'JP HKT', 'JP SMZ',
   'KR PUS', 'KR INC', 'CN SHA', 'CN NGB', 'CN TAO', 'SG SIN'];
 
 export const EN_SOURCES = ['The Loadstar', 'Splash247', 'FreightWaves', 'Supply Chain Dive', 'Air Cargo News',

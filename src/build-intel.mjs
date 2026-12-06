@@ -42,7 +42,7 @@ const SPPI_ROWS = [['OCEAN', '外航貨物輸送', 'International ocean freight'
   ['AIR', '国際航空貨物輸送', 'International air freight'], ['PORT', '港湾運送', 'Port handling'], ['ROAD', '道路貨物輸送', 'Road freight'], ['WAREHOUSE', '倉庫', 'Warehousing']];
 const INLAND = [['ROAD', '道路貨物輸送（トラック）', 'Road freight (trucking)'], ['RAIL', '鉄道貨物輸送', 'Rail freight'],
   ['PORT', '港湾運送', 'Port handling'], ['WAREHOUSE', '倉庫', 'Warehousing']];
-const YARD = [['JP TYO', '東京', 'Tokyo'], ['JP YOK', '横浜', 'Yokohama'], ['JP KWS', '川崎', 'Kawasaki'], ['JP NGO', '名古屋', 'Nagoya'],
+const YARD = [['JP TYO', '東京', 'Tokyo'], ['JP YOK', '横浜', 'Yokohama'], ['JP NGO', '名古屋', 'Nagoya'],
   ['JP OSA', '大阪', 'Osaka'], ['JP UKB', '神戸', 'Kobe'], ['JP HKT', '博多', 'Hakata'], ['JP SMZ', '清水', 'Shimizu'],
   ['KR PUS', '釜山', 'Busan'], ['KR INC', '仁川', 'Incheon'], ['CN SHA', '上海', 'Shanghai'], ['CN NGB', '寧波', 'Ningbo'],
   ['CN TAO', '青島', 'Qingdao'], ['SG SIN', 'シンガポール', 'Singapore']];
