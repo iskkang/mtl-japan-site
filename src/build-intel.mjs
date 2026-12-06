@@ -67,7 +67,7 @@ const T = {
     crumb: '物流マーケット・インテリジェンス', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: '国際物流マーケット・インテリジェンス',
     lead: '海上運賃、港湾、ユーラシア鉄道、貿易の公開データをひとつの画面にまとめました。すべての数値に出典と基準日を表示しています。',
     upd: 'データ更新', updNote: '毎朝8時（日本時間）に自動更新',
-    toc: [['inland', '国内物流コスト'], ['congestion', '港湾の混雑'], ['freight', '海上運賃'], ['ports', '港湾'], ['rail', 'ユーラシア鉄道'], ['trade', '貿易'], ['news', 'ニュース'], ['method', '出典・算出方法']],
+    toc: [['inland', '国内物流コスト'], ['congestion', '港湾の混雑'], ['activity', '港湾活動指数'], ['freight', '海上運賃'], ['ports', '港湾'], ['rail', 'ユーラシア鉄道'], ['trade', '貿易'], ['news', 'ニュース'], ['method', '出典・算出方法']],
     prevCmp: d => `前回（${d}）比`, stale: '更新遅延', failed: 'このデータは最新の取得に失敗しました。表示は前回取得時点の数値です。', nodata: 'データを取得できませんでした。',
     asof: '基準日', src: '出典', unit: '単位',
     in_kick: 'JAPAN INLAND COSTS', in_h2: '日本国内の物流コストはどれだけ上がったか',
@@ -79,6 +79,11 @@ const T = {
     cg_cols: ['港', '基準週', 'ヤード滞留（TEU）', '平常範囲との比較', '本船予定（前年比）'],
     cg_above: '平常より多い', cg_within: '平常範囲内', cg_below: '平常より少ない', cg_wait: 'データ収集中',
     cg_note: 'EconDBのAISデータに基づく推計値です（実入りコンテナ、輸入・輸出・積替の合計）。平常範囲は同じ時期の過去の変動幅です。本船予定は直近7日間の予定入港船の積載能力（TEU）を前年同期と比べたものです。',
+    mj_kick: 'MTL JAPAN PORT INDEX', mj_h2: '日本の港湾活動指数（MJPI）', mj_trial: '試験公開',
+    mj_lead: '東京・横浜・名古屋・大阪・神戸の5港で、直近28日間のコンテナ取扱量（推計）を同じ時期の過去3年平均と比べたMTL JAPAN独自の指数です。100を上回れば例年より活発、下回れば例年より落ち着いています。',
+    mj_now: 'MJPI（過去3年平均＝100）', mj_yoy: '前年同期比', mj_4w: '4週間前との差', mj_val: '検証（国交省の月次実績と比較）',
+    mj_corr: '相関', mj_valtxt: (h, n) => `増減方向の一致 ${h}%（${n}か月）`, mj_chart: 'MJPIの推移（過去3年平均＝100）', mj_pt: 'pt',
+    mj_note: '元データはIMF PortWatch（衛星AISによる港湾別のコンテナ船取扱量推計）で、MTL JAPANが集計・算出しています。取扱量は港の活動量であり、混雑の度合いを示すものではありません。試験公開中のため、算出方法や過去の数値は予告なく見直すことがあります。PortWatchの公表に合わせ、基準日は1〜2週間ほど遅れます。',
     fr_kick: 'OCEAN FREIGHT', fr_h2: '海上コンテナ運賃の推移', fr_lead: '主要な運賃指数の週次推移です。指数ごとに対象航路や算出方法が異なるため、水準ではなく方向感の比較にお使いください。',
     periods: [['3m', '3ヶ月'], ['6m', '6ヶ月'], ['1y', '1年'], ['2y', '2年']], chartFail: 'グラフを表示できませんでした。数値は下の表をご覧ください。',
     wci_h3: '上海発 主要航路（WCI）', sppi_h3: '日本の物流サービス価格（日本銀行 SPPI）', sppi_note: '2020年=100、円ベース。日本企業が支払う輸送・保管サービスの価格です。前月比・前年同月比は掲載値から算出しています。', cat: '区分', mom: '前月比', route: '航路', latest: '最新', prev: '前回', chg: '前回比',
@@ -107,14 +112,15 @@ const T = {
       ['欠航（ブランクセーリング）', 'Drewry Cancelled Sailings Tracker', '週次', '東西基幹航路の欠航便数。'],
       ['ヤード滞留・本船予定', 'EconDB', '週次（毎時収集）', 'AISに基づく推計値。平常範囲はEconDBが示す同時期の変動幅。'],
       ['港湾取扱量', '国土交通省 港湾調査（e-Stat）ほか各国港湾当局', '月次', '速報値を含みます。取扱量は活動量であり、混雑度ではありません。'],
+      ['港湾活動指数（MJPI）', 'MTL JAPAN算出（元データ: IMF PortWatch）', '日次', '試験公開。主要5港の28日間コンテナ取扱量推計を過去3年平均と比較。'],
       ['ユーラシア鉄道', 'UTLC ERA（index1520）', '月次', 'ERAI運賃指数と国別の輸送実績。'],
       ['貿易統計', '財務省貿易統計', '月次', '金額は千円単位の公表値を億円に換算。'],
     ],
     me_notes: [
-      '運賃指数・統計は各発行元のものです。MTL JAPANの独自指数ではありません。',
+      '運賃指数・統計は各発行元のものです。MTL JAPANの独自指数は「港湾活動指数（MJPI）」のみで、その旨を明記しています。',
       '前回比・前年比は、掲載している数値から算出しています（発行元が公表する変化率と異なる場合があります）。',
       '最新データの取得に失敗した場合や、発行元の更新が遅れている場合は「更新遅延」と表示し、古い数値を最新値として扱いません。',
-      'MTL JAPAN独自の指数（港湾活動・運賃・リスク・輸送日数・定時性）は、十分なデータがそろい検証が済むまで公開しません。',
+      '港湾活動指数（MJPI）は過去データとの検証を経て試験公開しています。その他の独自指数（運賃・リスク・輸送日数・定時性）は、十分なデータがそろい検証が済むまで公開しません。',
       '掲載内容は情報提供を目的としたもので、実際の運賃・所要日数は貨物や時期により異なります。',
     ],
     cta_h2: '運賃や所要日数を、貨物に合わせてご案内します', cta_p: '出発地・品名・数量（重量・寸法）・希望時期をお知らせください。日本発の中国・韓国・東南アジア向け、中央アジア向けの鉄道・LCL、FCL/LCL、航空輸送まで対応します。',
@@ -131,7 +137,7 @@ const T = {
     crumb: 'Logistics Market Intelligence', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: 'Logistics Market Intelligence',
     lead: 'Public data on ocean freight, ports, Eurasian rail and trade in one place. Every figure shows its source and reference date.',
     upd: 'Data updated', updNote: 'Refreshed automatically every morning at 8:00 JST',
-    toc: [['inland', 'Japan inland costs'], ['congestion', 'Port congestion'], ['freight', 'Ocean freight'], ['ports', 'Ports'], ['rail', 'Eurasian rail'], ['trade', 'Trade'], ['news', 'News'], ['method', 'Sources & method']],
+    toc: [['inland', 'Japan inland costs'], ['congestion', 'Port congestion'], ['activity', 'Port activity index'], ['freight', 'Ocean freight'], ['ports', 'Ports'], ['rail', 'Eurasian rail'], ['trade', 'Trade'], ['news', 'News'], ['method', 'Sources & method']],
     prevCmp: d => `vs previous (${d})`, stale: 'Delayed', failed: 'The latest update of this data failed. Figures shown are from the previous successful update.', nodata: 'Data could not be retrieved.',
     asof: 'As of', src: 'Source', unit: 'Unit',
     in_kick: 'JAPAN INLAND COSTS', in_h2: 'How much have logistics costs in Japan risen?',
@@ -143,6 +149,11 @@ const T = {
     cg_cols: ['Port', 'Week', 'Yard dwell (TEU)', 'vs normal range', 'Scheduled calls (YoY)'],
     cg_above: 'Above normal', cg_within: 'Within normal', cg_below: 'Below normal', cg_wait: 'Collecting data',
     cg_note: 'EconDB estimates based on AIS data (laden containers: imports, exports and transshipments). The normal range is the past variation for the same time of year. Scheduled calls compare the capacity (TEU) of vessels scheduled in the last 7 days with the same period a year earlier.',
+    mj_kick: 'MTL JAPAN PORT INDEX', mj_h2: 'Japan port activity index (MJPI)', mj_trial: 'Trial',
+    mj_lead: 'MTL JAPAN’s own index comparing estimated container volume over the last 28 days at Tokyo, Yokohama, Nagoya, Osaka and Kobe with the average for the same period of the previous three years. Above 100 means busier than usual; below 100, quieter.',
+    mj_now: 'MJPI (3-year average = 100)', mj_yoy: 'YoY', mj_4w: 'vs 4 weeks earlier', mj_val: 'Validation (vs MLIT monthly volumes)',
+    mj_corr: 'r =', mj_valtxt: (h, n) => `direction match ${h}% (${n} months)`, mj_chart: 'MJPI trend (3-year average = 100)', mj_pt: 'pt',
+    mj_note: 'Based on IMF PortWatch (satellite AIS estimates of container ship volumes by port), aggregated and calculated by MTL JAPAN. Volume shows port activity, not congestion. As a trial index, the method and past values may be revised without notice. The reference date lags by one to two weeks, in line with PortWatch releases.',
     fr_kick: 'OCEAN FREIGHT', fr_h2: 'Container freight rate trends', fr_lead: 'Weekly movements of the main freight indices. Each index covers different lanes and uses its own method, so compare direction rather than level.',
     periods: [['3m', '3M'], ['6m', '6M'], ['1y', '1Y'], ['2y', '2Y']], chartFail: 'The chart could not be displayed. See the table below for the figures.',
     wci_h3: 'Main lanes from Shanghai (WCI)', sppi_h3: 'Logistics service prices in Japan (BOJ SPPI)', sppi_note: '2020 = 100, yen basis: prices Japanese companies pay for transport and storage. Month-on-month and YoY changes are calculated from the figures shown.', cat: 'Category', mom: 'MoM', route: 'Lane', latest: 'Latest', prev: 'Previous', chg: 'Change',
@@ -171,14 +182,15 @@ const T = {
       ['Blank sailings', 'Drewry Cancelled Sailings Tracker', 'Weekly', 'Cancelled sailings on East–West main lanes.'],
       ['Yard dwell, scheduled calls', 'EconDB', 'Weekly (collected hourly)', 'AIS-based estimates; normal range as published by EconDB.'],
       ['Port volumes', 'MLIT Port Statistics (e-Stat) and national port authorities', 'Monthly', 'Includes preliminary figures. Volume is activity, not congestion.'],
+      ['Port activity index (MJPI)', 'MTL JAPAN (source data: IMF PortWatch)', 'Daily', 'Trial. 28-day estimated container volume at 5 major ports vs the 3-year average.'],
       ['Eurasian rail', 'UTLC ERA (index1520)', 'Monthly', 'ERAI rate index and volumes by country.'],
       ['Trade', 'Ministry of Finance Trade Statistics', 'Monthly', 'Published in ¥ thousand, shown in ¥100 million.'],
     ],
     me_notes: [
-      'Indices and statistics belong to their publishers. They are not MTL JAPAN indices.',
+      'Indices and statistics belong to their publishers. The only MTL JAPAN index on this page is the port activity index (MJPI), which is labelled as such.',
       'Changes vs previous period and YoY are calculated from the figures shown and may differ from changes published by the source.',
       'If an update fails or a publisher is late, the figure is marked “Delayed” and is never presented as current.',
-      'MTL JAPAN’s own indices (port activity, freight, risk, transit time, schedule reliability) will only be published once enough data is available and the method has been validated.',
+      'The port activity index (MJPI) is published as a trial after back-testing against historical data. Our other indices (freight, risk, transit time, schedule reliability) will only be published once enough data is available and the method has been validated.',
       'For information only. Actual rates and transit times depend on the cargo and timing.',
     ],
     cta_h2: 'Get rates and transit times for your cargo', cta_p: 'Tell us the origin, commodity, quantity (weight and dimensions) and timing. We handle shipments from Japan to China, Korea and Southeast Asia, rail and LCL to Central Asia, FCL/LCL and air cargo.',
@@ -264,6 +276,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .bandbar{position:relative;height:14px;min-width:150px;background:linear-gradient(90deg,#eef0f2 0,#eef0f2 16.6%,#dff1f3 16.6%,#dff1f3 83.3%,#fde7d9 83.3%);border-radius:7px}
 .bandbar i{position:absolute;top:-3px;width:4px;height:20px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
 .bandbar+small{display:block;font-size:12px;margin-top:4px}
+.trial{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border:1px solid var(--acc-ink);border-radius:999px;color:var(--acc-ink);font:700 13px/1.4 var(--fb);letter-spacing:.02em}
 .cg-a{color:var(--acc-ink);font-weight:700}.cg-w{color:var(--deep);font-weight:700}.cg-b{color:var(--mute);font-weight:700}
 .news{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 .news li{border-bottom:1px solid var(--line);padding:14px 0}
@@ -356,6 +369,20 @@ for (const lg of ['ja', 'en']) {
       `<td data-l="${esc(t.cg_cols[3])}">${x === null ? '—' : `<div class="bandbar" role="img" aria-label="${esc(lab)}"><i style="left:${x.toFixed(1)}%"></i></div><small class="${cls}">${esc(lab)}</small>`}</td>` +
       `<td class="r" data-l="${esc(t.cg_cols[4])}">${brTxt}</td></tr>`;
   }).join('');
+  // MJPI (own index, trial)
+  const MJ = sec('mjpi').data;
+  const mjCards = MJ?.last ? (() => {
+    const [d, v, y] = MJ.last; const st = staleTag(d, lg);
+    const diff = MJ.d28 ? Math.round((v - MJ.d28[1]) * 10) / 10 : null;
+    const val = MJ.val;
+    const diffTxt = diff === null ? '—' : (diff > 0 ? '+' : diff < 0 ? '−' : '±') + nf(Math.abs(diff), 1);
+    return `<div><small>${esc(t.mj_now)} · ${dfmt(d, lg)}${st}</small><b>${nf(v, 1)}</b></div>` +
+      `<div><small>${esc(t.mj_yoy)}</small><b>${y === null ? '—' : (y > 0 ? '+' : y < 0 ? '−' : '±') + nf(Math.abs(y), 1) + '%'}</b></div>` +
+      `<div><small>${esc(t.mj_4w)}</small><b>${diffTxt}${diff === null ? '' : ` <small style="display:inline;font:500 13px var(--fb)">${t.mj_pt}</small>`}</b></div>` +
+      `<div><small>${esc(t.mj_val)}</small><b>${val && val.r_level !== null ? `<small style="display:inline;font:500 13px var(--fb)">${esc(t.mj_corr)}</small> ${nf(val.r_level, 2)}` : '—'}</b>` +
+      `<span class="sub"><span>${val && val.hit !== null ? esc(t.mj_valtxt(nf(val.hit * 100, 0), val.n)) : ''}</span></span></div>`;
+  })() : '';
+  const mjChart = MJ?.s?.length ? MJ.s.map(r => [r[0], r[1]]) : null;
   const routeDate = codes => { const ds = codes.map(c => ix[c[0]]?.s?.at(-1)?.[0]).filter(Boolean).sort(); return ds.length ? dfmt(ds.at(-1), lg) : '—'; };
 
   // Blank sailings
@@ -500,7 +527,17 @@ ${failBox('yard', lg)}
 <p class="note">${esc(t.cg_note)} ${t.src}: <a href="https://www.econdb.com/maritime/" target="_blank" rel="noopener">EconDB</a></p></div>
 </div></section>
 
-<section class="band t" id="freight"><div class="wrap">
+<section class="band t" id="activity"><div class="wrap">
+<p class="kick">${t.mj_kick}</p>
+<h2>${esc(t.mj_h2)} <span class="trial">${esc(t.mj_trial)}</span></h2>
+<p class="lead">${esc(t.mj_lead)}</p>
+${failBox('mjpi', lg)}
+${mjCards ? `<div class="kpi4" style="margin-top:24px">${mjCards}</div>
+<div class="panel" style="margin-top:20px"><h3>${esc(t.mj_chart)}</h3><div class="chart s" id="mjChart" role="img" aria-label="${esc(t.mj_chart)}"><p class="nofig">${esc(t.chartFail)}</p></div>
+<p class="note">${esc(t.mj_note)} ${t.src}: <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch</a>${lg === 'ja' ? '（MTL JAPAN算出）' : ' (calculated by MTL JAPAN)'}</p></div>` : ''}
+</div></section>
+
+<section class="band t" id="freight" style="background:var(--soft)"><div class="wrap">
 <p class="kick">${t.fr_kick}</p>
 <h2>${esc(t.fr_h2)}</h2>
 <p class="lead">${esc(t.fr_lead)}</p>
@@ -535,7 +572,7 @@ ${['SCFI', 'CCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'].filter(c => ix[c]?.s?.leng
 </div>
 </div></section>
 
-<section class="band t" id="ports" style="background:var(--soft)"><div class="wrap">
+<section class="band t" id="ports"><div class="wrap">
 <p class="kick">${t.po_kick}</p>
 <h2>${esc(t.po_h2)}</h2>
 <p class="lead">${esc(t.po_lead)}</p>
@@ -550,7 +587,7 @@ ${failBox('ports', lg)}
 ${cgBox}
 </div></section>
 
-<section class="band t" id="rail"><div class="wrap">
+<section class="band t" id="rail" style="background:var(--soft)"><div class="wrap">
 <p class="kick">${t.ra_kick}</p>
 <h2>${esc(t.ra_h2)}</h2>
 <p class="lead">${esc(t.ra_lead)}</p>
@@ -567,7 +604,7 @@ ${failBox('rail', lg)}
 </div>
 </div></section>
 
-<section class="band t" id="trade" style="background:var(--soft)"><div class="wrap">
+<section class="band t" id="trade"><div class="wrap">
 <p class="kick">${t.tr_kick}</p>
 <h2>${esc(t.tr_h2)}</h2>
 <p class="lead">${esc(t.tr_lead)}</p>
@@ -580,7 +617,7 @@ ${failBox('trade', lg)}
 </div>
 </div></section>
 
-<section class="band t" id="news"><div class="wrap">
+<section class="band t" id="news" style="background:var(--soft)"><div class="wrap">
 <p class="kick">${t.nw_kick}</p>
 <h2>${esc(t.nw_h2)}</h2>
 <p class="lead">${esc(t.nw_lead)}</p>
@@ -588,7 +625,7 @@ ${failBox('news', lg)}
 ${newsList}
 </div></section>
 
-<section class="band t" id="method" style="background:var(--soft)"><div class="wrap">
+<section class="band t" id="method"><div class="wrap">
 <p class="kick">${t.me_kick}</p>
 <h2>${esc(t.me_h2)}</h2>
 <div class="panel" style="margin-top:24px"><table class="stk"><thead><tr>${t.me_cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>
@@ -607,7 +644,7 @@ ${t.me_rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(t.me_cols[i])}">$
 <div>${t.foot}</div>
 <div><nav class="lsw" aria-label="Language"><a href="/">日本語</a><a href="/en/">English</a><a href="/zh/">中文</a><a href="/ko/">한국어</a><a href="/ru/">Русский</a></nav>© MTL JAPAN CO., LTD.</div>
 </div></footer>
-<script type="application/json" id="intelData">${JSON.stringify({ lg, fx: chartData, jp: jp6Chart, tr: tradeChart, inl: inlandChart, l: { exL: t.exL, imL: t.imL, yoy: t.yoy, teu: 'TEU' } }).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="intelData">${JSON.stringify({ lg, fx: chartData, jp: jp6Chart, tr: tradeChart, inl: inlandChart, mj: mjChart, l: { exL: t.exL, imL: t.imL, yoy: t.yoy, teu: 'TEU' } }).replace(/</g, '\\u003c')}</script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
 <script defer src="/intelligence/charts.js"></script>
 </body>

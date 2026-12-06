@@ -126,7 +126,21 @@
     c.setOption(opt, true);
   }
 
+  // MJPI (own index, trial): one line around the 100 baseline
+  function mjpi() {
+    var c = mount('mjChart');
+    if (!c || !D.mj || !D.mj.length) return;
+    var opt = base();
+    opt.xAxis.type = 'time';
+    opt.tooltip.valueFormatter = function (v) { return nf(v, 1); };
+    opt.series = [{ name: 'MJPI', type: 'line', data: D.mj, showSymbol: false, lineStyle: { width: 2.4, color: DEEP }, itemStyle: { color: DEEP },
+      areaStyle: { color: 'rgba(11,107,122,.06)', origin: 100 },
+      markLine: { silent: true, symbol: 'none', lineStyle: { color: ACC, type: 'dashed' }, data: [{ yAxis: 100 }], label: { show: true, position: 'insideEndTop', color: MUTE, fontSize: 11, formatter: ja ? '過去3年平均＝100' : '3-yr avg = 100' } } }];
+    c.setOption(opt, true);
+  }
+
   function init() {
+    try { mjpi(); } catch (e) { console.error(e); }
     try { inland(); } catch (e) { console.error(e); }
     try { freight(); } catch (e) { console.error(e); }
     try { ports(); } catch (e) { console.error(e); }
