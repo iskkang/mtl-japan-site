@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { LANGS, META, D } from './dict.mjs';
 import { DEST_PAGES } from './dest.mjs';
+import { GUIDES } from './guide.mjs';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(here, '..');
@@ -16,6 +17,7 @@ const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
   LANGS.map(l => `<url><loc>${BASE}${META[l].path}</loc><lastmod>${today}</lastmod>` + LANGS.map(a => `<xhtml:link rel="alternate" hreflang="${META[a].html}" href="${BASE}${META[a].path}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/"/></url>`).join('\n') + '\n' +
   DEST_PAGES.map(p => `<url><loc>${BASE}/${p.slug}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
+  ['/guide/', ...GUIDES.map(g => `/guide/${g.slug}/`)].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
   ['/intelligence/', '/en/intelligence/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="ja" href="${BASE}/intelligence/"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}/en/intelligence/"/><xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/intelligence/"/></url>`).join('\n') + '\n' +
   '</urlset>\n');
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
@@ -54,7 +56,7 @@ ${css}
 </style>
 </head>
 `;
-  const dest = lg === 'ja' ? `<div class="rel" style="margin-top:28px"><b style="align-self:center;margin-right:6px">仕向地別のご案内：</b>${DEST_PAGES.map(p => `<a href="/${p.slug}/">${p.nav}向け輸送</a>`).join('')}</div>` : '';
+  const dest = lg === 'ja' ? `<div class="rel" style="margin-top:28px"><b style="align-self:center;margin-right:6px">仕向地別のご案内：</b>${DEST_PAGES.map(p => `<a href="/${p.slug}/">${p.nav}向け輸送</a>`).join('')}</div><div class="rel"><b style="align-self:center;margin-right:6px">実務ガイド：</b>${GUIDES.map(g => `<a href="/guide/${g.slug}/">${g.nav}</a>`).join('')}</div>` : '';
   const MK = {
   ja: { nav: '市況データ', h2: '公的統計で見る、物流コストの相場', p: 'グループで運営する物流市況メディア「Logisight Japan」では、日本銀行・国土交通省・財務省の公的統計をもとに、運賃・港湾・貿易の動きを毎月まとめています。お見積りの前の相場確認にご活用ください。', items: ['運賃の動き（企業向けサービス価格指数）', '港湾統計・貿易統計', '物流ニュース・月次レポート'], btn: 'Logisight Japan を見る', note: '無料・日本語' },
   en: { nav: 'Market data', h2: 'Check Japan’s logistics costs with public statistics', p: 'Logisight Japan, a logistics market publication run within our group, compiles freight, port and trade figures every month from Bank of Japan, MLIT and Ministry of Finance statistics. Use it to check the market before you request a quote.', items: ['Freight cost trends (BOJ Services Producer Price Index)', 'Port and trade statistics', 'Logistics news and monthly reports'], btn: 'Visit Logisight Japan', note: 'Free · in Japanese' },
@@ -84,4 +86,5 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
 }
 
 await import('./build-dest.mjs');
+await import('./build-guide.mjs');
 await import('./build-intel.mjs');
