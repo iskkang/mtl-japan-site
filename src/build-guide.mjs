@@ -125,7 +125,7 @@ ${extra}
 <body>
 <header><div class="hd">
 <a class="logo" href="/" aria-label="MTL JAPAN トップ"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>株式会社脈日通運</small></span></a>
-<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/guide/">実務ガイド</a><a href="/#company">会社概要</a></nav>
+<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/guide/">アカデミー</a><a href="/#company">会社概要</a></nav>
 <a class="btn pri" href="/#contact">お問い合わせ</a>
 </div></header>
 <main>
@@ -158,9 +158,9 @@ const bc = (...items) => ({ '@context': 'https://schema.org', '@type': 'Breadcru
 for (const g of GUIDES) {
   const url = `${BASE}/guide/${g.slug}/`;
   const main = `<section class="band"><div class="wrap gbody">${g.tool ? TOOL : ''}${g.body}</div></section>${SERVICES}`;
-  const jsonld = [bc(['実務ガイド', '/guide/'], [g.nav, `/guide/${g.slug}/`]),
+  const jsonld = [bc(['アカデミー', '/guide/'], [g.nav, `/guide/${g.slug}/`]),
     { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'ja', author: ORG, publisher: ORG, mainEntityOfPage: url }];
-  const html = shell({ url, title: g.title, desc: g.desc, jsonld, crumb: crumbs(['実務ガイド', '/guide/'], [g.nav, '']), kick: '国際物流 実務ガイド', h1: g.h1, lead: g.lead, main, nav: gnav(g.slug) });
+  const html = shell({ url, title: g.title, desc: g.desc, jsonld, crumb: crumbs(['アカデミー', '/guide/'], [g.nav, '']), kick: '国際物流 実務ガイド', h1: g.h1, lead: g.lead, main, nav: gnav(g.slug) });
   fs.mkdirSync(path.join(out, 'guide', g.slug), { recursive: true });
   fs.writeFileSync(path.join(out, 'guide', g.slug, 'index.html'), html);
   console.log('guide/' + g.slug, (html.length / 1024).toFixed(1) + 'KB');
@@ -168,10 +168,12 @@ for (const g of GUIDES) {
 
 {
   const url = `${BASE}/guide/`;
-  const title = '国際物流 実務ガイド｜費用の内訳・インコタームズ・容積重量・EPA｜MTL JAPAN';
-  const desc = '輸出入の担当者が最初につまずく国際物流の基本を、図と表でまとめました。費用の内訳、インコタームズ早見表、容積重量・CBM計算ツール、EPA・原産地証明の基本、貿易実務の模擬試験。';
-  const main = `<section class="band"><div class="wrap"><div class="gcards"><a href="/guide/tsukanshi/"><b>通関士試験 無料学習ガイド</b><span>基本テキスト・要点まとめ・出題傾向・本試験形式の問題演習。まずは通関業法から公開。</span></a><a href="/guide/mock-exam/"><b>貿易実務 模擬試験（C級レベル）</b><span>本番と同じ4形式・65問・150点満点。分野別の練習と全問解説付き。</span></a>${GUIDES.map(g => `<a href="/guide/${g.slug}/"><b>${esc(g.h1)}</b><span>${esc(g.lead.split('。')[0])}。</span></a>`).join('')}</div></div></section>${SERVICES}`;
-  const html = shell({ url, title, desc, jsonld: [bc(['実務ガイド', '/guide/'])], crumb: crumbs(['実務ガイド', '']), kick: '国際物流 実務ガイド', h1: '輸出入の実務、ここから', lead: '国際輸送の費用の内訳、取引条件、容積重量、関税を下げるEPAまで。担当者が最初につまずく基本を、図と表でまとめました。運賃や日数は貨物と時期で変わるため、個別にご案内します。', main, nav: '' });
+  const title = 'MTL アカデミー｜通関士・貿易実務の無料教材と国際物流の実務ガイド｜MTL JAPAN';
+  const desc = '通関士試験の無料テキスト・問題演習、貿易実務検定C級レベルの模擬試験、国際物流の実務ガイド（費用の内訳、インコタームズ、容積重量・CBM計算、EPA・原産地証明）。登録不要・無料。';
+  const card = (u, b, t) => `<a href="${u}"><b>${esc(b)}</b><span>${esc(t)}</span></a>`;
+  const main = `<section class="band"><div class="wrap gbody"><h2>試験対策</h2><div class="gcards">${card('/guide/tsukanshi/', '通関士試験 無料学習ガイド', '通関業法・関税法等の基本テキスト、要点まとめ、出題傾向、本試験形式の問題演習。')}${card('/guide/mock-exam/', '貿易実務 模擬試験（C級レベル）', '本番と同じ4形式・65問・150点満点。分野別の練習と全問解説付き。')}</div>
+<h2>国際物流 実務ガイド</h2><div class="gcards">${GUIDES.map(g => card(`/guide/${g.slug}/`, g.h1, g.lead.split('。')[0] + '。')).join('')}</div></div></section>${SERVICES}`;
+  const html = shell({ url, title, desc, jsonld: [bc(['アカデミー', '/guide/'])], crumb: crumbs(['アカデミー', '']), kick: 'MTL ACADEMY', h1: 'MTL アカデミー', lead: '貿易・物流の仕事に必要な知識を、無料で学べる場所です。通関士試験と貿易実務検定の対策教材、輸出入担当者のための実務ガイドを公開しています。', main, nav: '' });
   fs.mkdirSync(path.join(out, 'guide'), { recursive: true });
   fs.writeFileSync(path.join(out, 'guide', 'index.html'), html);
   console.log('guide/', (html.length / 1024).toFixed(1) + 'KB');
@@ -278,9 +280,9 @@ ${catTable}
 </div></section>${SERVICES}`;
   const title = '貿易実務 模擬試験（C級レベル）無料｜65問・150点満点・全問解説｜MTL JAPAN';
   const desc = `貿易実務検定C級と同じ4形式（正誤・選択・語群選択・三答択一）・65問・60分の模擬試験を無料で。${BANK.length}問の問題バンクから毎回出題し、分野別の正答率と全問解説で苦手を確認できます。登録不要。`;
-  const jsonld = [bc(['実務ガイド', '/guide/'], ['模擬試験', `/guide/${slug}/`]),
+  const jsonld = [bc(['アカデミー', '/guide/'], ['模擬試験', `/guide/${slug}/`]),
     { '@context': 'https://schema.org', '@type': 'WebPage', name: '貿易実務 模擬試験（C級レベル）', description: desc, inLanguage: 'ja', url, publisher: ORG, isAccessibleForFree: true }];
-  let html = shell({ url, title, desc, jsonld, crumb: crumbs(['実務ガイド', '/guide/'], ['模擬試験', '']), kick: '貿易実務 模擬試験', h1: '貿易実務検定C級レベル 模擬試験', lead: `本番と同じ4つの出題形式・制限時間で、65問・150点満点の模擬試験に挑戦できます。分野別の練習モードもあり、全問に解説付き。登録不要・無料です。`, main: body, nav: gnav(slug) });
+  let html = shell({ url, title, desc, jsonld, crumb: crumbs(['アカデミー', '/guide/'], ['模擬試験', '']), kick: '貿易実務 模擬試験', h1: '貿易実務検定C級レベル 模擬試験', lead: `本番と同じ4つの出題形式・制限時間で、65問・150点満点の模擬試験に挑戦できます。分野別の練習モードもあり、全問に解説付き。登録不要・無料です。`, main: body, nav: gnav(slug) });
   html = html.replace('</style>', EXAM_CSS + '</style>').replace('</main>', `</main>\n<script src="/guide/${slug}/bank.js"></script>\n<script>\n${app}</script>`);
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   console.log('guide/' + slug, (html.length / 1024).toFixed(1) + 'KB', 'bank', BANK.length);
@@ -375,8 +377,8 @@ ${catTable}
     console.log(rel, (html.length / 1024).toFixed(1) + 'KB');
   };
   const page = (o) => ({ '@context': 'https://schema.org', '@type': 'WebPage', name: o.name, description: o.desc, inLanguage: 'ja', url: BASE + o.u, publisher: ORG, isAccessibleForFree: true });
-  const BC = (...x) => bc(['実務ガイド', '/guide/'], ['通関士試験', T], ...x);
-  const CR = (...x) => crumbs(['実務ガイド', '/guide/'], ['通関士試験', T], ...x);
+  const BC = (...x) => bc(['アカデミー', '/guide/'], ['通関士試験', T], ...x);
+  const CR = (...x) => crumbs(['アカデミー', '/guide/'], ['通関士試験', T], ...x);
 
   // hub
   {
@@ -412,7 +414,7 @@ ${catTable}
 ${disclaimer}
 </div></section>${SERVICES}`;
     const title = '通関士試験 無料学習ガイド｜科目・配点・合格基準とテキスト・問題演習｜MTL JAPAN';
-    write(T, { url: BASE + T, title, desc, jsonld: [bc(['実務ガイド', '/guide/'], ['通関士試験', T]), page({ name: '通関士試験 学習ガイド', desc, u: T })], crumb: crumbs(['実務ガイド', '/guide/'], ['通関士試験', '']), kick: '通関士試験 学習ガイド', h1: '通関士試験 無料学習ガイド', lead: '貿易関連で唯一の国家資格、通関士。科目ごとに「基本テキスト→問題演習→要点まとめ→出題傾向」の4ステップで学べる無料教材を公開しています。', main, nav: tnav('hub') });
+    write(T, { url: BASE + T, title, desc, jsonld: [bc(['アカデミー', '/guide/'], ['通関士試験', T]), page({ name: '通関士試験 学習ガイド', desc, u: T })], crumb: crumbs(['アカデミー', '/guide/'], ['通関士試験', '']), kick: '通関士試験 学習ガイド', h1: '通関士試験 無料学習ガイド', lead: '貿易関連で唯一の国家資格、通関士。科目ごとに「基本テキスト→問題演習→要点まとめ→出題傾向」の4ステップで学べる無料教材を公開しています。', main, nav: tnav('hub') });
   }
 
   for (const x of SUBJ) {

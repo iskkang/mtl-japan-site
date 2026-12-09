@@ -140,7 +140,7 @@ const T = {
     ],
     cta_h2: '運賃や所要日数を、貨物に合わせてご案内します', cta_p: '出発地・品名・数量（重量・寸法）・希望時期をお知らせください。日本発の中国・韓国・東南アジア向け、中央アジア向けの鉄道・LCL、FCL/LCL、航空輸送まで対応します。',
     cta1: '見積りを依頼する', cta2: 'サービス一覧',
-    nav: [['/#services', 'サービス'], ['/#routes', '輸送ルート'], ['/#lcl', '中央アジアLCL'], ['/#company', '会社概要']], contact: 'お問い合わせ', contactHref: '/#contact',
+    nav: [['/#services', 'サービス'], ['/#routes', '輸送ルート'], ['/#lcl', '中央アジアLCL'], ['/#company', '会社概要'], ['/guide/', 'アカデミー']], contact: 'お問い合わせ', contactHref: '/#contact',
     logoSub: '株式会社脈日通運', logoAria: 'MTL JAPAN トップ',
     foot: '<b>株式会社脈日通運（MTL JAPAN CO., LTD.）</b><br>〒102-0073 東京都千代田区九段北1-4-4 九段下ASNビル7F<br>TEL 03-6284-4506 ／ sales_japan@mtlship.com<br>物流市況データ: <a href="https://jpn.logisight.net/" target="_blank" rel="noopener">Logisight Japan</a>',
     dest: [['/kazakhstan/', 'カザフスタン'], ['/uzbekistan/', 'ウズベキスタン'], ['/kyrgyzstan/', 'キルギス'], ['/russia/', 'ロシア'], ['/mongolia/', 'モンゴル']],
@@ -732,3 +732,5 @@ ${t.me_rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(t.me_cols[i])}">$
 fs.mkdirSync(path.join(OUT_DIR, 'intelligence'), { recursive: true });
 fs.copyFileSync(path.join(here, 'intel-charts.js'), path.join(OUT_DIR, 'intelligence', 'charts.js'));
 }
+
+await import('./post-mmenu.mjs');

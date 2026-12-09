@@ -190,15 +190,40 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 html[lang=ru] nav.mn a.mk{display:none}
 @media(max-width:1319px){nav.mn a.mk{display:none}}
 
+
+.mn a[aria-current=page]{color:var(--acc-ink);font-weight:700}
+
+.mmenu{display:none;position:relative;margin-left:auto}
+.mmenu summary{list-style:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;background:#fff}
+.mmenu summary::-webkit-details-marker{display:none}
+.mmenu summary span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mmenu[open] summary span:nth-child(1){transform:translateY(7px) rotate(45deg)}.mmenu[open] summary span:nth-child(2){opacity:0}.mmenu[open] summary span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu nav{position:absolute;right:0;top:54px;z-index:60;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(10,30,40,.16);padding:8px;display:flex;flex-direction:column}
+.mmenu nav a{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.mmenu nav a:hover{background:var(--soft)}.mmenu nav a[aria-current=page]{color:var(--acc-ink);font-weight:700;background:var(--soft)}
+.mmenu nav a.mm-ct{margin-top:6px;background:var(--acc);color:#fff;text-align:center;font-weight:700}
+@media(max-width:1180px){.mmenu{display:block}.hd .lang{margin-left:auto}.hd .lang+.mmenu,.hd .lang~.mmenu{margin-left:0}}
+
+.facts a.f{color:inherit;text-decoration:none;position:relative;transition:background .15s;padding-bottom:44px}
+.facts a.f:hover{background:rgba(255,255,255,.05)}
+.facts a.f .fgo{position:absolute;right:18px;bottom:16px;font-style:normal;font-weight:700;color:var(--acc);opacity:.8;transition:transform .15s}
+.facts a.f:hover .fgo{transform:translateX(4px);opacity:1}
+#local,#soc{scroll-margin-top:90px}
+
+.mmenu nav a{white-space:normal}
+.mmenu nav{max-height:calc(100vh - 90px);overflow:auto}
+@media(max-width:1360px){nav.mn-long{display:none}.hd:has(nav.mn-long) .mmenu{display:block}.hd:has(nav.mn-long) .lang{margin-left:auto}}
+nav.mn-long a.mk{display:none}
+
 </style>
 </head>
 <body>
 <header><div class="hd">
 <a class="logo" href="/zh/#top" aria-label="MTL JAPAN 首页"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>东京国际货运代理</small></span></a>
-<nav class="mn" aria-label="主菜单"><a href="#services">服务</a><a href="#areas">服务区域</a><a href="#routes">运输线路</a><a href="#lcl">中亚拼箱</a><a href="#strength">优势</a><a href="#company">公司简介</a></nav>
+<nav class="mn mn-long" aria-label="主菜单"><a href="#services">服务</a><a href="#areas">服务区域</a><a href="#routes">运输线路</a><a href="#lcl">中亚拼箱</a><a href="#strength">优势</a><a href="#company">公司简介</a></nav>
 <details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>中文</span></summary><nav aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav></details>
 <a class="btn pri" href="#contact">联系我们</a>
-</div></header>
+<details class="mmenu"><summary aria-label="主菜单"><span></span><span></span><span></span></summary><nav aria-label="主菜单" onclick="if(event.target.closest('a'))this.parentNode.open=false"><a href="#services">服务</a><a href="#areas">服务区域</a><a href="#routes">运输线路</a><a href="#lcl">中亚拼箱</a><a href="#strength">优势</a><a href="#company">公司简介</a><a class="mm-ct" href="#contact">联系我们</a></nav></details></div></header>
 
 <main id="top">
 <section class="hero" aria-label="MTL JAPAN 简介">
@@ -217,10 +242,10 @@ html[lang=ru] nav.mn a.mk{display:none}
 </section>
 
 <section class="facts" aria-label="主要业务"><div class="wrap">
-<div class="f"><small>01 / FORWARDING</small><b>海运·空运</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
-<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>中亚·蒙古</b><span>以中亚为主力，拓展至蒙古</span></div>
-<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>日本国内运输·报关</b><span>Drayage / Customs Clearance</span></div>
-<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>集装箱销售·SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
+<a class="f" href="#services"><small>01 / FORWARDING</small><b>海运·空运</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#routes"><small>02 / CENTRAL ASIA NETWORK</small><b>中亚·蒙古</b><span>以中亚为主力，拓展至蒙古</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#local"><small>03 / LOCAL SOLUTIONS</small><b>日本国内运输·报关</b><span>Drayage / Customs Clearance</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#soc"><small>04 / CONTAINER SOLUTIONS</small><b>集装箱销售·SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span><i class="fgo" aria-hidden="true">→</i></a>
 </div></section>
 
 <section class="band" id="routes">
@@ -253,7 +278,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <article class="card" style="background:var(--bg)"><span class="tag">中亚拼箱</span><h3>小批量也有定期班</h3><p>发往阿拉木图、比什凯克、塔什干，每月发运两次。经仁川后经中国以卡车运输，运输时间约40天。</p></article>
 <article class="card" style="background:var(--bg)"><span class="tag">铁路（TCR）</span><h3>经中国的铁路运输</h3><ul><li>快线：发车日程固定，适合重视时效的货物</li><li>普通线：适合希望控制运费的货物（可能需要等待发车）</li></ul></article>
 <article class="card" style="background:var(--bg)"><span class="tag">蒙古·俄罗斯</span><h3>乌兰巴托·符拉迪沃斯托克</h3><p>安排经天津新港、扎门乌德口岸发往乌兰巴托的运输，以及经釜山发往符拉迪沃斯托克的海运。</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">日本国内</span><h3>报关·国内运输</h3><p>进出口报关、从港口和仓库出发的国内运输，日本端的业务可全部交给我们。</p></article>
+<article class="card" id="local" style="background:var(--bg)"><span class="tag">日本国内</span><h3>报关·国内运输</h3><p>进出口报关、从港口和仓库出发的国内运输，日本端的业务可全部交给我们。</p></article>
 </div>
 </div>
 </section>
@@ -299,7 +324,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <div><h3>中亚铁路运输经验10年以上</h3><p>二手车、二手零部件、项目货物等，我们在中亚线路上积累了丰富经验。</p></div>
 <div><h3>保障舱位与集装箱</h3><p>我们确保船舱与集装箱，对重视时效的货物还提供快线服务。</p></div>
 <div><h3>5种语言直接沟通</h3><p>支持日语、韩语、中文、英语、俄语。与目的地的沟通也可直接交给我们。</p></div>
-<div><h3>集装箱销售·SOC</h3><p>在日本主要港口提供20GP、40GP、40HC集装箱销售及SOC服务。</p></div>
+<div id="soc"><h3>集装箱销售·SOC</h3><p>在日本主要港口提供20GP、40GP、40HC集装箱销售及SOC服务。</p></div>
 </div>
 <div class="partner">
 <div><h3 style="font-size:24px">致货代同行</h3><p>我们以中立立场与您合作，绝不直接向贵司客户推销。收到发往中亚的小批量货物询价时，欢迎随时与我们联系。</p></div>

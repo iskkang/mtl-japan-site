@@ -71,7 +71,7 @@ ${extra}
 <body>
 <header><div class="hd">
 <a class="logo" href="/" aria-label="MTL JAPAN トップ"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>株式会社脈日通運</small></span></a>
-<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/#lcl">中央アジアLCL</a><a href="/#company">会社概要</a></nav>
+<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/#lcl">中央アジアLCL</a><a href="/#company">会社概要</a><a href="/guide/">アカデミー</a></nav>
 <a class="btn pri" href="/#contact">お問い合わせ</a>
 </div></header>
 <main>

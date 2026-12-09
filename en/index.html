@@ -190,15 +190,40 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 html[lang=ru] nav.mn a.mk{display:none}
 @media(max-width:1319px){nav.mn a.mk{display:none}}
 
+
+.mn a[aria-current=page]{color:var(--acc-ink);font-weight:700}
+
+.mmenu{display:none;position:relative;margin-left:auto}
+.mmenu summary{list-style:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;background:#fff}
+.mmenu summary::-webkit-details-marker{display:none}
+.mmenu summary span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mmenu[open] summary span:nth-child(1){transform:translateY(7px) rotate(45deg)}.mmenu[open] summary span:nth-child(2){opacity:0}.mmenu[open] summary span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu nav{position:absolute;right:0;top:54px;z-index:60;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(10,30,40,.16);padding:8px;display:flex;flex-direction:column}
+.mmenu nav a{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.mmenu nav a:hover{background:var(--soft)}.mmenu nav a[aria-current=page]{color:var(--acc-ink);font-weight:700;background:var(--soft)}
+.mmenu nav a.mm-ct{margin-top:6px;background:var(--acc);color:#fff;text-align:center;font-weight:700}
+@media(max-width:1180px){.mmenu{display:block}.hd .lang{margin-left:auto}.hd .lang+.mmenu,.hd .lang~.mmenu{margin-left:0}}
+
+.facts a.f{color:inherit;text-decoration:none;position:relative;transition:background .15s;padding-bottom:44px}
+.facts a.f:hover{background:rgba(255,255,255,.05)}
+.facts a.f .fgo{position:absolute;right:18px;bottom:16px;font-style:normal;font-weight:700;color:var(--acc);opacity:.8;transition:transform .15s}
+.facts a.f:hover .fgo{transform:translateX(4px);opacity:1}
+#local,#soc{scroll-margin-top:90px}
+
+.mmenu nav a{white-space:normal}
+.mmenu nav{max-height:calc(100vh - 90px);overflow:auto}
+@media(max-width:1360px){nav.mn-long{display:none}.hd:has(nav.mn-long) .mmenu{display:block}.hd:has(nav.mn-long) .lang{margin-left:auto}}
+nav.mn-long a.mk{display:none}
+
 </style>
 </head>
 <body>
 <header><div class="hd">
 <a class="logo" href="/en/#top" aria-label="MTL JAPAN home"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>Freight forwarder, Tokyo</small></span></a>
-<nav class="mn" aria-label="Main"><a href="#services">Services</a><a href="#areas">Coverage</a><a href="#routes">Routes</a><a href="#lcl">Central Asia LCL</a><a href="#strength">Strengths</a><a href="#company">Company</a></nav>
+<nav class="mn mn-long" aria-label="Main"><a href="#services">Services</a><a href="#areas">Coverage</a><a href="#routes">Routes</a><a href="#lcl">Central Asia LCL</a><a href="#strength">Strengths</a><a href="#company">Company</a></nav>
 <details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>English</span></summary><nav aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en" aria-current="page">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav></details>
 <a class="btn pri" href="#contact">Contact us</a>
-</div></header>
+<details class="mmenu"><summary aria-label="Main"><span></span><span></span><span></span></summary><nav aria-label="Main" onclick="if(event.target.closest('a'))this.parentNode.open=false"><a href="#services">Services</a><a href="#areas">Coverage</a><a href="#routes">Routes</a><a href="#lcl">Central Asia LCL</a><a href="#strength">Strengths</a><a href="#company">Company</a><a class="mm-ct" href="#contact">Contact us</a></nav></details></div></header>
 
 <main id="top">
 <section class="hero" aria-label="About MTL JAPAN">
@@ -217,10 +242,10 @@ html[lang=ru] nav.mn a.mk{display:none}
 </section>
 
 <section class="facts" aria-label="What we do"><div class="wrap">
-<div class="f"><small>01 / FORWARDING</small><b>Ocean &amp; Air Freight</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
-<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>Central Asia &amp; Mongolia</b><span>Central Asia first, expanding into Mongolia</span></div>
-<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>Drayage &amp; Customs</b><span>Drayage / Customs Clearance</span></div>
-<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>Container Sales &amp; SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
+<a class="f" href="#services"><small>01 / FORWARDING</small><b>Ocean &amp; Air Freight</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#routes"><small>02 / CENTRAL ASIA NETWORK</small><b>Central Asia &amp; Mongolia</b><span>Central Asia first, expanding into Mongolia</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#local"><small>03 / LOCAL SOLUTIONS</small><b>Drayage &amp; Customs</b><span>Drayage / Customs Clearance</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#soc"><small>04 / CONTAINER SOLUTIONS</small><b>Container Sales &amp; SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span><i class="fgo" aria-hidden="true">→</i></a>
 </div></section>
 
 <section class="band" id="routes">
@@ -253,7 +278,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <article class="card" style="background:var(--bg)"><span class="tag">Central Asia LCL</span><h3>Small lots on a fixed schedule</h3><p>Departures to Almaty, Bishkek and Tashkent twice a month. Via Incheon, then by truck through China — about 40 days in transit.</p></article>
 <article class="card" style="background:var(--bg)"><span class="tag">Rail (TCR)</span><h3>Rail via China</h3><ul><li>Express: fixed departure dates, for cargo where timing matters</li><li>Normal: for cargo where cost matters (departures may wait)</li></ul></article>
 <article class="card" style="background:var(--bg)"><span class="tag">Mongolia &amp; Russia</span><h3>Ulaanbaatar &amp; Vladivostok</h3><p>Shipments to Ulaanbaatar via Tianjin Xingang and the Zamyn-Üüd border crossing, and ocean freight to Vladivostok via Busan.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">In Japan</span><h3>Customs &amp; trucking</h3><p>Export and import clearance, and trucking from ports and warehouses — leave the Japan side to us.</p></article>
+<article class="card" id="local" style="background:var(--bg)"><span class="tag">In Japan</span><h3>Customs &amp; trucking</h3><p>Export and import clearance, and trucking from ports and warehouses — leave the Japan side to us.</p></article>
 </div>
 </div>
 </section>
@@ -299,7 +324,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <div><h3>10+ years of rail to Central Asia</h3><p>Used cars, used parts, project cargo — we have built up years of experience on Central Asian routes.</p></div>
 <div><h3>Space and containers secured</h3><p>We secure vessel space and containers, and offer Express for cargo where timing matters.</p></div>
 <div><h3>Direct support in 5 languages</h3><p>Japanese, Korean, Chinese, English and Russian. We can also handle communication with the destination side.</p></div>
-<div><h3>Container sales &amp; SOC</h3><p>We sell 20GP, 40GP and 40HC containers and offer SOC at major ports in Japan.</p></div>
+<div id="soc"><h3>Container sales &amp; SOC</h3><p>We sell 20GP, 40GP and 40HC containers and offer SOC at major ports in Japan.</p></div>
 </div>
 <div class="partner">
 <div><h3 style="font-size:24px">For forwarders</h3><p>We work with you as a neutral partner and never approach your customers directly. When an inquiry for small shipments to Central Asia comes in, feel free to ask us.</p></div>

@@ -1,7 +1,7 @@
 <body>
 <header><div class="hd">
 <a class="logo" href="{{home}}#top" aria-label="{{logo_aria}}"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>{{co_sub}}</small></span></a>
-<nav class="mn" aria-label="{{nav_aria}}"><a href="#services">{{nav_services}}</a><a href="#areas">{{nav_areas}}</a><a href="#routes">{{nav_routes}}</a><a href="#lcl">{{nav_lcl}}</a><a href="#strength">{{nav_strength}}</a><a href="#company">{{nav_company}}</a>{{mknav}}</nav>
+<nav class="mn mn-long" aria-label="{{nav_aria}}"><a href="#services">{{nav_services}}</a><a href="#areas">{{nav_areas}}</a><a href="#routes">{{nav_routes}}</a><a href="#lcl">{{nav_lcl}}</a><a href="#strength">{{nav_strength}}</a><a href="#company">{{nav_company}}</a>{{acad}}{{mknav}}</nav>
 <details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>{{lang_name}}</span></summary><nav aria-label="Language">{{langs}}</nav></details>
 <a class="btn pri" href="#contact">{{cta_contact}}</a>
 </div></header>
@@ -23,10 +23,10 @@
 </section>
 
 <section class="facts" aria-label="{{facts_aria}}"><div class="wrap">
-<div class="f"><small>01 / FORWARDING</small><b>{{f1b}}</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
-<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>{{f2b}}</b><span>{{f2s}}</span></div>
-<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>{{f3b}}</b><span>Drayage / Customs Clearance</span></div>
-<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>{{f4b}}</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
+<a class="f" href="#services"><small>01 / FORWARDING</small><b>{{f1b}}</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#routes"><small>02 / CENTRAL ASIA NETWORK</small><b>{{f2b}}</b><span>{{f2s}}</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#local"><small>03 / LOCAL SOLUTIONS</small><b>{{f3b}}</b><span>Drayage / Customs Clearance</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#soc"><small>04 / CONTAINER SOLUTIONS</small><b>{{f4b}}</b><span>20GP・40GP・40HC / Major Ports in Japan</span><i class="fgo" aria-hidden="true">→</i></a>
 </div></section>
 
 <section class="band" id="routes">
@@ -59,7 +59,7 @@
 <article class="card" style="background:var(--bg)"><span class="tag">{{c3tag}}</span><h3>{{c3h}}</h3><p>{{c3p}}</p></article>
 <article class="card" style="background:var(--bg)"><span class="tag">{{c4tag}}</span><h3>{{c4h}}</h3><ul><li>{{c4li1}}</li><li>{{c4li2}}</li></ul></article>
 <article class="card" style="background:var(--bg)"><span class="tag">{{c5tag}}</span><h3>{{c5h}}</h3><p>{{c5p}}</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">{{c6tag}}</span><h3>{{c6h}}</h3><p>{{c6p}}</p></article>
+<article class="card" id="local" style="background:var(--bg)"><span class="tag">{{c6tag}}</span><h3>{{c6h}}</h3><p>{{c6p}}</p></article>
 </div>
 </div>
 </section>
@@ -105,7 +105,7 @@
 <div><h3>{{s1h}}</h3><p>{{s1p}}</p></div>
 <div><h3>{{s2h}}</h3><p>{{s2p}}</p></div>
 <div><h3>{{s3h}}</h3><p>{{s3p}}</p></div>
-<div><h3>{{s4h}}</h3><p>{{s4p}}</p></div>
+<div id="soc"><h3>{{s4h}}</h3><p>{{s4p}}</p></div>
 </div>
 <div class="partner">
 <div><h3 style="font-size:24px">{{pt_h}}</h3><p>{{pt_p}}</p></div>

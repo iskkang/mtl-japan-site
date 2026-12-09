@@ -190,15 +190,40 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 html[lang=ru] nav.mn a.mk{display:none}
 @media(max-width:1319px){nav.mn a.mk{display:none}}
 
+
+.mn a[aria-current=page]{color:var(--acc-ink);font-weight:700}
+
+.mmenu{display:none;position:relative;margin-left:auto}
+.mmenu summary{list-style:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;background:#fff}
+.mmenu summary::-webkit-details-marker{display:none}
+.mmenu summary span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mmenu[open] summary span:nth-child(1){transform:translateY(7px) rotate(45deg)}.mmenu[open] summary span:nth-child(2){opacity:0}.mmenu[open] summary span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu nav{position:absolute;right:0;top:54px;z-index:60;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(10,30,40,.16);padding:8px;display:flex;flex-direction:column}
+.mmenu nav a{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.mmenu nav a:hover{background:var(--soft)}.mmenu nav a[aria-current=page]{color:var(--acc-ink);font-weight:700;background:var(--soft)}
+.mmenu nav a.mm-ct{margin-top:6px;background:var(--acc);color:#fff;text-align:center;font-weight:700}
+@media(max-width:1180px){.mmenu{display:block}.hd .lang{margin-left:auto}.hd .lang+.mmenu,.hd .lang~.mmenu{margin-left:0}}
+
+.facts a.f{color:inherit;text-decoration:none;position:relative;transition:background .15s;padding-bottom:44px}
+.facts a.f:hover{background:rgba(255,255,255,.05)}
+.facts a.f .fgo{position:absolute;right:18px;bottom:16px;font-style:normal;font-weight:700;color:var(--acc);opacity:.8;transition:transform .15s}
+.facts a.f:hover .fgo{transform:translateX(4px);opacity:1}
+#local,#soc{scroll-margin-top:90px}
+
+.mmenu nav a{white-space:normal}
+.mmenu nav{max-height:calc(100vh - 90px);overflow:auto}
+@media(max-width:1360px){nav.mn-long{display:none}.hd:has(nav.mn-long) .mmenu{display:block}.hd:has(nav.mn-long) .lang{margin-left:auto}}
+nav.mn-long a.mk{display:none}
+
 </style>
 </head>
 <body>
 <header><div class="hd">
 <a class="logo" href="/ru/#top" aria-label="MTL JAPAN — главная"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>Экспедитор, Токио</small></span></a>
-<nav class="mn" aria-label="Главное меню"><a href="#services">Услуги</a><a href="#areas">География</a><a href="#routes">Маршруты</a><a href="#lcl">Сборные грузы</a><a href="#strength">Преимущества</a><a href="#company">О компании</a></nav>
+<nav class="mn mn-long" aria-label="Главное меню"><a href="#services">Услуги</a><a href="#areas">География</a><a href="#routes">Маршруты</a><a href="#lcl">Сборные грузы</a><a href="#strength">Преимущества</a><a href="#company">О компании</a></nav>
 <details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Русский</span></summary><nav aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ru/" hreflang="ru" lang="ru" aria-current="page">Русский</a></nav></details>
 <a class="btn pri" href="#contact">Связаться</a>
-</div></header>
+<details class="mmenu"><summary aria-label="Главное меню"><span></span><span></span><span></span></summary><nav aria-label="Главное меню" onclick="if(event.target.closest('a'))this.parentNode.open=false"><a href="#services">Услуги</a><a href="#areas">География</a><a href="#routes">Маршруты</a><a href="#lcl">Сборные грузы</a><a href="#strength">Преимущества</a><a href="#company">О компании</a><a class="mm-ct" href="#contact">Связаться</a></nav></details></div></header>
 
 <main id="top">
 <section class="hero" aria-label="О компании MTL JAPAN">
@@ -217,10 +242,10 @@ html[lang=ru] nav.mn a.mk{display:none}
 </section>
 
 <section class="facts" aria-label="Направления работы"><div class="wrap">
-<div class="f"><small>01 / FORWARDING</small><b>Море и авиа</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
-<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>Центральная Азия и Монголия</b><span>Центральная Азия — основное направление, развиваем Монголию</span></div>
-<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>Доставка и таможня</b><span>Drayage / Customs Clearance</span></div>
-<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>Продажа контейнеров и SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
+<a class="f" href="#services"><small>01 / FORWARDING</small><b>Море и авиа</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#routes"><small>02 / CENTRAL ASIA NETWORK</small><b>Центральная Азия и Монголия</b><span>Центральная Азия — основное направление, развиваем Монголию</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#local"><small>03 / LOCAL SOLUTIONS</small><b>Доставка и таможня</b><span>Drayage / Customs Clearance</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#soc"><small>04 / CONTAINER SOLUTIONS</small><b>Продажа контейнеров и SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span><i class="fgo" aria-hidden="true">→</i></a>
 </div></section>
 
 <section class="band" id="routes">
@@ -253,7 +278,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <article class="card" style="background:var(--bg)"><span class="tag">LCL в Центральную Азию</span><h3>Небольшие партии — по расписанию</h3><p>Отправки в Алматы, Бишкек и Ташкент два раза в месяц. Через Инчхон и далее автотранспортом через Китай, в пути около 40 дней.</p></article>
 <article class="card" style="background:var(--bg)"><span class="tag">Ж/д (TCR)</span><h3>Железная дорога через Китай</h3><ul><li>Экспресс: фиксированные даты отправки — для грузов, где важны сроки</li><li>Обычный: для грузов, где важна стоимость (возможно ожидание отправки)</li></ul></article>
 <article class="card" style="background:var(--bg)"><span class="tag">Монголия и Россия</span><h3>Улан-Батор и Владивосток</h3><p>Доставка в Улан-Батор через Тяньцзинь (Синган) и погранпереход Замын-Үүд, а также морем во Владивосток через Пусан.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">В Японии</span><h3>Таможня и автодоставка</h3><p>Экспортное и импортное оформление, доставка из портов и складов — всю работу на японской стороне берём на себя.</p></article>
+<article class="card" id="local" style="background:var(--bg)"><span class="tag">В Японии</span><h3>Таможня и автодоставка</h3><p>Экспортное и импортное оформление, доставка из портов и складов — всю работу на японской стороне берём на себя.</p></article>
 </div>
 </div>
 </section>
@@ -299,7 +324,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <div><h3>Более 10 лет ж/д перевозок в Центральную Азию</h3><p>Подержанные автомобили, б/у запчасти, проектные грузы — у нас большой опыт на центральноазиатских направлениях.</p></div>
 <div><h3>Места и контейнеры</h3><p>Обеспечиваем места на судах и контейнеры, а для срочных грузов предлагаем Экспресс.</p></div>
 <div><h3>Общение на 5 языках</h3><p>Японский, корейский, китайский, английский и русский. Переписку с получающей стороной можем взять на себя.</p></div>
-<div><h3>Продажа контейнеров и SOC</h3><p>Продаём контейнеры 20GP, 40GP и 40HC и предлагаем SOC в основных портах Японии.</p></div>
+<div id="soc"><h3>Продажа контейнеров и SOC</h3><p>Продаём контейнеры 20GP, 40GP и 40HC и предлагаем SOC в основных портах Японии.</p></div>
 </div>
 <div class="partner">
 <div><h3 style="font-size:24px">Для экспедиторов</h3><p>Мы работаем как нейтральный партнёр и не выходим напрямую на ваших клиентов. Если к вам пришёл запрос на небольшую партию в Центральную Азию — обращайтесь.</p></div>

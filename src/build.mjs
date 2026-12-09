@@ -73,10 +73,10 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
   // Hero button to the market intelligence page (ja/en only), opens in a new tab
   const INTEL = { ja: ['/intelligence/', '物流マーケット情報'], en: ['/en/intelligence/', 'Market intelligence'] };
   const intel = INTEL[lg] ? `<a class="btn sec" href="${INTEL[lg][0]}" target="_blank" rel="noopener">${esc(INTEL[lg][1])} <span aria-hidden="true">↗</span><span class="hp">${lg === 'ja' ? '（新しいタブで開きます）' : ' (opens in a new tab)'}</span></a>` : '';
-  const vals = { ...d, home: m.path, langs, dest, lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', intel, lang_name: m.name, ts_lang: m.ts_lang };
+  const vals = { ...d, home: m.path, langs, dest, lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang };
   let html = body.replace(/\{\{(\w+)\}\}/g, (all, k) => {
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
-    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
+    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
   });
   html = html.replace('__T__', JSON.stringify(d.js).replace(/</g, '\\u003c'));
   const dir = lg === 'ja' ? out : path.join(out, lg);
@@ -88,3 +88,4 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
 await import('./build-dest.mjs');
 await import('./build-guide.mjs');
 await import('./build-intel.mjs');
+await import('./post-mmenu.mjs');

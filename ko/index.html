@@ -190,15 +190,40 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 html[lang=ru] nav.mn a.mk{display:none}
 @media(max-width:1319px){nav.mn a.mk{display:none}}
 
+
+.mn a[aria-current=page]{color:var(--acc-ink);font-weight:700}
+
+.mmenu{display:none;position:relative;margin-left:auto}
+.mmenu summary{list-style:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;background:#fff}
+.mmenu summary::-webkit-details-marker{display:none}
+.mmenu summary span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mmenu[open] summary span:nth-child(1){transform:translateY(7px) rotate(45deg)}.mmenu[open] summary span:nth-child(2){opacity:0}.mmenu[open] summary span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu nav{position:absolute;right:0;top:54px;z-index:60;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(10,30,40,.16);padding:8px;display:flex;flex-direction:column}
+.mmenu nav a{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.mmenu nav a:hover{background:var(--soft)}.mmenu nav a[aria-current=page]{color:var(--acc-ink);font-weight:700;background:var(--soft)}
+.mmenu nav a.mm-ct{margin-top:6px;background:var(--acc);color:#fff;text-align:center;font-weight:700}
+@media(max-width:1180px){.mmenu{display:block}.hd .lang{margin-left:auto}.hd .lang+.mmenu,.hd .lang~.mmenu{margin-left:0}}
+
+.facts a.f{color:inherit;text-decoration:none;position:relative;transition:background .15s;padding-bottom:44px}
+.facts a.f:hover{background:rgba(255,255,255,.05)}
+.facts a.f .fgo{position:absolute;right:18px;bottom:16px;font-style:normal;font-weight:700;color:var(--acc);opacity:.8;transition:transform .15s}
+.facts a.f:hover .fgo{transform:translateX(4px);opacity:1}
+#local,#soc{scroll-margin-top:90px}
+
+.mmenu nav a{white-space:normal}
+.mmenu nav{max-height:calc(100vh - 90px);overflow:auto}
+@media(max-width:1360px){nav.mn-long{display:none}.hd:has(nav.mn-long) .mmenu{display:block}.hd:has(nav.mn-long) .lang{margin-left:auto}}
+nav.mn-long a.mk{display:none}
+
 </style>
 </head>
 <body>
 <header><div class="hd">
 <a class="logo" href="/ko/#top" aria-label="MTL JAPAN 홈"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>도쿄 국제 포워딩</small></span></a>
-<nav class="mn" aria-label="주 메뉴"><a href="#services">서비스</a><a href="#areas">서비스 지역</a><a href="#routes">운송 루트</a><a href="#lcl">중앙아시아 LCL</a><a href="#strength">강점</a><a href="#company">회사 소개</a></nav>
+<nav class="mn mn-long" aria-label="주 메뉴"><a href="#services">서비스</a><a href="#areas">서비스 지역</a><a href="#routes">운송 루트</a><a href="#lcl">중앙아시아 LCL</a><a href="#strength">강점</a><a href="#company">회사 소개</a></nav>
 <details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>한국어</span></summary><nav aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav></details>
 <a class="btn pri" href="#contact">문의하기</a>
-</div></header>
+<details class="mmenu"><summary aria-label="주 메뉴"><span></span><span></span><span></span></summary><nav aria-label="주 메뉴" onclick="if(event.target.closest('a'))this.parentNode.open=false"><a href="#services">서비스</a><a href="#areas">서비스 지역</a><a href="#routes">운송 루트</a><a href="#lcl">중앙아시아 LCL</a><a href="#strength">강점</a><a href="#company">회사 소개</a><a class="mm-ct" href="#contact">문의하기</a></nav></details></div></header>
 
 <main id="top">
 <section class="hero" aria-label="MTL JAPAN 소개">
@@ -217,10 +242,10 @@ html[lang=ru] nav.mn a.mk{display:none}
 </section>
 
 <section class="facts" aria-label="주요 사업"><div class="wrap">
-<div class="f"><small>01 / FORWARDING</small><b>해상·항공 운송</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
-<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>중앙아시아·몽골</b><span>중앙아시아를 주력으로 몽골까지 확장</span></div>
-<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>일본 내륙 운송·통관</b><span>Drayage / Customs Clearance</span></div>
-<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>컨테이너 판매·SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
+<a class="f" href="#services"><small>01 / FORWARDING</small><b>해상·항공 운송</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#routes"><small>02 / CENTRAL ASIA NETWORK</small><b>중앙아시아·몽골</b><span>중앙아시아를 주력으로 몽골까지 확장</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#local"><small>03 / LOCAL SOLUTIONS</small><b>일본 내륙 운송·통관</b><span>Drayage / Customs Clearance</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#soc"><small>04 / CONTAINER SOLUTIONS</small><b>컨테이너 판매·SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span><i class="fgo" aria-hidden="true">→</i></a>
 </div></section>
 
 <section class="band" id="routes">
@@ -253,7 +278,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <article class="card" style="background:var(--bg)"><span class="tag">중앙아시아 LCL</span><h3>소량 화물도 정기편으로</h3><p>알마티·비슈케크·타슈켄트행 매월 2회 출항. 인천에서 중국 경유 트럭으로 운송하며, 소요 기간은 약 40일입니다.</p></article>
 <article class="card" style="background:var(--bg)"><span class="tag">철도(TCR)</span><h3>중국 경유 철도 운송</h3><ul><li>익스프레스: 출발 일정이 정해져 있어 일정이 중요한 화물에 적합</li><li>노멀: 운임을 줄이고 싶은 화물에 적합(출발 대기가 생길 수 있음)</li></ul></article>
 <article class="card" style="background:var(--bg)"><span class="tag">몽골·러시아</span><h3>울란바토르·블라디보스토크</h3><p>톈진신강에서 자민우드 국경을 거쳐 울란바토르로 가는 몽골행 운송과 부산 경유 블라디보스토크행 해상 운송을 진행합니다.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">일본 내</span><h3>통관·내륙 운송</h3><p>수출입 통관부터 항만·창고에서 출발하는 내륙 운송까지, 일본 측 업무를 한꺼번에 맡겨 주세요.</p></article>
+<article class="card" id="local" style="background:var(--bg)"><span class="tag">일본 내</span><h3>통관·내륙 운송</h3><p>수출입 통관부터 항만·창고에서 출발하는 내륙 운송까지, 일본 측 업무를 한꺼번에 맡겨 주세요.</p></article>
 </div>
 </div>
 </section>
@@ -299,7 +324,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <div><h3>중앙아시아 철도 운송 10년 이상</h3><p>중고차·중고 부품·프로젝트 화물 등 중앙아시아행 경험을 쌓아 왔습니다.</p></div>
 <div><h3>선복·컨테이너 확보</h3><p>선복과 컨테이너를 확보하고, 일정이 중요한 화물에는 익스프레스도 준비해 두고 있습니다.</p></div>
 <div><h3>5개 언어로 직접 응대</h3><p>일본어·한국어·중국어·영어·러시아어로 응대합니다. 현지와의 연락도 그대로 맡겨 주세요.</p></div>
-<div><h3>컨테이너 판매·SOC</h3><p>일본 주요 항구에서 20GP·40GP·40HC 컨테이너 판매와 SOC를 지원합니다.</p></div>
+<div id="soc"><h3>컨테이너 판매·SOC</h3><p>일본 주요 항구에서 20GP·40GP·40HC 컨테이너 판매와 SOC를 지원합니다.</p></div>
 </div>
 <div class="partner">
 <div><h3 style="font-size:24px">포워더 여러분께</h3><p>저희는 중립적인 입장에서 협력하며, 귀사의 고객에게 직접 영업하지 않습니다. 중앙아시아행 소량 화물 문의가 들어오면 편하게 상담해 주세요.</p></div>
