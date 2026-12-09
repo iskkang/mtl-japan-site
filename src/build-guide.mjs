@@ -170,9 +170,39 @@ for (const g of GUIDES) {
   const url = `${BASE}/guide/`;
   const title = 'MTL アカデミー｜通関士・貿易実務の無料教材と国際物流の実務ガイド｜MTL JAPAN';
   const desc = '通関士試験の無料テキスト・問題演習、貿易実務検定C級レベルの模擬試験、国際物流の実務ガイド（費用の内訳、インコタームズ、容積重量・CBM計算、EPA・原産地証明）。登録不要・無料。';
+  const { GYOHO } = await import('./exam/tsukanshi/gyoho-q.mjs'), { KANZEI } = await import('./exam/tsukanshi/kanzei-q.mjs');
+  const GT = await import('./exam/tsukanshi/gyoho-text.mjs'), KT = await import('./exam/tsukanshi/kanzei-text.mjs');
+  const tskQ = GYOHO.length + KANZEI.length, tskCh = GT.CHAPTERS.length + KT.CHAPTERS.length;
+  const icoBook = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10c6-2 11-1 16 3 5-4 10-5 16-3v28c-6-2-11-1-16 3-5-4-10-5-16-3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 13v28" stroke="currentColor" stroke-width="3"/></svg>';
+  const icoCheck = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 18l3 3 6-6M16 31l3 3 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 19h4M29 32h4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+  const feat = (u, cls, ico, badge, b, t, stats, btn) => `<a class="acf ${cls}" href="${u}"><span class="acf-ico">${ico}</span><span class="acf-badge">${esc(badge)}</span><b>${esc(b)}</b><span class="acf-t">${esc(t)}</span><span class="acf-st">${stats.map(x => `<i>${esc(x)}</i>`).join('')}</span><span class="acf-btn">${esc(btn)} →</span></a>`;
   const card = (u, b, t) => `<a href="${u}"><b>${esc(b)}</b><span>${esc(t)}</span></a>`;
-  const main = `<section class="band"><div class="wrap gbody"><h2>試験対策</h2><div class="gcards">${card('/guide/tsukanshi/', '通関士試験 無料学習ガイド', '通関業法・関税法等の基本テキスト、要点まとめ、出題傾向、本試験形式の問題演習。')}${card('/guide/mock-exam/', '貿易実務 模擬試験（C級レベル）', '本番と同じ4形式・65問・150点満点。分野別の練習と全問解説付き。')}</div>
-<h2>国際物流 実務ガイド</h2><div class="gcards">${GUIDES.map(g => card(`/guide/${g.slug}/`, g.h1, g.lead.split('。')[0] + '。')).join('')}</div></div></section>${SERVICES}`;
+  const acss = `<style>
+.acpills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}.acpills span{font:700 13px var(--fb);background:#fff3e8;color:var(--acc-ink);border:1px solid #f6d2b8;border-radius:999px;padding:6px 12px}
+.acfeat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0 40px}
+.acf{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:28px 26px 26px;border-radius:18px;color:#fff;text-decoration:none;box-shadow:0 14px 30px rgba(11,40,50,.18);transition:transform .18s,box-shadow .18s}
+.acf:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(11,40,50,.26)}
+.acf.tsk{background:linear-gradient(135deg,#0b6b7a 0%,#0a4f5c 100%)}.acf.bjm{background:linear-gradient(135deg,#f26b1d 0%,#c94f0c 100%)}
+.acf::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.acf-ico{width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}.acf-ico svg{width:32px;height:32px;color:#fff}
+.acf-badge{align-self:flex-start;font:800 12px var(--fb);letter-spacing:.04em;background:#fff;border-radius:999px;padding:5px 11px}
+.acf.tsk .acf-badge{color:#0b6b7a}.acf.bjm .acf-badge{color:#c94f0c}
+.acf b{font:800 clamp(22px,2.4vw,28px)/1.3 var(--fh);color:#fff}
+.acf-t{font-size:15px;line-height:1.75;color:rgba(255,255,255,.92)}
+.acf-st{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}.acf-st i{font-style:normal;font:700 13px var(--fb);background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 10px}
+.acf-btn{margin-top:auto;align-self:flex-start;background:#fff;border-radius:10px;padding:12px 18px;font:800 15px var(--fb)}
+.acf.tsk .acf-btn{color:#0b6b7a}.acf.bjm .acf-btn{color:#c94f0c}
+.acsec{display:flex;align-items:center;gap:10px}.acsec small{font:800 12px var(--fb);letter-spacing:.08em;color:var(--acc-ink)}
+@media(max-width:760px){.acfeat{grid-template-columns:minmax(0,1fr)}.acf{padding:24px 20px}}
+</style>`;
+  const main = `${acss}<section class="band"><div class="wrap gbody">
+<div class="acpills"><span>完全無料</span><span>登録不要</span><span>本試験と同じ形式</span><span>全問解説付き</span></div>
+<h2 class="acsec">試験対策 <small>EXAM PREP</small></h2>
+<div class="acfeat">
+${feat('/guide/tsukanshi/', 'tsk', icoBook, '国家資格', '通関士試験 学習ガイド', '通関業法・関税法等を、条文番号付きのテキストと本試験形式の問題演習で。貿易関連で唯一の国家資格を独学で目指せます。', [`テキスト${tskCh}章`, `問題${tskQ}問`, '本試験形式の模試'], '学習を始める')}
+${feat('/guide/mock-exam/', 'bjm', icoCheck, '検定対策', '貿易実務 模擬試験（C級レベル）', '本番と同じ4つの出題形式・65問・60分。300問の問題バンクから毎回出題し、分野ごとの弱点がわかります。', ['300問バンク', '65問・150点', '分野別練習'], '模擬試験に挑戦')}
+</div>
+<h2 class="acsec">国際物流 実務ガイド <small>PRACTICAL GUIDES</small></h2><div class="gcards">${GUIDES.map(g => card(`/guide/${g.slug}/`, g.h1, g.lead.split('。')[0] + '。')).join('')}</div></div></section>${SERVICES}`;
   const html = shell({ url, title, desc, jsonld: [bc(['アカデミー', '/guide/'])], crumb: crumbs(['アカデミー', '']), kick: 'MTL ACADEMY', h1: 'MTL アカデミー', lead: '貿易・物流の仕事に必要な知識を、無料で学べる場所です。通関士試験と貿易実務検定の対策教材、輸出入担当者のための実務ガイドを公開しています。', main, nav: '' });
   fs.mkdirSync(path.join(out, 'guide'), { recursive: true });
   fs.writeFileSync(path.join(out, 'guide', 'index.html'), html);
