@@ -286,10 +286,8 @@ ${catTable}
   console.log('guide/' + slug, (html.length / 1024).toFixed(1) + 'KB', 'bank', BANK.length);
 }
 
-// ── /guide/tsukanshi/ : 通関士試験 学習ガイド（通関業法から公開） ──
+// ── /guide/tsukanshi/ : 通関士試験 学習ガイド（科目ごとに テキスト・要点まとめ・問題演習） ──
 {
-  const { GYOHO, GYOHO_CATS } = await import('./exam/tsukanshi/gyoho-q.mjs');
-  const { CHAPTERS, MATOME, TREND } = await import('./exam/tsukanshi/gyoho-text.mjs');
   const app = fs.readFileSync(path.join(here, 'exam', 'app.js'), 'utf8');
   const T = '/guide/tsukanshi/';
   const css3 = `
@@ -310,9 +308,42 @@ ${catTable}
 .cta-q{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
 @media(max-width:860px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.subj{grid-template-columns:minmax(0,1fr)}}
 `;
-  const tnav = cur => `<nav class="tnav" aria-label="通関士試験">${[['hub', T, '試験ガイド'], ['text', T + 'gyoho/', '通関業法 テキスト'], ['matome', T + 'gyoho/matome/', '要点まとめ・出題傾向'], ['mondai', T + 'gyoho/mondai/', '問題演習']].map(([k, u, n]) => `<a href="${u}"${k === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
+
+  const G = await import('./exam/tsukanshi/gyoho-q.mjs'), GT = await import('./exam/tsukanshi/gyoho-text.mjs');
+  const K = await import('./exam/tsukanshi/kanzei-q.mjs'), KT = await import('./exam/tsukanshi/kanzei-text.mjs');
+  const SUBJ = [
+    { slug: 'gyoho', name: '通関業法', bank: G.GYOHO, cats: G.GYOHO_CATS, text: GT, min: 50, max: 45,
+      segs: [{ t: 'wb', n: 5, pt: 5 }, { t: 'multi', n: 8, pt: 2 }, { t: 'mc', n: 4, pt: 1 }],
+      fmt: '語群選択式5問（各5点）・複数選択式8問（各2点）・択一式4問（各1点）', n: 17,
+      lead: '通関業法は条文数が少なく、満点も狙える得点源です。出題の中心になる定義・許可・義務・通関士・処分と罰則を、条文番号付きで5章にまとめました。',
+      desc: '通関士試験《通関業法》の基本テキスト。通関業務の定義、許可と欠格事由、通関業者の義務、通関士の確認、監督処分・罰則までを条文に沿って5章で解説。現行法（拘禁刑）対応。',
+      trendLead: '通関業法は17問・45点。前半の語群選択式（5点×5問）だけで25点あり、ここで取りこぼさないことが合格への近道です。',
+      trendNote: '定義（通関業務と関連業務の線引き）、欠格事由と期間、消滅と取消し、通関士の確認・懲戒の手続は毎年のように問われる中心論点です。',
+      confuse: `<tr><td>事前に意見を聴く相手</td><td>許可の取消し・監督処分 → <b>審査委員</b></td><td>通関士の懲戒処分 → <b>通関業者</b></td></tr>
+<tr><td>許可が効力を失う</td><td>消滅：廃止・死亡・解散・<b>破産手続開始</b></td><td>取消し：不正な許可・欠格事由に該当（審査委員の意見）</td></tr>
+<tr><td>承継の承認の時期</td><td>相続：<b>死亡後60日以内</b>に申請</td><td>合併・分割・譲渡：<b>あらかじめ</b></td></tr>
+<tr><td>営業所の新設</td><td>通関業者：<b>許可</b></td><td>認定通関業者：<b>届出</b>（受理時に許可とみなす）</td></tr>
+<tr><td>通関業務か</td><td>輸出入申告・蔵入承認申請・不服申立ての代理、通関書類の作成</td><td>保税運送の承認申請 → <b>関連業務</b></td></tr>
+<tr><td>両罰規定の対象外</td><td colspan="2">秘密の漏えい・盗用／従事停止・禁止処分違反／通関士の名義貸し</td></tr>` },
+    { slug: 'kanzei', name: '関税法等', bank: K.KANZEI, cats: K.KANZEI_CATS, text: KT, min: 100, max: 60,
+      segs: [{ t: 'wb', n: 5, pt: 5 }, { t: 'multi', n: 12, pt: 2 }, { t: 'mc', n: 11, pt: 1 }],
+      fmt: '語群選択式5問（各5点）・複数選択式12問（各2点）・択一式11問（各1点）', n: 28,
+      lead: '関税法・関税定率法・外為法（第6章）をまとめて問う、配点60点の最大科目です。確定と納付、通関、保税、課税価格、減免税まで、条文番号付きで9章に整理しました。',
+      desc: '通関士試験《関税法等》の基本テキスト。関税の確定・納付・附帯税、輸出入通関、禁制品と知的財産、保税地域、保税運送、AEO、課税価格、減免税・特殊関税、外為法を9章で解説。',
+      trendLead: '関税法等は28問・60点・100分。範囲が広いため、語群選択式（25点）と期間・主体を問う択一式で確実に得点することが大切です。',
+      trendNote: '課税物件の確定時期、修正申告・更正の請求、納期限と附帯税、保税蔵置場と保税運送、課税価格の加算要素、減免税の期間は繰り返し問われる中心論点です。特恵関税、税関事務管理人、罰則、NACCS法、関税率表の類注は現在の問題バンクにまだ収録していないため、順次追加します。',
+      confuse: `<tr><td>指定・許可の主体</td><td>指定保税地域 → <b>財務大臣</b>が指定</td><td>保税蔵置場・保税工場・保税展示場・総合保税地域 → <b>税関長</b>の許可</td></tr>
+<tr><td>手入れと加工</td><td>点検・改装・仕分け等の手入れ → <b>自由</b></td><td>見本の展示・簡単な加工 → <b>税関長の許可</b></td></tr>
+<tr><td>保税運送の未着</td><td>通常 → 税関長が<b>指定する期間</b></td><td>特定保税運送・郵便物 → 発送翌日から<b>7日</b></td></tr>
+<tr><td>税額の過不足</td><td>不足 → <b>修正申告</b>（更正があるまで）</td><td>過大 → <b>更正の請求</b>（許可から5年）</td></tr>
+<tr><td>禁制品の措置</td><td>麻薬・銃砲・偽造通貨・知財侵害など → <b>没収・廃棄／積戻し命令</b></td><td>公安・風俗を害する物品、児童ポルノ → <b>通知</b></td></tr>
+<tr><td>課税価格の手数料</td><td>仲介料・販売手数料 → <b>加算</b></td><td>買付手数料 → <b>加算しない</b></td></tr>
+<tr><td>許可・承認の権者</td><td>輸出入の許可 → <b>税関長</b></td><td>外為法の輸出許可・承認、輸入承認 → <b>経済産業大臣</b></td></tr>` }
+  ];
+  const tnav = (cur, sub) => `<nav class="tnav" aria-label="通関士試験">${[['hub', T, '試験ガイド'], ...SUBJ.flatMap(x => [[x.slug + ':text', `${T}${x.slug}/`, `${x.name} テキスト`], [x.slug + ':mondai', `${T}${x.slug}/mondai/`, `${x.name} 問題演習`]])].map(([k, u, n]) => `<a href="${u}"${k === (sub ? sub + ':' + cur : cur) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
+  const subnav = (x, cur) => `<p class="tsub">${x.name}：${[['text', `${T}${x.slug}/`, '基本テキスト'], ['matome', `${T}${x.slug}/matome/`, '要点まとめ・出題傾向'], ['mondai', `${T}${x.slug}/mondai/`, '問題演習']].map(([k, u, n]) => k === cur ? `<b>${n}</b>` : `<a href="${u}">${n}</a>`).join('　／　')}</p>`;
   const disclaimer = `<h2>ご利用にあたって</h2><ul class="gl">
-<li>テキストと問題はMTL JAPANが通関業法・同施行令の条文をもとに独自に作成したものです。過去の試験問題の転載ではありません。</li>
+<li>テキストと問題はMTL JAPANが関係法令の条文をもとに独自に作成したものです。過去の試験問題の転載ではありません。</li>
 <li>本ページは財務省・税関とは関係ありません。通関士試験は、各年の7月1日時点で施行されている法令に基づいて出題されます。受験する年度の受験案内と最新の条文を必ず確認してください。</li>
 <li>過去の試験問題と正解は<a href="https://www.customs.go.jp/tsukanshi/" target="_blank" rel="noopener">税関ホームページ（通関士試験）</a>で公開されています。</li>
 </ul>`;
@@ -320,28 +351,29 @@ ${catTable}
     const dir = path.join(out, ...rel.split('/').filter(Boolean));
     fs.mkdirSync(dir, { recursive: true });
     let html = shell(opt);
-    html = html.replace('</style>', css3 + (withApp ? EXAM_CSS : '') + '</style>');
+    html = html.replace('</style>', css3 + '.tsub{font-size:14px;color:var(--mute);margin:0 0 20px}.tsub a{color:var(--deep)}' + (withApp ? EXAM_CSS : '') + '</style>');
     if (withApp) html = html.replace('</main>', `</main>\n<script src="${rel}bank.js"></script>\n<script>\n${app}</script>`);
     fs.writeFileSync(path.join(dir, 'index.html'), html);
     console.log(rel, (html.length / 1024).toFixed(1) + 'KB');
   };
   const page = (o) => ({ '@context': 'https://schema.org', '@type': 'WebPage', name: o.name, description: o.desc, inLanguage: 'ja', url: BASE + o.u, publisher: ORG, isAccessibleForFree: true });
+  const BC = (...x) => bc(['実務ガイド', '/guide/'], ['通関士試験', T], ...x);
+  const CR = (...x) => crumbs(['実務ガイド', '/guide/'], ['通関士試験', T], ...x);
 
   // hub
   {
-    const desc = '通関士試験の科目・配点・出題形式・合格基準と、無料で使える学習教材（基本テキスト・要点まとめ・出題傾向・本試験形式の問題演習）。まずは通関業法から公開しています。';
+    const desc = '通関士試験の科目・配点・出題形式・合格基準と、無料で使える学習教材（基本テキスト・要点まとめ・出題傾向・本試験形式の問題演習）。通関業法と関税法等を公開中。';
+    const card = x => `<a href="${T}${x.slug}/"><em>公開中</em><b>${x.name}</b><small>${x.min}分・${x.max}点。テキスト${x.text.CHAPTERS.length}章、問題${x.bank.length}問、本試験形式の模試</small></a>`;
     const main = `<section class="band"><div class="wrap gbody">
 <h2>学習の進め方（4ステップ）</h2>
 <div class="steps4">
-<a href="${T}gyoho/"><i>STEP 1</i><b>基本テキスト</b><small>条文に沿って論点を整理。各章に「ここが出る」ポイント付き</small></a>
-<a href="${T}gyoho/mondai/"><i>STEP 2</i><b>問題演習</b><small>語群選択・複数選択・択一を本試験と同じ形式で。全問に解説と根拠条文</small></a>
-<a href="${T}gyoho/matome/"><i>STEP 3</i><b>要点まとめ</b><small>期間・人数・罰則など数字で問われる箇所を一覧に</small></a>
-<a href="${T}gyoho/matome/#trend"><i>STEP 4</i><b>出題傾向</b><small>直近の本試験で問われた論点と配点の構成</small></a>
+<div><i>STEP 1</i><b>基本テキスト</b><small>条文に沿って論点を整理。各章に「この章のポイント」付き</small></div>
+<div><i>STEP 2</i><b>問題演習</b><small>語群選択・複数選択・択一を本試験と同じ形式で。全問に解説と根拠条文</small></div>
+<div><i>STEP 3</i><b>要点まとめ</b><small>期間・人数・罰則など数字で問われる箇所と、まぎらわしい組合せを一覧に</small></div>
+<div><i>STEP 4</i><b>出題傾向</b><small>直近の本試験で問われた論点と配点の構成</small></div>
 </div>
 <h2>科目別の教材</h2>
-<div class="subj">
-<a href="${T}gyoho/"><em>公開中</em><b>通関業法</b><small>50分・45点。テキスト5章、問題${GYOHO.length}問、本試験形式の模試</small></a>
-<div><em>準備中</em><b>関税法等</b><small>100分・60点。関税法・関税定率法・関税暫定措置法・外為法など</small></div>
+<div class="subj">${SUBJ.map(card).join('')}
 <div><em>準備中</em><b>通関実務</b><small>100分・45点。申告書作成、課税価格の計算、品目分類など</small></div>
 </div>
 <h2>通関士試験の概要</h2>
@@ -362,65 +394,55 @@ ${catTable}
 ${disclaimer}
 </div></section>${SERVICES}`;
     const title = '通関士試験 無料学習ガイド｜科目・配点・合格基準とテキスト・問題演習｜MTL JAPAN';
-    write('/guide/tsukanshi/', { url: BASE + T, title, desc, jsonld: [bc(['実務ガイド', '/guide/'], ['通関士試験', T]), page({ name: '通関士試験 学習ガイド', desc, u: T })], crumb: crumbs(['実務ガイド', '/guide/'], ['通関士試験', '']), kick: '通関士試験 学習ガイド', h1: '通関士試験 無料学習ガイド', lead: '貿易関連で唯一の国家資格、通関士。科目ごとに「基本テキスト→問題演習→要点まとめ→出題傾向」の4ステップで学べる無料教材を公開しています。まずは通関業法から。', main, nav: tnav('hub') });
+    write(T, { url: BASE + T, title, desc, jsonld: [bc(['実務ガイド', '/guide/'], ['通関士試験', T]), page({ name: '通関士試験 学習ガイド', desc, u: T })], crumb: crumbs(['実務ガイド', '/guide/'], ['通関士試験', '']), kick: '通関士試験 学習ガイド', h1: '通関士試験 無料学習ガイド', lead: '貿易関連で唯一の国家資格、通関士。科目ごとに「基本テキスト→問題演習→要点まとめ→出題傾向」の4ステップで学べる無料教材を公開しています。', main, nav: tnav('hub') });
   }
 
-  // text
-  {
-    const desc = '通関士試験《通関業法》の基本テキスト。通関業務の定義、許可と欠格事由、通関業者の義務、通関士の確認、監督処分・罰則までを条文に沿って5章で解説。現行法（拘禁刑）対応。';
-    const toc = `<nav class="toc" aria-label="目次"><b>目次</b><ol>${CHAPTERS.map(c => `<li><a href="#${c.id}">${esc(c.title)}</a></li>`).join('')}</ol></nav>`;
-    const chs = CHAPTERS.map(c => `<section class="chap" id="${c.id}"><h2>${esc(c.title)}</h2><div class="kp"><b>この章のポイント</b><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>${c.html}<div class="cta-q"><a class="btn sec" href="${T}gyoho/mondai/">この章の問題を解く</a></div></section>`).join('');
-    const main = `<section class="band"><div class="wrap gbody">${toc}${chs}
-<h2>次のステップ</h2><div class="cta-q"><a class="btn pri" href="${T}gyoho/mondai/">問題演習へ進む</a><a class="btn sec" href="${T}gyoho/matome/">要点まとめを見る</a></div>
+  for (const x of SUBJ) {
+    const base = `${T}${x.slug}/`;
+    // text
+    {
+      const C = x.text.CHAPTERS;
+      const toc = `<nav class="toc" aria-label="目次"><b>目次</b><ol>${C.map(c => `<li><a href="#${c.id}">${esc(c.title)}</a></li>`).join('')}</ol></nav>`;
+      const chs = C.map(c => `<section class="chap" id="${c.id}"><h2>${esc(c.title)}</h2><div class="kp"><b>この章のポイント</b><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>${c.html}<div class="cta-q"><a class="btn sec" href="${base}mondai/">この章の問題を解く</a></div></section>`).join('');
+      const main = `<section class="band"><div class="wrap gbody">${subnav(x, 'text')}${toc}${chs}
+<h2>次のステップ</h2><div class="cta-q"><a class="btn pri" href="${base}mondai/">問題演習へ進む</a><a class="btn sec" href="${base}matome/">要点まとめを見る</a></div>
 ${disclaimer}</div></section>${SERVICES}`;
-    const title = '通関業法 基本テキスト｜通関士試験 無料教材（全5章・条文付き）｜MTL JAPAN';
-    write('/guide/tsukanshi/gyoho/', { url: BASE + T + 'gyoho/', title, desc, jsonld: [bc(['実務ガイド', '/guide/'], ['通関士試験', T], ['通関業法 テキスト', T + 'gyoho/']), page({ name: '通関業法 基本テキスト', desc, u: T + 'gyoho/' })], crumb: crumbs(['実務ガイド', '/guide/'], ['通関士試験', T], ['通関業法 テキスト', '']), kick: '通関士試験 STEP 1', h1: '通関業法 基本テキスト', lead: '通関業法は条文数が少なく、満点も狙える得点源です。出題の中心になる定義・許可・義務・通関士・処分と罰則を、条文番号付きで5章にまとめました。', main, nav: tnav('text') });
-  }
-
-  // matome + trend
-  {
-    const desc = '通関士試験《通関業法》の要点まとめ。欠格期間・承継の期限・帳簿保存・定期報告・処分・罰則など、数字で問われる箇所を一覧に。直近の本試験の論点構成（出題傾向）付き。';
-    const main = `<section class="band"><div class="wrap gbody">
+      write(base, { url: BASE + base, title: `${x.name} 基本テキスト｜通関士試験 無料教材（全${C.length}章・条文付き）｜MTL JAPAN`, desc: x.desc, jsonld: [BC([`${x.name} テキスト`, base]), page({ name: `${x.name} 基本テキスト`, desc: x.desc, u: base })], crumb: CR([`${x.name} テキスト`, '']), kick: '通関士試験 STEP 1', h1: `${x.name} 基本テキスト`, lead: x.lead, main, nav: tnav('text', x.slug) });
+    }
+    // matome
+    {
+      const desc = `通関士試験《${x.name}》の要点まとめ。期間・期限・主体など数字と権限で問われる箇所を一覧にし、まぎらわしい組合せと直近の本試験の論点構成（出題傾向）を整理。`;
+      const main = `<section class="band"><div class="wrap gbody">${subnav(x, 'matome')}
 <h2>数字で問われる要点</h2>
-<div class="tscroll"><table class="gt"><thead><tr><th>項目</th><th>内容</th><th>根拠</th></tr></thead><tbody>${MATOME.map(r => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+<div class="tscroll"><table class="gt"><thead><tr><th>項目</th><th>内容</th><th>根拠</th></tr></thead><tbody>${x.text.MATOME.map(r => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
 <h2>まぎらわしい組合せ</h2>
-<div class="tscroll"><table class="gt"><thead><tr><th>論点</th><th>A</th><th>B</th></tr></thead><tbody>
-<tr><td>事前に意見を聴く相手</td><td>許可の取消し・監督処分 → <b>審査委員</b></td><td>通関士の懲戒処分 → <b>通関業者</b></td></tr>
-<tr><td>許可が効力を失う</td><td>消滅：廃止・死亡・解散・<b>破産手続開始</b></td><td>取消し：不正な許可・欠格事由に該当（審査委員の意見）</td></tr>
-<tr><td>承継の承認の時期</td><td>相続：<b>死亡後60日以内</b>に申請</td><td>合併・分割・譲渡：<b>あらかじめ</b></td></tr>
-<tr><td>営業所の新設</td><td>通関業者：<b>許可</b></td><td>認定通関業者：<b>届出</b>（受理時に許可とみなす）</td></tr>
-<tr><td>通関業務か</td><td>輸出入申告・蔵入承認申請・不服申立ての代理、通関書類の作成</td><td>保税運送の承認申請 → <b>関連業務</b></td></tr>
-<tr><td>両罰規定の対象外</td><td colspan="2">秘密の漏えい・盗用／従事停止・禁止処分違反／通関士の名義貸し</td></tr>
-</tbody></table></div>
-<h2 id="trend">出題傾向（第60回・令和8年 通関業法）</h2>
-<p>通関業法は17問・45点。前半の語群選択式（5点×5問）だけで25点あり、ここで取りこぼさないことが合格への近道です。直近の本試験では、次の論点が問われました。</p>
-<div class="tscroll"><table class="gt"><thead><tr><th>形式</th><th>問われた論点</th></tr></thead><tbody>${TREND.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
-<p>定義（通関業務と関連業務の線引き）、欠格事由と期間、消滅と取消し、通関士の確認・懲戒の手続は毎年のように問われる中心論点です。テキストの第1章〜第5章と、問題演習の「章別10問」で確実に押さえましょう。</p>
+<div class="tscroll"><table class="gt"><thead><tr><th>論点</th><th>A</th><th>B</th></tr></thead><tbody>${x.confuse}</tbody></table></div>
+<h2 id="trend">出題傾向（第60回・令和8年 ${x.name}）</h2>
+<p>${x.trendLead}直近の本試験では、次の論点が問われました。</p>
+<div class="tscroll"><table class="gt"><thead><tr><th>形式</th><th>問われた論点</th></tr></thead><tbody>${x.text.TREND.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+<p>${x.trendNote}</p>
 <p class="src">出典：税関「第60回通関士試験 試験問題」をもとにMTL JAPANが論点を整理。問題文は掲載していません。</p>
-<div class="cta-q"><a class="btn pri" href="${T}gyoho/mondai/">本試験形式で解いてみる</a></div>
+<div class="cta-q"><a class="btn pri" href="${base}mondai/">本試験形式で解いてみる</a></div>
 ${disclaimer}</div></section>${SERVICES}`;
-    const title = '通関業法 要点まとめ・出題傾向｜数字の暗記表と直近の論点｜通関士試験｜MTL JAPAN';
-    write('/guide/tsukanshi/gyoho/matome/', { url: BASE + T + 'gyoho/matome/', title, desc, jsonld: [bc(['実務ガイド', '/guide/'], ['通関士試験', T], ['通関業法 要点まとめ', T + 'gyoho/matome/']), page({ name: '通関業法 要点まとめ・出題傾向', desc, u: T + 'gyoho/matome/' })], crumb: crumbs(['実務ガイド', '/guide/'], ['通関士試験', T], ['通関業法 要点まとめ', '']), kick: '通関士試験 STEP 3・4', h1: '通関業法 要点まとめ・出題傾向', lead: '期間・人数・罰則など、数字で問われる箇所を一覧にしました。試験直前の確認に使ってください。', main, nav: tnav('matome') });
-  }
-
-  // mondai (app)
-  {
-    const rel = '/guide/tsukanshi/gyoho/mondai/';
-    const dir = path.join(out, 'guide', 'tsukanshi', 'gyoho', 'mondai');
-    fs.mkdirSync(dir, { recursive: true });
-    const parts = [{ name: '通関業法', min: 50, segs: [{ t: 'wb', n: 5, pt: 5 }, { t: 'multi', n: 8, pt: 2 }, { t: 'mc', n: 4, pt: 1 }] }];
-    const meta = { key: 'mtljp-tsk-gyoho-best', examTitle: '本試験形式 17問・50分', examDesc: '語群選択式5問（各5点）・複数選択式8問（各2点）・択一式4問（各1点）の45点満点。本試験と同じ配点と時間で解きます。', examLabel: '本試験形式で始める', resultTitle: '通関業法 本試験形式の結果', pass: { type: 'each', rate: 0.6 }, note: '合格基準は満点の60%（27点）として判定しています（第59回の基準）。本試験は3科目すべてで基準を満たす必要があります。', catLabel: '章', guideLabel: 'テキストの該当章を読む', weakLinkLabel: 'テキスト', showType: true };
-    fs.writeFileSync(path.join(dir, 'bank.js'), 'window.MTLX=' + JSON.stringify({ q: GYOHO, cats: GYOHO_CATS, parts, meta }) + ';\n');
-    const desc = `通関士試験《通関業法》の無料問題演習。本試験と同じ語群選択・複数選択・択一の形式と配点（17問・45点・50分）で解ける模擬試験と、章別の練習${GYOHO.length}問。全問に解説と根拠条文付き。`;
-    const counts = Object.keys(GYOHO_CATS).map(k => `<tr><td>${esc(GYOHO_CATS[k][0])}</td><td>${GYOHO.filter(q => q.c === k).length}問</td></tr>`).join('');
-    const main = `<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap"><div id="mx" class="mx"><noscript><p>問題演習を利用するにはJavaScriptを有効にしてください。</p></noscript></div></div></section>
+      write(base + 'matome/', { url: BASE + base + 'matome/', title: `${x.name} 要点まとめ・出題傾向｜数字の暗記表と直近の論点｜通関士試験｜MTL JAPAN`, desc, jsonld: [BC([`${x.name} 要点まとめ`, base + 'matome/']), page({ name: `${x.name} 要点まとめ・出題傾向`, desc, u: base + 'matome/' })], crumb: CR([`${x.name} 要点まとめ`, '']), kick: '通関士試験 STEP 3・4', h1: `${x.name} 要点まとめ・出題傾向`, lead: '期間・期限・主体など、数字と権限で問われる箇所を一覧にしました。試験直前の確認に使ってください。', main, nav: tnav('matome', x.slug) });
+    }
+    // mondai
+    {
+      const rel = base + 'mondai/';
+      const dir = path.join(out, ...rel.split('/').filter(Boolean));
+      fs.mkdirSync(dir, { recursive: true });
+      const meta = { key: `mtljp-tsk-${x.slug}-best`, examTitle: `本試験形式 ${x.n}問・${x.min}分`, examDesc: `${x.fmt}の${x.max}点満点。本試験と同じ配点と時間で解きます。`, examLabel: '本試験形式で始める', resultTitle: `${x.name} 本試験形式の結果`, pass: { type: 'each', rate: 0.6 }, note: `合格基準は満点の60%（${Math.ceil(x.max * 0.6)}点）として判定しています（第59回の基準）。本試験は3科目すべてで基準を満たす必要があります。`, catLabel: '章', guideLabel: 'テキストの該当章を読む', weakLinkLabel: 'テキスト', showType: true };
+      fs.writeFileSync(path.join(dir, 'bank.js'), 'window.MTLX=' + JSON.stringify({ q: x.bank, cats: x.cats, parts: [{ name: x.name, min: x.min, segs: x.segs }], meta }) + ';\n');
+      const desc = `通関士試験《${x.name}》の無料問題演習。本試験と同じ語群選択・複数選択・択一の形式と配点（${x.n}問・${x.max}点・${x.min}分）で解ける模擬試験と、章別の練習${x.bank.length}問。全問に解説と根拠条文付き。`;
+      const counts = Object.keys(x.cats).map(k => `<tr><td>${esc(x.cats[k][0])}</td><td>${x.bank.filter(q => q.c === k).length}問</td></tr>`).join('');
+      const main = `<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap">${subnav(x, 'mondai')}<div id="mx" class="mx"><noscript><p>問題演習を利用するにはJavaScriptを有効にしてください。</p></noscript></div></div></section>
 <section class="band" style="background:var(--soft)"><div class="wrap gbody">
 <h2>この問題演習について</h2>
-<p>本試験の通関業法と同じく、語群選択式（空欄ごとに採点）、複数選択式（正しいものをすべて選び、すべて正解した場合のみ得点）、択一式の3形式で出題します。本試験形式は毎回${GYOHO.length}問の問題バンクから出題するため、繰り返し挑戦できます。</p>
+<p>本試験の${x.name}と同じく、語群選択式（空欄ごとに採点）、複数選択式（正しいものをすべて選び、すべて正解した場合のみ得点）、択一式の3形式で出題します。本試験形式は毎回${x.bank.length}問の問題バンクから出題するため、繰り返し挑戦できます。</p>
 <div class="tscroll"><table class="gt"><thead><tr><th>章</th><th>収録問題数</th></tr></thead><tbody>${counts}</tbody></table></div>
-<p>間違えた問題は、解説の根拠条文と<a href="${T}gyoho/">基本テキスト</a>の該当章で確認しましょう。成績はお使いのブラウザにだけ保存され、MTL JAPANに送信されることはありません。</p>
+<p>間違えた問題は、解説の根拠条文と<a href="${base}">基本テキスト</a>の該当章で確認しましょう。成績はお使いのブラウザにだけ保存され、MTL JAPANに送信されることはありません。</p>
 ${disclaimer}</div></section>${SERVICES}`;
-    const title = '通関業法 問題演習｜本試験形式の模試17問・50分（無料・解説付き）｜通関士試験｜MTL JAPAN';
-    write(rel, { url: BASE + rel, title, desc, jsonld: [bc(['実務ガイド', '/guide/'], ['通関士試験', T], ['通関業法 問題演習', rel]), page({ name: '通関業法 問題演習', desc, u: rel })], crumb: crumbs(['実務ガイド', '/guide/'], ['通関士試験', T], ['通関業法 問題演習', '']), kick: '通関士試験 STEP 2', h1: '通関業法 問題演習', lead: '本試験と同じ形式・配点・制限時間の模擬試験と、章別の練習問題。すべての問題に解説と根拠条文が付いています。', main, nav: tnav('mondai') }, true);
+      write(rel, { url: BASE + rel, title: `${x.name} 問題演習｜本試験形式の模試${x.n}問・${x.min}分（無料・解説付き）｜通関士試験｜MTL JAPAN`, desc, jsonld: [BC([`${x.name} 問題演習`, rel]), page({ name: `${x.name} 問題演習`, desc, u: rel })], crumb: CR([`${x.name} 問題演習`, '']), kick: '通関士試験 STEP 2', h1: `${x.name} 問題演習`, lead: '本試験と同じ形式・配点・制限時間の模擬試験と、章別の練習問題。すべての問題に解説と根拠条文が付いています。', main, nav: tnav('mondai', x.slug) }, true);
+    }
   }
 }
