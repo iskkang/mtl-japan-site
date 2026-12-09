@@ -282,6 +282,19 @@ html[lang=ru] nav.mn a.mk{display:none}
 .mx-rv ol{list-style:none;padding:0;margin:0}.mx-rv li{border-top:1px solid var(--line);padding:12px 0;font-size:15px}.mx-rv li p{margin:4px 0}
 .mx-rv li.ng .mx-rq span{background:#c0392b}.mx-rq span{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;background:#1e8e5a;color:#fff;font:700 12px var(--fb);margin-right:8px;padding:0 4px}
 .mx-re{color:var(--mute)}.mx-rv ol.ngonly li.ok{display:none}
+.mx-type{display:inline-block;font:700 12px var(--fb);color:var(--deep);background:var(--deep2);border-radius:6px;padding:4px 8px;margin-bottom:8px}
+.mx-hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.mx-opts.multi .mx-opt.sel .mx-k{background:var(--deep);color:#fff}
+.mx-wbl{columns:3 12em;column-gap:20px;margin:0 0 14px;padding:12px 12px 12px 2.2em;background:var(--soft);border-radius:10px;font-size:15px}.mx-wbl li{break-inside:avoid;margin:0 0 4px}
+.mx-wbg{display:grid;gap:8px}
+.mx-wbs{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;align-items:center;gap:8px;font-weight:700}
+.mx-wbs select{min-height:46px;font:16px var(--fb);padding:8px 10px;border:1.5px solid var(--bord);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.mx-wbs.ok select{border-color:#1e8e5a;background:#e9f7ef}.mx-wbs.ng select{border-color:#c0392b;background:#fcecea}.mx-wbs em{font-style:normal;font-size:13px;color:#c0392b}
+.mx-calc{display:flex;align-items:flex-end;gap:10px}.mx-calc label{font-size:13px;color:var(--mute);flex:1;max-width:320px}
+.mx-calc input{display:block;width:100%;min-height:50px;margin-top:4px;font:700 20px var(--fb);padding:8px 12px;border:1.5px solid var(--bord);border-radius:10px;text-align:right;font-variant-numeric:tabular-nums}
+.mx-calc span{font-weight:700;padding-bottom:12px}
+.mx-ref{font-size:13px;color:var(--mute)}
+.mx-ro{list-style:decimal;padding-left:1.6em!important;margin:4px 0!important;font-size:14px;color:var(--ink)}.mx-rv .mx-ro li{border:0;padding:2px 0}
 @media(max-width:860px){.mx-modes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.mx-opts.tf{grid-template-columns:1fr}.mx-cb{grid-template-columns:7.5em minmax(0,1fr) 3em}.mx-cb small{display:none}}
 </style>
@@ -298,7 +311,7 @@ html[lang=ru] nav.mn a.mk{display:none}
 <p class="kick">貿易実務 模擬試験</p>
 <h1>貿易実務検定C級レベル 模擬試験</h1>
 <p class="lead">本番と同じ4つの出題形式・制限時間で、65問・150点満点の模擬試験に挑戦できます。分野別の練習モードもあり、全問に解説付き。登録不要・無料です。</p>
-<nav class="gnav" aria-label="実務ガイド"><a href="/guide/freight-cost/">国際輸送の費用</a><a href="/guide/incoterms/">インコタームズ早見表</a><a href="/guide/cbm-calculator/">容積重量・CBM計算</a><a href="/guide/epa-origin/">EPA・原産地証明</a><a href="/guide/mock-exam/" aria-current="page">模擬試験</a></nav>
+<nav class="gnav" aria-label="実務ガイド"><a href="/guide/freight-cost/">国際輸送の費用</a><a href="/guide/incoterms/">インコタームズ早見表</a><a href="/guide/cbm-calculator/">容積重量・CBM計算</a><a href="/guide/epa-origin/">EPA・原産地証明</a><a href="/guide/mock-exam/" aria-current="page">模擬試験</a><a href="/guide/tsukanshi/">通関士試験</a></nav>
 </div></section>
 <section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap"><div id="mx" class="mx"><noscript><p>模擬試験を利用するにはJavaScriptを有効にしてください。</p></noscript></div></div></section>
 <section class="band" style="background:var(--soft)"><div class="wrap gbody">
@@ -342,66 +355,115 @@ html[lang=ru] nav.mn a.mk{display:none}
 </main>
 <script src="/guide/mock-exam/bank.js"></script>
 <script>
-// Mock exam app for /guide/mock-exam/. Reads window.MTLX = { q, cats, parts } from bank.js.
+// Mock exam / practice app. Reads window.MTLX = { q, cats, parts, meta } from bank.js.
+// Question types: tf (○×), mc (single choice), fill (single blank), tri (3 choices),
+//                 multi (select all correct), wb (word bank: several blanks), calc (numeric answer).
 (function () {
   const X = window.MTLX, root = document.getElementById('mx');
   if (!X || !root) return;
-  const CATS = X.cats, PARTS = X.parts, BANK = X.q;
+  const CATS = X.cats, BANK = X.q;
+  const M = Object.assign({
+    key: 'mtljp-exam-best',
+    examTitle: '模擬試験', examDesc: '', examLabel: '模擬試験を始める', resultTitle: '模擬試験の結果',
+    pass: { type: 'total', line: 0 }, note: '', catLabel: '分野', groups: null
+  }, X.meta || {});
+  // Normalise parts: each part has segs [{t, n, pt}] (legacy parts give t/n/pt directly).
+  const PARTS = X.parts.map(p => {
+    const segs = p.segs || [{ t: p.t, n: p.n, pt: p.pt }];
+    return { ...p, segs, n: segs.reduce((s, g) => s + g.n, 0), max: segs.reduce((s, g) => s + g.n * g.pt, 0) };
+  });
+  const EXAM_MAX = PARTS.reduce((s, p) => s + p.max, 0);
+  const IROHA = ['イ', 'ロ', 'ハ', 'ニ', 'ホ', 'ヘ', 'ト'];
+  const TYPE = { tf: '正誤式', mc: '択一式', fill: '語群選択式', tri: '三答択一式', multi: '複数選択式', wb: '語群選択式', calc: '計算式' };
+
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const fmt = n => (Math.round(n * 100) / 100).toLocaleString('ja-JP');
   const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   const track = (name, p) => { try { if (window.gtag) gtag('event', name, p); } catch (e) {} };
+  const digits = s => String(s == null ? '' : s).replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/[^\d]/g, '');
 
-  // Turn a bank question into a presented item: options shuffled (numeric lists keep their order).
-  function present(q) {
-    if (q.t === 'tf') return { q, opts: ['○ 正しい', '× 誤り'], ans: q.a ? 0 : 1, pick: null };
+  // ── items ──
+  function present(q, pt) {
+    const it = { q, t: q.t, pt: pt == null ? 1 : pt, pick: null, done: false };
+    if (q.t === 'tf') return Object.assign(it, { opts: ['○ 正しい', '× 誤り'], ans: q.a ? 0 : 1 });
+    if (q.t === 'calc') return Object.assign(it, { ans: q.a });
+    if (q.t === 'wb') return Object.assign(it, { opts: q.o.slice(), ans: q.a.slice(), pick: q.a.map(() => null) });
     const idx = q.o.map((_, i) => i), numeric = q.o.every(o => /^[\d.,]/.test(o));
     const order = numeric ? idx : shuffle(idx);
-    return { q, opts: order.map(i => q.o[i]), ans: order.indexOf(q.a), pick: null };
+    const opts = order.map(i => q.o[i]);
+    if (q.t === 'multi') return Object.assign(it, { opts, ans: q.a.map(a => order.indexOf(a)).sort((a, b) => a - b), pick: [] });
+    return Object.assign(it, { opts, ans: order.indexOf(q.a) });
+  }
+  const answered = it => it.t === 'multi' ? it.pick.length > 0 : it.t === 'wb' ? it.pick.some(v => v !== null) : it.t === 'calc' ? !!digits(it.pick) : it.pick !== null;
+  function earned(it) {
+    if (it.t === 'wb') return it.ans.reduce((s, a, k) => s + (it.pick[k] !== null && it.opts[it.pick[k]] === it.opts[a] ? it.pt / it.ans.length : 0), 0);
+    if (it.t === 'multi') return it.pick.length === it.ans.length && it.pick.slice().sort((a, b) => a - b).every((v, k) => v === it.ans[k]) ? it.pt : 0;
+    if (it.t === 'calc') return digits(it.pick) !== '' && Number(digits(it.pick)) === Number(it.ans) ? it.pt : 0;
+    return it.pick === it.ans ? it.pt : 0;
+  }
+  const isOk = it => Math.abs(earned(it) - it.pt) < 1e-9;
+  function text(it, which) {
+    const v = which === 'ans' ? it.ans : it.pick;
+    if (it.t === 'calc') return digits(v) ? Number(digits(v)).toLocaleString('ja-JP') + (it.q.u || '円') : '未回答';
+    if (it.t === 'multi') return v.length ? v.slice().sort((a, b) => a - b).map(i => i + 1).join('・') : '未回答';
+    if (it.t === 'wb') return v.map((x, k) => `（${IROHA[k]}）${x === null ? '—' : x + 1 + ' ' + it.opts[x]}`).join('　');
+    return v === null ? '未回答' : it.opts[v];
   }
 
-  // Pick n questions of a type, spread across categories (round-robin), then shuffle.
-  function sample(pool, n) {
+  // Pick n questions of a type, spread across categories (round-robin).
+  function sample(pool, n, keepOrder) {
     const by = {};
     shuffle(pool).forEach(q => (by[q.c] = by[q.c] || []).push(q));
     const keys = shuffle(Object.keys(by)), out = [];
     while (out.length < n && keys.some(k => by[k].length)) for (const k of keys) { if (out.length >= n) break; if (by[k].length) out.push(by[k].pop()); }
-    return shuffle(out);
+    return keepOrder ? out : shuffle(out);
   }
 
   let S = null, timer = null;
 
+  function catOptions() {
+    const one = k => `<option value="${k}">${esc(CATS[k][0])}（${BANK.filter(q => q.c === k).length}問）</option>`;
+    if (!M.groups) return Object.keys(CATS).map(one).join('');
+    return M.groups.map(g => `<optgroup label="${esc(g[0])}">${g[1].map(one).join('')}</optgroup>`).join('');
+  }
+  function partDesc(p) {
+    return p.segs.map(g => `${TYPE[g.t] || g.t}${g.n}問（各${fmt(g.pt)}点${g.t === 'multi' ? '・完全正解のみ得点' : g.t === 'wb' ? '・空欄ごとに採点' : ''}）`).join('・');
+  }
+
   // ── start screen ──
   function home() {
     clearInterval(timer); S = null;
-    const best = store.get('mtljp-exam-best');
-    const catOpts = Object.keys(CATS).map(k => `<option value="${k}">${esc(CATS[k][0])}（${BANK.filter(q => q.c === k).length}問）</option>`).join('');
+    const best = store.get(M.key);
     root.innerHTML = `<div class="mx-modes">
-<div class="mx-card mx-main"><span class="mx-tag">本番形式</span><h3>模擬試験 65問・60分</h3>
-<p>正誤式20問・選択式20問・語群選択式10問・三答択一式15問。パートごとに制限時間があり、150点満点で採点します。</p>
+<div class="mx-card mx-main"><span class="mx-tag">本番形式</span><h3>${esc(M.examTitle)}</h3>
+<p>${esc(M.examDesc)}</p>
 ${best ? `<p class="mx-best">これまでの最高点：<b>${fmt(best.s)}点</b>（${esc(best.d)}）</p>` : ''}
-<button class="btn pri" data-go="exam">模擬試験を始める</button></div>
-<div class="mx-card"><span class="mx-tag soft">練習</span><h3>分野別 10問</h3><p>1問ずつ答えて、すぐに正解と解説を確認できます。</p>
-<label class="mx-sel">分野<select id="mx-cat">${catOpts}</select></label>
-<button class="btn sec" data-go="cat">この分野で練習する</button></div>
-<div class="mx-card"><span class="mx-tag soft">練習</span><h3>ランダム 10問</h3><p>全分野・全形式から10問。すき間時間の腕試しに。</p>
+<button class="btn pri" data-go="exam">${esc(M.examLabel)}</button></div>
+<div class="mx-card"><span class="mx-tag soft">練習</span><h3>${esc(M.catLabel)}別 10問</h3><p>1問ずつ答えて、すぐに正解と解説を確認できます。</p>
+<label class="mx-sel">${esc(M.catLabel)}<select id="mx-cat">${catOptions()}</select></label>
+<button class="btn sec" data-go="cat">この${esc(M.catLabel)}で練習する</button></div>
+<div class="mx-card"><span class="mx-tag soft">練習</span><h3>ランダム 10問</h3><p>全${esc(M.catLabel)}・全形式から10問。すき間時間の腕試しに。</p>
 <button class="btn sec" data-go="rand">ランダムで始める</button></div>
 </div>`;
   }
 
   function startExam() {
-    const parts = PARTS.map(p => ({ ...p, items: sample(BANK.filter(q => q.t === p.t), p.n).map(present) }));
-    S = { mode: 'exam', parts, pi: 0, qi: 0, left: 0, started: false };
-    track('mock_exam_start', { mode: 'exam' });
+    const parts = PARTS.map(p => {
+      const mixed = p.segs.length > 1;
+      const items = p.segs.flatMap(g => sample(BANK.filter(q => q.t === g.t && (!g.c || g.c.includes(q.c))), g.n, mixed).map(q => present(q, g.pt)));
+      return { ...p, items };
+    });
+    S = { mode: 'exam', parts, pi: 0, qi: 0, left: 0 };
+    track('mock_exam_start', { mode: 'exam', exam: M.key });
     partIntro();
   }
   function startPractice(mode, cat) {
     const pool = cat ? BANK.filter(q => q.c === cat) : BANK;
-    const items = shuffle(pool).slice(0, 10).map(present);
-    S = { mode, cat, parts: [{ name: cat ? CATS[cat][0] : 'ランダム', items, pt: 1 }], pi: 0, qi: 0 };
-    track('mock_exam_start', { mode, cat: cat || 'all' });
+    const items = shuffle(pool).slice(0, 10).map(q => present(q, 1));
+    S = { mode, cat, parts: [{ name: cat ? CATS[cat][0] : 'ランダム', items, max: items.length }], pi: 0, qi: 0 };
+    track('mock_exam_start', { mode, cat: cat || 'all', exam: M.key });
     question();
   }
 
@@ -409,8 +471,8 @@ ${best ? `<p class="mx-best">これまでの最高点：<b>${fmt(best.s)}点</b>
     clearInterval(timer);
     const p = S.parts[S.pi];
     root.innerHTML = `<div class="mx-box mx-intro"><p class="mx-step">${S.pi + 1} / ${S.parts.length}</p><h3>${esc(p.name)}</h3>
-<p>${p.n}問・制限時間${p.min}分・配点${fmt(p.n * p.pt)}点（1問${fmt(p.pt)}点）</p>
-<p class="mx-note">時間内なら前の問題に戻って答えを変えられます。時間切れになると、未回答の問題は不正解として次のパートに進みます。</p>
+<p>${p.items.length}問・制限時間${p.min}分・配点${fmt(p.max)}点</p><p class="mx-note">${esc(partDesc(p))}</p>
+<p class="mx-note">時間内なら前の問題に戻って答えを変えられます。時間切れになると、未回答の問題は不正解として${S.pi < S.parts.length - 1 ? '次のパートに進みます' : '採点に進みます'}。</p>
 <button class="btn pri" id="mx-go">${S.pi ? '次のパートを始める' : '第1問を始める'}</button></div>`;
     root.querySelector('#mx-go').onclick = () => { S.qi = 0; S.left = p.min * 60; tick(); timer = setInterval(tick, 1000); question(); };
   }
@@ -425,34 +487,82 @@ ${best ? `<p class="mx-best">これまでの最高点：<b>${fmt(best.s)}点</b>
     if (S.pi < S.parts.length - 1) { S.pi++; partIntro(); } else results();
   }
 
+  // ── question screen ──
+  function body(it) {
+    let b = esc(it.q.q).replace(/\n/g, '<br>');
+    if (it.t === 'fill') b = b.replace('（　）', '<span class="mx-blank">（　　　）</span>');
+    if (it.t === 'wb') b = b.replace(/（([イロハニホヘト])）/g, '<span class="mx-blank">（$1）</span>');
+    return b;
+  }
+  function optsHtml(it, show) {
+    const exam = S.mode === 'exam';
+    if (it.t === 'calc') {
+      const v = exam ? (it.pick || '') : (it.tmp || it.pick || '');
+      return `<div class="mx-calc"><label>解答<input id="mx-num" inputmode="numeric" autocomplete="off" value="${esc(v)}"${show ? ' disabled' : ''} aria-label="解答（数字）"></label><span>${esc(it.q.u || '円')}</span></div>${show ? '' : `<p class="mx-hint">半角・全角の数字で入力（カンマは不要）</p>`}`;
+    }
+    if (it.t === 'wb') {
+      const cur = exam ? it.pick : (it.tmp || it.pick);
+      const list = `<ol class="mx-wbl">${it.opts.map(o => `<li>${esc(o)}</li>`).join('')}</ol>`;
+      const sels = it.ans.map((a, k) => {
+        const v = cur[k], hit = v !== null && it.opts[v] === it.opts[a], cls = show ? (hit ? ' ok' : ' ng') : '';
+        return `<label class="mx-wbs${cls}">（${IROHA[k]}）<select data-k="${k}"${show ? ' disabled' : ''}><option value="">選択</option>${it.opts.map((o, i) => `<option value="${i}"${v === i ? ' selected' : ''}>${i + 1}. ${esc(o)}</option>`).join('')}</select>${show && !hit ? `<em>正解 ${a + 1}</em>` : ''}</label>`;
+      }).join('');
+      return `${list}<div class="mx-wbg">${sels}</div>`;
+    }
+    const multi = it.t === 'multi';
+    const cur = multi ? (exam ? it.pick : (it.tmp || it.pick)) : it.pick;
+    return `<div class="mx-opts${it.t === 'tf' ? ' tf' : ''}${multi ? ' multi' : ''}">${it.opts.map((o, i) => {
+      const on = multi ? cur.includes(i) : cur === i;
+      let cls = on ? ' sel' : '';
+      if (show) cls += (multi ? it.ans.includes(i) : i === it.ans) ? ' ok' : (on ? ' ng' : '');
+      return `<button class="mx-opt${cls}" data-i="${i}"${show ? ' disabled' : ''}${multi ? ` aria-pressed="${on}"` : ''}><span class="mx-k">${it.t === 'tf' ? '' : (multi ? (on ? '✓' : i + 1) : i + 1)}</span>${esc(o)}</button>`;
+    }).join('')}</div>${multi && !show ? '<p class="mx-hint">正しいものをすべて選んでください（すべて正解した場合のみ得点）。</p>' : ''}`;
+  }
+  const needsSubmit = it => ['multi', 'wb', 'calc'].includes(it.t);
+
   function question() {
-    const p = S.parts[S.pi], it = p.items[S.qi], q = it.q, exam = S.mode === 'exam', done = !exam && it.pick !== null;
-    const total = p.items.length, answered = p.items.filter(x => x.pick !== null).length;
-    let body = esc(q.q);
-    if (q.t === 'fill') body = body.replace('（　）', '<span class="mx-blank">（　　　）</span>');
-    const opts = it.opts.map((o, i) => {
-      let cls = it.pick === i ? ' sel' : '';
-      if (done) cls += i === it.ans ? ' ok' : (it.pick === i ? ' ng' : '');
-      return `<button class="mx-opt${cls}" data-i="${i}"${done ? ' disabled' : ''}><span class="mx-k">${q.t === 'tf' ? '' : (i + 1)}</span>${esc(o)}</button>`;
-    }).join('');
-    const fb = done ? `<div class="mx-fb ${it.pick === it.ans ? 'ok' : 'ng'}" role="status"><b>${it.pick === it.ans ? '正解' : '不正解'}</b>${it.pick === it.ans ? '' : `　正解：${esc(it.opts[it.ans])}`}<p>${esc(q.e)}</p>${guide(q)}</div>` : '';
+    const p = S.parts[S.pi], it = p.items[S.qi], q = it.q, exam = S.mode === 'exam', done = !exam && it.done;
+    const total = p.items.length, ans = p.items.filter(answered).length;
+    const fb = done ? `<div class="mx-fb ${isOk(it) ? 'ok' : 'ng'}" role="status"><b>${isOk(it) ? '正解' : earned(it) > 0 ? '一部正解' : '不正解'}</b>${isOk(it) ? '' : `　正解：${esc(text(it, 'ans'))}`}<p>${esc(q.e)}</p>${q.r ? `<p class="mx-ref">根拠：${esc(q.r)}</p>` : ''}${guide(q)}</div>` : '';
     const last = S.qi === total - 1;
+    const submit = !exam && !done && needsSubmit(it) ? `<button class="btn pri" id="mx-sub">解答する</button>` : '';
     const nav = exam
       ? `<div class="mx-nav"><button class="btn sec" id="mx-prev"${S.qi ? '' : ' disabled'}>前へ</button>${last ? `<button class="btn pri" id="mx-end">${S.pi < S.parts.length - 1 ? 'このパートを終えて次へ' : '解答を終了して採点'}</button>` : `<button class="btn pri" id="mx-next">次へ</button>`}</div>`
-      : `<div class="mx-nav">${done ? `<button class="btn pri" id="mx-next">${last ? '結果を見る' : '次の問題へ'}</button>` : ''}</div>`;
-    const dots = exam ? `<div class="mx-dots">${p.items.map((x, i) => `<button class="${x.pick !== null ? 'a' : ''}${i === S.qi ? ' c' : ''}" data-j="${i}" aria-label="${i + 1}問目">${i + 1}</button>`).join('')}</div>` : '';
+      : `<div class="mx-nav">${submit}${done ? `<button class="btn pri" id="mx-next">${last ? '結果を見る' : '次の問題へ'}</button>` : ''}</div>`;
+    const dots = exam ? `<div class="mx-dots">${p.items.map((x, i) => `<button class="${answered(x) ? 'a' : ''}${i === S.qi ? ' c' : ''}" data-j="${i}" aria-label="${i + 1}問目">${i + 1}</button>`).join('')}</div>` : '';
+    const tag = `<span class="mx-type">${TYPE[it.t] || ''}${exam ? `・${fmt(it.pt)}点` : ''}</span>`;
     root.innerHTML = `<div class="mx-box">
-<div class="mx-bar"><span>${esc(p.name)}</span><span>${S.qi + 1} / ${total}${exam ? `（回答済 ${answered}）` : ''}</span>${exam ? `<span class="mx-time" id="mx-time">${mmss(S.left)}</span>` : `<span class="mx-cat">${esc(CATS[q.c][0])}</span>`}</div>
+<div class="mx-bar"><span>${esc(p.name)}</span><span>${S.qi + 1} / ${total}${exam ? `（回答済 ${ans}）` : ''}</span>${exam ? `<span class="mx-time" id="mx-time">${mmss(S.left)}</span>` : `<span class="mx-cat">${esc(CATS[q.c][0])}</span>`}</div>
 <div class="mx-prog"><i style="width:${((S.qi + 1) / total) * 100}%"></i></div>
-<p class="mx-q">${body}</p>
-<div class="mx-opts${q.t === 'tf' ? ' tf' : ''}">${opts}</div>${fb}${nav}${dots}</div>`;
-    root.querySelectorAll('.mx-opt').forEach(b => b.onclick = () => choose(+b.dataset.i));
+${M.showType ? tag : ''}<p class="mx-q">${body(it)}</p>
+${optsHtml(it, done)}${fb}${nav}${dots}</div>`;
+    bind(it, exam);
+    root.querySelector('.mx-q').scrollIntoView({ block: 'nearest' });
+  }
+  function bind(it, exam) {
+    const p = S.parts[S.pi], total = p.items.length;
     const on = (id, f) => { const e = root.querySelector(id); if (e) e.onclick = f; };
+    root.querySelectorAll('.mx-opt').forEach(b => b.onclick = () => choose(+b.dataset.i));
+    root.querySelectorAll('.mx-wbs select').forEach(s => s.onchange = () => {
+      const k = +s.dataset.k, v = s.value === '' ? null : +s.value;
+      if (exam) { it.pick[k] = v; refreshDots(); } else { it.tmp = it.tmp || it.pick.slice(); it.tmp[k] = v; }
+    });
+    const num = root.querySelector('#mx-num');
+    if (num) num.oninput = () => { if (exam) { it.pick = num.value; refreshDots(); } else it.tmp = num.value; };
+    on('#mx-sub', () => {
+      if (it.t === 'multi') it.pick = (it.tmp || []).slice();
+      else if (it.t === 'wb') it.pick = (it.tmp || it.pick).slice();
+      else it.pick = it.tmp || '';
+      it.done = true; question();
+    });
     on('#mx-prev', () => { S.qi--; question(); });
     on('#mx-next', () => { if (S.qi < total - 1) { S.qi++; question(); } else if (exam) nextPart(); else results(); });
-    on('#mx-end', () => { const un = p.items.filter(x => x.pick === null).length; if (!un || confirmEnd(un)) nextPart(); });
+    on('#mx-end', () => { const un = p.items.filter(x => !answered(x)).length; if (!un || confirmEnd(un)) nextPart(); });
     root.querySelectorAll('.mx-dots button').forEach(b => b.onclick = () => { S.qi = +b.dataset.j; question(); });
-    root.querySelector('.mx-q').scrollIntoView({ block: 'nearest' });
+  }
+  function refreshDots() {
+    const p = S.parts[S.pi];
+    root.querySelectorAll('.mx-dots button').forEach((b, i) => b.classList.toggle('a', answered(p.items[i])));
   }
   function confirmEnd(un) {
     // In-page confirmation (no browser dialog): first click warns, second click proceeds.
@@ -462,17 +572,23 @@ ${best ? `<p class="mx-best">これまでの最高点：<b>${fmt(best.s)}点</b>
     return false;
   }
   function choose(i) {
-    const it = S.parts[S.pi].items[S.qi];
-    if (S.mode !== 'exam' && it.pick !== null) return;
+    const p = S.parts[S.pi], it = p.items[S.qi], exam = S.mode === 'exam';
+    if (!exam && it.done) return;
+    if (it.t === 'multi') {
+      const cur = exam ? it.pick : (it.tmp = it.tmp || it.pick.slice());
+      const k = cur.indexOf(i); if (k >= 0) cur.splice(k, 1); else cur.push(i);
+      question(); return;
+    }
     it.pick = i;
-    if (S.mode === 'exam' && S.qi < S.parts[S.pi].items.length - 1) { S.qi++; }
+    if (exam) { if (S.qi < p.items.length - 1) S.qi++; } else it.done = true;
     question();
   }
   function guide(q) {
     const g = q.g || CATS[q.c][1];
-    return g ? `<a class="mx-link" href="/guide/${g}/">関連する実務ガイドを読む →</a>` : '';
+    if (!g) return '';
+    const href = g.charAt(0) === '/' ? g : `/guide/${g}/`;
+    return `<a class="mx-link" href="${href}">${esc(M.guideLabel || '関連する実務ガイドを読む')} →</a>`;
   }
-
 
   // ── 結果の表情（10段階・オリジナルSVG） ──
   const MOODS = [
@@ -494,7 +610,6 @@ ${best ? `<p class="mx-best">これまでの最高点：<b>${fmt(best.s)}点</b>
     const shut = (x) => `<path d="M${x - 6} 45 Q${x} 50 ${x + 6} 45" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
     const xeye = (x) => `<path d="M${x - 5} 41 L${x + 5} 51 M${x + 5} 41 L${x - 5} 51" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
     const worry = `<path d="M34 35 L47 31 M73 31 L86 35" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
-    const sad = `<path d="M34 33 L47 37 M73 37 L86 33" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" transform="rotate(180 60 35)"/>`;
     const drops = (n) => `<path d="M41 54 q-3 6 0 8 q3 -2 0 -8Z M79 54 q-3 6 0 8 q3 -2 0 -8Z" fill="${tear}"/>` + (n > 1 ? `<path d="M41 52 L40 70 M79 52 L80 70" stroke="${tear}" stroke-width="4" stroke-linecap="round" opacity=".85"/>` : '');
     const mouths = {
       big: `<path d="M46 58 Q60 80 74 58 Z" fill="${red}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="M53 68 Q60 74 67 68" fill="#f08a73"/>`,
@@ -508,16 +623,16 @@ ${best ? `<p class="mx-best">これまでの最高点：<b>${fmt(best.s)}点</b>
       zig: `<path d="M49 66 l4 -4 l4 4 l4 -4 l4 4 l4 -4" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
     };
     const parts = [
-      xeye(42) + xeye(78) + mouths.zig,                                  // 0 奈落
-      worry + shut(42) + shut(78) + drops(2) + mouths.wail,              // 1 号泣
-      worry + eyeDot(42) + eyeDot(78) + drops(1) + mouths.frown,         // 2 涙目
-      worry + eyeDot(42) + eyeDot(78) + mouths.frown,                    // 3 しょんぼり
-      worry + eyeDot(42) + eyeDot(78) + mouths.o + `<path d="M97 30 q-5 8 0 11 q5 -3 0 -11Z" fill="${tear}"/>`, // 4 不安
-      worry + eyeDot(42) + eyeDot(78) + mouths.wavy,                     // 5 困り顔
-      eyeDot(42) + eyeDot(78) + mouths.smile,                            // 6 ほっと
-      eyeDot(42) + eyeDot(78) + mouths.omega,                            // 7 にっこり
-      eyeDot(42) + eyeDot(78) + mouths.open,                             // 8 うれしい
-      happy(42) + happy(78) + mouths.big                                 // 9 大喜び
+      xeye(42) + xeye(78) + mouths.zig,
+      worry + shut(42) + shut(78) + drops(2) + mouths.wail,
+      worry + eyeDot(42) + eyeDot(78) + drops(1) + mouths.frown,
+      worry + eyeDot(42) + eyeDot(78) + mouths.frown,
+      worry + eyeDot(42) + eyeDot(78) + mouths.o + `<path d="M97 30 q-5 8 0 11 q5 -3 0 -11Z" fill="${tear}"/>`,
+      worry + eyeDot(42) + eyeDot(78) + mouths.wavy,
+      eyeDot(42) + eyeDot(78) + mouths.smile,
+      eyeDot(42) + eyeDot(78) + mouths.omega,
+      eyeDot(42) + eyeDot(78) + mouths.open,
+      happy(42) + happy(78) + mouths.big
     ];
     const blush = t >= 5 || t === 1 ? `<ellipse cx="31" cy="57" rx="6" ry="3.2" fill="#f7b5b5" opacity=".75"/><ellipse cx="89" cy="57" rx="6" ry="3.2" fill="#f7b5b5" opacity=".75"/>` : '';
     const star = (x, y, r) => `<path d="M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r}Z" fill="#f2b51d"/>`;
@@ -529,39 +644,47 @@ ${best ? `<p class="mx-best">これまでの最高点：<b>${fmt(best.s)}点</b>
 
   function results() {
     clearInterval(timer);
-    const items = S.parts.flatMap(p => p.items.map(it => ({ ...it, pt: p.pt })));
-    const right = items.filter(it => it.pick === it.ans);
     const exam = S.mode === 'exam';
-    const score = exam ? right.reduce((s, it) => s + it.pt, 0) : right.length;
-    const max = exam ? 150 : items.length;
-    const pass = exam && score >= 120;
-    const tier = tierOf((score / max) * 100);
-    // category accuracy
+    const items = S.parts.flatMap(p => p.items);
+    const score = exam ? items.reduce((s, it) => s + earned(it), 0) : items.filter(isOk).length;
+    const max = exam ? EXAM_MAX : items.length;
+    const partScore = S.parts.map(p => ({ p, s: p.items.reduce((s, it) => s + earned(it), 0), ok: p.items.filter(isOk).length }));
+    let pass = false, gap = 0;
+    if (exam && M.pass.type === 'each') {
+      pass = partScore.every(x => x.s >= x.p.max * M.pass.rate - 1e-9);
+    } else if (exam) { pass = score >= M.pass.line; gap = M.pass.line - score; }
+    let tier = tierOf((score / max) * 100);
+    if (exam && !pass) tier = Math.min(tier, 7);
+    if (exam && pass) tier = Math.max(tier, 8);
     const cs = {};
-    items.forEach(it => { const c = cs[it.q.c] = cs[it.q.c] || [0, 0]; c[1]++; if (it.pick === it.ans) c[0]++; });
+    items.forEach(it => { const c = cs[it.q.c] = cs[it.q.c] || [0, 0]; c[1]++; if (isOk(it)) c[0]++; });
     const rows = Object.keys(cs).sort((a, b) => cs[a][0] / cs[a][1] - cs[b][0] / cs[b][1]);
     const weak = rows.filter(k => cs[k][0] / cs[k][1] < 0.8).slice(0, 3);
     if (exam) {
-      const best = store.get('mtljp-exam-best');
-      if (!best || score > best.s) store.set('mtljp-exam-best', { s: score, d: new Date().toLocaleDateString('ja-JP') });
+      const best = store.get(M.key);
+      if (!best || score > best.s) store.set(M.key, { s: score, d: new Date().toLocaleDateString('ja-JP') });
     }
-    track('mock_exam_finish', { mode: S.mode, score, max });
-    const partRows = exam ? `<table class="mx-tbl"><thead><tr><th>パート</th><th>正解</th><th>得点</th></tr></thead><tbody>${S.parts.map(p => { const r = p.items.filter(it => it.pick === it.ans).length; return `<tr><td>${esc(p.name)}</td><td>${r} / ${p.items.length}</td><td>${fmt(r * p.pt)} / ${fmt(p.items.length * p.pt)}</td></tr>`; }).join('')}</tbody></table>` : '';
+    track('mock_exam_finish', { mode: S.mode, score, max, exam: M.key });
+    const badge = !exam ? '' : M.pass.type === 'each'
+      ? `<em class="${pass ? 'pass' : 'fail'}">${pass ? '合格基準到達' : '合格基準に未到達'}</em>`
+      : `<em class="${pass ? 'pass' : 'fail'}">${pass ? '合格ライン到達' : '合格ラインまであと' + fmt(gap) + '点'}</em>`;
+    const partRows = exam ? `<table class="mx-tbl"><thead><tr><th>${M.pass.type === 'each' ? '科目' : 'パート'}</th><th>正解</th><th>得点</th>${M.pass.type === 'each' ? '<th>基準</th>' : ''}</tr></thead><tbody>${partScore.map(x => `<tr><td>${esc(x.p.name)}</td><td>${x.ok} / ${x.p.items.length}</td><td>${fmt(x.s)} / ${fmt(x.p.max)}</td>${M.pass.type === 'each' ? `<td>${x.s >= x.p.max * M.pass.rate - 1e-9 ? '◯' : '×'}（${fmt(Math.ceil(x.p.max * M.pass.rate))}点）</td>` : ''}</tr>`).join('')}</tbody></table>` : '';
     const bars = rows.map(k => { const [r, n] = cs[k], pc = Math.round((r / n) * 100); return `<div class="mx-cb"><span>${esc(CATS[k][0])}</span><div><i class="${pc < 80 ? 'lo' : ''}" style="width:${pc}%"></i></div><b>${pc}%</b><small>${r}/${n}</small></div>`; }).join('');
-    const weakHtml = weak.length ? `<div class="mx-weak"><b>重点的に復習したい分野</b><ul>${weak.map(k => `<li>${esc(CATS[k][0])}${CATS[k][1] ? `　<a href="/guide/${CATS[k][1]}/">関連ガイド</a>` : ''}　<button class="mx-lnk" data-cat="${k}">この分野を10問練習</button></li>`).join('')}</ul></div>` : '';
-    const review = items.map((it, i) => `<li class="${it.pick === it.ans ? 'ok' : 'ng'}"><p class="mx-rq"><span>${i + 1}</span>${esc(it.q.q)}</p><p>あなたの回答：${it.pick === null ? '未回答' : esc(it.opts[it.pick])}${it.pick === it.ans ? '' : `／正解：<b>${esc(it.opts[it.ans])}</b>`}</p><p class="mx-re">${esc(it.q.e)}</p></li>`).join('');
+    const link = k => { const g = CATS[k][1]; return g ? `　<a href="${g.charAt(0) === '/' ? g : `/guide/${g}/`}">${esc(M.weakLinkLabel || '関連ガイド')}</a>` : ''; };
+    const weakHtml = weak.length ? `<div class="mx-weak"><b>重点的に復習したい${esc(M.catLabel)}</b><ul>${weak.map(k => `<li>${esc(CATS[k][0])}${link(k)}　<button class="mx-lnk" data-cat="${k}">この${esc(M.catLabel)}を10問練習</button></li>`).join('')}</ul></div>` : '';
+    const review = items.map((it, i) => `<li class="${isOk(it) ? 'ok' : 'ng'}"><p class="mx-rq"><span>${i + 1}</span>${esc(it.q.q)}</p>${it.t === 'multi' || (it.t === 'mc' && it.opts.length > 4) ? `<ol class="mx-ro">${it.opts.map(o => `<li>${esc(o)}</li>`).join('')}</ol>` : ''}<p>あなたの回答：${esc(text(it, 'pick'))}${isOk(it) ? '' : `／正解：<b>${esc(text(it, 'ans'))}</b>`}</p><p class="mx-re">${esc(it.q.e)}${it.q.r ? `（根拠：${esc(it.q.r)}）` : ''}</p></li>`).join('');
     root.innerHTML = `<div class="mx-box mx-res">
-<p class="mx-step">${exam ? '模擬試験の結果' : esc(S.parts[0].name) + ' 10問の結果'}</p>
-<div class="mx-hero mx-t${tier}">${faceSvg(tier)}<div><div class="mx-score"><b>${fmt(score)}</b><span>/ ${max}${exam ? '点' : '問'}</span>${exam ? `<em class="${pass ? 'pass' : 'fail'}">${pass ? '合格ライン到達' : '合格ラインまであと' + fmt(120 - score) + '点'}</em>` : ''}</div><p class="mx-msg"><b>${MOODS[tier][0]}</b>${MOODS[tier][1]}</p></div></div>
-${exam ? '<p class="mx-note">合格ラインの目安は150点中120点（8割）です。本試験は貿易実務英語（50点）を含む200点満点で、合計160点を基準に合否が決まります。</p>' : ''}
+<p class="mx-step">${exam ? esc(M.resultTitle) : esc(S.parts[0].name) + ' 10問の結果'}</p>
+<div class="mx-hero mx-t${tier}">${faceSvg(tier)}<div><div class="mx-score"><b>${fmt(score)}</b><span>/ ${fmt(max)}${exam ? '点' : '問'}</span>${badge}</div><p class="mx-msg"><b>${MOODS[tier][0]}</b>${MOODS[tier][1]}</p></div></div>
+${exam && M.note ? `<p class="mx-note">${esc(M.note)}</p>` : ''}
 ${partRows}
-<h3>分野別の正答率</h3><div class="mx-cbs">${bars}</div>
+<h3>${esc(M.catLabel)}別の正答率</h3><div class="mx-cbs">${bars}</div>
 ${weakHtml}
 <div class="mx-again"><button class="btn pri" data-go="${S.mode}"${S.cat ? ` data-c="${S.cat}"` : ''}>もう一度挑戦する</button><button class="btn sec" data-go="home">メニューに戻る</button></div>
-<details class="mx-rv"><summary>全問の解答と解説を見る（不正解 ${items.length - right.length}問）</summary><label class="mx-only"><input type="checkbox" id="mx-ng"> 不正解だけ表示</label><ol>${review}</ol></details>
+<details class="mx-rv"><summary>全問の解答と解説を見る（不正解 ${items.filter(it => !isOk(it)).length}問）</summary><label class="mx-only"><input type="checkbox" id="mx-ng"> 不正解だけ表示</label><ol>${review}</ol></details>
 </div>`;
     const ng = root.querySelector('#mx-ng');
-    if (ng) ng.onchange = () => root.querySelector('.mx-rv ol').classList.toggle('ngonly', ng.checked);
+    if (ng) ng.onchange = () => root.querySelector('.mx-rv > ol').classList.toggle('ngonly', ng.checked);
     root.querySelectorAll('.mx-lnk').forEach(b => b.onclick = () => startPractice('cat', b.dataset.cat));
     root.scrollIntoView({ block: 'start' });
   }
