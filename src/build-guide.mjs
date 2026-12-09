@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { GUIDES, SERVICES } from './guide.mjs';
+import { BANK, CATS, PARTS } from './exam/index.mjs';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(here, '..');
@@ -150,7 +151,7 @@ ${main}
 </html>
 `;
 
-const gnav = cur => `<nav class="gnav" aria-label="実務ガイド">${GUIDES.map(g => `<a href="/guide/${g.slug}/"${g.slug === cur ? ' aria-current="page"' : ''}>${esc(g.nav)}</a>`).join('')}</nav>`;
+const gnav = cur => `<nav class="gnav" aria-label="実務ガイド">${GUIDES.map(g => `<a href="/guide/${g.slug}/"${g.slug === cur ? ' aria-current="page"' : ''}>${esc(g.nav)}</a>`).join('')}<a href="/guide/mock-exam/"${cur === 'mock-exam' ? ' aria-current="page"' : ''}>模擬試験</a></nav>`;
 const crumbs = (...items) => [['MTL JAPAN', '/'], ...items].map(([n, u], i, a) => i < a.length - 1 ? `<a href="${u}">${esc(n)}</a>` : esc(n)).join(' ／ ');
 const bc = (...items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['MTL JAPAN', '/'], ...items].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: BASE + u })) });
 
@@ -168,10 +169,96 @@ for (const g of GUIDES) {
 {
   const url = `${BASE}/guide/`;
   const title = '国際物流 実務ガイド｜費用の内訳・インコタームズ・容積重量・EPA｜MTL JAPAN';
-  const desc = '輸出入の担当者が最初につまずく国際物流の基本を、図と表でまとめました。費用の内訳、インコタームズ早見表、容積重量・CBM計算ツール、EPA・原産地証明の基本。';
-  const main = `<section class="band"><div class="wrap"><div class="gcards">${GUIDES.map(g => `<a href="/guide/${g.slug}/"><b>${esc(g.h1)}</b><span>${esc(g.lead.split('。')[0])}。</span></a>`).join('')}</div></div></section>${SERVICES}`;
+  const desc = '輸出入の担当者が最初につまずく国際物流の基本を、図と表でまとめました。費用の内訳、インコタームズ早見表、容積重量・CBM計算ツール、EPA・原産地証明の基本、貿易実務の模擬試験。';
+  const main = `<section class="band"><div class="wrap"><div class="gcards"><a href="/guide/mock-exam/"><b>貿易実務 模擬試験（C級レベル）</b><span>本番と同じ4形式・65問・150点満点。分野別の練習と全問解説付き。</span></a>${GUIDES.map(g => `<a href="/guide/${g.slug}/"><b>${esc(g.h1)}</b><span>${esc(g.lead.split('。')[0])}。</span></a>`).join('')}</div></div></section>${SERVICES}`;
   const html = shell({ url, title, desc, jsonld: [bc(['実務ガイド', '/guide/'])], crumb: crumbs(['実務ガイド', '']), kick: '国際物流 実務ガイド', h1: '輸出入の実務、ここから', lead: '国際輸送の費用の内訳、取引条件、容積重量、関税を下げるEPAまで。担当者が最初につまずく基本を、図と表でまとめました。運賃や日数は貨物と時期で変わるため、個別にご案内します。', main, nav: '' });
   fs.mkdirSync(path.join(out, 'guide'), { recursive: true });
   fs.writeFileSync(path.join(out, 'guide', 'index.html'), html);
   console.log('guide/', (html.length / 1024).toFixed(1) + 'KB');
+}
+
+// ── /guide/mock-exam/ : 貿易実務 模擬試験 (C級レベル) ──
+{
+  const slug = 'mock-exam', url = `${BASE}/guide/${slug}/`, dir = path.join(out, 'guide', slug);
+  const bank = BANK.map(({ id, c, t, q, o, a, e, g }) => ({ id, c, t, q, o, a, e, g }));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'bank.js'), 'window.MTLX=' + JSON.stringify({ q: bank, cats: CATS, parts: PARTS }) + ';\n');
+  const app = fs.readFileSync(path.join(here, 'exam', 'app.js'), 'utf8');
+  const counts = Object.keys(CATS).map(k => [CATS[k][0], BANK.filter(q => q.c === k).length, CATS[k][1]]);
+  const css2 = `
+.mx{margin:0 0 8px}
+.mx-modes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.mx-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.mx-card.mx-main{border:2px solid var(--acc)}
+.mx-card p{margin:0;color:var(--mute);font-size:15px}.mx-card .btn{margin-top:auto}
+.mx-tag{align-self:flex-start;font:700 12px/1 var(--fb);background:var(--acc);color:#fff;border-radius:999px;padding:6px 10px}.mx-tag.soft{background:var(--deep2);color:var(--deep)}
+.mx-best{color:var(--ink)!important}.mx-best b{color:var(--acc-ink)}
+.mx-sel{font-size:13px;color:var(--mute)}.mx-sel select{display:block;width:100%;min-height:44px;margin-top:4px;font:16px var(--fb);padding:8px 10px;border:1px solid var(--bord);border-radius:8px;background:#fff;color:var(--ink)}
+.mx-card .btn.sec,.mx-again .btn.sec,.mx-nav .btn.sec{color:var(--deep);border-color:var(--deep)}
+.mx-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);max-width:860px}
+.mx-intro h3{font-size:24px;margin:4px 0 8px}.mx-step{font:700 13px var(--fb);color:var(--acc-ink);margin:0}
+.mx-note{font-size:14px;color:var(--mute);background:var(--soft);border-radius:8px;padding:10px 12px}
+.mx-bar{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;font-size:14px;color:var(--mute)}
+.mx-time{font:800 18px Archivo,var(--fb);color:var(--ink);font-variant-numeric:tabular-nums}.mx-time.low{color:#c0392b}
+.mx-cat{font-weight:700;color:var(--deep)}
+.mx-prog{height:6px;background:var(--soft);border-radius:99px;margin:10px 0 18px;overflow:hidden}.mx-prog i{display:block;height:100%;background:var(--acc)}
+.mx-q{font-size:clamp(17px,2vw,19px);font-weight:500;line-height:1.8;margin:0 0 18px}
+.mx-blank{display:inline-block;border-bottom:2px solid var(--acc);color:var(--acc-ink);font-weight:700}
+.mx-opts{display:grid;gap:10px}.mx-opts.tf{grid-template-columns:1fr 1fr}
+.mx-opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--bord);border-radius:10px;background:#fff;font:16px/1.6 var(--fb);color:var(--ink);cursor:pointer}
+.mx-opt:hover:not([disabled]){border-color:var(--deep)}
+.mx-opt.sel{border-color:var(--deep);background:var(--deep2);font-weight:700}
+.mx-opt.ok{border-color:#1e8e5a;background:#e9f7ef}.mx-opt.ng{border-color:#c0392b;background:#fcecea}
+.mx-opts.tf .mx-opt{justify-content:center;font-weight:700;font-size:18px}
+.mx-k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);display:inline-grid;place-items:center;font:700 13px var(--fb);color:var(--mute)}.mx-k:empty{display:none}
+.mx-fb{margin-top:16px;padding:14px 16px;border-radius:10px;font-size:15px}.mx-fb.ok{background:#e9f7ef}.mx-fb.ng{background:#fcecea}.mx-fb p{margin:6px 0 0}
+.mx-link{display:inline-block;margin-top:8px;font-weight:700;color:var(--deep)}
+.mx-nav{display:flex;gap:10px;justify-content:space-between;margin-top:20px}.mx-nav .btn:only-child{margin-left:auto}
+.mx-nav .btn[disabled]{opacity:.35;cursor:default}
+.mx-dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.mx-dots button{width:34px;height:34px;border:1px solid var(--bord);border-radius:8px;background:#fff;font:600 13px var(--fb);color:var(--mute);cursor:pointer}
+.mx-dots button.a{background:var(--deep2);border-color:var(--deep);color:var(--deep)}.mx-dots button.c{outline:2px solid var(--acc);outline-offset:1px}
+.mx-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:6px 0 10px}.mx-score b{font:900 clamp(44px,6vw,64px)/1 var(--fh);color:var(--acc-ink)}.mx-score span{font-size:18px;color:var(--mute)}
+.mx-score em{font-style:normal;font-weight:700;border-radius:999px;padding:6px 12px;font-size:14px}.mx-score em.pass{background:#e9f7ef;color:#1e6b45}.mx-score em.fail{background:#fff3e8;color:var(--acc-ink)}
+.mx-res h3{margin:26px 0 12px}
+.mx-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.mx-tbl th,.mx-tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.mx-tbl th{font-size:13px;color:var(--mute);background:var(--soft)}
+.mx-cb{display:grid;grid-template-columns:11em minmax(0,1fr) 3.2em 3.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.mx-cb div{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.mx-cb i{display:block;height:100%;background:var(--deep)}.mx-cb i.lo{background:var(--acc)}
+.mx-cb b{text-align:right}.mx-cb small{color:var(--mute)}
+.mx-weak{margin-top:18px;background:#fff7f0;border:1px solid #f6d2b8;border-radius:10px;padding:12px 16px}.mx-weak ul{margin:8px 0 0;padding-left:1.2em}.mx-weak li{margin:4px 0}
+.mx-lnk{border:0;background:none;padding:0;font:700 14px var(--fb);color:var(--deep);text-decoration:underline;cursor:pointer}
+.mx-again{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.mx-rv summary{cursor:pointer;font-weight:700}.mx-only{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px}.mx-only input{flex:none;width:18px;height:18px;margin:0;padding:0;min-height:0;accent-color:var(--deep)}
+.mx-rv ol{list-style:none;padding:0;margin:0}.mx-rv li{border-top:1px solid var(--line);padding:12px 0;font-size:15px}.mx-rv li p{margin:4px 0}
+.mx-rv li.ng .mx-rq span{background:#c0392b}.mx-rq span{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:6px;background:#1e8e5a;color:#fff;font:700 12px var(--fb);margin-right:8px;padding:0 4px}
+.mx-re{color:var(--mute)}.mx-rv ol.ngonly li.ok{display:none}
+@media(max-width:860px){.mx-modes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.mx-opts.tf{grid-template-columns:1fr}.mx-cb{grid-template-columns:7.5em minmax(0,1fr) 3em}.mx-cb small{display:none}}
+`;
+  const fmtTable = `<div class="tscroll"><table class="gt"><thead><tr><th>パート</th><th>形式</th><th>問題数</th><th>配点</th><th>制限時間</th></tr></thead><tbody>${PARTS.map(p => `<tr><td>${esc(p.name.split(' ')[0])}</td><td>${esc(p.name.split(' ')[1])}</td><td>${p.n}問</td><td>${p.n * p.pt}点</td><td>${p.min}分</td></tr>`).join('')}<tr><td><b>合計</b></td><td></td><td><b>65問</b></td><td><b>150点</b></td><td><b>60分</b></td></tr></tbody></table></div>`;
+  const catTable = `<div class="tscroll"><table class="gt"><thead><tr><th>出題分野</th><th>収録問題数</th><th>関連ガイド</th></tr></thead><tbody>${counts.map(([n, c, g]) => `<tr><td>${esc(n)}</td><td>${c}問</td><td>${g ? `<a href="/guide/${g}/">${esc(GUIDES.find(x => x.slug === g)?.nav || '')}</a>` : '—'}</td></tr>`).join('')}</tbody></table></div>`;
+  const body = `<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap"><div id="mx" class="mx"><noscript><p>模擬試験を利用するにはJavaScriptを有効にしてください。</p></noscript></div></div></section>
+<section class="band" style="background:var(--soft)"><div class="wrap gbody">
+<h2>この模擬試験について</h2>
+<p>貿易実務検定®C級の「貿易実務」科目と同じ4つの出題形式・問題数・制限時間で構成しています。1回ごとに${BANK.length}問の問題バンクから分野が偏らないように出題するため、繰り返し挑戦できます。</p>
+${fmtTable}
+<p class="src">合格ラインの目安は8割（150点中120点）です。本試験はこのほかに「貿易実務英語」（50点）があり、2科目合計200点のうち160点を基準に合否が決まります。英語科目は現在収録していません。</p>
+<h2>出題分野と収録問題数</h2>
+${catTable}
+<h2>ご利用にあたって</h2>
+<ul class="gl">
+<li>問題はすべてMTL JAPANが独自に作成した練習問題です。過去問題の転載ではありません。</li>
+<li>本ページは日本貿易実務検定協会®とは関係ありません。「貿易実務検定」は同協会の登録商標です。試験の最新の出題範囲や日程は、同協会の公式サイトでご確認ください。</li>
+<li>法令・規則は改正されることがあります。実際の取引では、最新の規則と個別の条件を必ずご確認ください。</li>
+<li>成績はお使いのブラウザにだけ保存され、MTL JAPANに送信されることはありません。</li>
+</ul>
+</div></section>${SERVICES}`;
+  const title = '貿易実務 模擬試験（C級レベル）無料｜65問・150点満点・全問解説｜MTL JAPAN';
+  const desc = `貿易実務検定C級と同じ4形式（正誤・選択・語群選択・三答択一）・65問・60分の模擬試験を無料で。${BANK.length}問の問題バンクから毎回出題し、分野別の正答率と全問解説で苦手を確認できます。登録不要。`;
+  const jsonld = [bc(['実務ガイド', '/guide/'], ['模擬試験', `/guide/${slug}/`]),
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: '貿易実務 模擬試験（C級レベル）', description: desc, inLanguage: 'ja', url, publisher: ORG, isAccessibleForFree: true }];
+  let html = shell({ url, title, desc, jsonld, crumb: crumbs(['実務ガイド', '/guide/'], ['模擬試験', '']), kick: '貿易実務 模擬試験', h1: '貿易実務検定C級レベル 模擬試験', lead: `本番と同じ4つの出題形式・制限時間で、65問・150点満点の模擬試験に挑戦できます。分野別の練習モードもあり、全問に解説付き。登録不要・無料です。`, main: body, nav: gnav(slug) });
+  html = html.replace('</style>', css2 + '</style>').replace('</main>', `</main>\n<script src="/guide/${slug}/bank.js"></script>\n<script>\n${app}</script>`);
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  console.log('guide/' + slug, (html.length / 1024).toFixed(1) + 'KB', 'bank', BANK.length);
 }
