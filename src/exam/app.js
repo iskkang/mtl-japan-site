@@ -129,6 +129,60 @@ ${best ? `<p class="mx-best">これまでの最高点：<b>${fmt(best.s)}点</b>
     return g ? `<a class="mx-link" href="/guide/${g}/">関連する実務ガイドを読む →</a>` : '';
   }
 
+
+  // ── 結果の表情（10段階・オリジナルSVG） ──
+  const MOODS = [
+    ['奈落…', 'ここが底です。基本の用語から一緒に積み上げましょう。'],
+    ['号泣', 'まずは分野別練習で、1分野ずつ確実に。'],
+    ['涙目', '解説を読みながら、もう一度挑戦してみましょう。'],
+    ['しょんぼり', '苦手分野がはっきりしました。そこから攻略を。'],
+    ['ちょっと不安', '基礎はつかめています。弱点の分野を重点的に。'],
+    ['困り顔', '半分は正解。あと少し知識を広げれば一気に伸びます。'],
+    ['ほっと一息', '合格ラインまであと少し。間違えた問題の見直しを。'],
+    ['にっこり', 'あと一歩で合格ライン！ケアレスミスを減らしましょう。'],
+    ['うれしい！', '合格ライン突破！この調子で本番へ。'],
+    ['大喜び！', '素晴らしい！本番も自信を持って臨めます。']
+  ];
+  function faceSvg(t) {
+    const ink = '#1d2a33', red = '#d9361c', tear = '#7cc4e8';
+    const eyeDot = (x) => `<circle cx="${x}" cy="46" r="5.2" fill="${ink}"/><circle cx="${x + 1.8}" cy="44.2" r="1.7" fill="#fff"/>`;
+    const happy = (x) => `<path d="M${x - 6} 47 Q${x} 39 ${x + 6} 47" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+    const shut = (x) => `<path d="M${x - 6} 45 Q${x} 50 ${x + 6} 45" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+    const xeye = (x) => `<path d="M${x - 5} 41 L${x + 5} 51 M${x + 5} 41 L${x - 5} 51" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+    const worry = `<path d="M34 35 L47 31 M73 31 L86 35" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
+    const sad = `<path d="M34 33 L47 37 M73 37 L86 33" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" transform="rotate(180 60 35)"/>`;
+    const drops = (n) => `<path d="M41 54 q-3 6 0 8 q3 -2 0 -8Z M79 54 q-3 6 0 8 q3 -2 0 -8Z" fill="${tear}"/>` + (n > 1 ? `<path d="M41 52 L40 70 M79 52 L80 70" stroke="${tear}" stroke-width="4" stroke-linecap="round" opacity=".85"/>` : '');
+    const mouths = {
+      big: `<path d="M46 58 Q60 80 74 58 Z" fill="${red}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="M53 68 Q60 74 67 68" fill="#f08a73"/>`,
+      open: `<path d="M50 59 Q60 74 70 59 Z" fill="${red}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>`,
+      omega: `<path d="M51 60 Q55.5 67 60 61 Q64.5 67 69 60" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`,
+      smile: `<path d="M53 61 Q60 67 67 61" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`,
+      wavy: `<path d="M48 64 q4 -5 8 0 t8 0 t8 0" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`,
+      o: `<ellipse cx="60" cy="64" rx="4" ry="5" fill="${red}" stroke="${ink}" stroke-width="2"/>`,
+      frown: `<path d="M52 67 Q60 59 68 67" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`,
+      wail: `<path d="M47 72 Q60 50 73 72 Z" fill="${red}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>`,
+      zig: `<path d="M49 66 l4 -4 l4 4 l4 -4 l4 4 l4 -4" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+    };
+    const parts = [
+      xeye(42) + xeye(78) + mouths.zig,                                  // 0 奈落
+      worry + shut(42) + shut(78) + drops(2) + mouths.wail,              // 1 号泣
+      worry + eyeDot(42) + eyeDot(78) + drops(1) + mouths.frown,         // 2 涙目
+      worry + eyeDot(42) + eyeDot(78) + mouths.frown,                    // 3 しょんぼり
+      worry + eyeDot(42) + eyeDot(78) + mouths.o + `<path d="M97 30 q-5 8 0 11 q5 -3 0 -11Z" fill="${tear}"/>`, // 4 不安
+      worry + eyeDot(42) + eyeDot(78) + mouths.wavy,                     // 5 困り顔
+      eyeDot(42) + eyeDot(78) + mouths.smile,                            // 6 ほっと
+      eyeDot(42) + eyeDot(78) + mouths.omega,                            // 7 にっこり
+      eyeDot(42) + eyeDot(78) + mouths.open,                             // 8 うれしい
+      happy(42) + happy(78) + mouths.big                                 // 9 大喜び
+    ];
+    const blush = t >= 5 || t === 1 ? `<ellipse cx="31" cy="57" rx="6" ry="3.2" fill="#f7b5b5" opacity=".75"/><ellipse cx="89" cy="57" rx="6" ry="3.2" fill="#f7b5b5" opacity=".75"/>` : '';
+    const star = (x, y, r) => `<path d="M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r}Z" fill="#f2b51d"/>`;
+    const extra = t === 9 ? star(10, 14, 7) + star(110, 10, 6) + star(114, 70, 5) : t === 8 ? star(110, 12, 6) : t === 0 ? `<path d="M30 0 v8 M60 -4 v8 M90 0 v8" stroke="#9aa7b0" stroke-width="2.4" stroke-linecap="round"/>` : '';
+    const fill = t === 0 ? '#e6eaee' : '#fff';
+    return `<svg class="mx-face" viewBox="-4 -8 128 118" role="img" aria-label="${MOODS[t][0]}"><defs><linearGradient id="mxg" x1="0" y1="0" x2="1" y2="1"><stop offset=".55" stop-color="${fill}"/><stop offset="1" stop-color="#dbeaf4"/></linearGradient></defs>${extra}<path d="M60 10 C93 10 113 28 113 50 C113 72 93 88 64 88 L58 88 L42 104 L46 87 C24 83 7 68 7 50 C7 28 27 10 60 10Z" fill="url(#mxg)" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>${blush}${parts[t]}</svg>`;
+  }
+  const tierOf = (pc) => Math.max(0, Math.min(9, Math.floor(pc / 10)));
+
   function results() {
     clearInterval(timer);
     const items = S.parts.flatMap(p => p.items.map(it => ({ ...it, pt: p.pt })));
@@ -137,6 +191,7 @@ ${best ? `<p class="mx-best">これまでの最高点：<b>${fmt(best.s)}点</b>
     const score = exam ? right.reduce((s, it) => s + it.pt, 0) : right.length;
     const max = exam ? 150 : items.length;
     const pass = exam && score >= 120;
+    const tier = tierOf((score / max) * 100);
     // category accuracy
     const cs = {};
     items.forEach(it => { const c = cs[it.q.c] = cs[it.q.c] || [0, 0]; c[1]++; if (it.pick === it.ans) c[0]++; });
@@ -153,7 +208,7 @@ ${best ? `<p class="mx-best">これまでの最高点：<b>${fmt(best.s)}点</b>
     const review = items.map((it, i) => `<li class="${it.pick === it.ans ? 'ok' : 'ng'}"><p class="mx-rq"><span>${i + 1}</span>${esc(it.q.q)}</p><p>あなたの回答：${it.pick === null ? '未回答' : esc(it.opts[it.pick])}${it.pick === it.ans ? '' : `／正解：<b>${esc(it.opts[it.ans])}</b>`}</p><p class="mx-re">${esc(it.q.e)}</p></li>`).join('');
     root.innerHTML = `<div class="mx-box mx-res">
 <p class="mx-step">${exam ? '模擬試験の結果' : esc(S.parts[0].name) + ' 10問の結果'}</p>
-<div class="mx-score"><b>${fmt(score)}</b><span>/ ${max}${exam ? '点' : '問'}</span>${exam ? `<em class="${pass ? 'pass' : 'fail'}">${pass ? '合格ライン到達' : '合格ラインまであと' + fmt(120 - score) + '点'}</em>` : ''}</div>
+<div class="mx-hero mx-t${tier}">${faceSvg(tier)}<div><div class="mx-score"><b>${fmt(score)}</b><span>/ ${max}${exam ? '点' : '問'}</span>${exam ? `<em class="${pass ? 'pass' : 'fail'}">${pass ? '合格ライン到達' : '合格ラインまであと' + fmt(120 - score) + '点'}</em>` : ''}</div><p class="mx-msg"><b>${MOODS[tier][0]}</b>${MOODS[tier][1]}</p></div></div>
 ${exam ? '<p class="mx-note">合格ラインの目安は150点中120点（8割）です。本試験は貿易実務英語（50点）を含む200点満点で、合計160点を基準に合否が決まります。</p>' : ''}
 ${partRows}
 <h3>分野別の正答率</h3><div class="mx-cbs">${bars}</div>

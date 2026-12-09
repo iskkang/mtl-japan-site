@@ -221,6 +221,14 @@ for (const g of GUIDES) {
 .mx-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:6px 0 10px}.mx-score b{font:900 clamp(44px,6vw,64px)/1 var(--fh);color:var(--acc-ink)}.mx-score span{font-size:18px;color:var(--mute)}
 .mx-score em{font-style:normal;font-weight:700;border-radius:999px;padding:6px 12px;font-size:14px}.mx-score em.pass{background:#e9f7ef;color:#1e6b45}.mx-score em.fail{background:#fff3e8;color:var(--acc-ink)}
 .mx-res h3{margin:26px 0 12px}
+.mx-hero{display:flex;align-items:center;gap:clamp(14px,3vw,28px);margin:4px 0 12px}.mx-hero .mx-score{margin:0 0 6px}
+.mx-face{flex:none;width:clamp(96px,16vw,132px);height:auto;overflow:visible}
+.mx-msg{margin:0;font-size:15px;color:var(--ink)}.mx-msg b{display:block;font-size:17px;color:var(--deep)}.mx-t8 .mx-msg b,.mx-t9 .mx-msg b{color:var(--acc-ink)}
+@media(prefers-reduced-motion:no-preference){.mx-t9 .mx-face,.mx-t8 .mx-face{animation:mxhop .9s ease-out 2}.mx-t0 .mx-face{animation:mxfall 1.1s cubic-bezier(.5,0,.75,0) both}.mx-t1 .mx-face,.mx-t2 .mx-face{animation:mxshake .5s ease-in-out 2}}
+@keyframes mxhop{0%,100%{transform:translateY(0)}35%{transform:translateY(-14px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+@keyframes mxfall{0%{transform:translateY(-60px) rotate(-20deg);opacity:0}60%{opacity:1}100%{transform:translateY(0) rotate(8deg)}}
+@keyframes mxshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(max-width:520px){.mx-hero{align-items:flex-start}}
 .mx-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.mx-tbl th,.mx-tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.mx-tbl th{font-size:13px;color:var(--mute);background:var(--soft)}
 .mx-cb{display:grid;grid-template-columns:11em minmax(0,1fr) 3.2em 3.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
 .mx-cb div{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.mx-cb i{display:block;height:100%;background:var(--deep)}.mx-cb i.lo{background:var(--acc)}
