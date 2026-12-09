@@ -107,7 +107,7 @@ const T = {
     cg_h3: '港湾混雑指標（MPCI）', cg_p: 'EconDBのデータをもとにした港湾混雑指標は、データ収集を再開したところです。指標として十分な期間のデータがそろい、算出方法を検証できるまで公開しません。',
     cg_ports: '収集対象の港', cg_jobs: '収集済みデータ', cg_last: '最終収集',
     ra_kick: 'EURASIAN RAIL', ra_h2: 'ユーラシア鉄道輸送（中国⇔欧州）', ra_lead: 'カザフスタン・ロシア・ベラルーシを経由する1520mm軌間ルートの運賃指数と、国別の輸送実績です。中国⇔欧州の鉄道市場の動向としてご覧ください。',
-    ra_svc_h3: '日本発 中央アジア向けLCL（MTL JAPANのサービス）', ra_svc_p: 'このセクションの運賃指数と輸送実績は中国⇔欧州の鉄道市場の参考値で、当社サービスの運賃ではありません。アルマティ・ビシュケク・タシケント向けは、日本から仁川を経由し、中国をトラックで運ぶ混載（LCL）便です（鉄道輸送ではありません）。毎月2回出荷、所要日数は約40日（目安）です。', ra_svc_cta: '日本発LCLの日程・見積を問い合わせる', ra_svc_more: 'LCLの詳細', ra_svc_lcl: '/#lcl',
+    ra_svc_h3: '日本発 中央アジア向けLCL（MTL JAPANのサービス）', ra_svc_p: 'このセクションの運賃指数と輸送実績は中国⇔欧州の鉄道市場の参考値で、当社サービスの運賃ではありません。アルマティ・ビシュケク・タシケント向けは、日本から仁川を経由し、中国をトラックで運ぶ混載（LCL）便です（鉄道輸送ではありません）。毎月2回出荷、所要日数は約40日（目安）です。', ra_svc_cta: '日本発LCLの日程・見積を問い合わせる', ra_svc_more: 'LCLの詳細', ra_svc_lcl: '/routes/#lcl',
     from: '発', to: '着', vol: '輸送量（TEU）', vol_yoy: '前年同期比', days: '輸送日数', days_yoy: '前年同期比（日数）', period: '集計期間',
     ra_links: '中央アジア向け輸送のご案内',
     tr_kick: 'TRADE', tr_h2: '日本の貿易（地域別）', tr_lead: '財務省貿易統計による月次の輸出入額です。',
@@ -140,7 +140,7 @@ const T = {
     ],
     cta_h2: '運賃や所要日数を、貨物に合わせてご案内します', cta_p: '出発地・品名・数量（重量・寸法）・希望時期をお知らせください。日本発の中国・韓国・東南アジア向け、中央アジア向けの鉄道・LCL、FCL/LCL、航空輸送まで対応します。',
     cta1: '見積りを依頼する', cta2: 'サービス一覧',
-    nav: [['/#services', 'サービス'], ['/#routes', '輸送ルート'], ['/#lcl', '中央アジアLCL'], ['/#company', '会社概要']], contact: 'お問い合わせ', contactHref: '/#contact',
+    nav: [['/services/', 'サービス'], ['/routes/', '輸送ルート'], ['/routes/#lcl', '中央アジアLCL'], ['/company/', '会社概要']], contact: 'お問い合わせ', contactHref: '/contact/',
     logoSub: '株式会社脈日通運', logoAria: 'MTL JAPAN トップ',
     foot: '<b>株式会社脈日通運（MTL JAPAN CO., LTD.）</b><br>〒102-0073 東京都千代田区九段北1-4-4 九段下ASNビル7F<br>TEL 03-6284-4506 ／ sales_japan@mtlship.com<br>物流市況データ: <a href="https://jpn.logisight.net/" target="_blank" rel="noopener">Logisight Japan</a>',
     dest: [['/kazakhstan/', 'カザフスタン'], ['/uzbekistan/', 'ウズベキスタン'], ['/kyrgyzstan/', 'キルギス'], ['/russia/', 'ロシア'], ['/mongolia/', 'モンゴル']],
@@ -192,7 +192,7 @@ const T = {
     cg_h3: 'Port congestion indicator (MPCI)', cg_p: 'Data collection for our EconDB-based port congestion indicator has just restarted. It will not be published until enough history is available and the method has been validated.',
     cg_ports: 'Ports tracked', cg_jobs: 'Data collected', cg_last: 'Last collected',
     ra_kick: 'EURASIAN RAIL', ra_h2: 'Eurasian rail (China ⇔ Europe)', ra_lead: 'Rate index and shipment volumes by country on the 1520 mm gauge route via Kazakhstan, Russia and Belarus — a view of the China ⇔ Europe rail market.',
-    ra_svc_h3: 'Central Asia LCL from Japan (MTL JAPAN service)', ra_svc_p: 'The rate index and volumes in this section describe the China ⇔ Europe rail market; they are not the rates of our service. Our LCL to Almaty, Bishkek and Tashkent is a consolidated service from Japan via Incheon, then by truck through China (not rail) — twice a month, about 40 days in transit (approximate).', ra_svc_cta: 'Ask about LCL schedules and rates from Japan', ra_svc_more: 'LCL details', ra_svc_lcl: '/en/#lcl',
+    ra_svc_h3: 'Central Asia LCL from Japan (MTL JAPAN service)', ra_svc_p: 'The rate index and volumes in this section describe the China ⇔ Europe rail market; they are not the rates of our service. Our LCL to Almaty, Bishkek and Tashkent is a consolidated service from Japan via Incheon, then by truck through China (not rail) — twice a month, about 40 days in transit (approximate).', ra_svc_cta: 'Ask about LCL schedules and rates from Japan', ra_svc_more: 'LCL details', ra_svc_lcl: '/en/routes/#lcl',
     from: 'From', to: 'To', vol: 'Volume (TEU)', vol_yoy: 'YoY', days: 'Transit days', days_yoy: 'YoY (days)', period: 'Period',
     ra_links: 'Shipping to Central Asia',
     tr_kick: 'TRADE', tr_h2: 'Japan’s trade by region', tr_lead: 'Monthly export and import values from the Ministry of Finance Trade Statistics.',
@@ -225,10 +225,10 @@ const T = {
     ],
     cta_h2: 'Get rates and transit times for your cargo', cta_p: 'Tell us the origin, commodity, quantity (weight and dimensions) and timing. We handle shipments from Japan to China, Korea and Southeast Asia, rail and LCL to Central Asia, FCL/LCL and air cargo.',
     cta1: 'Request a quote', cta2: 'Our services',
-    nav: [['/en/#services', 'Services'], ['/en/#routes', 'Routes'], ['/en/#lcl', 'Central Asia LCL'], ['/en/#company', 'Company']], contact: 'Contact us', contactHref: '/en/#contact',
+    nav: [['/en/services/', 'Services'], ['/en/routes/', 'Routes'], ['/en/routes/#lcl', 'Central Asia LCL'], ['/en/company/', 'Company']], contact: 'Contact us', contactHref: '/en/contact/',
     logoSub: 'MTL JAPAN CO., LTD.', logoAria: 'MTL JAPAN home',
     foot: '<b>MTL JAPAN CO., LTD.</b><br>7F Kudanshita ASN Bldg., 1-4-4 Kudankita, Chiyoda-ku, Tokyo 102-0073, Japan<br>TEL +81-3-6284-4506 ／ sales_japan@mtlship.com',
-    dest: [['/en/#lcl', 'Central Asia LCL'], ['/en/#routes', 'Route map']],
+    dest: [['/en/routes/#lcl', 'Central Asia LCL'], ['/en/routes/', 'Route map']],
   },
 };
 
@@ -711,7 +711,7 @@ ${t.me_rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(t.me_cols[i])}">$
 <section class="band ctab"><div class="wrap">
 <h2>${esc(t.cta_h2)}</h2>
 <p class="lead">${esc(t.cta_p)}</p>
-<div class="ctas"><a class="btn pri" href="${t.contactHref}">${esc(t.cta1)}</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="${t.home}#services">${esc(t.cta2)}</a></div>
+<div class="ctas"><a class="btn pri" href="${t.contactHref}">${esc(t.cta1)}</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="${t.home}services/">${esc(t.cta2)}</a></div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap">
@@ -732,3 +732,5 @@ ${t.me_rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(t.me_cols[i])}">$
 fs.mkdirSync(path.join(OUT_DIR, 'intelligence'), { recursive: true });
 fs.copyFileSync(path.join(here, 'intel-charts.js'), path.join(OUT_DIR, 'intelligence', 'charts.js'));
 }
+
+await import('./post-mmenu.mjs');

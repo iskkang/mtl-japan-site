@@ -190,15 +190,39 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 html[lang=ru] nav.mn a.mk{display:none}
 @media(max-width:1319px){nav.mn a.mk{display:none}}
 
+.hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:18px}
+.hcards a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.hcards a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.hcards b{font-size:18px}.hcards span{color:var(--mute);font-size:14px;line-height:1.7}.hcards em{margin-top:auto;font-style:normal;font-weight:700;font-size:14px;color:var(--acc-ink)}
+.mn a[aria-current=page]{color:var(--acc-ink);font-weight:700}
+.pgtop{height:8px}
+
+.mmenu{display:none;position:relative;margin-left:auto}
+.mmenu summary{list-style:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;background:#fff}
+.mmenu summary::-webkit-details-marker{display:none}
+.mmenu summary span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mmenu[open] summary span:nth-child(1){transform:translateY(7px) rotate(45deg)}.mmenu[open] summary span:nth-child(2){opacity:0}.mmenu[open] summary span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu nav{position:absolute;right:0;top:54px;z-index:60;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(10,30,40,.16);padding:8px;display:flex;flex-direction:column}
+.mmenu nav a{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.mmenu nav a:hover{background:var(--soft)}.mmenu nav a[aria-current=page]{color:var(--acc-ink);font-weight:700;background:var(--soft)}
+.mmenu nav a.mm-ct{margin-top:6px;background:var(--acc);color:#fff;text-align:center;font-weight:700}
+@media(max-width:1180px){.mmenu{display:block}.hd .lang{margin-left:auto}.hd .lang+.mmenu,.hd .lang~.mmenu{margin-left:0}}
+
+.facts a.f{color:inherit;text-decoration:none;position:relative;transition:background .15s;padding-bottom:44px}
+.facts a.f:hover{background:rgba(255,255,255,.05)}
+.facts a.f .fgo{position:absolute;right:18px;bottom:16px;font-style:normal;font-weight:700;color:var(--acc);opacity:.8;transition:transform .15s}
+.facts a.f:hover .fgo{transform:translateX(4px);opacity:1}
+#local,#soc{scroll-margin-top:90px}
+
 </style>
 </head>
 <body>
 <header><div class="hd">
 <a class="logo" href="/en/#top" aria-label="MTL JAPAN home"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>Freight forwarder, Tokyo</small></span></a>
-<nav class="mn" aria-label="Main"><a href="#services">Services</a><a href="#areas">Coverage</a><a href="#routes">Routes</a><a href="#lcl">Central Asia LCL</a><a href="#strength">Strengths</a><a href="#company">Company</a></nav>
+<nav class="mn" aria-label="Main"><a href="/en/services/">Services</a><a href="/en/services/#areas">Coverage</a><a href="/en/routes/">Routes</a><a href="/en/routes/#lcl">Central Asia LCL</a><a href="/en/company/#strength">Strengths</a><a href="/en/company/">Company</a></nav>
 <details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>English</span></summary><nav aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en" aria-current="page">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav></details>
-<a class="btn pri" href="#contact">Contact us</a>
-</div></header>
+<a class="btn pri" href="/en/contact/">Contact us</a>
+<details class="mmenu"><summary aria-label="Main"><span></span><span></span><span></span></summary><nav aria-label="Main"><a href="/en/services/">Services</a><a href="/en/services/#areas">Coverage</a><a href="/en/routes/">Routes</a><a href="/en/routes/#lcl">Central Asia LCL</a><a href="/en/company/#strength">Strengths</a><a href="/en/company/">Company</a><a class="mm-ct" href="/en/contact/">Contact us</a></nav></details></div></header>
 
 <main id="top">
 <section class="hero" aria-label="About MTL JAPAN">
@@ -211,147 +235,15 @@ html[lang=ru] nav.mn a.mk{display:none}
 <p class="kick">Ocean &amp; air freight / Central Asia, Mongolia and Russia</p>
 <h1>Ocean and air freight from Japan,<em>all the way to Central Asia.</em></h1>
 <p class="lead">We arrange FCL/LCL ocean freight and air freight together with customs clearance and trucking in Japan. LCL consolidation to Almaty, Bishkek and Tashkent departs twice a month. Rail via China and shipments to Mongolia and Russia are covered too.</p>
-<div class="ctas"><a class="btn pri" href="#contact">Discuss a shipment</a><a class="btn sec" href="#lcl">See LCL details</a><a class="btn sec" href="/en/intelligence/" target="_blank" rel="noopener">Market intelligence <span aria-hidden="true">↗</span><span class="hp"> (opens in a new tab)</span></a></div>
+<div class="ctas"><a class="btn pri" href="/en/contact/">Discuss a shipment</a><a class="btn sec" href="/en/routes/#lcl">See LCL details</a><a class="btn sec" href="/en/intelligence/" target="_blank" rel="noopener">Market intelligence <span aria-hidden="true">↗</span><span class="hp"> (opens in a new tab)</span></a></div>
 </div>
 <div class="sctl"><span class="cap" id="cap" aria-live="off">Ocean freight</span><div class="dots" role="group" aria-label="Choose photo"><button type="button" aria-label="Ocean freight" aria-current="true"></button><button type="button" aria-label="Air freight"></button><button type="button" aria-label="Rail to Central Asia"></button></div></div>
-</section>
-
-<section class="facts" aria-label="What we do"><div class="wrap">
-<div class="f"><small>01 / FORWARDING</small><b>Ocean &amp; Air Freight</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
-<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>Central Asia &amp; Mongolia</b><span>Central Asia first, expanding into Mongolia</span></div>
-<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>Drayage &amp; Customs</b><span>Drayage / Customs Clearance</span></div>
-<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>Container Sales &amp; SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
-</div></section>
-
-<section class="band" id="routes">
-<div class="wrap">
-<p class="kick">Routes</p>
-<h2>From Japan to Central Asia, Mongolia and Russia</h2>
-<div class="mapbox">
-<div class="fig" id="fig">
-<div class="zoom" role="group" aria-label="Map area"><button type="button" data-z="all">All</button><button type="button" data-z="ca">Central Asia</button><button type="button" data-z="east">Japan &amp; Far East</button></div>
-<svg id="map" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="MTL JAPAN route map"></svg>
-<div class="legend"><span><svg viewBox="0 0 28 6"><line x1="2" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Sea / rail</span><span><svg viewBox="0 0 28 6"><line x1="2" y1="3" x2="26" y2="3" stroke="#9aa3ab" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/></svg>Via Busan (Hong Kong, Southeast Asia, India)</span></div>
-</div>
-<div class="mapside">
-<div class="chips" role="group" aria-label="Filter by mode" id="chips"></div>
-<ul class="dest" id="dest"></ul>
-<p class="mapnote">Routes on the map are approximate. Contact us for rates, departure dates and routing details.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="band" id="services" style="background:var(--soft)">
-<div class="wrap">
-<p class="kick">Services</p>
-<h2>Sea, air or rail — the right mode for your cargo and schedule</h2>
-<p class="lead">From ocean and air freight worldwide to consolidated and rail shipments to Central Asia. Customs clearance and trucking in Japan can be arranged as well.</p>
-<div class="grid3">
-<article class="card" style="background:var(--bg)"><span class="tag">Ocean freight</span><h3>FCL &amp; LCL</h3><p>We arrange ocean freight to and from Japan, with strong rates and space to China, Southeast Asia and the Russian Far East.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">Air freight</span><h3>Urgent and heavy cargo</h3><p>When timing comes first, we arrange air freight. We have handled semiconductor equipment, heavy cargo and air shipments to the Americas.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">Central Asia LCL</span><h3>Small lots on a fixed schedule</h3><p>Departures to Almaty, Bishkek and Tashkent twice a month. Via Incheon, then by truck through China — about 40 days in transit.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">Rail (TCR)</span><h3>Rail via China</h3><ul><li>Express: fixed departure dates, for cargo where timing matters</li><li>Normal: for cargo where cost matters (departures may wait)</li></ul></article>
-<article class="card" style="background:var(--bg)"><span class="tag">Mongolia &amp; Russia</span><h3>Ulaanbaatar &amp; Vladivostok</h3><p>Shipments to Ulaanbaatar via Tianjin Xingang and the Zamyn-Üüd border crossing, and ocean freight to Vladivostok via Busan.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">In Japan</span><h3>Customs &amp; trucking</h3><p>Export and import clearance, and trucking from ports and warehouses — leave the Japan side to us.</p></article>
-</div>
-</div>
-</section>
-
-<section class="band" id="areas">
-<div class="wrap">
-<p class="kick">Coverage</p>
-<h2>Strengths by region</h2>
-<div class="areas">
-<div><h3>China</h3><p>Competitive ocean rates and space from Japan to China. Chinese-speaking staff respond quickly.</p></div>
-<div><h3>Southeast Asia</h3><p>Ocean freight and export/import procedures from Japan. We secure trucks so shipments stay on schedule.</p></div>
-<div><h3>Russian Far East</h3><p>Ocean freight to Vladivostok from Japan, Busan, Taiwan and Vietnam.</p></div>
-<div><h3>Central Asia</h3><p>LCL consolidation and rail via China. Experience with used cars, used parts and project cargo.</p></div>
-<div><h3>Mongolia</h3><p>Building on our Japan–Mongolia experience, we take care of everything from the Japan side.</p></div>
-<div><h3>Americas</h3><p>We work with many partners across the Americas, with a track record in semiconductor equipment, heavy cargo and air freight.</p></div>
-</div>
-</div>
-</section>
-
-<section class="band lcl" id="lcl" style="background:var(--soft)">
-<div class="wrap">
-<p class="kick">Central Asia LCL</p>
-<h2>Less than a container? Ship to Central Asia on a regular schedule</h2>
-<table>
-<thead><tr><th>Destination</th><th>Route</th><th>Departures</th><th>Transit time</th></tr></thead>
-<tbody>
-<tr><td data-l="Destination" class="n">Almaty (Kazakhstan)</td><td data-l="Route">Japan → Incheon → by truck via China → Almaty</td><td data-l="Departures" class="n">Twice a month</td><td data-l="Transit time" class="n">~40 days</td></tr>
-<tr><td data-l="Destination" class="n">Bishkek (Kyrgyzstan)</td><td data-l="Route">Japan → Incheon → by truck via China → Bishkek</td><td data-l="Departures" class="n">Twice a month</td><td data-l="Transit time" class="n">~40 days</td></tr>
-<tr><td data-l="Destination" class="n">Tashkent (Uzbekistan)</td><td data-l="Route">Japan → Incheon → by truck via China → Bishkek → Tashkent</td><td data-l="Departures" class="n">Twice a month</td><td data-l="Transit time" class="n">~40 days</td></tr>
-</tbody>
-</table>
-<p class="note">Transit times are approximate. Once we know your cargo, we will advise rates, the next cut-off and any restricted items.</p>
-</div>
-</section>
-
-
-
-<section class="band" id="strength">
-<div class="wrap">
-<p class="kick">Why MTL JAPAN</p>
-<h2>Hand the Japan side to a company that knows Central Asia</h2>
-<div class="str">
-<div><h3>10+ years of rail to Central Asia</h3><p>Used cars, used parts, project cargo — we have built up years of experience on Central Asian routes.</p></div>
-<div><h3>Space and containers secured</h3><p>We secure vessel space and containers, and offer Express for cargo where timing matters.</p></div>
-<div><h3>Direct support in 5 languages</h3><p>Japanese, Korean, Chinese, English and Russian. We can also handle communication with the destination side.</p></div>
-<div><h3>Container sales &amp; SOC</h3><p>We sell 20GP, 40GP and 40HC containers and offer SOC at major ports in Japan.</p></div>
-</div>
-<div class="partner">
-<div><h3 style="font-size:24px">For forwarders</h3><p>We work with you as a neutral partner and never approach your customers directly. When an inquiry for small shipments to Central Asia comes in, feel free to ask us.</p></div>
-<a class="btn pri" href="#contact">Talk about partnering</a>
-</div>
-</div>
-</section>
-
-<section class="band" id="company" style="background:var(--soft)">
-<div class="wrap co">
-<div><p class="kick">Company</p><h2>MTL JAPAN</h2><p class="lead">An independent company in Japan, handling international shipments from Japan.</p></div>
-<dl>
-<dt>Company</dt><dd>MTL JAPAN CO., LTD.</dd>
-<dt>Address</dt><dd>7F Kudanshita ASN Bldg., 1-4-4 Kudankita, Chiyoda-ku, Tokyo 102-0073, Japan</dd>
-<dt>Phone</dt><dd><a href="tel:+81362844506">+81-3-6284-4506</a></dd>
-<dt>Email</dt><dd><a href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></dd>
-<dt>Business</dt><dd>International freight forwarding (sea, rail, air), export/import customs clearance and trucking in Japan, container sales and SOC</dd>
-<dt>Main destinations</dt><dd>China, Southeast Asia, the Americas, Kazakhstan, Kyrgyzstan, Uzbekistan, Mongolia, Russia</dd>
-<dt>Languages</dt><dd>Japanese, Korean, Chinese, English, Russian</dd>
-</dl>
-</div>
-</section>
-
-<section class="band ct" id="contact">
-<div class="wrap">
-<p class="kick">Contact &amp; quotes</p>
-<h2>Tell us the origin, destination and commodity, and we can give you specifics</h2>
-<p class="lead">Please include weight, dimensions and preferred timing. Our team will reply by email.</p>
-<form id="qf" novalidate>
-<p class="fs">Cargo and route</p>
-<label><span>Mode</span><select name="mode"><option>No preference</option><option>Ocean FCL</option><option>Ocean LCL / consolidation</option><option>Air</option><option>Rail (Express)</option><option>Rail (Normal)</option></select></label>
-<label><span>Origin <span class="req">Required</span></span><input name="from" required placeholder="e.g. Koto-ku, Tokyo"></label>
-<label><span>Destination <span class="req">Required</span></span><input name="to" required list="dests" placeholder="e.g. Almaty, Shanghai, Los Angeles"><datalist id="dests"><option value="Almaty (Kazakhstan)"><option value="Bishkek (Kyrgyzstan)"><option value="Tashkent (Uzbekistan)"><option value="Ulaanbaatar (Mongolia)"><option value="Vladivostok (Russia)"><option value="China"><option value="Southeast Asia"><option value="Americas"></datalist></label>
-<label><span>Commodity <span class="req">Required</span></span><input name="item" required placeholder="e.g. auto parts"></label>
-<label><span>Packing / quantity / weight</span><input name="size" placeholder="e.g. 3 pallets, 1,200 kg, 4.5 m³"></label>
-<label><span>Cargo ready date</span><input name="when" placeholder="e.g. ship mid-January"></label>
-<p class="fs">Your contact details</p>
-<label><span>Company</span><input name="company" autocomplete="organization"></label>
-<label><span>Name <span class="req">Required</span></span><input name="name" required autocomplete="name"></label>
-<label><span>Email <span class="req">Required</span></span><input name="email" type="email" required autocomplete="email"></label>
-<label><span>Phone</span><input name="tel" type="tel" autocomplete="tel"></label>
-<label class="full"><span>Message</span><textarea name="msg"></textarea></label>
-<label class="agree"><input type="checkbox" name="agree" required><span class="at">I agree that my personal information will be used only to reply to this inquiry</span><span class="req">Required</span></label>
-<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<div class="full"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGa4npTg6KXWVQ1L" data-language="en" data-error-callback="mtlTsErr" data-unsupported-callback="mtlTsErr"></div></div>
-<p class="err" id="err" role="alert"></p>
-<div class="fm"><button class="btn pri" type="submit" id="send">Send inquiry</button><span class="note" style="margin:0">After sending, a confirmation email is sent automatically to the address you entered.</span></div>
-<div class="okmsg" id="okmsg" role="status" hidden></div>
-<div class="out" id="out" aria-live="polite"><b id="outt">Your inquiry</b><pre id="outtxt"></pre><div class="fm"><a class="btn pri" id="mail" href="#">Send with email app</a><button class="btn sec" type="button" id="copy">Copy details</button><span id="cmsg" class="note" style="margin:0"></span></div></div>
-</form>
-</div>
-</section>
+</section><section class="facts" aria-label="What we do"><div class="wrap">
+<a class="f" href="/en/services/"><small>01 / FORWARDING</small><b>Ocean &amp; Air Freight</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="/en/routes/"><small>02 / CENTRAL ASIA NETWORK</small><b>Central Asia &amp; Mongolia</b><span>Central Asia first, expanding into Mongolia</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="/en/services/#local"><small>03 / LOCAL SOLUTIONS</small><b>Drayage &amp; Customs</b><span>Drayage / Customs Clearance</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="/en/company/#soc"><small>04 / CONTAINER SOLUTIONS</small><b>Container Sales &amp; SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span><i class="fgo" aria-hidden="true">→</i></a>
+</div></section><section class="band" id="explore"><div class="wrap"><h2>Explore MTL JAPAN</h2><div class="hcards"><a href="/en/services/"><b>Services</b><span>Sea, air or rail — the right mode for your cargo and schedule</span><em>Learn more →</em></a><a href="/en/routes/"><b>Routes</b><span>From Japan to Central Asia, Mongolia and Russia</span><em>Learn more →</em></a><a href="/en/routes/#lcl"><b>Central Asia LCL</b><span>Less than a container? Ship to Central Asia on a regular schedule</span><em>Learn more →</em></a><a href="/en/company/"><b>Company</b><span>Hand the Japan side to a company that knows Central Asia</span><em>Learn more →</em></a><a href="/en/contact/"><b>Contact us</b><span>Please include weight, dimensions and preferred timing. Our team will reply by email.</span><em>Learn more →</em></a></div></div></section><script>(function(){var M={'#services':'services/','#areas':'services/#areas','#routes':'routes/','#lcl':'routes/#lcl','#strength':'company/#strength','#company':'company/','#contact':'contact/'};function go(){var r=M[location.hash];if(r)location.replace('/en/'+r)}go();addEventListener('hashchange',go)})();</script>
 </main>
 
 <dialog id="done" class="done" aria-labelledby="doneT"><div class="dck" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 id="doneT"></h3><p id="doneP"></p><button type="button" class="btn pri" id="doneOk"></button></dialog>
@@ -362,11 +254,10 @@ html[lang=ru] nav.mn a.mk{display:none}
 </div></footer>
 
 <script>window.mtlTsErr=function(){window.__tsErr=true;return true};</script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="/map.js"></script>
 <script>
 {
 const T={"sent_title":"Your inquiry has been sent","ok_btn":"OK","sending":"Sending…","sent_ok":"Thank you. We have received your inquiry and sent a confirmation to your email. Our team will contact you within 2 business days.","send_fail":"Your inquiry could not be sent. Please email the details below to sales_japan@mtlship.com.","captcha_wait":"Please wait a moment for the security check to finish.","cor":{"lcl":"LCL consolidation","tcr":"Rail (TCR)","mng":"Mongolia","rus":"Russia"},"all":"All","dest":[{"id":"ala","nm":"Almaty","ct":"Kazakhstan","rt":"Japan → Incheon → China (truck) → Almaty","f":"Twice a month","t":"~40 days"},{"id":"fru","nm":"Bishkek","ct":"Kyrgyzstan","rt":"Japan → Incheon → China (truck) → Bishkek","f":"Twice a month","t":"~40 days"},{"id":"tas","nm":"Tashkent","ct":"Uzbekistan","rt":"Japan → Incheon → China (truck) → Bishkek → Tashkent","f":"Twice a month","t":"~40 days"},{"id":"tcr","nm":"Across Central Asia","ct":"Rail (via China)","rt":"Japan → Qingdao / Lianyungang → rail to Central Asia","f":"Express / Normal","t":"Transit time and rate differ between rail and truck — ask us"},{"id":"uln","nm":"Ulaanbaatar","ct":"Mongolia","rt":"Japan’s main ports → Tianjin Xingang (sea) → Zamyn-Üüd (border) → Ulaanbaatar (rail or truck)","f":"","t":"Ask us for transit time"},{"id":"vvo","nm":"Vladivostok","ct":"Russia","rt":"Japan → Busan → Vladivostok (sea)","f":"","t":"Ask us for transit time"}],"lbl":{"tyo":["Japan","Tokyo"],"icn":["Incheon"],"ala":["Almaty"],"fru":["Bishkek"],"tas":["Tashkent"],"lyg":["Qingdao / Lianyungang"],"tsn":["Tianjin Xingang"],"ern":["Zamyn-Üüd"],"uln":["Ulaanbaatar"],"vvo":["Vladivostok"],"pus":["Busan"]},"ct":["Kazakhstan","Uzbekistan","Mongolia","China","Russia","Japan","Korea"],"hk":"Hong Kong","sea_india":"To Southeast Asia & India","caps":["Ocean freight","Air freight","Rail to Central Asia"],"L":{"mode":"Mode","from":"Origin","to":"Destination","item":"Commodity","size":"Packing / quantity / weight","when":"Cargo ready date","company":"Company","name":"Name","email":"Email","tel":"Phone","msg":"Message"},"err_missing":"Please fill in the required fields: ","sep":", ","agree_name":"consent to use of personal information","err_email":"Please check the email address format.","subj":"[Quote request] To {to} / {mode}","colon":": ","copy_to":"To: ","copied":"Copied.","copy_fail":"Could not copy. Please select the text and copy it."};
+if(document.getElementById('map')){
 const M=window.MTL_MAP;
 const svg=document.getElementById('map');
 const COR={lcl:{n:T.cor.lcl,c:'var(--c-lcl)'},tcr:{n:T.cor.tcr,c:'var(--c-tcr)'},mng:{n:T.cor.mng,c:'var(--c-mng)'},rus:{n:T.cor.rus,c:'var(--c-rus)'}};
@@ -403,14 +294,18 @@ const setF=f=>{chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-p
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setF(b.dataset.f)});
 dl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=DEST.find(x=>x.id===b.dataset.d);dl.querySelectorAll('button').forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));show(d.segs);zoom(d.z)});
 document.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z)});
+}
 
 /* hero slides */
+if(document.querySelector('.slides img')){
 const imgs=[...document.querySelectorAll('.slides img')],dots=[...document.querySelectorAll('.dots button')],cap=document.getElementById('cap');let si=0,timer;
 const go=i=>{si=(i+imgs.length)%imgs.length;imgs.forEach((im,k)=>{if(k===si){im.loading='eager';im.classList.remove('on');void im.offsetWidth;im.classList.add('on')}else im.classList.remove('on')});dots.forEach((d,k)=>d.setAttribute('aria-current',k===si));cap.textContent=T.caps[si]};
 const play=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(si+1),6500)};
 dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);play()}));
 document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());play();
+}
 
+if(document.getElementById('qf')){
 const f=document.getElementById('qf'),err=document.getElementById('err'),out=document.getElementById('out'),txt=document.getElementById('outtxt'),mail=document.getElementById('mail');
 const L=T.L;
 try{const s=JSON.parse(localStorage.getItem('mtljp-q')||'{}');for(const k in s)if(f.elements[k]&&k!=='agree'&&k!=='mode')f.elements[k].value=s[k]}catch(e){}
@@ -432,6 +327,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
 document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
 document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(T.copy_to+'sales_japan@mtlship.com\n\n'+txt.textContent);m.textContent=T.copied}catch(e){m.textContent=T.copy_fail}});
+}
 }
 </script>
 </body>

@@ -191,6 +191,30 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 html[lang=ru] nav.mn a.mk{display:none}
 @media(max-width:1319px){nav.mn a.mk{display:none}}
 
+.hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:18px}
+.hcards a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.hcards a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.hcards b{font-size:18px}.hcards span{color:var(--mute);font-size:14px;line-height:1.7}.hcards em{margin-top:auto;font-style:normal;font-weight:700;font-size:14px;color:var(--acc-ink)}
+.mn a[aria-current=page]{color:var(--acc-ink);font-weight:700}
+.pgtop{height:8px}
+
+.mmenu{display:none;position:relative;margin-left:auto}
+.mmenu summary{list-style:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;background:#fff}
+.mmenu summary::-webkit-details-marker{display:none}
+.mmenu summary span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mmenu[open] summary span:nth-child(1){transform:translateY(7px) rotate(45deg)}.mmenu[open] summary span:nth-child(2){opacity:0}.mmenu[open] summary span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu nav{position:absolute;right:0;top:54px;z-index:60;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(10,30,40,.16);padding:8px;display:flex;flex-direction:column}
+.mmenu nav a{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.mmenu nav a:hover{background:var(--soft)}.mmenu nav a[aria-current=page]{color:var(--acc-ink);font-weight:700;background:var(--soft)}
+.mmenu nav a.mm-ct{margin-top:6px;background:var(--acc);color:#fff;text-align:center;font-weight:700}
+@media(max-width:1180px){.mmenu{display:block}.hd .lang{margin-left:auto}.hd .lang+.mmenu,.hd .lang~.mmenu{margin-left:0}}
+
+.facts a.f{color:inherit;text-decoration:none;position:relative;transition:background .15s;padding-bottom:44px}
+.facts a.f:hover{background:rgba(255,255,255,.05)}
+.facts a.f .fgo{position:absolute;right:18px;bottom:16px;font-style:normal;font-weight:700;color:var(--acc);opacity:.8;transition:transform .15s}
+.facts a.f:hover .fgo{transform:translateX(4px);opacity:1}
+#local,#soc{scroll-margin-top:90px}
+
 
 .crumb{font-size:13px;color:var(--mute);margin:0 0 14px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
 .dhero{background:var(--soft);border-bottom:1px solid var(--line)}
@@ -215,16 +239,16 @@ html[lang=ru] nav.mn a.mk{display:none}
 <body>
 <header><div class="hd">
 <a class="logo" href="/" aria-label="MTL JAPAN トップ"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>株式会社脈日通運</small></span></a>
-<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/#lcl">中央アジアLCL</a><a href="/#company">会社概要</a></nav>
-<a class="btn pri" href="/#contact">お問い合わせ</a>
-</div></header>
+<nav class="mn" aria-label="メイン"><a href="/services/">サービス</a><a href="/routes/">輸送ルート</a><a href="/routes/#lcl">中央アジアLCL</a><a href="/company/">会社概要</a></nav>
+<a class="btn pri" href="/contact/">お問い合わせ</a>
+<details class="mmenu"><summary aria-label="メイン"><span></span><span></span><span></span></summary><nav aria-label="メイン"><a href="/services/">サービス</a><a href="/routes/">輸送ルート</a><a href="/routes/#lcl">中央アジアLCL</a><a href="/company/">会社概要</a><a class="mm-ct" href="/contact/">お問い合わせ</a></nav></details></div></header>
 <main>
 <section class="band dhero"><div class="wrap">
 <p class="crumb"><a href="/">MTL JAPAN</a> ／ モンゴル向け輸送</p>
 <p class="kick">モンゴル向け輸送</p>
 <h1>日本からモンゴル（ウランバートル）への輸送</h1>
 <p class="lead">日本の主要港から天津新港まで海上輸送し、ザミンウード（中国・モンゴル国境）を経由してウランバートルへ。天津新港から先は鉄道とトラックのどちらでも手配でき、ルートは同じで、所要日数と運賃が異なります。日本国内の集荷、輸出通関、日本の仕入先・販売店とのやり取りなど、モンゴル側からは手配しにくい日本側の業務を引き受けます。</p>
-<div class="ctas"><a class="btn pri" href="/#contact">見積りを依頼する</a><a class="btn sec" href="/#routes">輸送ルート図を見る</a></div>
+<div class="ctas"><a class="btn pri" href="/contact/">見積りを依頼する</a><a class="btn sec" href="/routes/">輸送ルート図を見る</a></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -250,13 +274,13 @@ html[lang=ru] nav.mn a.mk{display:none}
 <h2>ウランバートル向け輸送のFAQ</h2>
 <div class="faq"><details><summary>どのルートでモンゴルへ運びますか？</summary><p>日本の主要港から天津新港まで海上輸送し、そこからザミンウード（中国・モンゴル国境）を経由してウランバートルへ運びます。天津新港から先は鉄道とトラックを選べます。ルートは同じで、所要日数と運賃が異なります。</p></details><details><summary>日本側では何をしてもらえますか？</summary><p>日本国内の集荷・トラック手配、輸出通関と書類作成、日本の港での船積みを手配します。日本の仕入先・販売店との連絡もお任せください。</p></details><details><summary>運賃はいくらですか？</summary><p>貨物の内容・数量・出荷時期によって変わります。出発地、品名、重量・寸法をお知らせいただければお見積りします。</p></details><details><summary>何語で対応できますか？</summary><p>日本語・韓国語・中国語・英語・ロシア語で対応します。</p></details></div>
 <h3 style="margin-top:40px">ほかの仕向地</h3>
-<div class="rel"><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/russia/">ロシア（ウラジオストク）向け輸送</a><a href="/#services">すべてのサービス</a></div>
+<div class="rel"><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/russia/">ロシア（ウラジオストク）向け輸送</a><a href="/services/">すべてのサービス</a></div>
 </div></section>
 
 <section class="band ctab"><div class="wrap">
 <h2>ウランバートル向けの貨物、まずはご相談ください</h2>
 <p class="lead">出発地・品名・数量（重量・寸法）・希望時期をお知らせいただければ、具体的にご案内します。送信後、受付確認メールが自動で届きます。</p>
-<div class="ctas"><a class="btn pri" href="/#contact">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></div>
+<div class="ctas"><a class="btn pri" href="/contact/">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap">

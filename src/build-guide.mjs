@@ -68,7 +68,7 @@ const TOOL = `
 <dt id="r4l">容積重量</dt><dd id="r4">—</dd>
 </dl>
 <p class="hint" id="rh"></p>
-<a class="btn pri" id="toq" href="/#contact" style="margin-top:16px;width:100%">この条件で見積を依頼する</a>
+<a class="btn pri" id="toq" href="/contact/" style="margin-top:16px;width:100%">この条件で見積を依頼する</a>
 </div>
 </div>
 <script>
@@ -125,8 +125,8 @@ ${extra}
 <body>
 <header><div class="hd">
 <a class="logo" href="/" aria-label="MTL JAPAN トップ"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>株式会社脈日通運</small></span></a>
-<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/guide/">実務ガイド</a><a href="/#company">会社概要</a></nav>
-<a class="btn pri" href="/#contact">お問い合わせ</a>
+<nav class="mn" aria-label="メイン"><a href="/services/">サービス</a><a href="/routes/">輸送ルート</a><a href="/guide/">実務ガイド</a><a href="/company/">会社概要</a></nav>
+<a class="btn pri" href="/contact/">お問い合わせ</a>
 </div></header>
 <main>
 <section class="band dhero"><div class="wrap">
@@ -140,7 +140,7 @@ ${main}
 <section class="band ctab"><div class="wrap">
 <h2>貨物のこと、まずはご相談ください</h2>
 <p class="lead">出発地・仕向地・品名・数量（重量・寸法）・希望時期をお知らせいただければ、輸送方法ごとにご案内します。送信後、受付確認メールが自動で届き、担当者より2営業日以内にご連絡します。</p>
-<div class="ctas"><a class="btn pri" href="/#contact">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></div>
+<div class="ctas"><a class="btn pri" href="/contact/">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap">

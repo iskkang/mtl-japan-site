@@ -192,5 +192,5 @@ ${fig(SVG_ROUTES, 'MTL JAPANのルート · 3方面')}
 <li><b>小口から対応</b>：コンテナ1本に満たない貨物も、LCLでお預かりします。</li>
 <li><b>日本語・英語・ロシア語などで対応</b>：現地の取引先とのやり取りも支援します。</li>
 </ul>
-<div class="rel"><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/mongolia/">モンゴル向け輸送</a><a href="/#routes">輸送ルート図</a></div>
+<div class="rel"><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/mongolia/">モンゴル向け輸送</a><a href="/routes/">輸送ルート図</a></div>
 </div></section>`;

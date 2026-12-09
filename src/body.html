@@ -23,10 +23,10 @@
 </section>
 
 <section class="facts" aria-label="{{facts_aria}}"><div class="wrap">
-<div class="f"><small>01 / FORWARDING</small><b>{{f1b}}</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
-<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>{{f2b}}</b><span>{{f2s}}</span></div>
-<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>{{f3b}}</b><span>Drayage / Customs Clearance</span></div>
-<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>{{f4b}}</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
+<a class="f" href="#services"><small>01 / FORWARDING</small><b>{{f1b}}</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#routes"><small>02 / CENTRAL ASIA NETWORK</small><b>{{f2b}}</b><span>{{f2s}}</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#local"><small>03 / LOCAL SOLUTIONS</small><b>{{f3b}}</b><span>Drayage / Customs Clearance</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="#soc"><small>04 / CONTAINER SOLUTIONS</small><b>{{f4b}}</b><span>20GP・40GP・40HC / Major Ports in Japan</span><i class="fgo" aria-hidden="true">→</i></a>
 </div></section>
 
 <section class="band" id="routes">
@@ -59,7 +59,7 @@
 <article class="card" style="background:var(--bg)"><span class="tag">{{c3tag}}</span><h3>{{c3h}}</h3><p>{{c3p}}</p></article>
 <article class="card" style="background:var(--bg)"><span class="tag">{{c4tag}}</span><h3>{{c4h}}</h3><ul><li>{{c4li1}}</li><li>{{c4li2}}</li></ul></article>
 <article class="card" style="background:var(--bg)"><span class="tag">{{c5tag}}</span><h3>{{c5h}}</h3><p>{{c5p}}</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">{{c6tag}}</span><h3>{{c6h}}</h3><p>{{c6p}}</p></article>
+<article class="card" id="local" style="background:var(--bg)"><span class="tag">{{c6tag}}</span><h3>{{c6h}}</h3><p>{{c6p}}</p></article>
 </div>
 </div>
 </section>
@@ -105,7 +105,7 @@
 <div><h3>{{s1h}}</h3><p>{{s1p}}</p></div>
 <div><h3>{{s2h}}</h3><p>{{s2p}}</p></div>
 <div><h3>{{s3h}}</h3><p>{{s3p}}</p></div>
-<div><h3>{{s4h}}</h3><p>{{s4p}}</p></div>
+<div id="soc"><h3>{{s4h}}</h3><p>{{s4p}}</p></div>
 </div>
 <div class="partner">
 <div><h3 style="font-size:24px">{{pt_h}}</h3><p>{{pt_p}}</p></div>
@@ -173,6 +173,7 @@
 <script>
 {
 const T=__T__;
+if(document.getElementById('map')){
 const M=window.MTL_MAP;
 const svg=document.getElementById('map');
 const COR={lcl:{n:T.cor.lcl,c:'var(--c-lcl)'},tcr:{n:T.cor.tcr,c:'var(--c-tcr)'},mng:{n:T.cor.mng,c:'var(--c-mng)'},rus:{n:T.cor.rus,c:'var(--c-rus)'}};
@@ -209,14 +210,18 @@ const setF=f=>{chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-p
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setF(b.dataset.f)});
 dl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=DEST.find(x=>x.id===b.dataset.d);dl.querySelectorAll('button').forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));show(d.segs);zoom(d.z)});
 document.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z)});
+}
 
 /* hero slides */
+if(document.querySelector('.slides img')){
 const imgs=[...document.querySelectorAll('.slides img')],dots=[...document.querySelectorAll('.dots button')],cap=document.getElementById('cap');let si=0,timer;
 const go=i=>{si=(i+imgs.length)%imgs.length;imgs.forEach((im,k)=>{if(k===si){im.loading='eager';im.classList.remove('on');void im.offsetWidth;im.classList.add('on')}else im.classList.remove('on')});dots.forEach((d,k)=>d.setAttribute('aria-current',k===si));cap.textContent=T.caps[si]};
 const play=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(si+1),6500)};
 dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);play()}));
 document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());play();
+}
 
+if(document.getElementById('qf')){
 const f=document.getElementById('qf'),err=document.getElementById('err'),out=document.getElementById('out'),txt=document.getElementById('outtxt'),mail=document.getElementById('mail');
 const L=T.L;
 try{const s=JSON.parse(localStorage.getItem('mtljp-q')||'{}');for(const k in s)if(f.elements[k]&&k!=='agree'&&k!=='mode')f.elements[k].value=s[k]}catch(e){}
@@ -238,6 +243,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
 document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
 document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(T.copy_to+'sales_japan@mtlship.com\n\n'+txt.textContent);m.textContent=T.copied}catch(e){m.textContent=T.copy_fail}});
+}
 }
 </script>
 </body>

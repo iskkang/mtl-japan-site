@@ -190,15 +190,39 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 html[lang=ru] nav.mn a.mk{display:none}
 @media(max-width:1319px){nav.mn a.mk{display:none}}
 
+.hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:18px}
+.hcards a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.hcards a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.hcards b{font-size:18px}.hcards span{color:var(--mute);font-size:14px;line-height:1.7}.hcards em{margin-top:auto;font-style:normal;font-weight:700;font-size:14px;color:var(--acc-ink)}
+.mn a[aria-current=page]{color:var(--acc-ink);font-weight:700}
+.pgtop{height:8px}
+
+.mmenu{display:none;position:relative;margin-left:auto}
+.mmenu summary{list-style:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;background:#fff}
+.mmenu summary::-webkit-details-marker{display:none}
+.mmenu summary span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mmenu[open] summary span:nth-child(1){transform:translateY(7px) rotate(45deg)}.mmenu[open] summary span:nth-child(2){opacity:0}.mmenu[open] summary span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu nav{position:absolute;right:0;top:54px;z-index:60;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(10,30,40,.16);padding:8px;display:flex;flex-direction:column}
+.mmenu nav a{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.mmenu nav a:hover{background:var(--soft)}.mmenu nav a[aria-current=page]{color:var(--acc-ink);font-weight:700;background:var(--soft)}
+.mmenu nav a.mm-ct{margin-top:6px;background:var(--acc);color:#fff;text-align:center;font-weight:700}
+@media(max-width:1180px){.mmenu{display:block}.hd .lang{margin-left:auto}.hd .lang+.mmenu,.hd .lang~.mmenu{margin-left:0}}
+
+.facts a.f{color:inherit;text-decoration:none;position:relative;transition:background .15s;padding-bottom:44px}
+.facts a.f:hover{background:rgba(255,255,255,.05)}
+.facts a.f .fgo{position:absolute;right:18px;bottom:16px;font-style:normal;font-weight:700;color:var(--acc);opacity:.8;transition:transform .15s}
+.facts a.f:hover .fgo{transform:translateX(4px);opacity:1}
+#local,#soc{scroll-margin-top:90px}
+
 </style>
 </head>
 <body>
 <header><div class="hd">
 <a class="logo" href="/ko/#top" aria-label="MTL JAPAN 홈"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>도쿄 국제 포워딩</small></span></a>
-<nav class="mn" aria-label="주 메뉴"><a href="#services">서비스</a><a href="#areas">서비스 지역</a><a href="#routes">운송 루트</a><a href="#lcl">중앙아시아 LCL</a><a href="#strength">강점</a><a href="#company">회사 소개</a></nav>
+<nav class="mn" aria-label="주 메뉴"><a href="/ko/services/">서비스</a><a href="/ko/services/#areas">서비스 지역</a><a href="/ko/routes/">운송 루트</a><a href="/ko/routes/#lcl">중앙아시아 LCL</a><a href="/ko/company/#strength">강점</a><a href="/ko/company/">회사 소개</a></nav>
 <details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>한국어</span></summary><nav aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav></details>
-<a class="btn pri" href="#contact">문의하기</a>
-</div></header>
+<a class="btn pri" href="/ko/contact/">문의하기</a>
+<details class="mmenu"><summary aria-label="주 메뉴"><span></span><span></span><span></span></summary><nav aria-label="주 메뉴"><a href="/ko/services/">서비스</a><a href="/ko/services/#areas">서비스 지역</a><a href="/ko/routes/">운송 루트</a><a href="/ko/routes/#lcl">중앙아시아 LCL</a><a href="/ko/company/#strength">강점</a><a href="/ko/company/">회사 소개</a><a class="mm-ct" href="/ko/contact/">문의하기</a></nav></details></div></header>
 
 <main id="top">
 <section class="hero" aria-label="MTL JAPAN 소개">
@@ -211,147 +235,15 @@ html[lang=ru] nav.mn a.mk{display:none}
 <p class="kick">국제 해상·항공 운송／중앙아시아·몽골·러시아행 운송</p>
 <h1>일본발 해상·항공 운송,<em>중앙아시아까지 한 번에.</em></h1>
 <p class="lead">FCL·LCL 해상 운송과 항공 운송을 일본 측 통관·내륙 운송과 함께 진행합니다. 알마티·비슈케크·타슈켄트행 LCL 혼재는 매월 2회 출항합니다. 중국 경유 철도 운송과 몽골·러시아행 운송도 가능합니다.</p>
-<div class="ctas"><a class="btn pri" href="#contact">운송 상담하기</a><a class="btn sec" href="#lcl">LCL 자세히 보기</a></div>
+<div class="ctas"><a class="btn pri" href="/ko/contact/">운송 상담하기</a><a class="btn sec" href="/ko/routes/#lcl">LCL 자세히 보기</a></div>
 </div>
 <div class="sctl"><span class="cap" id="cap" aria-live="off">국제 해상 운송</span><div class="dots" role="group" aria-label="사진 선택"><button type="button" aria-label="국제 해상 운송" aria-current="true"></button><button type="button" aria-label="국제 항공 운송"></button><button type="button" aria-label="중앙아시아행 철도 운송"></button></div></div>
-</section>
-
-<section class="facts" aria-label="주요 사업"><div class="wrap">
-<div class="f"><small>01 / FORWARDING</small><b>해상·항공 운송</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span></div>
-<div class="f"><small>02 / CENTRAL ASIA NETWORK</small><b>중앙아시아·몽골</b><span>중앙아시아를 주력으로 몽골까지 확장</span></div>
-<div class="f"><small>03 / LOCAL SOLUTIONS</small><b>일본 내륙 운송·통관</b><span>Drayage / Customs Clearance</span></div>
-<div class="f"><small>04 / CONTAINER SOLUTIONS</small><b>컨테이너 판매·SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span></div>
-</div></section>
-
-<section class="band" id="routes">
-<div class="wrap">
-<p class="kick">운송 루트</p>
-<h2>일본에서 중앙아시아·몽골·러시아까지</h2>
-<div class="mapbox">
-<div class="fig" id="fig">
-<div class="zoom" role="group" aria-label="지도 표시 범위"><button type="button" data-z="all">전체</button><button type="button" data-z="ca">중앙아시아</button><button type="button" data-z="east">일본·극동</button></div>
-<svg id="map" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="MTL JAPAN 운송 루트 지도"></svg>
-<div class="legend"><span><svg viewBox="0 0 28 6"><line x1="2" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>해상·철도</span><span><svg viewBox="0 0 28 6"><line x1="2" y1="3" x2="26" y2="3" stroke="#9aa3ab" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/></svg>부산 경유(홍콩·동남아·인도)</span></div>
-</div>
-<div class="mapside">
-<div class="chips" role="group" aria-label="운송 방식으로 보기" id="chips"></div>
-<ul class="dest" id="dest"></ul>
-<p class="mapnote">지도의 루트는 대략적인 경로입니다. 운임·출항일·상세 경로는 문의해 주세요.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="band" id="services" style="background:var(--soft)">
-<div class="wrap">
-<p class="kick">서비스</p>
-<h2>해상·항공·철도 중 화물과 일정에 맞는 방법으로</h2>
-<p class="lead">전 세계 해상·항공 운송부터 중앙아시아행 혼재·철도 운송까지. 일본 내 통관과 내륙 운송도 함께 맡기실 수 있습니다.</p>
-<div class="grid3">
-<article class="card" style="background:var(--bg)"><span class="tag">국제 해상 운송</span><h3>FCL·LCL</h3><p>일본 발착 해상 운송을 진행합니다. 중국·동남아·러시아 극동행 운임과 선복 확보에 강점이 있습니다.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">국제 항공 운송</span><h3>긴급 화물·중량물</h3><p>일정이 우선인 화물은 항공편으로 진행합니다. 미주행 반도체 장비·중량물·항공 화물 경험이 있습니다.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">중앙아시아 LCL</span><h3>소량 화물도 정기편으로</h3><p>알마티·비슈케크·타슈켄트행 매월 2회 출항. 인천에서 중국 경유 트럭으로 운송하며, 소요 기간은 약 40일입니다.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">철도(TCR)</span><h3>중국 경유 철도 운송</h3><ul><li>익스프레스: 출발 일정이 정해져 있어 일정이 중요한 화물에 적합</li><li>노멀: 운임을 줄이고 싶은 화물에 적합(출발 대기가 생길 수 있음)</li></ul></article>
-<article class="card" style="background:var(--bg)"><span class="tag">몽골·러시아</span><h3>울란바토르·블라디보스토크</h3><p>톈진신강에서 자민우드 국경을 거쳐 울란바토르로 가는 몽골행 운송과 부산 경유 블라디보스토크행 해상 운송을 진행합니다.</p></article>
-<article class="card" style="background:var(--bg)"><span class="tag">일본 내</span><h3>통관·내륙 운송</h3><p>수출입 통관부터 항만·창고에서 출발하는 내륙 운송까지, 일본 측 업무를 한꺼번에 맡겨 주세요.</p></article>
-</div>
-</div>
-</section>
-
-<section class="band" id="areas">
-<div class="wrap">
-<p class="kick">서비스 지역</p>
-<h2>지역별 강점</h2>
-<div class="areas">
-<div><h3>중국</h3><p>일본발 중국행 해상 운임과 선복 확보. 중국어 담당자가 빠르게 대응합니다.</p></div>
-<div><h3>동남아시아</h3><p>일본발 해상 운송과 수출입 절차. 트럭을 확보해 지연 없이 진행합니다.</p></div>
-<div><h3>러시아 극동</h3><p>일본·부산·대만·베트남발 블라디보스토크행 해상 운송.</p></div>
-<div><h3>중앙아시아</h3><p>LCL 혼재와 중국 경유 철도 운송. 중고차·중고 부품·프로젝트 화물 경험이 있습니다.</p></div>
-<div><h3>몽골</h3><p>일본발 몽골행 운송 경험을 바탕으로 일본 측 준비부터 대응합니다.</p></div>
-<div><h3>미주</h3><p>미주의 여러 파트너와 협업하며, 반도체 장비·중량물·항공 화물 실적이 있습니다.</p></div>
-</div>
-</div>
-</section>
-
-<section class="band lcl" id="lcl" style="background:var(--soft)">
-<div class="wrap">
-<p class="kick">중앙아시아 LCL</p>
-<h2>컨테이너 한 대가 안 되는 화물도 정기편으로 중앙아시아까지</h2>
-<table>
-<thead><tr><th>도착지</th><th>루트</th><th>출항</th><th>소요 기간</th></tr></thead>
-<tbody>
-<tr><td data-l="도착지" class="n">알마티(카자흐스탄)</td><td data-l="루트">일본 → 인천 → 중국 경유(트럭) → 알마티</td><td data-l="출항" class="n">월 2회</td><td data-l="소요 기간" class="n">약 40일</td></tr>
-<tr><td data-l="도착지" class="n">비슈케크(키르기스스탄)</td><td data-l="루트">일본 → 인천 → 중국 경유(트럭) → 비슈케크</td><td data-l="출항" class="n">월 2회</td><td data-l="소요 기간" class="n">약 40일</td></tr>
-<tr><td data-l="도착지" class="n">타슈켄트(우즈베키스탄)</td><td data-l="루트">일본 → 인천 → 중국 경유(트럭) → 비슈케크 → 타슈켄트</td><td data-l="출항" class="n">월 2회</td><td data-l="소요 기간" class="n">약 40일</td></tr>
-</tbody>
-</table>
-<p class="note">소요 기간은 예상치입니다. 운임·다음 마감일·취급 불가 품목은 화물 내용을 확인한 뒤 안내해 드립니다.</p>
-</div>
-</section>
-
-
-
-<section class="band" id="strength">
-<div class="wrap">
-<p class="kick">MTL JAPAN의 강점</p>
-<h2>중앙아시아를 잘 아는 회사에 일본 측 업무를 맡기세요</h2>
-<div class="str">
-<div><h3>중앙아시아 철도 운송 10년 이상</h3><p>중고차·중고 부품·프로젝트 화물 등 중앙아시아행 경험을 쌓아 왔습니다.</p></div>
-<div><h3>선복·컨테이너 확보</h3><p>선복과 컨테이너를 확보하고, 일정이 중요한 화물에는 익스프레스도 준비해 두고 있습니다.</p></div>
-<div><h3>5개 언어로 직접 응대</h3><p>일본어·한국어·중국어·영어·러시아어로 응대합니다. 현지와의 연락도 그대로 맡겨 주세요.</p></div>
-<div><h3>컨테이너 판매·SOC</h3><p>일본 주요 항구에서 20GP·40GP·40HC 컨테이너 판매와 SOC를 지원합니다.</p></div>
-</div>
-<div class="partner">
-<div><h3 style="font-size:24px">포워더 여러분께</h3><p>저희는 중립적인 입장에서 협력하며, 귀사의 고객에게 직접 영업하지 않습니다. 중앙아시아행 소량 화물 문의가 들어오면 편하게 상담해 주세요.</p></div>
-<a class="btn pri" href="#contact">협업 상담하기</a>
-</div>
-</div>
-</section>
-
-<section class="band" id="company" style="background:var(--soft)">
-<div class="wrap co">
-<div><p class="kick">회사 소개</p><h2>MTL JAPAN</h2><p class="lead">일본의 독립 법인으로서 일본발 국제 운송을 맡고 있습니다.</p></div>
-<dl>
-<dt>회사명</dt><dd>MTL JAPAN CO., LTD.</dd>
-<dt>주소</dt><dd>(우)102-0073 일본 도쿄도 지요다구 구단키타 1-4-4 구단시타 ASN빌딩 7층</dd>
-<dt>전화</dt><dd><a href="tel:+81362844506">+81-3-6284-4506</a></dd>
-<dt>이메일</dt><dd><a href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></dd>
-<dt>사업 내용</dt><dd>국제 화물 운송(해상·철도·항공) 수배, 수출입 통관·일본 내륙 운송 수배, 컨테이너 판매·SOC</dd>
-<dt>주요 도착지</dt><dd>중국·동남아시아·미주, 카자흐스탄·키르기스스탄·우즈베키스탄·몽골·러시아</dd>
-<dt>응대 언어</dt><dd>일본어·한국어·중국어·영어·러시아어</dd>
-</dl>
-</div>
-</section>
-
-<section class="band ct" id="contact">
-<div class="wrap">
-<p class="kick">문의·견적</p>
-<h2>출발지와 도착지, 품명을 알려 주시면 구체적으로 안내해 드립니다</h2>
-<p class="lead">중량·치수·희망 시기도 함께 알려 주세요. 담당자가 이메일로 연락드립니다.</p>
-<form id="qf" novalidate>
-<p class="fs">화물·운송 정보</p>
-<label><span>운송 방법</span><select name="mode"><option>추천받기</option><option>해상 FCL</option><option>해상 LCL·혼재</option><option>항공</option><option>철도(익스프레스)</option><option>철도(노멀)</option></select></label>
-<label><span>출발지 <span class="req">필수</span></span><input name="from" required placeholder="예: 도쿄도 고토구"></label>
-<label><span>도착지 <span class="req">필수</span></span><input name="to" required list="dests" placeholder="예: 알마티, 상하이, 로스앤젤레스"><datalist id="dests"><option value="알마티(카자흐스탄)"><option value="비슈케크(키르기스스탄)"><option value="타슈켄트(우즈베키스탄)"><option value="울란바토르(몽골)"><option value="블라디보스토크(러시아)"><option value="중국"><option value="동남아시아"><option value="미주"></datalist></label>
-<label><span>품명 <span class="req">필수</span></span><input name="item" required placeholder="예: 자동차 부품"></label>
-<label><span>포장·수량·중량</span><input name="size" placeholder="예: 3팔레트, 1,200kg, 4.5m³"></label>
-<label><span>출하 예정</span><input name="when" placeholder="예: 1월 중순 출고"></label>
-<p class="fs">연락처</p>
-<label><span>회사명</span><input name="company" autocomplete="organization"></label>
-<label><span>성함 <span class="req">필수</span></span><input name="name" required autocomplete="name"></label>
-<label><span>이메일 <span class="req">필수</span></span><input name="email" type="email" required autocomplete="email"></label>
-<label><span>전화번호</span><input name="tel" type="tel" autocomplete="tel"></label>
-<label class="full"><span>문의 내용</span><textarea name="msg"></textarea></label>
-<label class="agree"><input type="checkbox" name="agree" required><span class="at">개인정보를 문의 답변 목적으로만 이용하는 데 동의합니다</span><span class="req">필수</span></label>
-<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<div class="full"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGa4npTg6KXWVQ1L" data-language="ko" data-error-callback="mtlTsErr" data-unsupported-callback="mtlTsErr"></div></div>
-<p class="err" id="err" role="alert"></p>
-<div class="fm"><button class="btn pri" type="submit" id="send">보내기</button><span class="note" style="margin:0">보내시면 입력하신 이메일로 접수 확인 메일이 자동으로 발송됩니다.</span></div>
-<div class="okmsg" id="okmsg" role="status" hidden></div>
-<div class="out" id="out" aria-live="polite"><b id="outt">보낼 내용</b><pre id="outtxt"></pre><div class="fm"><a class="btn pri" id="mail" href="#">메일 앱으로 보내기</a><button class="btn sec" type="button" id="copy">내용 복사</button><span id="cmsg" class="note" style="margin:0"></span></div></div>
-</form>
-</div>
-</section>
+</section><section class="facts" aria-label="주요 사업"><div class="wrap">
+<a class="f" href="/ko/services/"><small>01 / FORWARDING</small><b>해상·항공 운송</b><span>FCL・LCL・Air Cargo / Import &amp; Export</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="/ko/routes/"><small>02 / CENTRAL ASIA NETWORK</small><b>중앙아시아·몽골</b><span>중앙아시아를 주력으로 몽골까지 확장</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="/ko/services/#local"><small>03 / LOCAL SOLUTIONS</small><b>일본 내륙 운송·통관</b><span>Drayage / Customs Clearance</span><i class="fgo" aria-hidden="true">→</i></a>
+<a class="f" href="/ko/company/#soc"><small>04 / CONTAINER SOLUTIONS</small><b>컨테이너 판매·SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span><i class="fgo" aria-hidden="true">→</i></a>
+</div></section><section class="band" id="explore"><div class="wrap"><h2>바로가기</h2><div class="hcards"><a href="/ko/services/"><b>서비스</b><span>해상·항공·철도 중 화물과 일정에 맞는 방법으로</span><em>자세히 보기 →</em></a><a href="/ko/routes/"><b>운송 루트</b><span>일본에서 중앙아시아·몽골·러시아까지</span><em>자세히 보기 →</em></a><a href="/ko/routes/#lcl"><b>중앙아시아 LCL</b><span>컨테이너 한 대가 안 되는 화물도 정기편으로 중앙아시아까지</span><em>자세히 보기 →</em></a><a href="/ko/company/"><b>회사 소개</b><span>중앙아시아를 잘 아는 회사에 일본 측 업무를 맡기세요</span><em>자세히 보기 →</em></a><a href="/ko/contact/"><b>문의하기</b><span>중량·치수·희망 시기도 함께 알려 주세요. 담당자가 이메일로 연락드립니다.</span><em>자세히 보기 →</em></a></div></div></section><script>(function(){var M={'#services':'services/','#areas':'services/#areas','#routes':'routes/','#lcl':'routes/#lcl','#strength':'company/#strength','#company':'company/','#contact':'contact/'};function go(){var r=M[location.hash];if(r)location.replace('/ko/'+r)}go();addEventListener('hashchange',go)})();</script>
 </main>
 
 <dialog id="done" class="done" aria-labelledby="doneT"><div class="dck" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 id="doneT"></h3><p id="doneP"></p><button type="button" class="btn pri" id="doneOk"></button></dialog>
@@ -362,11 +254,10 @@ html[lang=ru] nav.mn a.mk{display:none}
 </div></footer>
 
 <script>window.mtlTsErr=function(){window.__tsErr=true;return true};</script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="/map.js"></script>
 <script>
 {
 const T={"sent_title":"전송이 완료되었습니다","ok_btn":"확인","sending":"보내는 중…","sent_ok":"문의가 접수되었습니다. 입력하신 이메일로 접수 확인 메일을 보내 드렸습니다. 담당자가 2영업일 이내에 연락드리겠습니다.","send_fail":"전송하지 못했습니다. 번거로우시겠지만 아래 내용을 sales_japan@mtlship.com으로 메일 보내 주세요.","captcha_wait":"보안 확인이 끝날 때까지 잠시만 기다려 주세요.","cor":{"lcl":"LCL 혼재","tcr":"철도(TCR)","mng":"몽골","rus":"러시아"},"all":"전체","dest":[{"id":"ala","nm":"알마티","ct":"카자흐스탄","rt":"일본 → 인천 → 중국(트럭) → 알마티","f":"월 2회","t":"약 40일"},{"id":"fru","nm":"비슈케크","ct":"키르기스스탄","rt":"일본 → 인천 → 중국(트럭) → 비슈케크","f":"월 2회","t":"약 40일"},{"id":"tas","nm":"타슈켄트","ct":"우즈베키스탄","rt":"일본 → 인천 → 중국(트럭) → 비슈케크 → 타슈켄트","f":"월 2회","t":"약 40일"},{"id":"tcr","nm":"중앙아시아 각지","ct":"철도(중국 경유)","rt":"일본 → 칭다오·롄윈강 → 철도로 중앙아시아","f":"익스프레스／노멀","t":"철도와 트럭은 소요 기간·운임이 다릅니다. 문의해 주세요"},{"id":"uln","nm":"울란바토르","ct":"몽골","rt":"일본 주요 항만 → 톈진신강(해상) → 자민우드(국경) → 울란바토르(철도 또는 트럭)","f":"","t":"소요 기간은 문의해 주세요"},{"id":"vvo","nm":"블라디보스토크","ct":"러시아","rt":"일본 → 부산 → 블라디보스토크(해상)","f":"","t":"소요 기간은 문의해 주세요"}],"lbl":{"tyo":["일본","도쿄"],"icn":["인천"],"ala":["알마티"],"fru":["비슈케크"],"tas":["타슈켄트"],"lyg":["칭다오·롄윈강"],"tsn":["톈진신강"],"ern":["자민우드"],"uln":["울란바토르"],"vvo":["블라디보스토크"],"pus":["부산"]},"ct":["카자흐스탄","우즈베키스탄","몽골","중국","러시아","일본","한국"],"hk":"홍콩","sea_india":"동남아·인도 방면","caps":["국제 해상 운송","국제 항공 운송","중앙아시아행 철도 운송"],"L":{"mode":"운송 방법","from":"출발지","to":"도착지","item":"품명","size":"포장·수량·중량","when":"출하 예정","company":"회사명","name":"성함","email":"이메일","tel":"전화번호","msg":"문의 내용"},"err_missing":"필수 항목을 입력해 주세요: ","sep":", ","agree_name":"개인정보 이용 동의","err_email":"이메일 형식을 확인해 주세요.","subj":"[견적 요청] {to}행 · {mode}","colon":": ","copy_to":"받는 사람: ","copied":"복사했습니다.","copy_fail":"복사하지 못했습니다. 내용을 선택해 직접 복사해 주세요."};
+if(document.getElementById('map')){
 const M=window.MTL_MAP;
 const svg=document.getElementById('map');
 const COR={lcl:{n:T.cor.lcl,c:'var(--c-lcl)'},tcr:{n:T.cor.tcr,c:'var(--c-tcr)'},mng:{n:T.cor.mng,c:'var(--c-mng)'},rus:{n:T.cor.rus,c:'var(--c-rus)'}};
@@ -403,14 +294,18 @@ const setF=f=>{chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-p
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setF(b.dataset.f)});
 dl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=DEST.find(x=>x.id===b.dataset.d);dl.querySelectorAll('button').forEach(x=>x===b?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));show(d.segs);zoom(d.z)});
 document.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(b)zoom(b.dataset.z)});
+}
 
 /* hero slides */
+if(document.querySelector('.slides img')){
 const imgs=[...document.querySelectorAll('.slides img')],dots=[...document.querySelectorAll('.dots button')],cap=document.getElementById('cap');let si=0,timer;
 const go=i=>{si=(i+imgs.length)%imgs.length;imgs.forEach((im,k)=>{if(k===si){im.loading='eager';im.classList.remove('on');void im.offsetWidth;im.classList.add('on')}else im.classList.remove('on')});dots.forEach((d,k)=>d.setAttribute('aria-current',k===si));cap.textContent=T.caps[si]};
 const play=()=>{clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(si+1),6500)};
 dots.forEach((d,k)=>d.addEventListener('click',()=>{go(k);play()}));
 document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):play());play();
+}
 
+if(document.getElementById('qf')){
 const f=document.getElementById('qf'),err=document.getElementById('err'),out=document.getElementById('out'),txt=document.getElementById('outtxt'),mail=document.getElementById('mail');
 const L=T.L;
 try{const s=JSON.parse(localStorage.getItem('mtljp-q')||'{}');for(const k in s)if(f.elements[k]&&k!=='agree'&&k!=='mode')f.elements[k].value=s[k]}catch(e){}
@@ -432,6 +327,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
 document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
 document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(T.copy_to+'sales_japan@mtlship.com\n\n'+txt.textContent);m.textContent=T.copied}catch(e){m.textContent=T.copy_fail}});
+}
 }
 </script>
 </body>

@@ -71,8 +71,8 @@ ${extra}
 <body>
 <header><div class="hd">
 <a class="logo" href="/" aria-label="MTL JAPAN トップ"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>株式会社脈日通運</small></span></a>
-<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/#lcl">中央アジアLCL</a><a href="/#company">会社概要</a></nav>
-<a class="btn pri" href="/#contact">お問い合わせ</a>
+<nav class="mn" aria-label="メイン"><a href="/services/">サービス</a><a href="/routes/">輸送ルート</a><a href="/routes/#lcl">中央アジアLCL</a><a href="/company/">会社概要</a></nav>
+<a class="btn pri" href="/contact/">お問い合わせ</a>
 </div></header>
 <main>
 <section class="band dhero"><div class="wrap">
@@ -80,7 +80,7 @@ ${extra}
 <p class="kick">${esc(p.kick)}</p>
 <h1>${esc(p.h1)}</h1>
 <p class="lead">${esc(p.lead)}</p>
-<div class="ctas"><a class="btn pri" href="/#contact">見積りを依頼する</a><a class="btn sec" href="/#routes">輸送ルート図を見る</a></div>
+<div class="ctas"><a class="btn pri" href="/contact/">見積りを依頼する</a><a class="btn sec" href="/routes/">輸送ルート図を見る</a></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -103,13 +103,13 @@ ${p.facts.map(([k, v]) => `<tr><th scope="row" style="width:12em">${esc(k)}</th>
 <h2>${esc(p.city)}向け輸送のFAQ</h2>
 <div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <h3 style="margin-top:40px">ほかの仕向地</h3>
-<div class="rel">${others.map(o => `<a href="/${o.slug}/">${esc(o.nav)}向け輸送</a>`).join('')}<a href="/#services">すべてのサービス</a></div>
+<div class="rel">${others.map(o => `<a href="/${o.slug}/">${esc(o.nav)}向け輸送</a>`).join('')}<a href="/services/">すべてのサービス</a></div>
 </div></section>
 
 <section class="band ctab"><div class="wrap">
 <h2>${esc(p.city)}向けの貨物、まずはご相談ください</h2>
 <p class="lead">出発地・品名・数量（重量・寸法）・希望時期をお知らせいただければ、具体的にご案内します。送信後、受付確認メールが自動で届きます。</p>
-<div class="ctas"><a class="btn pri" href="/#contact">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></div>
+<div class="ctas"><a class="btn pri" href="/contact/">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap">

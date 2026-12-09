@@ -15,7 +15,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-  LANGS.map(l => `<url><loc>${BASE}${META[l].path}</loc><lastmod>${today}</lastmod>` + LANGS.map(a => `<xhtml:link rel="alternate" hreflang="${META[a].html}" href="${BASE}${META[a].path}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/"/></url>`).join('\n') + '\n' +
+  ['', 'services/', 'routes/', 'company/', 'contact/'].flatMap(sub => LANGS.map(l => `<url><loc>${BASE}${META[l].path}${sub}</loc><lastmod>${today}</lastmod>` + LANGS.map(a => `<xhtml:link rel="alternate" hreflang="${META[a].html}" href="${BASE}${META[a].path}${sub}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/${sub}"/></url>`)).join('\n') + '\n' +
   DEST_PAGES.map(p => `<url><loc>${BASE}/${p.slug}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
   ['/guide/', ...GUIDES.map(g => `/guide/${g.slug}/`), '/guide/mock-exam/', '/guide/tsukanshi/', '/guide/tsukanshi/gyoho/', '/guide/tsukanshi/gyoho/matome/', '/guide/tsukanshi/gyoho/mondai/', '/guide/tsukanshi/kanzei/', '/guide/tsukanshi/kanzei/matome/', '/guide/tsukanshi/kanzei/mondai/', ...(await import('./exam/tsukanshi/gyoho-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/gyoho/${c.id}/`), ...(await import('./exam/tsukanshi/kanzei-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/kanzei/${c.id}/`)].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
   ['/intelligence/', '/en/intelligence/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="ja" href="${BASE}/intelligence/"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}/en/intelligence/"/><xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/intelligence/"/></url>`).join('\n') + '\n' +
@@ -27,22 +27,22 @@ fs.writeFileSync(path.join(out, 'map.js'), 'window.MTL_MAP=' + map + ';\n');
 
 for (const lg of LANGS) {
   const m = META[lg], d = D[lg];
-  const alt = LANGS.map(l => `<link rel="alternate" hreflang="${META[l].html}" href="${BASE}${META[l].path}">`).join('') +
-    `<link rel="alternate" hreflang="x-default" href="${BASE}/en/">`;
+  const altFor = sub => LANGS.map(l => `<link rel="alternate" hreflang="${META[l].html}" href="${BASE}${META[l].path}${sub}">`).join('') +
+    `<link rel="alternate" hreflang="x-default" href="${BASE}/en/${sub}">`;
   const langs = LANGS.map(l => `<a href="${META[l].path}" hreflang="${META[l].html}" lang="${META[l].html}"${l === lg ? ' aria-current="page"' : ''}>${META[l].name}</a>`).join('');
-  const head = `<!DOCTYPE html>
+  const mkHead = (sub, title, desc) => `<!DOCTYPE html>
 <html lang="${m.html}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(d.title)}</title>
-<meta name="description" content="${esc(d.desc)}">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="canonical" href="${BASE}${m.path}">
-${alt}
-<meta property="og:title" content="${esc(d.title)}">
-<meta property="og:description" content="${esc(d.desc)}">
-<meta property="og:type" content="website"><meta property="og:url" content="${BASE}${m.path}"><meta property="og:locale" content="${m.og}">
+<link rel="canonical" href="${BASE}${m.path}${sub}">
+${altFor(sub)}
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="website"><meta property="og:url" content="${BASE}${m.path}${sub}"><meta property="og:locale" content="${m.og}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'MTL JAPAN CO., LTD.',legalName:'株式会社脈日通運',alternateName:['MTL JAPAN','株式会社脈日通運','脈日通運'],url:BASE+'/',logo:BASE+'/logo.png',email:'sales_japan@mtlship.com',telephone:'+81-3-6284-4506',address:{'@type':'PostalAddress',streetAddress:'7F Kudanshita ASN Bldg., 1-4-4 Kudankita',addressLocality:'Chiyoda-ku',addressRegion:'Tokyo',postalCode:'102-0073',addressCountry:'JP'},areaServed:['JP','KZ','KG','UZ','MN','RU','CN'],knowsLanguage:['ja','ko','zh','en','ru'],description:d.desc}).replace(/</g,'\\u003c')}</script>
 <meta property="og:image" content="https://images.unsplash.com/photo-1724597500306-a4cbb7d1324e?w=1200&h=630&q=70&auto=format&fit=crop">
@@ -79,12 +79,38 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
     return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
   });
   html = html.replace('__T__', JSON.stringify(d.js).replace(/</g, '\\u003c'));
-  const dir = lg === 'ja' ? out : path.join(out, lg);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), head + html);
-  console.log(lg, (Buffer.byteLength(head + html) / 1024).toFixed(1) + 'KB');
+  // ── ページ分割：トップ／サービス／輸送ルート／会社概要／お問い合わせ ──
+  const P = m.path;
+  const LINK = { services: 'services/', areas: 'services/#areas', routes: 'routes/', lcl: 'routes/#lcl', strength: 'company/#strength', company: 'company/', contact: 'contact/', local: 'services/#local', soc: 'company/#soc' };
+  html = html.replace(/href="#(services|areas|routes|lcl|strength|company|contact|local|soc)"/g, (all, k) => `href="${P}${LINK[k]}"`);
+  const iMain = html.indexOf('<main id="top">') + '<main id="top">'.length, iEnd = html.indexOf('</main>');
+  const pre = html.slice(0, iMain), post = html.slice(iEnd), inner = html.slice(iMain, iEnd);
+  const sec = id => { const re = id === 'hero' ? /<section class="hero"[\s\S]*?<\/section>/ : id === 'facts' ? /<section class="facts"[\s\S]*?<\/section>/ : new RegExp(`<section class="band[^"]*" id="${id}"[\\s\\S]*?<\\/section>`); const x = inner.match(re); if (!x) throw new Error(`${lg}: section ${id}`); return x[0]; };
+  const CARD = { ja: ['ご案内', '詳しく見る'], en: ['Explore MTL JAPAN', 'Learn more'], zh: ['栏目导航', '查看详情'], ko: ['바로가기', '자세히 보기'], ru: ['Разделы сайта', 'Подробнее'] }[lg];
+  const cards = `<section class="band" id="explore"><div class="wrap"><h2>${esc(CARD[0])}</h2><div class="hcards">${[
+    ['services/', d.nav_services, d.sv_h2], ['routes/', d.nav_routes, d.rt_h2], ['routes/#lcl', d.nav_lcl, d.lcl_h2], ['company/', d.nav_company, d.st_h2], ['contact/', d.cta_contact, d.ct_lead]
+  ].map(([u, t, x]) => `<a href="${P}${u}"><b>${esc(t)}</b><span>${esc(x)}</span><em>${esc(CARD[1])} →</em></a>`).join('')}</div></div></section>`;
+  const redirect = `<script>(function(){var M={'#services':'services/','#areas':'services/#areas','#routes':'routes/','#lcl':'routes/#lcl','#strength':'company/#strength','#company':'company/','#contact':'contact/'};function go(){var r=M[location.hash];if(r)location.replace('${P}'+r)}go();addEventListener('hashchange',go)})();</script>`;
+  const navCur = (h, sub) => sub ? h.replace(new RegExp(`(<nav class="mn"[^>]*>[\\s\\S]*?)<a href="${P}${sub}"`), `$1<a href="${P}${sub}" aria-current="page"`) : h;
+  const strip = (h, keepMap, keepTs) => { if (!keepMap) h = h.replace('<script src="/map.js"></script>\n', ''); if (!keepTs) h = h.replace(/<script src="https:\/\/challenges\.cloudflare\.com\/turnstile[^<]*<\/script>\n?/, ''); return h; };
+  const PAGES = [
+    { sub: '', title: d.title, desc: d.desc, body: sec('hero') + sec('facts') + cards + (ja ? sec('market') : '') + redirect, map: false, ts: false },
+    { sub: 'services/', title: `${d.nav_services}｜${d.sv_h2}｜MTL JAPAN`, desc: d.sv_lead, body: sec('services') + sec('areas'), map: false, ts: false },
+    { sub: 'routes/', title: `${d.nav_routes}｜${d.rt_h2}｜MTL JAPAN`, desc: `${d.rt_h2} ${d.lcl_h2}`, body: sec('routes') + sec('lcl'), map: true, ts: false },
+    { sub: 'company/', title: `${d.nav_company}｜${d.st_h2}｜MTL JAPAN`, desc: d.co_lead, body: sec('strength') + sec('company'), map: false, ts: false },
+    { sub: 'contact/', title: `${d.cta_contact}｜${d.ct_h2}｜MTL JAPAN`, desc: d.ct_lead, body: sec('contact'), map: false, ts: true }
+  ];
+  for (const pg of PAGES) {
+    const dir = path.join(lg === 'ja' ? out : path.join(out, lg), pg.sub);
+    fs.mkdirSync(dir, { recursive: true });
+    const doc = mkHead(pg.sub, pg.title, pg.desc) + strip(navCur(pre, pg.sub), pg.map, pg.ts) + (pg.sub ? '\n<div class="pgtop"></div>\n' : '\n') + pg.body + '\n' + strip(post, pg.map, pg.ts);
+    fs.writeFileSync(path.join(dir, 'index.html'), doc);
+    console.log(lg, pg.sub || '/', (Buffer.byteLength(doc) / 1024).toFixed(1) + 'KB');
+  }
 }
 
 await import('./build-dest.mjs');
 await import('./build-guide.mjs');
 await import('./build-intel.mjs');
+
+await import('./post-mmenu.mjs');

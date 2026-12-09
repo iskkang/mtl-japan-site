@@ -191,6 +191,30 @@ footer .lsw{margin-bottom:8px;flex-wrap:wrap}
 html[lang=ru] nav.mn a.mk{display:none}
 @media(max-width:1319px){nav.mn a.mk{display:none}}
 
+.hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:18px}
+.hcards a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.hcards a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.hcards b{font-size:18px}.hcards span{color:var(--mute);font-size:14px;line-height:1.7}.hcards em{margin-top:auto;font-style:normal;font-weight:700;font-size:14px;color:var(--acc-ink)}
+.mn a[aria-current=page]{color:var(--acc-ink);font-weight:700}
+.pgtop{height:8px}
+
+.mmenu{display:none;position:relative;margin-left:auto}
+.mmenu summary{list-style:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;background:#fff}
+.mmenu summary::-webkit-details-marker{display:none}
+.mmenu summary span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.mmenu[open] summary span:nth-child(1){transform:translateY(7px) rotate(45deg)}.mmenu[open] summary span:nth-child(2){opacity:0}.mmenu[open] summary span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu nav{position:absolute;right:0;top:54px;z-index:60;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(10,30,40,.16);padding:8px;display:flex;flex-direction:column}
+.mmenu nav a{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.mmenu nav a:hover{background:var(--soft)}.mmenu nav a[aria-current=page]{color:var(--acc-ink);font-weight:700;background:var(--soft)}
+.mmenu nav a.mm-ct{margin-top:6px;background:var(--acc);color:#fff;text-align:center;font-weight:700}
+@media(max-width:1180px){.mmenu{display:block}.hd .lang{margin-left:auto}.hd .lang+.mmenu,.hd .lang~.mmenu{margin-left:0}}
+
+.facts a.f{color:inherit;text-decoration:none;position:relative;transition:background .15s;padding-bottom:44px}
+.facts a.f:hover{background:rgba(255,255,255,.05)}
+.facts a.f .fgo{position:absolute;right:18px;bottom:16px;font-style:normal;font-weight:700;color:var(--acc);opacity:.8;transition:transform .15s}
+.facts a.f:hover .fgo{transform:translateX(4px);opacity:1}
+#local,#soc{scroll-margin-top:90px}
+
 
 .crumb{font-size:13px;color:var(--mute);margin:0 0 14px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
 .dhero{background:var(--soft);border-bottom:1px solid var(--line)}
@@ -267,10 +291,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <body>
 <header><div class="hd">
 <a class="logo" href="/" aria-label="MTL JAPAN トップ"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>株式会社脈日通運</small></span></a>
-<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/#lcl">中央アジアLCL</a><a href="/#company">会社概要</a></nav>
+<nav class="mn" aria-label="メイン"><a href="/services/">サービス</a><a href="/routes/">輸送ルート</a><a href="/routes/#lcl">中央アジアLCL</a><a href="/company/">会社概要</a></nav>
 <nav class="lsw" aria-label="Language"><a href="/intelligence/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/en/intelligence/" hreflang="en" lang="en">English</a></nav>
-<a class="btn pri" href="/#contact">お問い合わせ</a>
-</div></header>
+<a class="btn pri" href="/contact/">お問い合わせ</a>
+<details class="mmenu"><summary aria-label="メイン"><span></span><span></span><span></span></summary><nav aria-label="メイン"><a href="/services/">サービス</a><a href="/routes/">輸送ルート</a><a href="/routes/#lcl">中央アジアLCL</a><a href="/company/">会社概要</a><a class="mm-ct" href="/contact/">お問い合わせ</a></nav></details></div></header>
 <main>
 <section class="band t dhero"><div class="wrap">
 <p class="crumb"><a href="/">MTL JAPAN</a> ／ 物流マーケット・インテリジェンス</p>
@@ -380,7 +404,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <div class="panel"><h3>ERAI</h3><div class="kpi" style="grid-template-columns:repeat(2,minmax(0,1fr));border-top:0"><div><small>ユーラシア鉄道運賃指数（中国⇔欧州） · 2026年10月</small><b>3,891 <small style="display:inline;font:500 12px var(--fb)">USD/40ft</small></b><span class="ch dn">▼1.0%</span></div><div><small>ERAI公表の輸送日数 · 2026年12月</small><b>9.0 日</b></div></div>
 <p class="note">出典: <a href="https://index1520.com/en/index/quotes/" target="_blank" rel="noopener">UTLC ERA (index1520)</a></p></div>
 <div class="cg svc" style="margin-top:20px"><h3>日本発 中央アジア向けLCL（MTL JAPANのサービス）</h3><p>このセクションの運賃指数と輸送実績は中国⇔欧州の鉄道市場の参考値で、当社サービスの運賃ではありません。アルマティ・ビシュケク・タシケント向けは、日本から仁川を経由し、中国をトラックで運ぶ混載（LCL）便です（鉄道輸送ではありません）。毎月2回出荷、所要日数は約40日（目安）です。</p>
-<div class="ctas" style="margin-top:16px"><a class="btn pri" href="/#contact">日本発LCLの日程・見積を問い合わせる</a><a class="btn sec" href="/#lcl">LCLの詳細</a></div>
+<div class="ctas" style="margin-top:16px"><a class="btn pri" href="/contact/">日本発LCLの日程・見積を問い合わせる</a><a class="btn sec" href="/routes/#lcl">LCLの詳細</a></div>
 <p class="note" style="margin-top:14px">中央アジア向け輸送のご案内: <a href="/kazakhstan/">カザフスタン</a>・<a href="/uzbekistan/">ウズベキスタン</a>・<a href="/kyrgyzstan/">キルギス</a>・<a href="/russia/">ロシア</a>・<a href="/mongolia/">モンゴル</a></p></div>
 </div>
 </div>
@@ -430,7 +454,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <section class="band ctab"><div class="wrap">
 <h2>運賃や所要日数を、貨物に合わせてご案内します</h2>
 <p class="lead">出発地・品名・数量（重量・寸法）・希望時期をお知らせください。日本発の中国・韓国・東南アジア向け、中央アジア向けの鉄道・LCL、FCL/LCL、航空輸送まで対応します。</p>
-<div class="ctas"><a class="btn pri" href="/#contact">見積りを依頼する</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="/#services">サービス一覧</a></div>
+<div class="ctas"><a class="btn pri" href="/contact/">見積りを依頼する</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="/services/">サービス一覧</a></div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap">
