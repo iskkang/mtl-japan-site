@@ -241,10 +241,10 @@ export const GYOHO = [
 ];
 
 export const GYOHO_CATS = {
-  g1: ['目的・定義・関連業務', '/guide/tsukanshi/gyoho/#ch1'],
-  g2: ['通関業の許可・欠格事由', '/guide/tsukanshi/gyoho/#ch2'],
-  g3: ['営業所・消滅・承継・届出', '/guide/tsukanshi/gyoho/#ch2'],
-  g4: ['通関業者の業務と義務', '/guide/tsukanshi/gyoho/#ch3'],
-  g5: ['通関士（試験・確認・喪失）', '/guide/tsukanshi/gyoho/#ch4'],
-  g6: ['監督処分・懲戒処分・罰則', '/guide/tsukanshi/gyoho/#ch5']
+  g1: ['目的・定義・関連業務', '/guide/tsukanshi/gyoho/ch1/'],
+  g2: ['通関業の許可・欠格事由', '/guide/tsukanshi/gyoho/ch2/'],
+  g3: ['営業所・消滅・承継・届出', '/guide/tsukanshi/gyoho/ch2/'],
+  g4: ['通関業者の業務と義務', '/guide/tsukanshi/gyoho/ch3/'],
+  g5: ['通関士（試験・確認・喪失）', '/guide/tsukanshi/gyoho/ch4/'],
+  g6: ['監督処分・懲戒処分・罰則', '/guide/tsukanshi/gyoho/ch5/']
 };

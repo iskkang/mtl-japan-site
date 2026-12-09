@@ -306,6 +306,22 @@ ${catTable}
 .kp{background:#f1f8f9;border:1px solid #cfe6ea;border-radius:12px;padding:12px 16px;margin:0 0 16px}.kp b{color:var(--deep)}.kp ul{margin:6px 0 0;padding-left:1.2em}.kp li{margin:3px 0}
 .gbody .note{font-size:14px;background:#fff7f0;border:1px solid #f6d2b8;border-radius:10px;padding:10px 14px}
 .cta-q{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
+.chcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 8px}
+.chcards a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}.chcards a:hover{border-color:var(--deep)}
+.chcards i{font:700 12px var(--fb);font-style:normal;color:var(--acc-ink)}.chcards b{display:block;font-size:17px;margin:2px 0 6px}.chcards ul{margin:0;padding-left:1.1em;font-size:13px;color:var(--mute)}.chcards li{margin:2px 0}
+.chgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.chside{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.chside summary{font-weight:700;cursor:pointer;padding:4px 6px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}.chside summary::after{content:'▾';color:var(--mute)}.chside details[open] summary::after{content:'▴'}.chnow{font-size:12px;font-weight:400;color:var(--mute);margin-left:auto}.chside summary::-webkit-details-marker{display:none}
+.chside ol{list-style:none;margin:6px 0 0;padding:0}.chside li a{display:block;white-space:normal;overflow-wrap:anywhere;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5}
+.chside li a span{display:block;font-size:11px;color:var(--mute)}.chside li a:hover{background:var(--soft)}
+.chside li a[aria-current=page]{background:var(--deep2);color:var(--deep);font-weight:700}
+.chlinks{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);margin:8px 0 0;padding:10px 10px 2px;font-size:13px}
+.chap h3:first-of-type{margin-top:8px}
+.chpn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.chpn a{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--deep);font-weight:700;font-size:15px;background:#fff}.chpn a:hover{border-color:var(--deep)}
+.chpn small{display:block;font-weight:400;color:var(--mute);font-size:12px}.chpn .nx{text-align:right;grid-column:2}
+@media(max-width:860px){.chgrid{grid-template-columns:minmax(0,1fr)}.chside{position:static;max-height:none}.chcards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.chpn{grid-template-columns:minmax(0,1fr)}.chpn .nx{grid-column:1}}
 @media(max-width:860px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.subj{grid-template-columns:minmax(0,1fr)}}
 `;
 
@@ -314,6 +330,7 @@ ${catTable}
   const SUBJ = [
     { slug: 'gyoho', name: '通関業法', bank: G.GYOHO, cats: G.GYOHO_CATS, text: GT, min: 50, max: 45,
       segs: [{ t: 'wb', n: 5, pt: 5 }, { t: 'multi', n: 8, pt: 2 }, { t: 'mc', n: 4, pt: 1 }],
+      chapCats: { ch1: ['g1'], ch2: ['g2', 'g3'], ch3: ['g4'], ch4: ['g5'], ch5: ['g6'] },
       fmt: '語群選択式5問（各5点）・複数選択式8問（各2点）・択一式4問（各1点）', n: 17,
       lead: '通関業法は条文数が少なく、満点も狙える得点源です。出題の中心になる定義・許可・義務・通関士・処分と罰則を、条文番号付きで5章にまとめました。',
       desc: '通関士試験《通関業法》の基本テキスト。通関業務の定義、許可と欠格事由、通関業者の義務、通関士の確認、監督処分・罰則までを条文に沿って5章で解説。現行法（拘禁刑）対応。',
@@ -327,6 +344,7 @@ ${catTable}
 <tr><td>両罰規定の対象外</td><td colspan="2">秘密の漏えい・盗用／従事停止・禁止処分違反／通関士の名義貸し</td></tr>` },
     { slug: 'kanzei', name: '関税法等', bank: K.KANZEI, cats: K.KANZEI_CATS, text: KT, min: 100, max: 60,
       segs: [{ t: 'wb', n: 5, pt: 5 }, { t: 'multi', n: 12, pt: 2 }, { t: 'mc', n: 11, pt: 1 }],
+      chapCats: Object.fromEntries(Array.from({ length: 11 }, (_, n) => [`ch${n + 1}`, [`k${n + 1}`]])),
       fmt: '語群選択式5問（各5点）・複数選択式12問（各2点）・択一式11問（各1点）', n: 28,
       lead: '関税法・関税定率法・外為法（第6章）をまとめて問う、配点60点の最大科目です。確定と納付、通関、保税、課税価格、減免税、罰則、関税率表の通則まで、条文番号付きで11章に整理しました。',
       desc: '通関士試験《関税法等》の基本テキスト。関税の確定・納付・附帯税、輸出入通関、禁制品と知的財産、保税地域、保税運送、AEO、課税価格、減免税・特殊関税・特恵関税、外為法、税関事務管理人・罰則、関税率表の通則を11章で解説。',
@@ -399,15 +417,30 @@ ${disclaimer}
 
   for (const x of SUBJ) {
     const base = `${T}${x.slug}/`;
-    // text
+    // text: 目次ページ + 章ごとのページ（サイドメニュー・前後移動）
     {
       const C = x.text.CHAPTERS;
-      const toc = `<nav class="toc" aria-label="目次"><b>目次</b><ol>${C.map(c => `<li><a href="#${c.id}">${esc(c.title)}</a></li>`).join('')}</ol></nav>`;
-      const chs = C.map(c => `<section class="chap" id="${c.id}"><h2>${esc(c.title)}</h2><div class="kp"><b>この章のポイント</b><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>${c.html}<div class="cta-q"><a class="btn sec" href="${base}mondai/">この章の問題を解く</a></div></section>`).join('');
-      const main = `<section class="band"><div class="wrap gbody">${subnav(x, 'text')}${toc}${chs}
-<h2>次のステップ</h2><div class="cta-q"><a class="btn pri" href="${base}mondai/">問題演習へ進む</a><a class="btn sec" href="${base}matome/">要点まとめを見る</a></div>
+      const chUrl = c => `${base}${c.id}/`;
+      const short = t => t.replace(/^第\d+章\s*/, '');
+      const cards = `<div class="chcards">${C.map((c, k) => `<a href="${chUrl(c)}"><i>第${k + 1}章</i><b>${esc(short(c.title))}</b><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></a>`).join('')}</div>`;
+      const main = `<section class="band"><div class="wrap gbody">${subnav(x, 'text')}
+<h2>目次（全${C.length}章）</h2><p>章を選んで読み進めてください。各章の最後から、その章の問題演習に進めます。</p>${cards}
+<h2>次のステップ</h2><div class="cta-q"><a class="btn pri" href="${chUrl(C[0])}">第1章から読む</a><a class="btn sec" href="${base}mondai/">問題演習へ進む</a><a class="btn sec" href="${base}matome/">要点まとめを見る</a></div>
 ${disclaimer}</div></section>${SERVICES}`;
       write(base, { url: BASE + base, title: `${x.name} 基本テキスト｜通関士試験 無料教材（全${C.length}章・条文付き）｜MTL JAPAN`, desc: x.desc, jsonld: [BC([`${x.name} テキスト`, base]), page({ name: `${x.name} 基本テキスト`, desc: x.desc, u: base })], crumb: CR([`${x.name} テキスト`, '']), kick: '通関士試験 STEP 1', h1: `${x.name} 基本テキスト`, lead: x.lead, main, nav: tnav('text', x.slug) });
+      C.forEach((c, k) => {
+        const prev = C[k - 1], next = C[k + 1];
+        const side = `<nav class="chside" aria-label="${esc(x.name)} 目次"><details><summary>目次（全${C.length}章）<span class="chnow">いま：第${k + 1}章</span></summary><ol>${C.map((d, m) => `<li><a href="${chUrl(d)}"${m === k ? ' aria-current="page"' : ''}><span>第${m + 1}章</span>${esc(short(d.title))}</a></li>`).join('')}</ol>
+<p class="chlinks"><a href="${base}matome/">要点まとめ・出題傾向</a><a href="${base}mondai/">問題演習</a></p></details></nav><script>try{if(innerWidth>860)document.querySelector('.chside details').open=true}catch(e){}</script>`;
+        const cats = (x.chapCats && x.chapCats[c.id]) || [];
+        const practice = cats.length ? `<a class="btn pri" href="${base}mondai/?c=${cats[0]}">この章の問題を10問解く</a>` : `<a class="btn pri" href="${base}mondai/">問題演習へ</a>`;
+        const pn = `<nav class="chpn" aria-label="前後の章">${prev ? `<a href="${chUrl(prev)}"><small>前の章</small>${esc(short(prev.title))}</a>` : '<span></span>'}${next ? `<a class="nx" href="${chUrl(next)}"><small>次の章</small>${esc(short(next.title))}</a>` : `<a class="nx" href="${base}matome/"><small>次へ</small>要点まとめ・出題傾向</a>`}</nav>`;
+        const main = `<section class="band"><div class="wrap">${subnav(x, 'text')}<div class="chgrid">${side}<article class="gbody chap">
+<div class="kp"><b>この章のポイント</b><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>${c.html}
+<div class="cta-q">${practice}</div>${pn}</article></div></div></section>${SERVICES}`;
+        const desc = `通関士試験《${x.name}》基本テキスト 第${k + 1}章「${short(c.title)}」。${c.points.join('。')}。条文番号付きで解説。`;
+        write(chUrl(c), { url: BASE + chUrl(c), title: `${short(c.title)}｜${x.name} 第${k + 1}章｜通関士試験 無料テキスト｜MTL JAPAN`, desc, jsonld: [BC([`${x.name} テキスト`, base], [`第${k + 1}章`, chUrl(c)]), page({ name: `${x.name} ${c.title}`, desc, u: chUrl(c) })], crumb: CR([`${x.name} テキスト`, base], [`第${k + 1}章`, '']), kick: `${x.name} テキスト 第${k + 1}章 / 全${C.length}章`, h1: short(c.title), lead: '', main, nav: tnav('text', x.slug) });
+      });
     }
     // matome
     {

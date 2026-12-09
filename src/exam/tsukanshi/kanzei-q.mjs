@@ -191,15 +191,15 @@ export const KANZEI = [
 ];
 
 export const KANZEI_CATS = {
-  k1: ['関税の確定・納付・附帯税', '/guide/tsukanshi/kanzei/#ch1'],
-  k2: ['輸出入通関・郵便物', '/guide/tsukanshi/kanzei/#ch2'],
-  k3: ['輸出入してはならない貨物・知的財産', '/guide/tsukanshi/kanzei/#ch3'],
-  k4: ['保税地域', '/guide/tsukanshi/kanzei/#ch4'],
-  k5: ['保税運送・収容', '/guide/tsukanshi/kanzei/#ch5'],
-  k6: ['AEO・不服申立て', '/guide/tsukanshi/kanzei/#ch6'],
-  k7: ['課税価格（関税定率法）', '/guide/tsukanshi/kanzei/#ch7'],
-  k8: ['減免税・戻し税・特殊関税', '/guide/tsukanshi/kanzei/#ch8'],
-  k9: ['外為法（第6章）', '/guide/tsukanshi/kanzei/#ch9'],
-  k10: ['税関事務管理人・罰則・犯則調査', '/guide/tsukanshi/kanzei/#ch10'],
-  k11: ['関税率表の解釈（通則）', '/guide/tsukanshi/kanzei/#ch11']
+  k1: ['関税の確定・納付・附帯税', '/guide/tsukanshi/kanzei/ch1/'],
+  k2: ['輸出入通関・郵便物', '/guide/tsukanshi/kanzei/ch2/'],
+  k3: ['輸出入してはならない貨物・知的財産', '/guide/tsukanshi/kanzei/ch3/'],
+  k4: ['保税地域', '/guide/tsukanshi/kanzei/ch4/'],
+  k5: ['保税運送・収容', '/guide/tsukanshi/kanzei/ch5/'],
+  k6: ['AEO・不服申立て', '/guide/tsukanshi/kanzei/ch6/'],
+  k7: ['課税価格（関税定率法）', '/guide/tsukanshi/kanzei/ch7/'],
+  k8: ['減免税・戻し税・特殊関税', '/guide/tsukanshi/kanzei/ch8/'],
+  k9: ['外為法（第6章）', '/guide/tsukanshi/kanzei/ch9/'],
+  k10: ['税関事務管理人・罰則・犯則調査', '/guide/tsukanshi/kanzei/ch10/'],
+  k11: ['関税率表の解釈（通則）', '/guide/tsukanshi/kanzei/ch11/']
 };

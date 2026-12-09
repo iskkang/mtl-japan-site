@@ -243,6 +243,22 @@ html[lang=ru] nav.mn a.mk{display:none}
 .kp{background:#f1f8f9;border:1px solid #cfe6ea;border-radius:12px;padding:12px 16px;margin:0 0 16px}.kp b{color:var(--deep)}.kp ul{margin:6px 0 0;padding-left:1.2em}.kp li{margin:3px 0}
 .gbody .note{font-size:14px;background:#fff7f0;border:1px solid #f6d2b8;border-radius:10px;padding:10px 14px}
 .cta-q{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
+.chcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 8px}
+.chcards a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}.chcards a:hover{border-color:var(--deep)}
+.chcards i{font:700 12px var(--fb);font-style:normal;color:var(--acc-ink)}.chcards b{display:block;font-size:17px;margin:2px 0 6px}.chcards ul{margin:0;padding-left:1.1em;font-size:13px;color:var(--mute)}.chcards li{margin:2px 0}
+.chgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.chside{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.chside summary{font-weight:700;cursor:pointer;padding:4px 6px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}.chside summary::after{content:'▾';color:var(--mute)}.chside details[open] summary::after{content:'▴'}.chnow{font-size:12px;font-weight:400;color:var(--mute);margin-left:auto}.chside summary::-webkit-details-marker{display:none}
+.chside ol{list-style:none;margin:6px 0 0;padding:0}.chside li a{display:block;white-space:normal;overflow-wrap:anywhere;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5}
+.chside li a span{display:block;font-size:11px;color:var(--mute)}.chside li a:hover{background:var(--soft)}
+.chside li a[aria-current=page]{background:var(--deep2);color:var(--deep);font-weight:700}
+.chlinks{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);margin:8px 0 0;padding:10px 10px 2px;font-size:13px}
+.chap h3:first-of-type{margin-top:8px}
+.chpn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.chpn a{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--deep);font-weight:700;font-size:15px;background:#fff}.chpn a:hover{border-color:var(--deep)}
+.chpn small{display:block;font-weight:400;color:var(--mute);font-size:12px}.chpn .nx{text-align:right;grid-column:2}
+@media(max-width:860px){.chgrid{grid-template-columns:minmax(0,1fr)}.chside{position:static;max-height:none}.chcards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.chpn{grid-template-columns:minmax(0,1fr)}.chpn .nx{grid-column:1}}
 @media(max-width:860px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.subj{grid-template-columns:minmax(0,1fr)}}
 .tsub{font-size:14px;color:var(--mute);margin:0 0 20px}.tsub a{color:var(--deep)}</style>
 </head>
@@ -260,130 +276,9 @@ html[lang=ru] nav.mn a.mk{display:none}
 <p class="lead">通関業法は条文数が少なく、満点も狙える得点源です。出題の中心になる定義・許可・義務・通関士・処分と罰則を、条文番号付きで5章にまとめました。</p>
 <nav class="tnav" aria-label="通関士試験"><a href="/guide/tsukanshi/">試験ガイド</a><a href="/guide/tsukanshi/gyoho/" aria-current="page">通関業法 テキスト</a><a href="/guide/tsukanshi/gyoho/mondai/">通関業法 問題演習</a><a href="/guide/tsukanshi/kanzei/">関税法等 テキスト</a><a href="/guide/tsukanshi/kanzei/mondai/">関税法等 問題演習</a></nav>
 </div></section>
-<section class="band"><div class="wrap gbody"><p class="tsub">通関業法：<b>基本テキスト</b>　／　<a href="/guide/tsukanshi/gyoho/matome/">要点まとめ・出題傾向</a>　／　<a href="/guide/tsukanshi/gyoho/mondai/">問題演習</a></p><nav class="toc" aria-label="目次"><b>目次</b><ol><li><a href="#ch1">第1章 目的と定義 ── 通関業務と関連業務</a></li><li><a href="#ch2">第2章 通関業の許可 ── 基準・欠格事由・営業所・消滅・承継</a></li><li><a href="#ch3">第3章 通関業者の業務と義務 ── 通関士の設置・審査・記帳</a></li><li><a href="#ch4">第4章 通関士 ── 試験・確認・資格の喪失</a></li><li><a href="#ch5">第5章 監督処分・懲戒処分・罰則</a></li></ol></nav><section class="chap" id="ch1"><h2>第1章 目的と定義 ── 通関業務と関連業務</h2><div class="kp"><b>この章のポイント</b><ul><li>「通関業務」は他人の依頼による事務に限られる</li><li>代理・代行する手続（通関手続・不服申立て・主張陳述）と、書類の作成に分かれる</li><li>通関手続に含まれない手続は「関連業務」として行う</li></ul></div>
-<h3>1. 法律の目的（1条）</h3>
-<p>通関業法は、通関業を営む者について<b>業務の規制</b>と<b>通関士の設置</b>などを定め、業務の適正な運営を図ることで、<b>関税の申告納付</b>その他貨物の通関に関する手続の<b>適正かつ迅速な実施</b>を確保することを目的としています。語群選択式で空欄にされやすい語句なので、そのまま覚えましょう。</p>
-<h3>2. 「通関業務」の定義（2条1号）</h3>
-<p>通関業務とは、<b>他人の依頼によって</b>する次の事務です。自社の貨物を自ら申告するのは通関業務ではありません。</p>
-<div class="tscroll"><table class="gt"><thead><tr><th>区分</th><th>内容</th></tr></thead><tbody>
-<tr><td>イ 代理・代行</td><td>(1) <b>通関手続</b>：税関官署への申告・承認申請から許可・承認を得るまでの手続（関税の確定及び納付に関する手続を含む）<br>(2) <b>不服申立て</b>：関税法令による処分についての税関長・財務大臣への不服申立て<br>(3) <b>税関官署に対する主張又は陳述</b>：通関手続・不服申立て・税関の調査や処分に関するもの</td></tr>
-<tr><td>ロ 書類の作成</td><td>税関官署・財務大臣に提出する申告書・申請書・不服申立書等（電磁的記録を含む）＝<b>通関書類</b>の作成</td></tr>
-</tbody></table></div>
-<p><b>通関手続</b>に含まれる申告・申請（2条1号イ(1)）は次のとおりです。</p>
-<ul class="gl">
-<li>輸出（関税法75条の<b>積戻し</b>を含む）又は輸入の申告</li>
-<li>関税法7条の2第1項の承認（<b>特例輸入者</b>）の申請</li>
-<li>本邦と外国との間を往来する船舶・航空機への<b>船用品・機用品の積込み</b>の申告</li>
-<li>保税蔵置場・保税工場・総合保税地域に関する承認の申請（蔵入承認など）、保税展示場に入れる外国貨物の申告</li>
-<li>関税法67条の3第1項1号の承認の申請</li>
-</ul>
-<p class="note">ここに列挙されていない手続、たとえば<b>保税運送の承認申請</b>は通関手続ではありません。通関業者は、これを次の「関連業務」として行います。</p>
-<h3>3. 用語の定義（2条2号〜4号）</h3>
-<ul class="gl"><li><b>通関業</b>：業として通関業務を行うこと</li><li><b>通関業者</b>：3条1項の許可を受けた者</li><li><b>通関士</b>：31条1項の確認を受けて通関業者の通関業務に従事する者</li></ul>
-<h3>4. 関連業務（7条）</h3>
-<p>通関業者は、<b>通関業者の名称を用いて</b>、他人の依頼に応じ、通関業務に<b>先行し、後続し、その他当該業務に関連する業務</b>を行うことができます。別途の許可は不要です。ただし、他の法律で業務が制限されている事項は除かれます。</p>
-<h3>5. 適用除外（3条5項）</h3>
-<p>弁護士・弁理士などが弁護士法・弁理士法等に基づいて行う一定の業務には、通関業の許可の規定は適用されません。</p><div class="cta-q"><a class="btn sec" href="/guide/tsukanshi/gyoho/mondai/">この章の問題を解く</a></div></section><section class="chap" id="ch2"><h2>第2章 通関業の許可 ── 基準・欠格事由・営業所・消滅・承継</h2><div class="kp"><b>この章のポイント</b><ul><li>許可権者は財務大臣（税関長に委任）。条件は必要最少限度</li><li>欠格期間は「3年・2年・5年」の区別が頻出</li><li>「消滅」と「取消し」、「承継」の承認時期（相続60日以内／合併等はあらかじめ）を区別する</li></ul></div>
-<h3>1. 許可（3条）と申請（4条）</h3>
-<ul class="gl">
-<li>通関業を営もうとする者は、<b>財務大臣の許可</b>を受けなければなりません（権限は政令で税関長に委任）。</li>
-<li>財務大臣は許可に<b>条件</b>を付することができます（取扱貨物の種類の限定など）。条件は法の目的を達成するために<b>必要な最少限度</b>でなければなりません。</li>
-<li>許可をしたときは、<b>遅滞なく公告</b>し、許可証を交付します。</li>
-<li>許可申請書の記載事項：①氏名・名称・住所（法人は役員）②営業所の名称・所在地 ③営業所ごとの<b>責任者の氏名と通関士の数</b> ④取扱貨物を限る場合はその種類 ⑤通関業以外の事業を営むときはその種類。資産の状況を示す書面等を添付します。</li>
-</ul>
-<h3>2. 許可の基準（5条）</h3>
-<ol class="gl"><li>経営の基礎が確実であること</li><li>人的構成に照らして通関業務を適正に遂行できる能力と、十分な社会的信用を有すること</li><li>営業所に通関士を置くこと（13条の要件）</li></ol>
-<p class="note">資本金の額などの数値基準はなく、個人でも許可を受けられます。</p>
-<h3>3. 欠格事由（6条）</h3>
-<div class="tscroll"><table class="gt"><thead><tr><th>号</th><th>欠格事由</th><th>期間</th></tr></thead><tbody>
-<tr><td>1</td><td>心身の故障により通関業務を適正に行えない者（財務省令）</td><td>—</td></tr>
-<tr><td>2</td><td>破産手続開始の決定を受けて復権を得ない者</td><td>—</td></tr>
-<tr><td>3</td><td><b>拘禁刑以上</b>の刑に処せられた者</td><td>執行終了等から<b>3年</b></td></tr>
-<tr><td>4</td><td>関税法108条の4〜112条等の違反行為で<b>罰金</b>／<b>通告処分</b>を受けた者、国税・地方税の脱税等で罰金</td><td>執行終了等・通告の履行から<b>3年</b></td></tr>
-<tr><td>5</td><td><b>通関業法</b>違反で罰金</td><td><b>3年</b></td></tr>
-<tr><td>6</td><td>暴力団対策法の一定規定・刑法の一定の罪等で罰金</td><td><b>2年</b></td></tr>
-<tr><td>7</td><td>暴力団員、暴力団員でなくなった者</td><td>なくなった日から<b>5年</b></td></tr>
-<tr><td>8</td><td>許可を取り消された者（11条1項1号・34条1項）、<b>従事禁止</b>の懲戒処分（35条1項）を受けた者</td><td>処分の日から<b>2年</b></td></tr>
-<tr><td>9</td><td>公務員で<b>懲戒免職</b>の処分を受けた者</td><td>処分の日から<b>2年</b></td></tr>
-<tr><td>10</td><td>法人で、役員に1〜9号該当者がいるもの</td><td>—</td></tr>
-<tr><td>11</td><td>暴力団員等がその事業活動を支配する者</td><td>—</td></tr>
-</tbody></table></div>
-<p class="note">2025年6月1日施行の改正刑法により「懲役・禁錮」は<b>拘禁刑</b>に一本化されました。古い教材の「禁錮以上」は「拘禁刑以上」と読み替えてください。</p>
-<h3>4. 営業所の新設（8条・9条）</h3>
-<ul class="gl"><li>通関業務を行う営業所を新たに設けるには、<b>財務大臣の許可</b>が必要です。申請書には責任者の氏名、置く通関士の数、取扱貨物を限る場合の種類などを記載します。</li>
-<li>関税法79条1項の認定を受けた<b>認定通関業者</b>は、許可に代えて<b>届出</b>ができ、届出が受理された時に許可を受けたものとみなされます。</li></ul>
-<h3>5. 許可の消滅（10条）と取消し（11条）</h3>
-<div class="tscroll"><table class="gt"><thead><tr><th>消滅（当然に効力を失う）</th><th>取消し（財務大臣の処分）</th></tr></thead><tbody>
-<tr><td>①通関業を<b>廃止</b>したとき<br>②<b>死亡</b>し、相続人が期間内に承継の承認申請をしない（又は不承認）とき<br>③法人が<b>解散</b>したとき<br>④<b>破産手続開始の決定</b>を受けたとき</td><td>①偽りその他不正の手段で許可を受けたことが判明したとき<br>②欠格事由（6条1号・3〜7号・10号・11号）に該当するに至ったとき<br>→ 取消しの前に<b>審査委員の意見</b>を聴く</td></tr>
-</tbody></table></div>
-<p>消滅したときは財務大臣が遅滞なく公告します。現に進行中の通関手続は、相続人や合併後の法人などがなお許可を受けているものとみなされます。</p>
-<h3>6. 許可に基づく地位の承継（11条の2）</h3>
-<ul class="gl"><li><b>相続</b>：相続人（2人以上なら全員の同意で選定した者）が、被相続人の<b>死亡後60日以内</b>に財務大臣に承認を申請。</li>
-<li><b>合併・分割・譲渡</b>：<b>あらかじめ</b>財務大臣の承認を受ける。</li>
-<li>承継人が許可基準に適合しない、又は欠格事由に該当する場合は承認されません。承認に際して条件の取消し・変更・新設ができ、承認したときは<b>直ちに公告</b>します。</li></ul>
-<h3>7. 変更等の届出（12条）</h3>
-<p>次の場合は<b>遅滞なく</b>財務大臣に届け出ます。①氏名・名称・住所・役員、営業所の名称・所在地、責任者・通関士の数、他の事業の種類に変更があったとき ②欠格事由（6条1号・3〜7号・10号・11号）に該当するに至ったとき ③許可が消滅したとき（届出義務者は相続人・清算人・破産管財人など）。</p><div class="cta-q"><a class="btn sec" href="/guide/tsukanshi/gyoho/mondai/">この章の問題を解く</a></div></section><section class="chap" id="ch3"><h2>第3章 通関業者の業務と義務 ── 通関士の設置・審査・記帳</h2><div class="kp"><b>この章のポイント</b><ul><li>通関士は営業所ごとに設置（取扱貨物を条件で限定した営業所は例外）</li><li>審査・記名の対象書類と、記名がなくても効力に影響しない点</li><li>帳簿・書類の保存は3年、定期報告は毎年1回6月30日まで</li></ul></div>
-<h3>1. 通関士の設置（13条）</h3>
-<p>通関業者は、通関業務を行う<b>営業所ごと</b>に通関士を置かなければなりません。人数は取扱貨物の量・種類、通関書類の数・種類などに応じて必要な員数とされています（施行令5条）。ただし、許可の条件で取扱貨物が一定の種類に限られている営業所では、通関士の設置は不要です。</p>
-<h3>2. 通関士の審査・記名（14条・施行令6条）</h3>
-<p>他人の依頼に応じて税関官署に提出する通関書類のうち、政令で定めるものは、通関士に<b>内容を審査させ、記名させ</b>なければなりません（押印は不要）。</p>
-<div class="tscroll"><table class="gt"><thead><tr><th>審査・記名が必要</th><th>不要の例</th></tr></thead><tbody>
-<tr><td>輸出・輸入（積戻し含む）の申告書、特例輸入者の承認申請書、船用品・機用品の積込みの申告書、蔵入承認申請書など通関手続の申告書・申請書／不服申立書／特例申告書／修正申告書・更正の請求書</td><td>保税運送の承認申請書など、通関手続に含まれない手続の書類</td></tr>
-</tbody></table></div>
-<h3>3. 税関長の手続（15条・16条）と効力（21条）</h3>
-<ul class="gl"><li><b>更正に関する意見の聴取</b>：通関業者が提出した納税申告について、<b>税額を増加させる更正</b>が関税率表の適用上の<b>所属</b>、<b>課税価格</b>の相違その他法令の解釈の相違に基因するときは、税関長は通関業者に<b>意見を述べる機会</b>を与えなければなりません。計算・転記の誤りなど客観的に明らかな誤りによる更正は除かれます。</li>
-<li><b>検査の通知</b>：税関長は、通関業者の行う通関手続に関し政令で定める検査（輸出入貨物の検査など）をさせるときは、<b>立会い</b>を求めるため、その旨を通関業者に通知しなければなりません。</li>
-<li>通関士の記名がないこと、意見聴取・検査の通知がなかったことは、書類・更正・検査の<b>効力に影響を及ぼすものと解釈してはならない</b>（21条）。</li></ul>
-<h3>4. 通関業者・通関士の義務（17条〜20条）</h3>
-<div class="tscroll"><table class="gt"><thead><tr><th>義務</th><th>対象者</th><th>ポイント</th></tr></thead><tbody>
-<tr><td>名義貸しの禁止（17条）</td><td>通関業者</td><td>名義を他人に通関業のため使用させない（通関士は33条）</td></tr>
-<tr><td>料金の掲示（18条）</td><td>通関業者</td><td>通関業務と<b>関連業務</b>の料金の額を営業所で見やすく掲示。承認・届出は不要</td></tr>
-<tr><td>秘密を守る義務（19条）</td><td>通関業者（役員）・通関士・<b>その他の従業者</b></td><td>正当な理由なく漏らし・盗用しない。<b>退職後も同様</b></td></tr>
-<tr><td>信用失墜行為の禁止（20条）</td><td>通関業者（役員）・通関士</td><td>信用又は品位を害する行為をしない</td></tr>
-</tbody></table></div>
-<h3>5. 記帳・届出・報告（22条・施行令8〜10条）</h3>
-<ul class="gl"><li><b>帳簿</b>：営業所ごとに、業務の種類別の件数と料金、個々の案件（依頼者名、品名・数量、提出年月日、受理番号、料金）を記載。</li>
-<li><b>保存書類</b>：提出した通関書類の写し、依頼を受けたことを証する書類、料金の受領を証する書類。</li>
-<li><b>保存期間</b>：帳簿は閉鎖の日後、書類は作成の日後<b>3年</b>。</li>
-<li><b>従業者の届出</b>：通関士その他の従業者の氏名と<b>異動</b>を財務大臣に届け出る。</li>
-<li><b>定期報告</b>：<b>毎年1回</b>、取扱件数・料金の額などの報告書を提出。法人は4/1〜3/31に終了する事業年度分を<b>6月30日まで</b>に提出し、貸借対照表・損益計算書を添付（個人は暦年）。</li></ul><div class="cta-q"><a class="btn sec" href="/guide/tsukanshi/gyoho/mondai/">この章の問題を解く</a></div></section><section class="chap" id="ch4"><h2>第4章 通関士 ── 試験・確認・資格の喪失</h2><div class="kp"><b>この章のポイント</b><ul><li>実務経験による免除（5年→実務、15年→関税法等＋実務）</li><li>通関士になるには通関業者による「届出＋確認」が必要</li><li>資格の喪失事由と、なれない者（違反行為から2年など）</li></ul></div>
-<h3>1. 通関士試験（23条〜30条）</h3>
-<ul class="gl"><li>科目：①関税法・関税定率法その他関税法令及び外為法（第6章）②通関書類の作成要領その他通関手続の実務 ③通関業法。</li>
-<li>免除（24条）：通関業務等に通算<b>5年以上</b>従事→②が免除。通算<b>15年以上</b>→①と②が免除（通関業法のみ受験）。</li>
-<li>合格者は、<b>いずれの税関</b>の管轄区域内でも通関士となる資格を有します（25条）。</li>
-<li>受験手数料は3,000円（電子申請2,900円）で、受験しなくても還付されません（26条・施行令12条）。</li>
-<li>試験は<b>毎年1回以上</b>、財務大臣が決定する問題により各税関長が行います。試験委員は15人以内（27条・28条）。</li>
-<li>不正受験には合格の決定の取消し・受験の禁止があります（29条）。</li></ul>
-<h3>2. 通関士の確認（31条）</h3>
-<p>通関業者は、合格者を<b>通関士という名称を用いて</b>通関業務に従事させようとするときは、氏名・営業所の名称など（合格年度・合格証書番号を含む）を財務大臣に<b>届け出て</b>、通関士になれない者に該当しないことの<b>確認</b>を受けなければなりません。手続をするのは本人ではなく<b>通関業者</b>です。</p>
-<p><b>通関士になれない者（31条2項）</b></p>
-<ul class="gl"><li>6条1号〜9号（欠格事由）に該当する者</li>
-<li>関税法108条の4〜112条等（6条4号イ）の違反行為をした者で、<b>違反行為の日から2年</b>を経過しないもの（刑罰・通告処分の有無を問わない）</li>
-<li>通関業者が業務停止処分を受けた場合のその基因となった違反行為をした者、通関士の従事停止処分を受けた者で、停止期間を経過しないもの</li></ul>
-<h3>3. 資格の喪失（32条）と名義貸しの禁止（33条）</h3>
-<ul class="gl"><li>確認を受けた通関業者の通関業務に<b>従事しないこととなったとき</b>（退職など。同じ通関業者内の配置換えは該当しない）</li>
-<li>6条1号〜9号に該当するに至ったとき</li><li>合格の決定が取り消されたとき</li><li>偽りその他不正の手段で確認を受けたことが判明したとき</li></ul>
-<p>通関士は、その名義を他人の通関業務のために使用させてはなりません。通関士でない者が「通関士」の名称を使用することも禁止されています（40条）。</p><div class="cta-q"><a class="btn sec" href="/guide/tsukanshi/gyoho/mondai/">この章の問題を解く</a></div></section><section class="chap" id="ch5"><h2>第5章 監督処分・懲戒処分・罰則</h2><div class="kp"><b>この章のポイント</b><ul><li>業務改善命令／監督処分（通関業者）／懲戒処分（通関士）の区別</li><li>意見を聴く相手：監督処分・許可取消し＝審査委員、懲戒処分＝通関業者</li><li>罰則は「1年・100万円／6月・50万円／50万円／30万円」の4段階</li></ul></div>
-<h3>1. 業務改善命令（33条の2）</h3>
-<p>財務大臣は、通関業の適正な遂行のために必要があると認めるときは、その必要の限度で、通関業者に業務の運営の改善に必要な措置を命ずることができます。違反は50万円以下の罰金です。</p>
-<h3>2. 監督処分と懲戒処分（34条〜37条）</h3>
-<div class="tscroll"><table class="gt"><thead><tr><th></th><th>通関業者への監督処分（34条）</th><th>通関士への懲戒処分（35条）</th></tr></thead><tbody>
-<tr><td>処分の内容</td><td><b>1年以内</b>の通関業務の全部又は一部の<b>停止</b>／<b>許可の取消し</b></td><td><b>戒告</b>／<b>1年以内</b>の従事停止／<b>2年間</b>の従事禁止</td></tr>
-<tr><td>事前に聴く意見</td><td><b>審査委員</b>（3人以内）</td><td>その通関士が従事する<b>通関業者</b></td></tr>
-<tr><td>通知・公告</td><td colspan="2">理由を付記した書面で通知し、処分をしたときは<b>遅滞なく公告</b></td></tr>
-</tbody></table></div>
-<ul class="gl"><li>何人も、処分事由に該当する事実があると認めたときは、財務大臣に申し出て適当な措置を求めることができます（36条）。</li>
-<li>財務大臣は、通関業者から報告を徴し、職員に質問・帳簿書類の検査をさせることができます。この権限は<b>犯罪捜査のために認められたものと解してはならない</b>（38条）。</li>
-<li>処分に対する審査請求には関税法91条が準用されます（40条の2）。</li></ul>
-<h3>3. 罰則（41条〜45条）</h3>
-<div class="tscroll"><table class="gt"><thead><tr><th>罰則</th><th>主な行為</th></tr></thead><tbody>
-<tr><td><b>1年以下の拘禁刑又は100万円以下の罰金</b>（41条）</td><td>偽り・不正の手段による許可（通関業・営業所新設）／無許可営業・条件外の貨物の取扱い／<b>秘密の漏えい・盗用</b>（告訴がなければ公訴を提起できない＝親告罪）／業務停止処分違反</td></tr>
-<tr><td><b>6月以下の拘禁刑又は50万円以下の罰金</b>（42条）</td><td>偽り・不正の手段による通関士の確認／従事停止・従事禁止処分違反</td></tr>
-<tr><td><b>50万円以下の罰金</b>（43条）</td><td>業務改善命令違反／報告拒否・虚偽報告、質問への不答弁・虚偽答弁、検査の拒否・妨害・忌避</td></tr>
-<tr><td><b>30万円以下の罰金</b>（44条）</td><td>通関業者・通関士の<b>名義貸し</b>／通関業者・通関士の<b>名称の使用制限違反</b></td></tr>
-</tbody></table></div>
-<p><b>両罰規定（45条）</b>：法人の代表者や従業者が業務に関して違反したときは、行為者のほか法人等にも罰金刑を科します。ただし<b>秘密の漏えい・盗用</b>、<b>従事停止・禁止処分違反</b>、<b>通関士の名義貸し</b>は対象外です。</p><div class="cta-q"><a class="btn sec" href="/guide/tsukanshi/gyoho/mondai/">この章の問題を解く</a></div></section>
-<h2>次のステップ</h2><div class="cta-q"><a class="btn pri" href="/guide/tsukanshi/gyoho/mondai/">問題演習へ進む</a><a class="btn sec" href="/guide/tsukanshi/gyoho/matome/">要点まとめを見る</a></div>
+<section class="band"><div class="wrap gbody"><p class="tsub">通関業法：<b>基本テキスト</b>　／　<a href="/guide/tsukanshi/gyoho/matome/">要点まとめ・出題傾向</a>　／　<a href="/guide/tsukanshi/gyoho/mondai/">問題演習</a></p>
+<h2>目次（全5章）</h2><p>章を選んで読み進めてください。各章の最後から、その章の問題演習に進めます。</p><div class="chcards"><a href="/guide/tsukanshi/gyoho/ch1/"><i>第1章</i><b>目的と定義 ── 通関業務と関連業務</b><ul><li>「通関業務」は他人の依頼による事務に限られる</li><li>代理・代行する手続（通関手続・不服申立て・主張陳述）と、書類の作成に分かれる</li><li>通関手続に含まれない手続は「関連業務」として行う</li></ul></a><a href="/guide/tsukanshi/gyoho/ch2/"><i>第2章</i><b>通関業の許可 ── 基準・欠格事由・営業所・消滅・承継</b><ul><li>許可権者は財務大臣（税関長に委任）。条件は必要最少限度</li><li>欠格期間は「3年・2年・5年」の区別が頻出</li><li>「消滅」と「取消し」、「承継」の承認時期（相続60日以内／合併等はあらかじめ）を区別する</li></ul></a><a href="/guide/tsukanshi/gyoho/ch3/"><i>第3章</i><b>通関業者の業務と義務 ── 通関士の設置・審査・記帳</b><ul><li>通関士は営業所ごとに設置（取扱貨物を条件で限定した営業所は例外）</li><li>審査・記名の対象書類と、記名がなくても効力に影響しない点</li><li>帳簿・書類の保存は3年、定期報告は毎年1回6月30日まで</li></ul></a><a href="/guide/tsukanshi/gyoho/ch4/"><i>第4章</i><b>通関士 ── 試験・確認・資格の喪失</b><ul><li>実務経験による免除（5年→実務、15年→関税法等＋実務）</li><li>通関士になるには通関業者による「届出＋確認」が必要</li><li>資格の喪失事由と、なれない者（違反行為から2年など）</li></ul></a><a href="/guide/tsukanshi/gyoho/ch5/"><i>第5章</i><b>監督処分・懲戒処分・罰則</b><ul><li>業務改善命令／監督処分（通関業者）／懲戒処分（通関士）の区別</li><li>意見を聴く相手：監督処分・許可取消し＝審査委員、懲戒処分＝通関業者</li><li>罰則は「1年・100万円／6月・50万円／50万円／30万円」の4段階</li></ul></a></div>
+<h2>次のステップ</h2><div class="cta-q"><a class="btn pri" href="/guide/tsukanshi/gyoho/ch1/">第1章から読む</a><a class="btn sec" href="/guide/tsukanshi/gyoho/mondai/">問題演習へ進む</a><a class="btn sec" href="/guide/tsukanshi/gyoho/matome/">要点まとめを見る</a></div>
 <h2>ご利用にあたって</h2><ul class="gl">
 <li>テキストと問題はMTL JAPANが関係法令の条文をもとに独自に作成したものです。過去の試験問題の転載ではありません。</li>
 <li>本ページは財務省・税関とは関係ありません。通関士試験は、各年の7月1日時点で施行されている法令に基づいて出題されます。受験する年度の受験案内と最新の条文を必ず確認してください。</li>

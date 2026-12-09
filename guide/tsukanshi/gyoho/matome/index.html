@@ -243,6 +243,22 @@ html[lang=ru] nav.mn a.mk{display:none}
 .kp{background:#f1f8f9;border:1px solid #cfe6ea;border-radius:12px;padding:12px 16px;margin:0 0 16px}.kp b{color:var(--deep)}.kp ul{margin:6px 0 0;padding-left:1.2em}.kp li{margin:3px 0}
 .gbody .note{font-size:14px;background:#fff7f0;border:1px solid #f6d2b8;border-radius:10px;padding:10px 14px}
 .cta-q{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
+.chcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 8px}
+.chcards a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}.chcards a:hover{border-color:var(--deep)}
+.chcards i{font:700 12px var(--fb);font-style:normal;color:var(--acc-ink)}.chcards b{display:block;font-size:17px;margin:2px 0 6px}.chcards ul{margin:0;padding-left:1.1em;font-size:13px;color:var(--mute)}.chcards li{margin:2px 0}
+.chgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.chside{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.chside summary{font-weight:700;cursor:pointer;padding:4px 6px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}.chside summary::after{content:'▾';color:var(--mute)}.chside details[open] summary::after{content:'▴'}.chnow{font-size:12px;font-weight:400;color:var(--mute);margin-left:auto}.chside summary::-webkit-details-marker{display:none}
+.chside ol{list-style:none;margin:6px 0 0;padding:0}.chside li a{display:block;white-space:normal;overflow-wrap:anywhere;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5}
+.chside li a span{display:block;font-size:11px;color:var(--mute)}.chside li a:hover{background:var(--soft)}
+.chside li a[aria-current=page]{background:var(--deep2);color:var(--deep);font-weight:700}
+.chlinks{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);margin:8px 0 0;padding:10px 10px 2px;font-size:13px}
+.chap h3:first-of-type{margin-top:8px}
+.chpn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.chpn a{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--deep);font-weight:700;font-size:15px;background:#fff}.chpn a:hover{border-color:var(--deep)}
+.chpn small{display:block;font-weight:400;color:var(--mute);font-size:12px}.chpn .nx{text-align:right;grid-column:2}
+@media(max-width:860px){.chgrid{grid-template-columns:minmax(0,1fr)}.chside{position:static;max-height:none}.chcards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.chpn{grid-template-columns:minmax(0,1fr)}.chpn .nx{grid-column:1}}
 @media(max-width:860px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.subj{grid-template-columns:minmax(0,1fr)}}
 .tsub{font-size:14px;color:var(--mute);margin:0 0 20px}.tsub a{color:var(--deep)}</style>
 </head>

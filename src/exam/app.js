@@ -347,4 +347,8 @@ ${weakHtml}
     if (btn) btn.click();
   });
   home();
+  try {
+    const c = new URLSearchParams(location.search).get('c');
+    if (c && CATS[c]) { startPractice('cat', c); root.scrollIntoView({ block: 'start' }); }
+  } catch (e) {}
 })();
