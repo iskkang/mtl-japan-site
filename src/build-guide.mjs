@@ -48,6 +48,12 @@ const extra = `
 @media(max-width:860px){.calc,.gcards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.gt{min-width:0}.gt td::before{width:7.5em}.gfig{overflow-x:auto;padding:12px}.gfig svg{min-width:620px}}
 @media(max-width:520px){.prow{grid-template-columns:repeat(3,minmax(0,1fr)) 40px}.prow label:nth-child(4),.prow label:nth-child(5){grid-column:span 1}}
+.faq{margin-top:20px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--acc-ink);font-weight:800}.faq details[open] summary::after{content:"−"}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{margin:0 0 16px;color:var(--mute)}
 `;
 
 const TOOL = `
@@ -141,6 +147,7 @@ ${main}
 <h2>貨物のこと、まずはご相談ください</h2>
 <p class="lead">出発地・仕向地・品名・数量（重量・寸法）・希望時期をお知らせいただければ、輸送方法ごとにご案内します。送信後、受付確認メールが自動で届き、担当者より2営業日以内にご連絡します。</p>
 <div class="ctas"><a class="btn pri" href="/#contact">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></div>
+<div class="rel" style="margin-top:20px"><a href="/partner-lcl/">フォワーダー様向け 中央アジアLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/#lcl">LCLのスケジュール</a></div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap">
@@ -157,9 +164,9 @@ const bc = (...items) => ({ '@context': 'https://schema.org', '@type': 'Breadcru
 
 for (const g of GUIDES) {
   const url = `${BASE}/guide/${g.slug}/`;
-  const main = `<section class="band"><div class="wrap gbody">${g.tool ? TOOL : ''}${g.body}</div></section>${SERVICES}`;
+  const main = `<section class="band"><div class="wrap gbody">${g.tool ? TOOL : ''}${g.body}${g.faq ? `<h2>よくあるご質問</h2><div class="faq">${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}</div></section>${SERVICES}`;
   const jsonld = [bc(['アカデミー', '/guide/'], [g.nav, `/guide/${g.slug}/`]),
-    { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'ja', author: ORG, publisher: ORG, mainEntityOfPage: url }];
+    { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'ja', author: ORG, publisher: ORG, mainEntityOfPage: url }, ...(g.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])];
   const html = shell({ url, title: g.title, desc: g.desc, jsonld, crumb: crumbs(['アカデミー', '/guide/'], [g.nav, '']), kick: '国際物流 実務ガイド', h1: g.h1, lead: g.lead, main, nav: gnav(g.slug) });
   fs.mkdirSync(path.join(out, 'guide', g.slug), { recursive: true });
   fs.writeFileSync(path.join(out, 'guide', g.slug, 'index.html'), html);
