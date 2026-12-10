@@ -272,6 +272,33 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .ptl .obs{margin:0;font-weight:700;line-height:1.6}.ptl .chk{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.7}.ptl .chk b{display:block;color:var(--acc-ink);font-size:12px;letter-spacing:.04em;margin-bottom:2px}
 .ptl a{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--deep);text-decoration:none}.ptl a:hover{text-decoration:underline}
 @media(max-width:980px){.ptl{grid-template-columns:minmax(0,1fr)}}
+.cis{border-top:1px solid var(--line)}
+.cish{display:flex;gap:10px 18px;align-items:baseline;flex-wrap:wrap}
+.cish h2{font-size:clamp(22px,2.6vw,30px)}
+.cisw{font:700 13px var(--fb);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.cishl{margin:16px 0 0;font:800 clamp(17px,1.9vw,21px)/1.55 Archivo,var(--fh);letter-spacing:-.01em}
+.cissum{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.cissum li{position:relative;padding-left:22px;font-size:15px;line-height:1.75}
+.cissum li::before{content:"";position:absolute;left:4px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--acc-ink)}
+.cism{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;margin-top:24px;overflow:hidden;background:var(--bg)}
+.cism>div{padding:14px 16px;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.cism>div:nth-child(-n+3){border-top:0}.cism>div:nth-child(3n+1){border-left:0}
+.cism small{display:block;font-size:12px;color:var(--mute);line-height:1.45;min-height:2.9em}
+.cism b{display:block;font:800 21px/1.25 Archivo,var(--fh);margin-top:4px}
+.cism .u{font:600 12px var(--fb);color:var(--mute);margin-left:4px}
+.cism .c{display:block;font-size:12px;margin-top:3px;color:var(--mute);line-height:1.6}.cism .c a{color:var(--deep);text-decoration:none}.cism .c a:hover{text-decoration:underline}
+.cislist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.cislist article{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.cislist .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.cislist .cat{font:700 11px var(--fb);letter-spacing:.04em;color:var(--deep);border:1px solid var(--deep);border-radius:4px;padding:2px 7px}
+.cislist h3{font-size:16px;line-height:1.6;margin:10px 0 0}
+.cislist p{font-size:14px;line-height:1.8;margin:10px 0 0}
+.cislist .chk{font-size:13px;color:var(--mute);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.cislist .chk b{color:var(--acc-ink);font-size:12px;letter-spacing:.03em;margin-right:6px}
+.cislist .src{font-size:12px;color:var(--mute);line-height:1.7;margin-top:8px}
+.cislist .src a{color:var(--deep);text-decoration:none;border-bottom:1px solid rgba(0,0,0,.12)}.cislist .src a:hover{text-decoration:underline}
+@media(max-width:980px){.cism{grid-template-columns:repeat(2,minmax(0,1fr))}.cism>div:nth-child(n){border-top:1px solid var(--line);border-left:1px solid var(--line)}.cism>div:nth-child(-n+2){border-top:0}.cism>div:nth-child(2n+1){border-left:0}.cislist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cism{grid-template-columns:minmax(0,1fr)}.cism>div{border-left:0!important;border-top:1px solid var(--line)!important}.cism>div:first-child{border-top:0!important}}
 .svc{border:2px solid var(--deep);background:var(--bg)}.svc h3{color:var(--deep)}
 .cg-a{color:var(--acc-ink);font-weight:700}.cg-w{color:var(--deep);font-weight:700}.cg-b{color:var(--mute);font-weight:700}
 .news{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
@@ -308,7 +335,66 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <h1>国際物流マーケット・インテリジェンス</h1>
 <p class="lead">海上運賃、港湾、ユーラシア鉄道、貿易の公開データをひとつの画面にまとめました。すべての数値に出典と基準日を表示しています。</p>
 <p class="upd"><span>ページ更新: <b>2026/12/10 19:56 JST</b></span><span>毎朝8時（日本時間）に自動更新。各指標の基準日（対象週・対象月）は数値の横に表示しています。</span></p>
-<nav class="toc" aria-label="ページ内目次"><a href="#inland">国内物流コスト</a><a href="#congestion">港湾の混雑</a><a href="#activity">港湾活動指数</a><a href="#freight">海上運賃</a><a href="#ports">港湾</a><a href="#rail">ユーラシア鉄道</a><a href="#trade">貿易</a><a href="#news">ニュース</a><a href="#method">出典・算出方法</a></nav>
+<nav class="toc" aria-label="ページ内目次"><a href="#cis-weekly">CIS・中央アジア週間動向</a><a href="#inland">国内物流コスト</a><a href="#congestion">港湾の混雑</a><a href="#activity">港湾活動指数</a><a href="#freight">海上運賃</a><a href="#ports">港湾</a><a href="#rail">ユーラシア鉄道</a><a href="#trade">貿易</a><a href="#news">ニュース</a><a href="#method">出典・算出方法</a></nav>
+</div></section>
+
+<section class="band t cis" id="cis-weekly" aria-labelledby="cisH"><div class="wrap">
+<p class="kick">CIS &amp; CENTRAL ASIA WEEKLY</p>
+<div class="cish"><h2 id="cisH">CIS・中央アジア週間物流動向</h2><span class="cisw">2026年12月2日〜12月10日</span></div>
+<p class="lead" style="margin-top:10px">中央アジア・ロシア極東・中国＝欧州鉄道の物流動向を、週1回、出典と日付を明記してまとめます。数値は各発表時点のもので、リアルタイムの運賃ではありません。</p>
+<p class="cishl">ドスティクは検疫サンプリングで滞貨、12月の中国＝欧州鉄道運賃は1FEU約1万ドル</p>
+<ul class="cissum"><li>カザフスタン・ドスティク／アラシャンコウで、中国側の検疫サンプリング（7〜10営業日）により滞貨。事業者により鉄道の積み替えに5〜15日。</li><li>12月の中国＝欧州鉄道運賃は1FEUあたり約1万ドル（COC）の見込み。ERAI総合は3,891ドル（11月16日時点）で高止まり。</li><li>中央アジア回廊（TITR）のコンテナは1〜10月に57,300TEU（前年比64%増）。ロシア極東は輸入偏重が続き、ウラジオストク経由は輸出1に対し輸入4。</li></ul>
+<div class="cism" aria-label="主要指標"><div><small>ERAI 総合（中国⇔EU鉄道・域内区間）</small><b>3,891<span class="u">USD/FEU</span></b><span class="c">前月比 −1.0% · 基準 2026/11/16<br><a href="https://index1520.com/en/index/quotes/" target="_blank" rel="noopener nofollow">ERAI / UTLC ERA (index1520)</a></span></div><div><small>ERAI 西行き／東行き</small><b>4,082 / 2,602<span class="u">USD/FEU</span></b><span class="c">前月比 −0.05% / +0.04% · 基準 2026/11/16<br><a href="https://index1520.com/en/index/quotes/" target="_blank" rel="noopener nofollow">ERAI / UTLC ERA (index1520)</a></span></div><div><small>EAEU区間の平均輸送日数</small><b>9.0<span class="u">日</span></b><span class="c">前回比 +2.0日 · 基準 2026/11/16<br><a href="https://index1520.com/en/index/" target="_blank" rel="noopener nofollow">ERAI / UTLC ERA (index1520)</a></span></div><div><small>中国＝欧州鉄道 12月の平均運賃（予想）</small><b>≈10,000<span class="u">USD/FEU</span></b><span class="c">9月ピークから緩やかに低下、高水準 · 基準 2026/12/3<br><a href="https://index1520.com/en/analytics/monitoring-logisticheskogo-rynka-evrazii-dekabr-2026-vypusk-45/" target="_blank" rel="noopener nofollow">ERAI monthly market update, issue 45</a></span></div><div><small>TITR（中央アジア回廊）コンテナ 1〜10月</small><b>57,300<span class="u">TEU</span></b><span class="c">前年同期比 +64% · 基準 2026/12/1<br><a href="https://www.transportcorridors.com/middle-corridor-container-traffic-up-64-in-2026/" target="_blank" rel="noopener nofollow">Kazakhstan Ministry of Transport</a></span></div><div><small>カザフスタン鉄道 コンテナ 1〜10月</small><b>1,234,000<span class="u">TEU</span></b><span class="c">前年同期比 +8% · 基準 2026/12/1<br><a href="https://www.transportcorridors.com/kazakhstan-rail-container-freight-up-8-in-10m-2026/" target="_blank" rel="noopener nofollow">Kazakhstan Ministry of Transport</a></span></div></div>
+<div class="cislist"><article>
+<div class="meta"><span class="cat">混雑</span><span>2026/12/8</span></div>
+<h3>ドスティク／アラシャンコウ：中国側の検疫サンプリングで滞貨、穀物は解消に25日以上</h3>
+<p>カザフスタンの穀物輸送事業者アスティク・トランスは12月8日、中国向けの貨車供給を一時停止したと発表した。中国の検疫当局が車両からサンプルを採取し、結果が出るまで荷降ろしができないためで、検査には7〜10営業日かかるという。同社が中国・阿拉山口（ドスティクの対岸）向けに送っている貨車756両のうち、10月に積んだ車両がいまも荷降ろし待ち。1日平均34両の処理では、11月積み分の解消に最低25日かかる計算になる。別の事業者は12月1日時点でドスティクに約5,000コンテナが積み替え待ち、一部列車が最大7日留め置かれたと報告している。</p>
+<p class="chk"><b>確認すること</b>ドスティク経由の荷物は、積み替え日数と対岸の検疫状況を船積み前に確認。穀物・農産物は余裕を多めに。</p>
+<p class="src">出典: <a href="https://kapital.kz/economic/156593/na-eksportnyh-marshrutah-ktzh-sohranyayutsya-ogranicheniya-iz-za-skopleniya-vagonov.html" target="_blank" rel="noopener nofollow">Kapital.kz</a> 2026/12/8 / <a href="https://www.zencargo.com/resources/zencargo-market-update-1-december-2026/" target="_blank" rel="noopener nofollow">Zencargo market update</a> 2026/12/1</p>
+</article><article>
+<div class="meta"><span class="cat">混雑</span><span>2026/12/9</span></div>
+<h3>ザバイカリスク：鉄道の積み替え8〜15日、道路は電子予約枠を1日600台に拡大</h3>
+<p>ロシアの貨物事業者TRANSITは12月4日、中国発貨物の積み替え状況を公表し、ザバイカリスク8〜15日、モンゴル経由6〜12日、ドスティク5〜7日、アルティンコリ7〜10日とした（いずれも通関指示のないコンテナ）。道路側ではロスグランストロイが12月6日から2027年2月6日まで、ザバイカリスクの電子予約枠を1日504台から600台に増やした。年初来の繁忙と中国の春節（2027年2月6日）を見込んだ措置で、業界推計ではトラックの列が最大6km、越境に最大7日かかっていた。ザバイカリスク地方当局は12月9日、夜間に列が半分に縮んだと発表している。</p>
+<p class="chk"><b>確認すること</b>道路は予約枠、鉄道は積み替え日数を前提にリードタイムを。年末と春節前は枠が埋まりやすい。</p>
+<p class="src">出典: <a href="https://tg.me/transit_llc/2218" target="_blank" rel="noopener nofollow">TRANSIT (operator update)</a> 2026/12/4 / <a href="https://trans.ru/news/ezhednevnoe-kolichestvo-slotov-v-mapp-zabaikalsk-uvelichili-do-600-mest" target="_blank" rel="noopener nofollow">trans.ru (Rosgranstroy)</a> 2026/12/7 / <a href="https://chita-news.ru/other/2026/12/09/115539.html" target="_blank" rel="noopener nofollow">Chita.ru (Zabaikalsk regional ministry)</a> 2026/12/9</p>
+</article><article>
+<div class="meta"><span class="cat">運賃</span><span>2026/12/3</span></div>
+<h3>12月の中国＝欧州鉄道は1FEU約1万ドル、PSSは1,000〜1,500ドル</h3>
+<p>ERAIポータルの月次レポート（12月3日）によると、中国＝欧州鉄道の運賃は9月のピークから緩やかに下がっているものの高止まりし、12月の平均は1FEUあたり約1万ドル（COC）と見込まれる。12月には1FEUあたり1,000〜1,500ドルのピークシーズンサーチャージ（PSS）が告知された。ERAI総合値は3,891ドル（11月16日時点）、西行き（ERAI West）4,082ドル、東行き（ERAI East）2,602ドル。ERAIはドスティク／アルティンコリ〜ブレスト間の指標で、中国国内とEU域内の区間は含まない。同じレポートは、中国＝欧州＝中国のコンテナが1〜10月に前年比24%増えたとしている。</p>
+<p class="chk"><b>確認すること</b>見積は有効期限とPSSの適用日を確認。海上（上海〜ロッテルダムWCI 3,485ドル／11月26日）との比較はdoor to doorの総コストで。</p>
+<p class="src">出典: <a href="https://index1520.com/en/analytics/monitoring-logisticheskogo-rynka-evrazii-dekabr-2026-vypusk-45/" target="_blank" rel="noopener nofollow">ERAI monthly market update, issue 45</a> 2026/12/3 / <a href="https://index1520.com/en/index/" target="_blank" rel="noopener nofollow">ERAI index page</a> 2026/11/16</p>
+</article><article>
+<div class="meta"><span class="cat">制度</span><span>2026/12/3</span></div>
+<h3>ポーランドの通関追徴、フォワーダー・通関業者への請求と口座凍結</h3>
+<p>2021〜2026年の中国輸入品の申告誤りに由来する通関債務の回収をめぐり、ポーランドで輸入者に代わって運送人・フォワーダー・通関代理店に請求が及んでいる。請求総額は6,600万ユーロから1億ユーロ超とされ、RTSBに対しては2,000万ユーロ超。一部企業の口座が凍結されたとの報告がある。11月17日にはマワシェヴィチェで事業者による抗議集会が開かれ、コンテナ封印を自ら検査する権限はないとして、責任を負わせるなら全件検査を求めている（ERAI月次レポート、12月3日）。</p>
+<p class="chk"><b>確認すること</b>ポーランド向け・マワシェヴィチェ経由は、申告内容（HSコード・価格）と契約上の責任分担を出荷前に確認。</p>
+<p class="src">出典: <a href="https://index1520.com/en/analytics/monitoring-logisticheskogo-rynka-evrazii-dekabr-2026-vypusk-45/" target="_blank" rel="noopener nofollow">ERAI monthly market update, issue 45</a> 2026/12/3</p>
+</article><article>
+<div class="meta"><span class="cat">制度</span><span>2026/12/8</span></div>
+<h3>サルヤガシ経由の中央アジア向け鉄道は12月10〜17日通過禁止、クルィク・フェリーも停止</h3>
+<p>CIS鉄道運輸評議会は、カザフスタン鉄道（KTZ）の12月4日付の要請を受け、12月10〜17日の間、ロシア鉄道・ベラルーシ鉄道の全駅からサルヤガシ国境を経てキルギス・タジキスタン・トルクメニスタン・ウズベキスタン向け、およびアフガニスタン向けの全貨物と空車の輸送を禁止した。あわせてKTZは12月7〜25日、クルィク港のフェリー経由の輸出貨物の手配・転送を一時禁止した。カザフスタンの製粉業者は、ロシア鉄道が運営するカザフスタン北部の駅（ペトロパブロフスクなど）も禁止の対象になれば輸出に影響すると懸念を示している。</p>
+<p class="chk"><b>確認すること</b>ロシア発・中央アジア向けは代替ルート（ドスティク経由、または道路）と日数を事前に確認。</p>
+<p class="src">出典: <a href="https://ru.themoscowtimes.com/2026/12/07/cszht-s-10-po-17-dek-zapretil-zh-d-tranzit-iz-rf-i-belorussii-v-c-aziyu-cherez-a813791" target="_blank" rel="noopener nofollow">Reuters via The Moscow Times</a> 2026/12/7 / <a href="https://kapital.kz/economic/156593/na-eksportnyh-marshrutah-ktzh-sohranyayutsya-ogranicheniya-iz-za-skopleniya-vagonov.html" target="_blank" rel="noopener nofollow">Kapital.kz</a> 2026/12/8 / <a href="https://www.inbusiness.kz/ru/news/rossiya-hochet-perekryt-kazahstanu-vazhnyj-kanal-eksporta-zerna" target="_blank" rel="noopener nofollow">Inbusiness.kz</a> 2026/12/10</p>
+</article><article>
+<div class="meta"><span class="cat">制度</span><span>2026/12/10</span></div>
+<h3>ロシア鉄道と中国鉄道、ザバイカリスクの円滑化と電子船荷証券の試験で合意</h3>
+<p>ロシア鉄道と中国鉄道集団の作業部会が12月10日、北京で開かれ、国境駅でのコンテナとフレキシブルコンテナ（big bag）の積み替えを、相手側の荷降ろし後の空車も使って相互に拡大することで合意した。ザバイカリスク〜満洲里の速達コンテナ列車を共同で拡大し、同国境の運行ダイヤを最適化する。中国からロシアへの乗用車を40フィートコンテナ（総重量35トン）で運ぶこと、ザバイカリスクの穀物ターミナルとニジネレニンスコエ〜同盟（同江）国境を使ったロシア産穀物の輸送拡大も確認した。電子船荷証券（ペーパーレス）の試験輸送への移行も加速する。</p>
+<p class="chk"><b>確認すること</b>ザバイカリスク経由のスケジュールは、合意の実施時期を鉄道オペレーターに確認。</p>
+<p class="src">出典: <a href="https://www.akm.ru/eng/press/russian-railways-has-agreed-with-partners-from-china-to-improve-the-efficiency-of-checkpoints/" target="_blank" rel="noopener nofollow">Russian Railways via AK&amp;M</a> 2026/12/10</p>
+</article><article>
+<div class="meta"><span class="cat">物量</span><span>2026/12/1</span></div>
+<h3>中央アジア回廊（TITR）のコンテナは1〜10月に57,300TEU、前年比64%増</h3>
+<p>カザフスタン運輸省が12月1日に公表した1〜10月の実績では、TITRのコンテナは57,300TEU（前年同期比64%増）、カザフスタン鉄道全体のコンテナは123万4,000TEU（同8%増）。中国〜欧州〜中国は40万4,000TEU（同4.8%増）、中国〜中央アジア〜中国は21万3,400TEU（同3.5%増）。TITR全体の貨物は同33%増、トランジットは同62%増だった。ただ、ERAI月次レポートがTITR協会の資料として伝えたところでは、1〜9月のTITRコンテナのうち欧州・トルコ向けの比率は27%から4%に下がり、ジョージア向けは89%減、トルコ向けは63%減。伸びはアゼルバイジャン（+72%）と中央アジア域内が牽引している。</p>
+<p class="chk"><b>確認すること</b>中央アジア向けはTITRとロシア経由で日数・運賃が異なる。最新の所要日数を都度確認。</p>
+<p class="src">出典: <a href="https://www.transportcorridors.com/middle-corridor-container-traffic-up-64-in-2026/" target="_blank" rel="noopener nofollow">Transport Corridors (Kazakh Ministry of Transport)</a> 2026/12/1 / <a href="https://kurier-kolejowy.pl/aktualnosci/52546/korytarz-srodkowy-przyspiesza--przewozy-wzrosly-o-33-proc---a-tranzyt-o-62-proc.html" target="_blank" rel="noopener nofollow">Kurier Kolejowy</a> 2026/12/2</p>
+</article><article>
+<div class="meta"><span class="cat">物量</span><span>2026/12/10</span></div>
+<h3>極東港は輸入偏重、ウラジオストクは1〜9月に674,000TEU</h3>
+<p>ウラジオストク商業港（VMTP）の1〜9月のコンテナは674,000TEU超で前年同期比15%増、8月は月間84,500TEUの記録を出した。FESCOによると、ウラジオストク経由の輸出コンテナ1個に対し輸入は4個で、他の航路（1.6〜1.9倍）より偏りが大きい。ロシア中央銀行の12月の地域報告は、10月の極東港の貨物取扱量が2025年平均を約25%上回り、コンテナ取扱いは2024年末の記録に迫ったとし、アジアから極東向けの海上コンテナ運賃が11月に直近3年で最高になったと指摘した。</p>
+<p class="chk"><b>確認すること</b>極東経由のロシア向けは、空コンテナの確保と鉄道積み替えの混雑を前提に日程を組む。</p>
+<p class="src">出典: <a href="https://www.akm.ru/eng/news/vmtp-increased-container-turnover-by-15-in-january-september-/" target="_blank" rel="noopener nofollow">AK&amp;M (VMTP)</a> 2026/12/10 / <a href="https://www.rzd-partner.ru/logistics/news/na-odin-eksportnyy-konteyner-cherez-vladivostok-prikhoditsya-chetyre-importnykh/" target="_blank" rel="noopener nofollow">RZD-Partner (FESCO)</a> 2026/12/2 / <a href="https://www.korabel.ru/news/comments/gruzooborot_dalnevostochnyh_portov_v_oktyabre_prevysil_sredniy_uroven_2025_goda_na_chetvert.html" target="_blank" rel="noopener nofollow">Korabel.ru (Bank of Russia regional report)</a> 2026/12/10</p>
+</article></div>
+<p class="note" style="margin-top:20px">この週次まとめは毎週木曜日に更新します（次回 2026年12月17日）。数値は各出典の発表時点のもので、リアルタイムの運賃ではありません。事業者からの聞き取りに基づく積み替え日数・待ち時間は、発表主体を明記して掲載しています。 次回更新 2026/12/17。</p>
 </div></section>
 
 <section class="band t pts" aria-labelledby="ptH"><div class="wrap">

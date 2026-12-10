@@ -272,6 +272,33 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .ptl .obs{margin:0;font-weight:700;line-height:1.6}.ptl .chk{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.7}.ptl .chk b{display:block;color:var(--acc-ink);font-size:12px;letter-spacing:.04em;margin-bottom:2px}
 .ptl a{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--deep);text-decoration:none}.ptl a:hover{text-decoration:underline}
 @media(max-width:980px){.ptl{grid-template-columns:minmax(0,1fr)}}
+.cis{border-top:1px solid var(--line)}
+.cish{display:flex;gap:10px 18px;align-items:baseline;flex-wrap:wrap}
+.cish h2{font-size:clamp(22px,2.6vw,30px)}
+.cisw{font:700 13px var(--fb);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.cishl{margin:16px 0 0;font:800 clamp(17px,1.9vw,21px)/1.55 Archivo,var(--fh);letter-spacing:-.01em}
+.cissum{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.cissum li{position:relative;padding-left:22px;font-size:15px;line-height:1.75}
+.cissum li::before{content:"";position:absolute;left:4px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--acc-ink)}
+.cism{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;margin-top:24px;overflow:hidden;background:var(--bg)}
+.cism>div{padding:14px 16px;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.cism>div:nth-child(-n+3){border-top:0}.cism>div:nth-child(3n+1){border-left:0}
+.cism small{display:block;font-size:12px;color:var(--mute);line-height:1.45;min-height:2.9em}
+.cism b{display:block;font:800 21px/1.25 Archivo,var(--fh);margin-top:4px}
+.cism .u{font:600 12px var(--fb);color:var(--mute);margin-left:4px}
+.cism .c{display:block;font-size:12px;margin-top:3px;color:var(--mute);line-height:1.6}.cism .c a{color:var(--deep);text-decoration:none}.cism .c a:hover{text-decoration:underline}
+.cislist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.cislist article{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.cislist .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.cislist .cat{font:700 11px var(--fb);letter-spacing:.04em;color:var(--deep);border:1px solid var(--deep);border-radius:4px;padding:2px 7px}
+.cislist h3{font-size:16px;line-height:1.6;margin:10px 0 0}
+.cislist p{font-size:14px;line-height:1.8;margin:10px 0 0}
+.cislist .chk{font-size:13px;color:var(--mute);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.cislist .chk b{color:var(--acc-ink);font-size:12px;letter-spacing:.03em;margin-right:6px}
+.cislist .src{font-size:12px;color:var(--mute);line-height:1.7;margin-top:8px}
+.cislist .src a{color:var(--deep);text-decoration:none;border-bottom:1px solid rgba(0,0,0,.12)}.cislist .src a:hover{text-decoration:underline}
+@media(max-width:980px){.cism{grid-template-columns:repeat(2,minmax(0,1fr))}.cism>div:nth-child(n){border-top:1px solid var(--line);border-left:1px solid var(--line)}.cism>div:nth-child(-n+2){border-top:0}.cism>div:nth-child(2n+1){border-left:0}.cislist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cism{grid-template-columns:minmax(0,1fr)}.cism>div{border-left:0!important;border-top:1px solid var(--line)!important}.cism>div:first-child{border-top:0!important}}
 .svc{border:2px solid var(--deep);background:var(--bg)}.svc h3{color:var(--deep)}
 .cg-a{color:var(--acc-ink);font-weight:700}.cg-w{color:var(--deep);font-weight:700}.cg-b{color:var(--mute);font-weight:700}
 .news{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
@@ -308,7 +335,66 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 <h1>Logistics Market Intelligence</h1>
 <p class="lead">Public data on ocean freight, ports, Eurasian rail and trade in one place. Every figure shows its source and reference date.</p>
 <p class="upd"><span>Page updated: <b>Dec 10, 2026, 19:56 JST</b></span><span>Refreshed automatically every morning at 8:00 JST. The reference period of each indicator (week or month) is shown next to its figure.</span></p>
-<nav class="toc" aria-label="On this page"><a href="#inland">Japan inland costs</a><a href="#congestion">Port congestion</a><a href="#activity">Port activity index</a><a href="#freight">Ocean freight</a><a href="#ports">Ports</a><a href="#rail">Eurasian rail</a><a href="#trade">Trade</a><a href="#news">News</a><a href="#method">Sources &amp; method</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#cis-weekly">CIS &amp; Central Asia weekly</a><a href="#inland">Japan inland costs</a><a href="#congestion">Port congestion</a><a href="#activity">Port activity index</a><a href="#freight">Ocean freight</a><a href="#ports">Ports</a><a href="#rail">Eurasian rail</a><a href="#trade">Trade</a><a href="#news">News</a><a href="#method">Sources &amp; method</a></nav>
+</div></section>
+
+<section class="band t cis" id="cis-weekly" aria-labelledby="cisH"><div class="wrap">
+<p class="kick">CIS &amp; CENTRAL ASIA WEEKLY</p>
+<div class="cish"><h2 id="cisH">CIS &amp; Central Asia weekly logistics briefing</h2><span class="cisw">Dec 2–10, 2026</span></div>
+<p class="lead" style="margin-top:10px">Logistics developments in Central Asia, the Russian Far East and China–Europe rail, summarised once a week with sources and dates. Figures are as published on the dates shown, not live rates.</p>
+<p class="cishl">Dostyk queues on Chinese quarantine sampling; China–Europe rail around USD 10,000 per FEU in December</p>
+<ul class="cissum"><li>Containers are backing up at Dostyk and Alashankou because Chinese quarantine authorities sample cargo (7–10 working days); operators report 5–15 days for rail transloading.</li><li>China–Europe rail is expected to average about USD 10,000 per FEU (COC) in December; the ERAI composite holds at USD 3,891 (16 November).</li><li>Trans-Caspian (TITR) containers reached 57,300 TEU in January–October, up 64% year on year, while Russia’s Far East stays import-heavy: four import containers for every export through Vladivostok.</li></ul>
+<div class="cism" aria-label="Key figures"><div><small>ERAI composite (China–EU rail, EAEU leg)</small><b>3,891<span class="u">USD/FEU</span></b><span class="c">−1.0% MoM · As of Nov 16, 2026<br><a href="https://index1520.com/en/index/quotes/" target="_blank" rel="noopener nofollow">ERAI / UTLC ERA (index1520)</a></span></div><div><small>ERAI West / East</small><b>4,082 / 2,602<span class="u">USD/FEU</span></b><span class="c">−0.05% / +0.04% MoM · As of Nov 16, 2026<br><a href="https://index1520.com/en/index/quotes/" target="_blank" rel="noopener nofollow">ERAI / UTLC ERA (index1520)</a></span></div><div><small>Average transit on the EAEU leg</small><b>9.0<span class="u">日</span></b><span class="c">+2.0 days · As of Nov 16, 2026<br><a href="https://index1520.com/en/index/" target="_blank" rel="noopener nofollow">ERAI / UTLC ERA (index1520)</a></span></div><div><small>China–Europe rail, December average (expected)</small><b>≈10,000<span class="u">USD/FEU</span></b><span class="c">Easing from the September peak, still elevated · As of Dec 3, 2026<br><a href="https://index1520.com/en/analytics/monitoring-logisticheskogo-rynka-evrazii-dekabr-2026-vypusk-45/" target="_blank" rel="noopener nofollow">ERAI monthly market update, issue 45</a></span></div><div><small>TITR containers, Jan–Oct</small><b>57,300<span class="u">TEU</span></b><span class="c">+64% YoY · As of Dec 1, 2026<br><a href="https://www.transportcorridors.com/middle-corridor-container-traffic-up-64-in-2026/" target="_blank" rel="noopener nofollow">Kazakhstan Ministry of Transport</a></span></div><div><small>Kazakhstan rail containers, Jan–Oct</small><b>1,234,000<span class="u">TEU</span></b><span class="c">+8% YoY · As of Dec 1, 2026<br><a href="https://www.transportcorridors.com/kazakhstan-rail-container-freight-up-8-in-10m-2026/" target="_blank" rel="noopener nofollow">Kazakhstan Ministry of Transport</a></span></div></div>
+<div class="cislist"><article>
+<div class="meta"><span class="cat">Congestion</span><span>Dec 8, 2026</span></div>
+<h3>Dostyk / Alashankou: Chinese quarantine sampling backs up wagons; grain queue may take 25+ days to clear</h3>
+<p>Astyk Trans, a Kazakh grain logistics operator, said on 8 December that it has stopped supplying wagons towards China: Chinese quarantine officers take samples from the vehicles and cargo cannot be unloaded until results come back, which takes 7–10 working days. Of the 756 Astyk Trans wagons sent towards Alashankou (the Chinese side of Dostyk), wagons loaded in October are still waiting to be unloaded; at an average of 34 wagons a day, clearing the November-loaded ones will take at least 25 days. A separate operator reported about 5,000 containers awaiting transloading at Dostyk as of 1 December, with some trains held for up to seven days.</p>
+<p class="chk"><b>What to check</b>For cargo routed via Dostyk, confirm transloading days and the quarantine situation on the Chinese side before shipping; allow extra time for grain and agricultural cargo.</p>
+<p class="src">Sources: <a href="https://kapital.kz/economic/156593/na-eksportnyh-marshrutah-ktzh-sohranyayutsya-ogranicheniya-iz-za-skopleniya-vagonov.html" target="_blank" rel="noopener nofollow">Kapital.kz</a> Dec 8, 2026 / <a href="https://www.zencargo.com/resources/zencargo-market-update-1-december-2026/" target="_blank" rel="noopener nofollow">Zencargo market update</a> Dec 1, 2026</p>
+</article><article>
+<div class="meta"><span class="cat">Congestion</span><span>Dec 9, 2026</span></div>
+<h3>Zabaikalsk: rail transloading 8–15 days, road e-queue raised to 600 slots a day</h3>
+<p>Russian freight operator TRANSIT published transloading times for China-origin cargo on 4 December: Zabaikalsk 8–15 days, via Mongolia 6–12, Dostyk 5–7 and Altynkol 7–10 (for containers cleared without customs instructions). On the road side, Rosgranstroy raised the electronic booking quota at Zabaikalsk from 504 to 600 trucks a day from 6 December to 6 February 2027, to cover the year-end peak and Chinese New Year on 6 February 2027; industry estimates had queues reaching 6 km with waits of up to seven days. The regional authorities said on 9 December that the queue halved overnight.</p>
+<p class="chk"><b>What to check</b>Build lead times on the road booking quota and on rail transloading days; capacity tightens around the year-end holidays and before Chinese New Year.</p>
+<p class="src">Sources: <a href="https://tg.me/transit_llc/2218" target="_blank" rel="noopener nofollow">TRANSIT (operator update)</a> Dec 4, 2026 / <a href="https://trans.ru/news/ezhednevnoe-kolichestvo-slotov-v-mapp-zabaikalsk-uvelichili-do-600-mest" target="_blank" rel="noopener nofollow">trans.ru (Rosgranstroy)</a> Dec 7, 2026 / <a href="https://chita-news.ru/other/2026/12/09/115539.html" target="_blank" rel="noopener nofollow">Chita.ru (Zabaikalsk regional ministry)</a> Dec 9, 2026</p>
+</article><article>
+<div class="meta"><span class="cat">Rates</span><span>Dec 3, 2026</span></div>
+<h3>China–Europe rail at about USD 10,000 per FEU in December; PSS of USD 1,000–1,500</h3>
+<p>ERAI’s monthly report (3 December) says China–Europe rail rates are easing from the September peak but remain elevated, with December averaging around USD 10,000 per FEU (COC). Peak season surcharges of USD 1,000–1,500 per FEU were announced for December. The ERAI composite stands at USD 3,891 (16 November), with ERAI West at USD 4,082 and ERAI East at USD 2,602. ERAI covers the Dostyk/Altynkol–Brest leg only, not the legs inside China and the EU. The same report puts China–Europe–China rail containers up 24% year on year in January–October.</p>
+<p class="chk"><b>What to check</b>Check quote validity and the PSS effective date. Compare with ocean (WCI Shanghai–Rotterdam USD 3,485 per FEU on 26 November) on a door-to-door total.</p>
+<p class="src">Sources: <a href="https://index1520.com/en/analytics/monitoring-logisticheskogo-rynka-evrazii-dekabr-2026-vypusk-45/" target="_blank" rel="noopener nofollow">ERAI monthly market update, issue 45</a> Dec 3, 2026 / <a href="https://index1520.com/en/index/" target="_blank" rel="noopener nofollow">ERAI index page</a> Nov 16, 2026</p>
+</article><article>
+<div class="meta"><span class="cat">Rules</span><span>Dec 3, 2026</span></div>
+<h3>Poland’s customs clawback reaches forwarders and brokers, with accounts frozen</h3>
+<p>Poland is recovering customs debt from misdeclared Chinese imports in 2021–2026, and claims are being brought against carriers, forwarders and customs representatives where the original importer cannot be held liable. Total claims are put at EUR 66 million to more than EUR 100 million, including over EUR 20 million against RTSB, and some companies’ accounts are reported frozen. Operators held a protest in Małaszewicze on 17 November, arguing they cannot inspect sealed containers and asking for every shipment to be inspected if liability is placed on them (ERAI monthly report, 3 December).</p>
+<p class="chk"><b>What to check</b>For Poland-bound cargo via Małaszewicze, confirm the declared HS code and value and the liability split in the contract before shipment.</p>
+<p class="src">Sources: <a href="https://index1520.com/en/analytics/monitoring-logisticheskogo-rynka-evrazii-dekabr-2026-vypusk-45/" target="_blank" rel="noopener nofollow">ERAI monthly market update, issue 45</a> Dec 3, 2026</p>
+</article><article>
+<div class="meta"><span class="cat">Rules</span><span>Dec 8, 2026</span></div>
+<h3>Saryagash rail transit to Central Asia banned 10–17 December; Kuryk ferry exports halted</h3>
+<p>The CIS Rail Transport Council, at the request of Kazakhstan Temir Zholy dated 4 December, banned from 10 to 17 December all cargo and empty wagons from Russian and Belarusian railway stations via the Saryagash border crossing to Kyrgyzstan, Tajikistan, Turkmenistan and Uzbekistan, and in transit to Afghanistan. KTZ also suspended arrangements and redirection of export cargo via the Kuryk ferry from 7 to 25 December. Kazakh millers warn that exports would suffer if the ban also covers Russian-operated stations in northern Kazakhstan such as Petropavlovsk.</p>
+<p class="chk"><b>What to check</b>For Russia-origin cargo to Central Asia, line up an alternative route (via Dostyk or by road) and transit days in advance.</p>
+<p class="src">Sources: <a href="https://ru.themoscowtimes.com/2026/12/07/cszht-s-10-po-17-dek-zapretil-zh-d-tranzit-iz-rf-i-belorussii-v-c-aziyu-cherez-a813791" target="_blank" rel="noopener nofollow">Reuters via The Moscow Times</a> Dec 7, 2026 / <a href="https://kapital.kz/economic/156593/na-eksportnyh-marshrutah-ktzh-sohranyayutsya-ogranicheniya-iz-za-skopleniya-vagonov.html" target="_blank" rel="noopener nofollow">Kapital.kz</a> Dec 8, 2026 / <a href="https://www.inbusiness.kz/ru/news/rossiya-hochet-perekryt-kazahstanu-vazhnyj-kanal-eksporta-zerna" target="_blank" rel="noopener nofollow">Inbusiness.kz</a> Dec 10, 2026</p>
+</article><article>
+<div class="meta"><span class="cat">Rules</span><span>Dec 10, 2026</span></div>
+<h3>Russian and Chinese railways agree on Zabaikalsk throughput and e-bill of lading trials</h3>
+<p>A joint working group of Russian Railways and China Railway Group met in Beijing on 10 December and agreed to expand container and big-bag transloading at border stations on a parity basis, using the other side’s empty wagons released after unloading. They will jointly expand accelerated container trains through Zabaikalsk–Manchuria and optimise the schedule there, and confirmed moving passenger cars from China to Russia in 40-foot containers (35 t gross), plus more Russian grain via the Zabaikalsk grain terminal and the Nizhneleninskoye–Tongjiang crossing. The shift from testing to pilot runs with an electronic bill of lading will also be accelerated.</p>
+<p class="chk"><b>What to check</b>For schedules via Zabaikalsk, check with the rail operator when the agreed measures take effect.</p>
+<p class="src">Sources: <a href="https://www.akm.ru/eng/press/russian-railways-has-agreed-with-partners-from-china-to-improve-the-efficiency-of-checkpoints/" target="_blank" rel="noopener nofollow">Russian Railways via AK&amp;M</a> Dec 10, 2026</p>
+</article><article>
+<div class="meta"><span class="cat">Volumes</span><span>Dec 1, 2026</span></div>
+<h3>TITR containers reach 57,300 TEU in Jan–Oct, up 64% year on year</h3>
+<p>Kazakhstan’s Ministry of Transport reported on 1 December that TITR containers reached 57,300 TEU in January–October (up 64% year on year) within total Kazakh rail container traffic of 1.234 million TEU (+8%). China–Europe–China was 404,000 TEU (+4.8%) and China–Central Asia–China 213,400 TEU (+3.5%); TITR cargo overall rose 33% and transit 62%. ERAI’s monthly report, citing the TITR association, notes that the share of TITR containers bound for Europe and Turkey fell from 27% to 4% in January–September, with Georgia down 89% and Turkey down 63%; growth is coming from Azerbaijan (+72%) and intra-Central Asia flows.</p>
+<p class="chk"><b>What to check</b>For Central Asia, TITR and the Russia route differ in transit days and cost; confirm current transit times per shipment.</p>
+<p class="src">Sources: <a href="https://www.transportcorridors.com/middle-corridor-container-traffic-up-64-in-2026/" target="_blank" rel="noopener nofollow">Transport Corridors (Kazakh Ministry of Transport)</a> Dec 1, 2026 / <a href="https://kurier-kolejowy.pl/aktualnosci/52546/korytarz-srodkowy-przyspiesza--przewozy-wzrosly-o-33-proc---a-tranzyt-o-62-proc.html" target="_blank" rel="noopener nofollow">Kurier Kolejowy</a> Dec 2, 2026</p>
+</article><article>
+<div class="meta"><span class="cat">Volumes</span><span>Dec 10, 2026</span></div>
+<h3>Far East stays import-heavy; Vladivostok handles 674,000 TEU in Jan–Sep</h3>
+<p>Vladivostok Commercial Sea Port (VMTP) handled more than 674,000 TEU in January–September, up 15% year on year, including a monthly record of 84,500 TEU in August. FESCO says four import containers now arrive through Vladivostok for every export, a wider gap than on other routes (1.6–1.9). The Bank of Russia’s December regional report said Far East port cargo in October was about 25% above the 2025 average and container handling close to the record of late 2024, and that Asia–Far East container sea freight reached a three-year high in November.</p>
+<p class="chk"><b>What to check</b>For Russia via the Far East, plan schedules around empty-container availability and rail transloading congestion.</p>
+<p class="src">Sources: <a href="https://www.akm.ru/eng/news/vmtp-increased-container-turnover-by-15-in-january-september-/" target="_blank" rel="noopener nofollow">AK&amp;M (VMTP)</a> Dec 10, 2026 / <a href="https://www.rzd-partner.ru/logistics/news/na-odin-eksportnyy-konteyner-cherez-vladivostok-prikhoditsya-chetyre-importnykh/" target="_blank" rel="noopener nofollow">RZD-Partner (FESCO)</a> Dec 2, 2026 / <a href="https://www.korabel.ru/news/comments/gruzooborot_dalnevostochnyh_portov_v_oktyabre_prevysil_sredniy_uroven_2025_goda_na_chetvert.html" target="_blank" rel="noopener nofollow">Korabel.ru (Bank of Russia regional report)</a> Dec 10, 2026</p>
+</article></div>
+<p class="note" style="margin-top:20px">This weekly summary is updated every Thursday (next: 17 December 2026). Figures are as of each source’s publication date, not live rates. Transloading and waiting times reported by operators are shown with the reporting party named. Next update Dec 17, 2026.</p>
 </div></section>
 
 <section class="band t pts" aria-labelledby="ptH"><div class="wrap">

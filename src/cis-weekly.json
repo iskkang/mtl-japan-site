@@ -1,0 +1,232 @@
+{
+  "week": { "start": "2026-12-02", "end": "2026-12-10" },
+  "updated_at": "2026-12-10",
+  "next_update": "2026-12-17",
+  "headline": {
+    "ja": "ドスティクは検疫サンプリングで滞貨、12月の中国＝欧州鉄道運賃は1FEU約1万ドル",
+    "en": "Dostyk queues on Chinese quarantine sampling; China–Europe rail around USD 10,000 per FEU in December"
+  },
+  "summary": {
+    "ja": [
+      "カザフスタン・ドスティク／アラシャンコウで、中国側の検疫サンプリング（7〜10営業日）により滞貨。事業者により鉄道の積み替えに5〜15日。",
+      "12月の中国＝欧州鉄道運賃は1FEUあたり約1万ドル（COC）の見込み。ERAI総合は3,891ドル（11月16日時点）で高止まり。",
+      "中央アジア回廊（TITR）のコンテナは1〜10月に57,300TEU（前年比64%増）。ロシア極東は輸入偏重が続き、ウラジオストク経由は輸出1に対し輸入4。"
+    ],
+    "en": [
+      "Containers are backing up at Dostyk and Alashankou because Chinese quarantine authorities sample cargo (7–10 working days); operators report 5–15 days for rail transloading.",
+      "China–Europe rail is expected to average about USD 10,000 per FEU (COC) in December; the ERAI composite holds at USD 3,891 (16 November).",
+      "Trans-Caspian (TITR) containers reached 57,300 TEU in January–October, up 64% year on year, while Russia’s Far East stays import-heavy: four import containers for every export through Vladivostok."
+    ]
+  },
+  "metrics": [
+    {
+      "label": { "ja": "ERAI 総合（中国⇔EU鉄道・域内区間）", "en": "ERAI composite (China–EU rail, EAEU leg)" },
+      "value": "3,891", "unit": "USD/FEU",
+      "change": { "ja": "前月比 −1.0%", "en": "−1.0% MoM" },
+      "asof": "2026-11-16",
+      "src": { "name": "ERAI / UTLC ERA (index1520)", "url": "https://index1520.com/en/index/quotes/" }
+    },
+    {
+      "label": { "ja": "ERAI 西行き／東行き", "en": "ERAI West / East" },
+      "value": "4,082 / 2,602", "unit": "USD/FEU",
+      "change": { "ja": "前月比 −0.05% / +0.04%", "en": "−0.05% / +0.04% MoM" },
+      "asof": "2026-11-16",
+      "src": { "name": "ERAI / UTLC ERA (index1520)", "url": "https://index1520.com/en/index/quotes/" }
+    },
+    {
+      "label": { "ja": "EAEU区間の平均輸送日数", "en": "Average transit on the EAEU leg" },
+      "value": "9.0", "unit": "日",
+      "change": { "ja": "前回比 +2.0日", "en": "+2.0 days" },
+      "asof": "2026-11-16",
+      "src": { "name": "ERAI / UTLC ERA (index1520)", "url": "https://index1520.com/en/index/" }
+    },
+    {
+      "label": { "ja": "中国＝欧州鉄道 12月の平均運賃（予想）", "en": "China–Europe rail, December average (expected)" },
+      "value": "≈10,000", "unit": "USD/FEU",
+      "change": { "ja": "9月ピークから緩やかに低下、高水準", "en": "Easing from the September peak, still elevated" },
+      "asof": "2026-12-03",
+      "src": { "name": "ERAI monthly market update, issue 45", "url": "https://index1520.com/en/analytics/monitoring-logisticheskogo-rynka-evrazii-dekabr-2026-vypusk-45/" }
+    },
+    {
+      "label": { "ja": "TITR（中央アジア回廊）コンテナ 1〜10月", "en": "TITR containers, Jan–Oct" },
+      "value": "57,300", "unit": "TEU",
+      "change": { "ja": "前年同期比 +64%", "en": "+64% YoY" },
+      "asof": "2026-12-01",
+      "src": { "name": "Kazakhstan Ministry of Transport", "url": "https://www.transportcorridors.com/middle-corridor-container-traffic-up-64-in-2026/" }
+    },
+    {
+      "label": { "ja": "カザフスタン鉄道 コンテナ 1〜10月", "en": "Kazakhstan rail containers, Jan–Oct" },
+      "value": "1,234,000", "unit": "TEU",
+      "change": { "ja": "前年同期比 +8%", "en": "+8% YoY" },
+      "asof": "2026-12-01",
+      "src": { "name": "Kazakhstan Ministry of Transport", "url": "https://www.transportcorridors.com/kazakhstan-rail-container-freight-up-8-in-10m-2026/" }
+    }
+  ],
+  "items": [
+    {
+      "date": "2026-12-08",
+      "cat": { "ja": "混雑", "en": "Congestion" },
+      "title": {
+        "ja": "ドスティク／アラシャンコウ：中国側の検疫サンプリングで滞貨、穀物は解消に25日以上",
+        "en": "Dostyk / Alashankou: Chinese quarantine sampling backs up wagons; grain queue may take 25+ days to clear"
+      },
+      "body": {
+        "ja": "カザフスタンの穀物輸送事業者アスティク・トランスは12月8日、中国向けの貨車供給を一時停止したと発表した。中国の検疫当局が車両からサンプルを採取し、結果が出るまで荷降ろしができないためで、検査には7〜10営業日かかるという。同社が中国・阿拉山口（ドスティクの対岸）向けに送っている貨車756両のうち、10月に積んだ車両がいまも荷降ろし待ち。1日平均34両の処理では、11月積み分の解消に最低25日かかる計算になる。別の事業者は12月1日時点でドスティクに約5,000コンテナが積み替え待ち、一部列車が最大7日留め置かれたと報告している。",
+        "en": "Astyk Trans, a Kazakh grain logistics operator, said on 8 December that it has stopped supplying wagons towards China: Chinese quarantine officers take samples from the vehicles and cargo cannot be unloaded until results come back, which takes 7–10 working days. Of the 756 Astyk Trans wagons sent towards Alashankou (the Chinese side of Dostyk), wagons loaded in October are still waiting to be unloaded; at an average of 34 wagons a day, clearing the November-loaded ones will take at least 25 days. A separate operator reported about 5,000 containers awaiting transloading at Dostyk as of 1 December, with some trains held for up to seven days."
+      },
+      "check": {
+        "ja": "ドスティク経由の荷物は、積み替え日数と対岸の検疫状況を船積み前に確認。穀物・農産物は余裕を多めに。",
+        "en": "For cargo routed via Dostyk, confirm transloading days and the quarantine situation on the Chinese side before shipping; allow extra time for grain and agricultural cargo."
+      },
+      "sources": [
+        { "name": "Kapital.kz", "date": "2026-12-08", "url": "https://kapital.kz/economic/156593/na-eksportnyh-marshrutah-ktzh-sohranyayutsya-ogranicheniya-iz-za-skopleniya-vagonov.html" },
+        { "name": "Zencargo market update", "date": "2026-12-01", "url": "https://www.zencargo.com/resources/zencargo-market-update-1-december-2026/" }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "cat": { "ja": "混雑", "en": "Congestion" },
+      "title": {
+        "ja": "ザバイカリスク：鉄道の積み替え8〜15日、道路は電子予約枠を1日600台に拡大",
+        "en": "Zabaikalsk: rail transloading 8–15 days, road e-queue raised to 600 slots a day"
+      },
+      "body": {
+        "ja": "ロシアの貨物事業者TRANSITは12月4日、中国発貨物の積み替え状況を公表し、ザバイカリスク8〜15日、モンゴル経由6〜12日、ドスティク5〜7日、アルティンコリ7〜10日とした（いずれも通関指示のないコンテナ）。道路側ではロスグランストロイが12月6日から2027年2月6日まで、ザバイカリスクの電子予約枠を1日504台から600台に増やした。年初来の繁忙と中国の春節（2027年2月6日）を見込んだ措置で、業界推計ではトラックの列が最大6km、越境に最大7日かかっていた。ザバイカリスク地方当局は12月9日、夜間に列が半分に縮んだと発表している。",
+        "en": "Russian freight operator TRANSIT published transloading times for China-origin cargo on 4 December: Zabaikalsk 8–15 days, via Mongolia 6–12, Dostyk 5–7 and Altynkol 7–10 (for containers cleared without customs instructions). On the road side, Rosgranstroy raised the electronic booking quota at Zabaikalsk from 504 to 600 trucks a day from 6 December to 6 February 2027, to cover the year-end peak and Chinese New Year on 6 February 2027; industry estimates had queues reaching 6 km with waits of up to seven days. The regional authorities said on 9 December that the queue halved overnight."
+      },
+      "check": {
+        "ja": "道路は予約枠、鉄道は積み替え日数を前提にリードタイムを。年末と春節前は枠が埋まりやすい。",
+        "en": "Build lead times on the road booking quota and on rail transloading days; capacity tightens around the year-end holidays and before Chinese New Year."
+      },
+      "sources": [
+        { "name": "TRANSIT (operator update)", "date": "2026-12-04", "url": "https://tg.me/transit_llc/2218" },
+        { "name": "trans.ru (Rosgranstroy)", "date": "2026-12-07", "url": "https://trans.ru/news/ezhednevnoe-kolichestvo-slotov-v-mapp-zabaikalsk-uvelichili-do-600-mest" },
+        { "name": "Chita.ru (Zabaikalsk regional ministry)", "date": "2026-12-09", "url": "https://chita-news.ru/other/2026/12/09/115539.html" }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "cat": { "ja": "運賃", "en": "Rates" },
+      "title": {
+        "ja": "12月の中国＝欧州鉄道は1FEU約1万ドル、PSSは1,000〜1,500ドル",
+        "en": "China–Europe rail at about USD 10,000 per FEU in December; PSS of USD 1,000–1,500"
+      },
+      "body": {
+        "ja": "ERAIポータルの月次レポート（12月3日）によると、中国＝欧州鉄道の運賃は9月のピークから緩やかに下がっているものの高止まりし、12月の平均は1FEUあたり約1万ドル（COC）と見込まれる。12月には1FEUあたり1,000〜1,500ドルのピークシーズンサーチャージ（PSS）が告知された。ERAI総合値は3,891ドル（11月16日時点）、西行き（ERAI West）4,082ドル、東行き（ERAI East）2,602ドル。ERAIはドスティク／アルティンコリ〜ブレスト間の指標で、中国国内とEU域内の区間は含まない。同じレポートは、中国＝欧州＝中国のコンテナが1〜10月に前年比24%増えたとしている。",
+        "en": "ERAI’s monthly report (3 December) says China–Europe rail rates are easing from the September peak but remain elevated, with December averaging around USD 10,000 per FEU (COC). Peak season surcharges of USD 1,000–1,500 per FEU were announced for December. The ERAI composite stands at USD 3,891 (16 November), with ERAI West at USD 4,082 and ERAI East at USD 2,602. ERAI covers the Dostyk/Altynkol–Brest leg only, not the legs inside China and the EU. The same report puts China–Europe–China rail containers up 24% year on year in January–October."
+      },
+      "check": {
+        "ja": "見積は有効期限とPSSの適用日を確認。海上（上海〜ロッテルダムWCI 3,485ドル／11月26日）との比較はdoor to doorの総コストで。",
+        "en": "Check quote validity and the PSS effective date. Compare with ocean (WCI Shanghai–Rotterdam USD 3,485 per FEU on 26 November) on a door-to-door total."
+      },
+      "sources": [
+        { "name": "ERAI monthly market update, issue 45", "date": "2026-12-03", "url": "https://index1520.com/en/analytics/monitoring-logisticheskogo-rynka-evrazii-dekabr-2026-vypusk-45/" },
+        { "name": "ERAI index page", "date": "2026-11-16", "url": "https://index1520.com/en/index/" }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "cat": { "ja": "制度", "en": "Rules" },
+      "title": {
+        "ja": "ポーランドの通関追徴、フォワーダー・通関業者への請求と口座凍結",
+        "en": "Poland’s customs clawback reaches forwarders and brokers, with accounts frozen"
+      },
+      "body": {
+        "ja": "2021〜2026年の中国輸入品の申告誤りに由来する通関債務の回収をめぐり、ポーランドで輸入者に代わって運送人・フォワーダー・通関代理店に請求が及んでいる。請求総額は6,600万ユーロから1億ユーロ超とされ、RTSBに対しては2,000万ユーロ超。一部企業の口座が凍結されたとの報告がある。11月17日にはマワシェヴィチェで事業者による抗議集会が開かれ、コンテナ封印を自ら検査する権限はないとして、責任を負わせるなら全件検査を求めている（ERAI月次レポート、12月3日）。",
+        "en": "Poland is recovering customs debt from misdeclared Chinese imports in 2021–2026, and claims are being brought against carriers, forwarders and customs representatives where the original importer cannot be held liable. Total claims are put at EUR 66 million to more than EUR 100 million, including over EUR 20 million against RTSB, and some companies’ accounts are reported frozen. Operators held a protest in Małaszewicze on 17 November, arguing they cannot inspect sealed containers and asking for every shipment to be inspected if liability is placed on them (ERAI monthly report, 3 December)."
+      },
+      "check": {
+        "ja": "ポーランド向け・マワシェヴィチェ経由は、申告内容（HSコード・価格）と契約上の責任分担を出荷前に確認。",
+        "en": "For Poland-bound cargo via Małaszewicze, confirm the declared HS code and value and the liability split in the contract before shipment."
+      },
+      "sources": [
+        { "name": "ERAI monthly market update, issue 45", "date": "2026-12-03", "url": "https://index1520.com/en/analytics/monitoring-logisticheskogo-rynka-evrazii-dekabr-2026-vypusk-45/" }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "cat": { "ja": "制度", "en": "Rules" },
+      "title": {
+        "ja": "サルヤガシ経由の中央アジア向け鉄道は12月10〜17日通過禁止、クルィク・フェリーも停止",
+        "en": "Saryagash rail transit to Central Asia banned 10–17 December; Kuryk ferry exports halted"
+      },
+      "body": {
+        "ja": "CIS鉄道運輸評議会は、カザフスタン鉄道（KTZ）の12月4日付の要請を受け、12月10〜17日の間、ロシア鉄道・ベラルーシ鉄道の全駅からサルヤガシ国境を経てキルギス・タジキスタン・トルクメニスタン・ウズベキスタン向け、およびアフガニスタン向けの全貨物と空車の輸送を禁止した。あわせてKTZは12月7〜25日、クルィク港のフェリー経由の輸出貨物の手配・転送を一時禁止した。カザフスタンの製粉業者は、ロシア鉄道が運営するカザフスタン北部の駅（ペトロパブロフスクなど）も禁止の対象になれば輸出に影響すると懸念を示している。",
+        "en": "The CIS Rail Transport Council, at the request of Kazakhstan Temir Zholy dated 4 December, banned from 10 to 17 December all cargo and empty wagons from Russian and Belarusian railway stations via the Saryagash border crossing to Kyrgyzstan, Tajikistan, Turkmenistan and Uzbekistan, and in transit to Afghanistan. KTZ also suspended arrangements and redirection of export cargo via the Kuryk ferry from 7 to 25 December. Kazakh millers warn that exports would suffer if the ban also covers Russian-operated stations in northern Kazakhstan such as Petropavlovsk."
+      },
+      "check": {
+        "ja": "ロシア発・中央アジア向けは代替ルート（ドスティク経由、または道路）と日数を事前に確認。",
+        "en": "For Russia-origin cargo to Central Asia, line up an alternative route (via Dostyk or by road) and transit days in advance."
+      },
+      "sources": [
+        { "name": "Reuters via The Moscow Times", "date": "2026-12-07", "url": "https://ru.themoscowtimes.com/2026/12/07/cszht-s-10-po-17-dek-zapretil-zh-d-tranzit-iz-rf-i-belorussii-v-c-aziyu-cherez-a813791" },
+        { "name": "Kapital.kz", "date": "2026-12-08", "url": "https://kapital.kz/economic/156593/na-eksportnyh-marshrutah-ktzh-sohranyayutsya-ogranicheniya-iz-za-skopleniya-vagonov.html" },
+        { "name": "Inbusiness.kz", "date": "2026-12-10", "url": "https://www.inbusiness.kz/ru/news/rossiya-hochet-perekryt-kazahstanu-vazhnyj-kanal-eksporta-zerna" }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "cat": { "ja": "制度", "en": "Rules" },
+      "title": {
+        "ja": "ロシア鉄道と中国鉄道、ザバイカリスクの円滑化と電子船荷証券の試験で合意",
+        "en": "Russian and Chinese railways agree on Zabaikalsk throughput and e-bill of lading trials"
+      },
+      "body": {
+        "ja": "ロシア鉄道と中国鉄道集団の作業部会が12月10日、北京で開かれ、国境駅でのコンテナとフレキシブルコンテナ（big bag）の積み替えを、相手側の荷降ろし後の空車も使って相互に拡大することで合意した。ザバイカリスク〜満洲里の速達コンテナ列車を共同で拡大し、同国境の運行ダイヤを最適化する。中国からロシアへの乗用車を40フィートコンテナ（総重量35トン）で運ぶこと、ザバイカリスクの穀物ターミナルとニジネレニンスコエ〜同盟（同江）国境を使ったロシア産穀物の輸送拡大も確認した。電子船荷証券（ペーパーレス）の試験輸送への移行も加速する。",
+        "en": "A joint working group of Russian Railways and China Railway Group met in Beijing on 10 December and agreed to expand container and big-bag transloading at border stations on a parity basis, using the other side’s empty wagons released after unloading. They will jointly expand accelerated container trains through Zabaikalsk–Manchuria and optimise the schedule there, and confirmed moving passenger cars from China to Russia in 40-foot containers (35 t gross), plus more Russian grain via the Zabaikalsk grain terminal and the Nizhneleninskoye–Tongjiang crossing. The shift from testing to pilot runs with an electronic bill of lading will also be accelerated."
+      },
+      "check": {
+        "ja": "ザバイカリスク経由のスケジュールは、合意の実施時期を鉄道オペレーターに確認。",
+        "en": "For schedules via Zabaikalsk, check with the rail operator when the agreed measures take effect."
+      },
+      "sources": [
+        { "name": "Russian Railways via AK&M", "date": "2026-12-10", "url": "https://www.akm.ru/eng/press/russian-railways-has-agreed-with-partners-from-china-to-improve-the-efficiency-of-checkpoints/" }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "cat": { "ja": "物量", "en": "Volumes" },
+      "title": {
+        "ja": "中央アジア回廊（TITR）のコンテナは1〜10月に57,300TEU、前年比64%増",
+        "en": "TITR containers reach 57,300 TEU in Jan–Oct, up 64% year on year"
+      },
+      "body": {
+        "ja": "カザフスタン運輸省が12月1日に公表した1〜10月の実績では、TITRのコンテナは57,300TEU（前年同期比64%増）、カザフスタン鉄道全体のコンテナは123万4,000TEU（同8%増）。中国〜欧州〜中国は40万4,000TEU（同4.8%増）、中国〜中央アジア〜中国は21万3,400TEU（同3.5%増）。TITR全体の貨物は同33%増、トランジットは同62%増だった。ただ、ERAI月次レポートがTITR協会の資料として伝えたところでは、1〜9月のTITRコンテナのうち欧州・トルコ向けの比率は27%から4%に下がり、ジョージア向けは89%減、トルコ向けは63%減。伸びはアゼルバイジャン（+72%）と中央アジア域内が牽引している。",
+        "en": "Kazakhstan’s Ministry of Transport reported on 1 December that TITR containers reached 57,300 TEU in January–October (up 64% year on year) within total Kazakh rail container traffic of 1.234 million TEU (+8%). China–Europe–China was 404,000 TEU (+4.8%) and China–Central Asia–China 213,400 TEU (+3.5%); TITR cargo overall rose 33% and transit 62%. ERAI’s monthly report, citing the TITR association, notes that the share of TITR containers bound for Europe and Turkey fell from 27% to 4% in January–September, with Georgia down 89% and Turkey down 63%; growth is coming from Azerbaijan (+72%) and intra-Central Asia flows."
+      },
+      "check": {
+        "ja": "中央アジア向けはTITRとロシア経由で日数・運賃が異なる。最新の所要日数を都度確認。",
+        "en": "For Central Asia, TITR and the Russia route differ in transit days and cost; confirm current transit times per shipment."
+      },
+      "sources": [
+        { "name": "Transport Corridors (Kazakh Ministry of Transport)", "date": "2026-12-01", "url": "https://www.transportcorridors.com/middle-corridor-container-traffic-up-64-in-2026/" },
+        { "name": "Kurier Kolejowy", "date": "2026-12-02", "url": "https://kurier-kolejowy.pl/aktualnosci/52546/korytarz-srodkowy-przyspiesza--przewozy-wzrosly-o-33-proc---a-tranzyt-o-62-proc.html" }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "cat": { "ja": "物量", "en": "Volumes" },
+      "title": {
+        "ja": "極東港は輸入偏重、ウラジオストクは1〜9月に674,000TEU",
+        "en": "Far East stays import-heavy; Vladivostok handles 674,000 TEU in Jan–Sep"
+      },
+      "body": {
+        "ja": "ウラジオストク商業港（VMTP）の1〜9月のコンテナは674,000TEU超で前年同期比15%増、8月は月間84,500TEUの記録を出した。FESCOによると、ウラジオストク経由の輸出コンテナ1個に対し輸入は4個で、他の航路（1.6〜1.9倍）より偏りが大きい。ロシア中央銀行の12月の地域報告は、10月の極東港の貨物取扱量が2025年平均を約25%上回り、コンテナ取扱いは2024年末の記録に迫ったとし、アジアから極東向けの海上コンテナ運賃が11月に直近3年で最高になったと指摘した。",
+        "en": "Vladivostok Commercial Sea Port (VMTP) handled more than 674,000 TEU in January–September, up 15% year on year, including a monthly record of 84,500 TEU in August. FESCO says four import containers now arrive through Vladivostok for every export, a wider gap than on other routes (1.6–1.9). The Bank of Russia’s December regional report said Far East port cargo in October was about 25% above the 2025 average and container handling close to the record of late 2024, and that Asia–Far East container sea freight reached a three-year high in November."
+      },
+      "check": {
+        "ja": "極東経由のロシア向けは、空コンテナの確保と鉄道積み替えの混雑を前提に日程を組む。",
+        "en": "For Russia via the Far East, plan schedules around empty-container availability and rail transloading congestion."
+      },
+      "sources": [
+        { "name": "AK&M (VMTP)", "date": "2026-12-10", "url": "https://www.akm.ru/eng/news/vmtp-increased-container-turnover-by-15-in-january-september-/" },
+        { "name": "RZD-Partner (FESCO)", "date": "2026-12-02", "url": "https://www.rzd-partner.ru/logistics/news/na-odin-eksportnyy-konteyner-cherez-vladivostok-prikhoditsya-chetyre-importnykh/" },
+        { "name": "Korabel.ru (Bank of Russia regional report)", "date": "2026-12-10", "url": "https://www.korabel.ru/news/comments/gruzooborot_dalnevostochnyh_portov_v_oktyabre_prevysil_sredniy_uroven_2025_goda_na_chetvert.html" }
+      ]
+    }
+  ],
+  "note": {
+    "ja": "この週次まとめは毎週木曜日に更新します（次回 2026年12月17日）。数値は各出典の発表時点のもので、リアルタイムの運賃ではありません。事業者からの聞き取りに基づく積み替え日数・待ち時間は、発表主体を明記して掲載しています。",
+    "en": "This weekly summary is updated every Thursday (next: 17 December 2026). Figures are as of each source’s publication date, not live rates. Transloading and waiting times reported by operators are shown with the reporting party named."
+  }
+}

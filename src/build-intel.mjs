@@ -10,6 +10,10 @@ const here = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(here, '..');
 const DATA_FILE = process.env.INTEL_DATA || path.join(here, 'intel-data.json');
 const OUT_DIR = process.env.INTEL_OUT_DIR || out;
+// Curated weekly CIS / Central Asia briefing. Static and edited by hand, so the daily
+// intel-data refresh rebuilds the section without touching its content.
+const CIS_FILE = process.env.INTEL_CIS || path.join(here, 'cis-weekly.json');
+const CIS = fs.existsSync(CIS_FILE) ? JSON.parse(fs.readFileSync(CIS_FILE, 'utf8')) : null;
 if (!fs.existsSync(DATA_FILE)) {
   console.log('intelligence: no intel-data.json yet, skipped (run node src/intel-fetch.mjs)');
 } else {
@@ -67,7 +71,7 @@ const T = {
     crumb: '物流マーケット・インテリジェンス', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: '国際物流マーケット・インテリジェンス',
     lead: '海上運賃、港湾、ユーラシア鉄道、貿易の公開データをひとつの画面にまとめました。すべての数値に出典と基準日を表示しています。',
     upd: 'ページ更新', updNote: '毎朝8時（日本時間）に自動更新。各指標の基準日（対象週・対象月）は数値の横に表示しています。',
-    toc: [['inland', '国内物流コスト'], ['congestion', '港湾の混雑'], ['activity', '港湾活動指数'], ['freight', '海上運賃'], ['ports', '港湾'], ['rail', 'ユーラシア鉄道'], ['trade', '貿易'], ['news', 'ニュース'], ['method', '出典・算出方法']],
+    toc: [['cis-weekly', 'CIS・中央アジア週間動向'], ['inland', '国内物流コスト'], ['congestion', '港湾の混雑'], ['activity', '港湾活動指数'], ['freight', '海上運賃'], ['ports', '港湾'], ['rail', 'ユーラシア鉄道'], ['trade', '貿易'], ['news', 'ニュース'], ['method', '出典・算出方法']],
     prevCmp: d => `前回（${d}）比`, stale: '更新遅延', failed: 'このデータは最新の取得に失敗しました。表示は前回取得時点の数値です。', nodata: 'データを取得できませんでした。',
     asof: '基準日', pubd: '発表', src: '出典', unit: '単位', wk: d => `${d}週`,
     in_kick: 'JAPAN INLAND COSTS', in_h2: '日本国内の物流コストはどれだけ上がったか',
@@ -84,6 +88,10 @@ const T = {
     mj_now: 'MJPI（過去3年平均＝100）', mj_yoy: '前年同期比', mj_4w: '4週間前との差', mj_val: '検証（国交省の月次実績と比較）',
     mj_corr: '相関', mj_valtxt: (h, n) => `増減方向の一致 ${h}%（${n}か月）`, mj_chart: 'MJPIの推移（過去3年平均＝100）', mj_pt: 'pt',
     mj_note: '元データはIMF PortWatch（衛星AISによる港湾別のコンテナ船取扱量推計）で、MTL JAPANが集計・算出しています。取扱量は港の活動量であり、混雑の度合いを示すものではありません。試験公開中のため、算出方法や過去の数値は予告なく見直すことがあります。PortWatchの公表に合わせ、基準日は1〜2週間ほど遅れます。',
+    cis_h2: 'CIS・中央アジア週間物流動向', cis_kick: 'CIS & CENTRAL ASIA WEEKLY',
+    cis_lead: '中央アジア・ロシア極東・中国＝欧州鉄道の物流動向を、週1回、出典と日付を明記してまとめます。数値は各発表時点のもので、リアルタイムの運賃ではありません。',
+    cis_metric_h: '主要指標', cis_check: '確認すること', cis_src: '出典', cis_asof: '基準',
+    cis_next: d => `次回更新 ${dfmt(d, 'ja')}。`,
     pt_h2: '今週のポイント', pt_sub: '日本の荷主・フォワーダー向けに、公開データから自動で要約しています。', pt_chk: '確認すること', pt_more: '詳しく見る',
     pt_cg_hi: (ps, w) => `${ps}のヤード滞留が、平常範囲の上限を超えています（${w}）。`,
     pt_cg_ok: w => `日本の主要港のヤード滞留は、平常範囲内です（${w}）。`,
@@ -152,7 +160,7 @@ const T = {
     crumb: 'Logistics Market Intelligence', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: 'Logistics Market Intelligence',
     lead: 'Public data on ocean freight, ports, Eurasian rail and trade in one place. Every figure shows its source and reference date.',
     upd: 'Page updated', updNote: 'Refreshed automatically every morning at 8:00 JST. The reference period of each indicator (week or month) is shown next to its figure.',
-    toc: [['inland', 'Japan inland costs'], ['congestion', 'Port congestion'], ['activity', 'Port activity index'], ['freight', 'Ocean freight'], ['ports', 'Ports'], ['rail', 'Eurasian rail'], ['trade', 'Trade'], ['news', 'News'], ['method', 'Sources & method']],
+    toc: [['cis-weekly', 'CIS & Central Asia weekly'], ['inland', 'Japan inland costs'], ['congestion', 'Port congestion'], ['activity', 'Port activity index'], ['freight', 'Ocean freight'], ['ports', 'Ports'], ['rail', 'Eurasian rail'], ['trade', 'Trade'], ['news', 'News'], ['method', 'Sources & method']],
     prevCmp: d => `vs previous (${d})`, stale: 'Delayed', failed: 'The latest update of this data failed. Figures shown are from the previous successful update.', nodata: 'Data could not be retrieved.',
     asof: 'As of', pubd: 'Release', src: 'Source', unit: 'Unit', wk: d => `wk of ${d}`,
     in_kick: 'JAPAN INLAND COSTS', in_h2: 'How much have logistics costs in Japan risen?',
@@ -169,6 +177,10 @@ const T = {
     mj_now: 'MJPI (3-year average = 100)', mj_yoy: 'YoY', mj_4w: 'vs 4 weeks earlier', mj_val: 'Validation (vs MLIT monthly volumes)',
     mj_corr: 'r =', mj_valtxt: (h, n) => `direction match ${h}% (${n} months)`, mj_chart: 'MJPI trend (3-year average = 100)', mj_pt: 'pt',
     mj_note: 'Based on IMF PortWatch (satellite AIS estimates of container ship volumes by port), aggregated and calculated by MTL JAPAN. Volume shows port activity, not congestion. As a trial index, the method and past values may be revised without notice. The reference date lags by one to two weeks, in line with PortWatch releases.',
+    cis_h2: 'CIS & Central Asia weekly logistics briefing', cis_kick: 'CIS & CENTRAL ASIA WEEKLY',
+    cis_lead: 'Logistics developments in Central Asia, the Russian Far East and China–Europe rail, summarised once a week with sources and dates. Figures are as published on the dates shown, not live rates.',
+    cis_metric_h: 'Key figures', cis_check: 'What to check', cis_src: 'Sources', cis_asof: 'As of',
+    cis_next: d => `Next update ${dfmt(d, 'en')}.`,
     pt_h2: 'This week at a glance', pt_sub: 'Automatically summarised from public data for shippers and forwarders in Japan.', pt_chk: 'What to check', pt_more: 'Details',
     pt_cg_hi: (ps, w) => `Yard dwell at ${ps} is above the top of its normal range (${w}).`,
     pt_cg_ok: w => `Yard dwell at Japan’s major ports is within the normal range (${w}).`,
@@ -314,6 +326,33 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .ptl .obs{margin:0;font-weight:700;line-height:1.6}.ptl .chk{margin:10px 0 0;font-size:14px;color:var(--mute);line-height:1.7}.ptl .chk b{display:block;color:var(--acc-ink);font-size:12px;letter-spacing:.04em;margin-bottom:2px}
 .ptl a{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--deep);text-decoration:none}.ptl a:hover{text-decoration:underline}
 @media(max-width:980px){.ptl{grid-template-columns:minmax(0,1fr)}}
+.cis{border-top:1px solid var(--line)}
+.cish{display:flex;gap:10px 18px;align-items:baseline;flex-wrap:wrap}
+.cish h2{font-size:clamp(22px,2.6vw,30px)}
+.cisw{font:700 13px var(--fb);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.cishl{margin:16px 0 0;font:800 clamp(17px,1.9vw,21px)/1.55 Archivo,var(--fh);letter-spacing:-.01em}
+.cissum{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.cissum li{position:relative;padding-left:22px;font-size:15px;line-height:1.75}
+.cissum li::before{content:"";position:absolute;left:4px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--acc-ink)}
+.cism{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;margin-top:24px;overflow:hidden;background:var(--bg)}
+.cism>div{padding:14px 16px;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.cism>div:nth-child(-n+3){border-top:0}.cism>div:nth-child(3n+1){border-left:0}
+.cism small{display:block;font-size:12px;color:var(--mute);line-height:1.45;min-height:2.9em}
+.cism b{display:block;font:800 21px/1.25 Archivo,var(--fh);margin-top:4px}
+.cism .u{font:600 12px var(--fb);color:var(--mute);margin-left:4px}
+.cism .c{display:block;font-size:12px;margin-top:3px;color:var(--mute);line-height:1.6}.cism .c a{color:var(--deep);text-decoration:none}.cism .c a:hover{text-decoration:underline}
+.cislist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.cislist article{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.cislist .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.cislist .cat{font:700 11px var(--fb);letter-spacing:.04em;color:var(--deep);border:1px solid var(--deep);border-radius:4px;padding:2px 7px}
+.cislist h3{font-size:16px;line-height:1.6;margin:10px 0 0}
+.cislist p{font-size:14px;line-height:1.8;margin:10px 0 0}
+.cislist .chk{font-size:13px;color:var(--mute);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.cislist .chk b{color:var(--acc-ink);font-size:12px;letter-spacing:.03em;margin-right:6px}
+.cislist .src{font-size:12px;color:var(--mute);line-height:1.7;margin-top:8px}
+.cislist .src a{color:var(--deep);text-decoration:none;border-bottom:1px solid rgba(0,0,0,.12)}.cislist .src a:hover{text-decoration:underline}
+@media(max-width:980px){.cism{grid-template-columns:repeat(2,minmax(0,1fr))}.cism>div:nth-child(n){border-top:1px solid var(--line);border-left:1px solid var(--line)}.cism>div:nth-child(-n+2){border-top:0}.cism>div:nth-child(2n+1){border-left:0}.cislist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cism{grid-template-columns:minmax(0,1fr)}.cism>div{border-left:0!important;border-top:1px solid var(--line)!important}.cism>div:first-child{border-top:0!important}}
 .svc{border:2px solid var(--deep);background:var(--bg)}.svc h3{color:var(--deep)}
 .cg-a{color:var(--acc-ink);font-weight:700}.cg-w{color:var(--deep);font-weight:700}.cg-b{color:var(--mute);font-weight:700}
 .news{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
@@ -450,6 +489,34 @@ for (const lg of ['ja', 'en']) {
       if (yoy !== null && since !== null) points.push({ id: 'inland', obs: t.pt_in(sgn(yoy), sgn(since), dfmt(a[0], lg)), chk: yoy > 0 ? t.pt_in_chk_up : t.pt_in_chk_dn, stale: isStale(a[0], true) });
     }
   }
+
+  // CIS / Central Asia weekly briefing (curated in src/cis-weekly.json, rendered at build time)
+  const cisHtml = CIS ? (() => {
+    const cisd = s => dfmt(s, lg);
+    const a = new Date(CIS.week.start), b = new Date(CIS.week.end);
+    const period = lg === 'ja'
+      ? `${a.getUTCFullYear()}年${a.getUTCMonth() + 1}月${a.getUTCDate()}日〜${b.getUTCMonth() + 1}月${b.getUTCDate()}日`
+      : `${a.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })} ${a.getUTCDate()}–${b.getUTCDate()}, ${b.getUTCFullYear()}`;
+    const metrics = CIS.metrics.map(m => `<div><small>${esc(m.label[lg])}</small><b>${esc(m.value)}<span class="u">${esc(m.unit)}</span></b><span class="c">${esc(m.change[lg])} · ${esc(t.cis_asof)} ${cisd(m.asof)}<br><a href="${esc(m.src.url)}" target="_blank" rel="noopener nofollow">${esc(m.src.name)}</a></span></div>`).join('');
+    const items = CIS.items.map(it => `<article>
+<div class="meta"><span class="cat">${esc(it.cat[lg])}</span><span>${cisd(it.date)}</span></div>
+<h3>${esc(it.title[lg])}</h3>
+<p>${esc(it.body[lg])}</p>
+<p class="chk"><b>${esc(t.cis_check)}</b>${esc(it.check[lg])}</p>
+<p class="src">${esc(t.cis_src)}: ${it.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.name)}</a> ${cisd(s.date)}`).join(' / ')}</p>
+</article>`).join('');
+    return `<section class="band t cis" id="cis-weekly" aria-labelledby="cisH"><div class="wrap">
+<p class="kick">${esc(t.cis_kick)}</p>
+<div class="cish"><h2 id="cisH">${esc(t.cis_h2)}</h2><span class="cisw">${esc(period)}</span></div>
+<p class="lead" style="margin-top:10px">${esc(t.cis_lead)}</p>
+<p class="cishl">${esc(CIS.headline[lg])}</p>
+<ul class="cissum">${CIS.summary[lg].map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+<div class="cism" aria-label="${esc(t.cis_metric_h)}">${metrics}</div>
+<div class="cislist">${items}</div>
+<p class="note" style="margin-top:20px">${esc(CIS.note[lg])} ${esc(t.cis_next(CIS.next_update))}</p>
+</div></section>`;
+  })() : '';
+
   const pointsHtml = points.length ? `<section class="band t pts" aria-labelledby="ptH"><div class="wrap">
 <h2 id="ptH">${esc(t.pt_h2)}</h2><p class="note" style="margin:6px 0 0">${esc(t.pt_sub)}</p>
 <ol class="ptl">${points.map(p => `<li><p class="obs">${esc(p.obs)}${p.stale ? ` <span class="stl">${t.stale}</span>` : ''}</p><p class="chk"><b>${esc(t.pt_chk)}</b>${esc(p.chk)}</p><a href="#${p.id}">${esc(t.pt_more)} →</a></li>`).join('')}</ol>
@@ -575,6 +642,8 @@ ${extra}
 <p class="upd"><span>${esc(t.upd)}: <b>${esc(genStr)}</b></span><span>${esc(t.updNote)}</span></p>
 <nav class="toc" aria-label="${lg === 'ja' ? 'ページ内目次' : 'On this page'}">${t.toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('')}</nav>
 </div></section>
+
+${cisHtml}
 
 ${pointsHtml}
 
