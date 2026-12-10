@@ -108,7 +108,7 @@
 <div id="soc"><h3>{{s4h}}</h3><p>{{s4p}}{{socmore}}</p></div>
 </div>
 <div class="partner">
-<div><h3 style="font-size:24px">{{pt_h}}</h3><p>{{pt_p}}</p></div>
+<div><h3>{{pt_h}}</h3><p>{{pt_p}}</p></div>
 <a class="btn pri" href="{{ptlink}}">{{pt_btn}}</a>
 </div>
 </div>
@@ -238,6 +238,9 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
 document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
 document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(T.copy_to+'sales_japan@mtlship.com\n\n'+txt.textContent);m.textContent=T.copied}catch(e){m.textContent=T.copy_fail}});
+
+/* related-link groups fold on small screens; desktop keeps them open (no-JS mobile just shows them expanded) */
+if(matchMedia('(max-width:600px)').matches)document.querySelectorAll('.relg').forEach(d=>{d.open=false});
 }
 </script>
 </body>

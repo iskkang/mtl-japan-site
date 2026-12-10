@@ -60,7 +60,15 @@ ${css}
 </style>
 </head>
 `;
-  const dest = lg === 'ja' ? `<div class="rel" style="margin-top:28px"><b style="align-self:center;margin-right:6px">仕向地別のご案内：</b>${DEST_PAGES.map(p => `<a href="/${p.slug}/">${p.nav}向け輸送</a>`).join('')}</div><div class="rel"><b style="align-self:center;margin-right:6px">実務ガイド：</b>${GUIDES.map(g => `<a href="/guide/${g.slug}/">${g.nav}</a>`).join('')}<a href="/guide/mock-exam/">貿易実務 模擬試験</a><a href="/guide/tsukanshi/">通関士試験 学習ガイド</a></div><div class="rel"><b style="align-self:center;margin-right:6px">中央アジアLCL：</b><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a></div><div class="rel"><b style="align-self:center;margin-right:6px">品目・コンテナ：</b><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a></div>` : '';
+  // Related links under the coverage cards. Each group is a <details> so mobile can fold it;
+  // all <a href> stay in the HTML for crawlers. Desktop keeps the inline label + pill row.
+  const relg = (label, links) => `<details class="relg" open><summary><span>${label}</span></summary><div class="rel">${links}</div></details>`;
+  const dest = lg === 'ja' ? `<nav class="relnav" aria-label="関連リンク">` +
+    relg('仕向地別のご案内', DEST_PAGES.map(p => `<a href="/${p.slug}/">${p.nav}向け輸送</a>`).join('')) +
+    relg('実務ガイド', GUIDES.map(g => `<a href="/guide/${g.slug}/">${g.nav}</a>`).join('') + `<a href="/guide/mock-exam/">貿易実務 模擬試験</a><a href="/guide/tsukanshi/">通関士試験 学習ガイド</a>`) +
+    relg('中央アジアLCL', `<a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a>`) +
+    relg('品目・コンテナ', `<a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a>`) +
+    `</nav>` : '';
   const MK = {
   ja: { nav: '市況データ', h2: '公的統計で見る、物流コストの相場', p: 'グループで運営する物流市況メディア「Logisight Japan」では、日本銀行・国土交通省・財務省の公的統計をもとに、運賃・港湾・貿易の動きを毎月まとめています。お見積りの前の相場確認にご活用ください。', items: ['運賃の動き（企業向けサービス価格指数）', '港湾統計・貿易統計', '物流ニュース・月次レポート'], btn: 'Logisight Japan を見る', note: '無料・日本語' },
   en: { nav: 'Market data', h2: 'Check Japan’s logistics costs with public statistics', p: 'Logisight Japan, a logistics market publication run within our group, compiles freight, port and trade figures every month from Bank of Japan, MLIT and Ministry of Finance statistics. Use it to check the market before you request a quote.', items: ['Freight cost trends (BOJ Services Producer Price Index)', 'Port and trade statistics', 'Logistics news and monthly reports'], btn: 'Visit Logisight Japan', note: 'Free · in Japanese' },
@@ -96,3 +104,4 @@ await import('./build-cross.mjs');
 await import('./build-goods.mjs');
 await import('./build-intel.mjs');
 await import('./post-mmenu.mjs');
+await import('./post-mcta.mjs');

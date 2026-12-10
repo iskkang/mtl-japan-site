@@ -803,3 +803,4 @@ fs.copyFileSync(path.join(here, 'intel-charts.js'), path.join(OUT_DIR, 'intellig
 }
 
 await import('./post-mmenu.mjs');
+await import('./post-mcta.mjs');
