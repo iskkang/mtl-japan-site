@@ -6,7 +6,7 @@ import { BASE, esc, out, pageHtml } from './page-shell.mjs';
 
 // Cross links shown on the Central Asia destination pages (added by build-cross.mjs).
 const CA = ['kazakhstan', 'kyrgyzstan', 'uzbekistan'];
-const CROSS_LINKS = `<a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/partner-lcl/">フォワーダー様向けLCL</a>`;
+const CROSS_LINKS = `<a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/soc-container/">SOCコンテナの販売・調達</a>`;
 
 for (const p of DEST_PAGES) {
   const url = `${BASE}/${p.slug}/`;
@@ -49,7 +49,7 @@ ${p.facts.map(([k, v]) => `<tr><th scope="row" style="width:12em">${esc(k)}</th>
 <h2>${esc(p.city)}向け輸送のFAQ</h2>
 <div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <h3 style="margin-top:40px">ほかの仕向地</h3>
-<div class="rel">${others.map(o => `<a href="/${o.slug}/">${esc(o.nav)}向け輸送</a>`).join('')}${CA.includes(p.slug) ? CROSS_LINKS : ''}<a href="/#services">すべてのサービス</a></div>
+<div class="rel">${others.map(o => `<a href="/${o.slug}/">${esc(o.nav)}向け輸送</a>`).join('')}${CA.includes(p.slug) ? CROSS_LINKS : ''}<a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/#services">すべてのサービス</a></div>
 </div></section>
 
 <section class="band ctab"><div class="wrap">
