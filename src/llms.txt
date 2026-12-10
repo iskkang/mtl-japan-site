@@ -29,6 +29,8 @@
 - [日本からウズベキスタン（タシケント）への輸送](https://jpn.mtlship.com/uzbekistan/)
 - [日本からモンゴル（ウランバートル）への輸送](https://jpn.mtlship.com/mongolia/)
 - [日本からロシア（ウラジオストク）への輸送](https://jpn.mtlship.com/russia/)
+- [フォワーダー様向け 中央アジアLCL（ニュートラル・コンソリ）](https://jpn.mtlship.com/partner-lcl/): Japan-origin LCL consolidation for forwarders at neutral terms — twice-monthly, about 40 days, from 1 CBM; no direct sales to the partner's shippers
+- [中国経由鉄道（TCR）とトラックの比較](https://jpn.mtlship.com/central-asia-truck-vs-rail/): rail (express / normal) vs truck via Incheon and China for Central Asia — schedule, transit and which cargo fits which route
 - [国際物流 実務ガイド](https://jpn.mtlship.com/guide/): freight cost breakdown, Incoterms 2020 chart, volumetric weight / CBM calculator, EPA and certificates of origin (Japanese)
 - [貿易実務 模擬試験（C級レベル）](https://jpn.mtlship.com/guide/mock-exam/): free practice test in the 貿易実務検定 C級 format — 65 questions in 4 parts (true/false, multiple choice, word bank, three-choice), 60 minutes, 150 points, drawn from a 300-question bank with explanations (Japanese)
 - [通関士試験 学習ガイド](https://jpn.mtlship.com/guide/tsukanshi/): free study guide for Japan's Registered Customs Specialist exam — exam outline, and for the Customs Business Act subject a 5-chapter textbook with article references, a summary of figures, recent question trends, and a practice test in the official format (word bank, multiple-select, single choice; 17 questions, 45 points, 50 minutes), and the same set for the Customs Act etc. subject (11 chapters; 28 questions, 60 points, 100 minutes) (Japanese)
