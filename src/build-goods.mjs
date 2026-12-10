@@ -74,7 +74,7 @@ ${p.items.map(([h, b], i) => `<article class="card" style="background:var(--bg)"
 <p class="kick">日本側の実務</p>
 <h2>通関・ドア集荷・コンテナ詰めまで、日本側で完結</h2>
 <div class="grid3">
-${p.japan.map(([h, b], i) => `<article class="card"><span class="tag">STEP ${i + 1}</span><h3>${esc(h)}</h3><p>${esc(b)}</p></article>`).join('\n')}
+${p.japan.map(([h, b]) => `<article class="card"><h3>${esc(h)}</h3><p>${esc(b)}</p></article>`).join('\n')}
 </div>
 </div></section>
 
