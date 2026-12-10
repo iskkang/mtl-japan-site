@@ -47,7 +47,7 @@ const ctaBand = (p, lead1) => `<section class="band ctab"><div class="wrap">
 <div class="ctas"><a class="btn pri" href="/#contact">${esc(lead1)}</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="tel:+81362844506">03-6284-4506</a></div>
 </div></section>`;
 
-const relRow = extra => `<div class="rel">${extra}<a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/#lcl">中央アジアLCLの一覧</a></div>`;
+const relRow = extra => `<div class="rel">${extra}<a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/#lcl">中央アジアLCLの一覧</a></div>`;
 
 /* ---------- /partner-lcl/ ---------- */
 {
@@ -70,6 +70,15 @@ ${p.facts.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td><
 <p class="lead">中央アジア向けの混載スペースを、ニュートラルNVOCCとしてフォワーダー様にご用意しています。荷主様への直接営業は行いません。</p>
 <div class="grid3">
 ${p.points.map(([h, b]) => `<article class="card" style="background:var(--bg)"><h3>${esc(h)}</h3><p>${esc(b)}</p></article>`).join('\n')}
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kick">主な取扱品目</p>
+<h2>${esc(p.items.h2)}</h2>
+<p class="lead">${esc(p.items.lead)}</p>
+<div class="grid3">
+${p.items.cards.map(([h, b]) => `<article class="card"><h3>${esc(h)}</h3><p>${esc(b)}</p></article>`).join('\n')}
 </div>
 </div></section>
 
