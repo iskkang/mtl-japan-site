@@ -70,7 +70,7 @@ nav a:hover{background:var(--soft)}
 .dots button[aria-current=true]::before{background:var(--acc)}
 .facts{background:var(--ink);color:#fff}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.facts div.f{padding:24px clamp(14px,2vw,28px);border-left:1px solid rgba(255,255,255,.12)}.facts div.f:first-child{border-left:0}
+.facts .f{padding:24px clamp(14px,2vw,28px);border-left:1px solid rgba(255,255,255,.12)}.facts .f:first-child{border-left:0}
 .facts small{display:block;font:700 12px/1 Archivo,var(--fb);color:#ff9b62;letter-spacing:.12em;margin-bottom:10px}
 .facts b{display:block;font:800 clamp(19px,1.9vw,25px)/1.25 Archivo,var(--fh);color:#fff;margin-bottom:4px}
 .facts span{font-size:13px;color:rgba(255,255,255,.72)}
@@ -130,6 +130,7 @@ td.n{white-space:nowrap;font-weight:700}
 .str p{margin:8px 0 0;color:var(--mute);font-size:15px}
 .partner{margin-top:48px;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:24px;align-items:center}
 .partner p{margin:10px 0 0;color:var(--mute)}
+.partner h3{font-size:24px}
 /* company */
 .co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
 dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);border-top:1px solid var(--line)}
@@ -151,9 +152,9 @@ textarea{min-height:140px;resize:vertical}
 footer{background:var(--soft);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
 footer b{color:var(--ink)}
-@media(max-width:980px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div.f:nth-child(3){border-left:0}.facts div.f:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.hd{gap:10px}.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.mapbox{grid-template-columns:minmax(0,1fr)}.mapside{border-left:0;border-top:1px solid var(--line);max-height:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.str{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.facts .f:nth-child(3){border-left:0}.facts .f:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.hd{gap:10px}.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.mapbox{grid-template-columns:minmax(0,1fr)}.mapside{border-left:0;border-top:1px solid var(--line);max-height:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.str{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.sctl .cap{display:none}.co,.partner{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}}
-@media(max-width:600px){.areas,.grid3,.str,form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 14px}td::before{content:attr(data-l);display:inline-block;width:6.5em;color:var(--mute);font-weight:500}.hd .btn{padding:0 14px}}
+@media(max-width:600px){.areas,.grid3,.str,form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 14px}td[data-l]::before{content:attr(data-l);display:inline-block;width:6.5em;color:var(--mute);font-weight:500}.hd .btn{padding:0 14px}}
 
 @media(max-width:1180px){nav.mn{display:none}}
 @media(max-width:600px){.logo span{display:none}.hd{flex-wrap:nowrap}.hd .btn{display:none}.lang summary{min-height:40px}}
@@ -219,6 +220,114 @@ nav.mn a[href="/guide/"]{color:var(--acc-ink);font-weight:700}
 nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px var(--fb);vertical-align:2px;background:var(--acc);color:#fff;border-radius:999px;padding:2px 6px}
 .mmenu nav a[href="/guide/"]{color:var(--acc-ink);font-weight:700}
 .mmenu nav a[href="/guide/"]::after{content:'無料';margin-left:6px;font:800 10px var(--fb);background:var(--acc);color:#fff;border-radius:999px;padding:2px 7px;vertical-align:2px}
+
+/* ── related-link groups under the coverage cards (home) ─────────────────────
+   Desktop: label and pills on one inline row, as before.
+   Mobile (≤600px): one folded <details> per group with a 2-column link list. */
+.relnav{margin-top:28px}
+.relg{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.relg+.relg{margin-top:18px}
+.relg>summary{display:inline-flex;align-items:center;list-style:none;cursor:pointer;font-weight:700;margin-right:6px}
+.relg>summary::-webkit-details-marker{display:none}
+.relg>summary::after{content:"："}
+.relg>.rel{display:contents}
+
+/* mobile-only bottom contact bar (injected by src/post-mcta.mjs) */
+.mcta{display:none}
+
+/* ── mobile polish (≤600px) ───────────────────────────────────────────────── */
+@media(max-width:600px){
+  /* vertical rhythm */
+  .band{padding:30px 18px}
+  h2{font-size:clamp(22px,6.1vw,28px)}
+  .lead{font-size:15px;line-height:1.7}
+  .kick{margin-bottom:8px}
+
+  /* hero: title, copy and buttons inside the first screen */
+  .hero{min-height:0}
+  .htx{padding:34px 18px 42px}
+  .htx .kick{font-size:12px;line-height:1.5;letter-spacing:.02em}
+  .htx h1{font-size:clamp(26px,7.4vw,34px);line-height:1.24}
+  .htx .lead{font-size:14.5px;line-height:1.68;margin-top:10px}
+  .ctas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:18px}
+  .ctas .btn{width:100%;min-height:46px;padding:0 10px;font-size:14px}
+  .ctas .btn.pri{grid-column:1/-1;min-height:50px;font-size:15.5px}
+  .ctas .btn.sec:last-child:nth-child(2){grid-column:1/-1}
+  .sctl{right:14px;bottom:12px}
+
+  /* facts strip */
+  .facts .f{padding:16px 14px 44px}
+  .facts small{font-size:10.5px;letter-spacing:.08em;margin-bottom:6px}
+  .facts b{font-size:17px}
+  .facts span{font-size:12px}
+
+  /* map + route list */
+  .mapbox{margin-top:20px;border-radius:14px}
+  .fig{min-height:248px}
+  .zoom{left:8px;top:8px;gap:5px}
+  .zoom button{min-height:32px;padding:0 10px;font-size:12px}
+  .legend{left:8px;right:8px;bottom:8px;max-width:calc(100% - 16px);font-size:11px;gap:10px;padding:5px 8px}
+  .chips{padding:10px 12px;gap:6px}
+  .chip{min-height:36px;padding:0 12px;font-size:13px}
+  .dest{padding:4px}
+  .dest button{padding:10px}
+  .dest .rt{font-size:12.5px}
+  .dest .mt{font-size:12.5px;gap:10px}
+  .dest .mt span{white-space:normal}
+  .mapnote{padding:8px 12px}
+
+  /* cards */
+  .grid3{gap:12px;margin-top:20px}
+  .card{padding:18px;gap:8px;border-radius:12px}
+  .card h3{font-size:17px}
+  .card p,.card ul{font-size:14.5px;line-height:1.62}
+  .areas{gap:12px;margin-top:20px}
+  .areas div{padding:16px 18px;border-radius:12px}
+  .areas h3{font-size:17px}
+  .areas p{font-size:14px;line-height:1.6;margin-top:4px}
+  .str{gap:16px;margin-top:20px}
+  .str div{padding-top:12px}
+  .str h3{font-size:17px}
+  .str p{font-size:14px;line-height:1.6;margin-top:6px}
+  .partner{margin-top:26px;padding:20px;gap:16px;border-radius:14px}
+  .partner h3{font-size:19px}
+  .partner .btn{width:100%}
+
+  /* company: label above value, so addresses and long lines stop breaking */
+  .co{gap:22px}
+  dl{grid-template-columns:minmax(0,1fr);border-top:0}
+  dt{padding:14px 0 3px;border-bottom:0;font-size:13px;font-weight:700}
+  dd{padding:0 0 14px;font-size:15px;line-height:1.7;border-bottom:1px solid var(--line)}
+  dd:last-child{padding-bottom:0;border-bottom:0}
+
+  /* related links */
+  .relnav{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+  .relg{display:block}
+  .relg+.relg{margin-top:0;border-top:1px solid var(--line)}
+  .relg>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:13px 16px;min-height:50px;font-size:14.5px}
+  .relg>summary::after{content:"＋";color:var(--deep);font-weight:800;font-size:15px;line-height:1}
+  .relg[open]>summary::after{content:"－"}
+  .relg>.rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0;padding:0 16px 16px}
+  .rel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:16px}
+  .rel a{min-height:42px;padding:8px 12px;border-radius:10px;font-size:13.5px;line-height:1.4;font-weight:500;justify-content:flex-start;background:var(--soft);border-color:transparent}
+
+  /* stacked table rows: label column keeps wrapped values indented */
+  td[data-l]{display:grid;grid-template-columns:6.5em minmax(0,1fr)}
+  td[data-l]::before{width:auto;display:block}
+
+  /* contact form */
+  form{gap:14px 16px}
+
+  /* room for the bottom bar */
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:24px}
+  .mcta{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(10,30,40,.10)}
+  .mcta a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:11px;text-decoration:none;font-weight:700;font-size:15px}
+  .mcta-t{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13.5px!important;white-space:nowrap}
+  .mcta-t svg{width:17px;height:17px;color:var(--deep);flex:none}
+  .mcta-q{background:var(--acc);color:#fff;text-align:center}
+  .mcta-q span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 
 </style>
 </head>
@@ -300,7 +409,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <div><h3>モンゴル</h3><p>日本発モンゴル向けの取扱い経験を生かし、日本側の手配から対応します。</p></div>
 <div><h3>中東</h3><p>ドバイ（ジェベル・アリ）をはじめとする中東主要港向けの海上輸送・航空貨物を手配します。中古車・自動車部品、SOCコンテナの輸送もご相談ください。</p></div>
 </div>
-<div class="rel" style="margin-top:28px"><b style="align-self:center;margin-right:6px">仕向地別のご案内：</b><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/mongolia/">モンゴル向け輸送</a><a href="/russia/">ロシア（ウラジオストク）向け輸送</a></div><div class="rel"><b style="align-self:center;margin-right:6px">実務ガイド：</b><a href="/guide/freight-cost/">国際輸送の費用</a><a href="/guide/incoterms/">インコタームズ早見表</a><a href="/guide/cbm-calculator/">容積重量・CBM計算</a><a href="/guide/epa-origin/">EPA・原産地証明</a><a href="/guide/mock-exam/">貿易実務 模擬試験</a><a href="/guide/tsukanshi/">通関士試験 学習ガイド</a></div><div class="rel"><b style="align-self:center;margin-right:6px">中央アジアLCL：</b><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a></div><div class="rel"><b style="align-self:center;margin-right:6px">品目・コンテナ：</b><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a></div></div>
+<nav class="relnav" aria-label="関連リンク"><details class="relg" open><summary><span>仕向地別のご案内</span></summary><div class="rel"><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/mongolia/">モンゴル向け輸送</a><a href="/russia/">ロシア（ウラジオストク）向け輸送</a></div></details><details class="relg" open><summary><span>実務ガイド</span></summary><div class="rel"><a href="/guide/freight-cost/">国際輸送の費用</a><a href="/guide/incoterms/">インコタームズ早見表</a><a href="/guide/cbm-calculator/">容積重量・CBM計算</a><a href="/guide/epa-origin/">EPA・原産地証明</a><a href="/guide/mock-exam/">貿易実務 模擬試験</a><a href="/guide/tsukanshi/">通関士試験 学習ガイド</a></div></details><details class="relg" open><summary><span>中央アジアLCL</span></summary><div class="rel"><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a></div></details><details class="relg" open><summary><span>品目・コンテナ</span></summary><div class="rel"><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a></div></details></nav></div>
 </section>
 
 <section class="band lcl" id="lcl" style="background:var(--soft)">
@@ -332,7 +441,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <div id="soc"><h3>コンテナ販売・SOC</h3><p>20GP・40GP・40HCのコンテナ販売とSOCに、日本の主要港で対応します。 <a href="/soc-container/">詳しく見る</a></p></div>
 </div>
 <div class="partner">
-<div><h3 style="font-size:24px">フォワーダーの皆様へ</h3><p>弊社はニュートラルな立場でご協力します。貴社のお客様に直接営業することはありません。中央アジア向けの小口貨物のお問い合わせがあった際に、お気軽にご相談ください。</p></div>
+<div><h3>フォワーダーの皆様へ</h3><p>弊社はニュートラルな立場でご協力します。貴社のお客様に直接営業することはありません。中央アジア向けの小口貨物のお問い合わせがあった際に、お気軽にご相談ください。</p></div>
 <a class="btn pri" href="/partner-lcl/">協業について相談する</a>
 </div>
 </div>
@@ -462,7 +571,11 @@ f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.queryS
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
 document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
 document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');try{await navigator.clipboard.writeText(T.copy_to+'sales_japan@mtlship.com\n\n'+txt.textContent);m.textContent=T.copied}catch(e){m.textContent=T.copy_fail}});
+
+/* related-link groups fold on small screens; desktop keeps them open (no-JS mobile just shows them expanded) */
+if(matchMedia('(max-width:600px)').matches)document.querySelectorAll('.relg').forEach(d=>{d.open=false});
 }
 </script>
+<nav class="mcta" aria-label="お問い合わせ"><a class="mcta-t" href="tel:+81362844506" aria-label="電話で問い合わせ 03-6284-4506"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.8 3.9 4.6 4.8c-1.1.5-1.7 1.7-1.5 2.9.8 6.7 5.5 11.4 12.2 12.2 1.2.2 2.4-.4 2.9-1.5l.9-2.2-4.2-1.8-1.4 1.9a12.4 12.4 0 0 1-5.1-5.1l1.9-1.4-1.8-4.2Z"/></svg><span>03-6284-4506</span></a><a class="mcta-q" href="#contact"><span>お見積り・お問い合わせ</span></a></nav>
 </body>
 </html>
