@@ -111,7 +111,7 @@
       out += '<tr><th>' + a[0] + '</th><td>' + (a[1] || '') + '</td>' +
         (b ? '<th>' + b[0] + '</th><td>' + (b[1] || '') + '</td>' : '<th></th><td></td>') + '</tr>';
     }
-    return '<table class="doc-kv"><colgroup><col style="width:27mm"><col><col style="width:27mm"><col></colgroup><tbody>' + out + '</tbody></table>';
+    return '<table class="doc-kv"><tbody>' + out + '</tbody></table>';
   }
   function inco() {
     var m = S.meta, t = (m.incoterms || '').trim(), p = (m.incoPlace || '').trim();
@@ -119,9 +119,7 @@
     return esc((t + (p ? ' ' + p : '')).trim());
   }
   function docHead(title, sub) {
-    var m = S.meta;
-    return '<div class="doc-h"><div><b>' + title + '</b><small>' + sub + '</small></div>' +
-      '<div class="doc-no"><span>INVOICE NO.</span><b>' + (esc(m.invoiceNo) || '—') + '</b><span>DATE</span><b>' + (esc(m.date) || '—') + '</b></div></div>';
+    return '<div class="doc-h"><div><b>' + title + '</b><small>' + sub + '</small></div></div>';
   }
   function docParties() {
     var m = S.meta;

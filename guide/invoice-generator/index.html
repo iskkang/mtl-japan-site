@@ -438,17 +438,14 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 .doc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;border-bottom:1.6pt solid #10232a;padding-bottom:4mm}
 .doc-h b{display:block;font:800 19pt/1.1 var(--fh);letter-spacing:.04em}
 .doc-h small{display:block;font-size:7.5pt;color:#4d6268;letter-spacing:.14em;margin-top:1.5mm}
-.doc-no{text-align:right;font-size:8.5pt;line-height:1.7}
-.doc-no span{display:block;color:#4d6268;font-size:7pt;letter-spacing:.06em}
-.doc-no b{font-size:9pt}
 .doc-parties{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
 .doc-box{border:.5pt solid #b9c1c7;border-radius:1.5mm;padding:2.6mm 3mm;min-height:26mm}
 .doc-l{display:block;font:700 6.8pt var(--fb);letter-spacing:.1em;color:#4d6268;text-transform:uppercase;margin-bottom:1.4mm}
 .doc-box b{display:block;font-size:9.5pt;line-height:1.35;margin-bottom:.8mm}
 .doc-box p{margin:0;font-size:8pt;line-height:1.5;color:#24363d;white-space:pre-line}
-.doc-kv{width:100%;border-collapse:collapse;margin-top:3mm;table-layout:fixed}
+.doc-kv{width:100%;border-collapse:collapse;margin-top:3mm;table-layout:auto}
 .doc-kv th,.doc-kv td{border:.5pt solid #b9c1c7;padding:1.6mm 2.2mm;font-size:8pt;vertical-align:top}
-.doc-kv th{background:#f2f4f5;font-weight:700;color:#24363d;line-height:1.35}
+.doc-kv th{background:#f2f4f5;font-weight:700;color:#24363d;line-height:1.35;width:27mm;white-space:nowrap}
 .doc-kv td{font-size:8.2pt}
 
 /* items table */
@@ -795,7 +792,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
       out += '<tr><th>' + a[0] + '</th><td>' + (a[1] || '') + '</td>' +
         (b ? '<th>' + b[0] + '</th><td>' + (b[1] || '') + '</td>' : '<th></th><td></td>') + '</tr>';
     }
-    return '<table class="doc-kv"><colgroup><col style="width:27mm"><col><col style="width:27mm"><col></colgroup><tbody>' + out + '</tbody></table>';
+    return '<table class="doc-kv"><tbody>' + out + '</tbody></table>';
   }
   function inco() {
     var m = S.meta, t = (m.incoterms || '').trim(), p = (m.incoPlace || '').trim();
@@ -803,9 +800,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
     return esc((t + (p ? ' ' + p : '')).trim());
   }
   function docHead(title, sub) {
-    var m = S.meta;
-    return '<div class="doc-h"><div><b>' + title + '</b><small>' + sub + '</small></div>' +
-      '<div class="doc-no"><span>INVOICE NO.</span><b>' + (esc(m.invoiceNo) || '—') + '</b><span>DATE</span><b>' + (esc(m.date) || '—') + '</b></div></div>';
+    return '<div class="doc-h"><div><b>' + title + '</b><small>' + sub + '</small></div></div>';
   }
   function docParties() {
     var m = S.meta;
