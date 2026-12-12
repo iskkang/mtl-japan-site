@@ -446,6 +446,23 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 .mx-ro{list-style:decimal;padding-left:1.6em!important;margin:4px 0!important;font-size:14px;color:var(--ink)}.mx-rv .mx-ro li{border:0;padding:2px 0}
 @media(max-width:860px){.mx-modes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.mx-opts.tf{grid-template-columns:1fr}.mx-cb{grid-template-columns:7.5em minmax(0,1fr) 3em}.mx-cb small{display:none}}
+/* MIPU（ミプ） — MTL公式マスコット。アカデミーの案内役として、ハブの導入カードと各ガイドの
+   ワンポイント・カードにだけ使う。主要なB2Bページ（トップ・見積・問い合わせ）には置かない。 */
+.mipu-intro{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:28px;align-items:center;margin:0 0 26px;padding:24px 28px;background:linear-gradient(135deg,#F0FDFA 0%,#F6FBFD 60%,#FFF9E8 100%);border:1px solid #C6EDE6;border-radius:18px}
+.mipu-kick{display:inline-block;margin:0 0 10px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
+.mipu-name{margin:0 0 10px;font:900 clamp(22px,2.4vw,28px)/1.25 var(--fh);color:#0F2942}
+.mipu-name span{margin-left:8px;font:800 12px Archivo,var(--fb);letter-spacing:.14em;color:#0F766E;vertical-align:2px}
+.mipu-copy{margin:0;font-size:15px;line-height:1.8;color:var(--mute);max-width:52ch}
+.mipu-intro figure{margin:0;display:flex;justify-content:center}
+.mipu-intro img{width:100%;max-width:248px;height:auto;filter:drop-shadow(0 12px 22px rgba(15,41,66,.14))}
+.mipu-tip{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 26px;padding:16px 20px 16px 14px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px}
+.mipu-tip img{width:84px;height:auto;display:block}
+.mipu-tip .mipu-kick{margin-bottom:8px}
+.mipu-tip p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.mipu-tip a{color:#0F766E;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.4)}
+.mipu-tip a:hover{border-bottom-color:#0F766E}
+@media(max-width:760px){.mipu-intro{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px}.mipu-intro figure{order:-1;justify-content:flex-start}.mipu-intro img{max-width:150px}}
+@media(max-width:520px){.mipu-tip{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.mipu-tip img{width:62px}.mipu-tip p{font-size:14px}}
 </style>
 </head>
 <body>
@@ -462,7 +479,10 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <p class="lead">本番と同じ4つの出題形式・制限時間で、65問・150点満点の模擬試験に挑戦できます。分野別の練習モードもあり、全問に解説付き。登録不要・無料です。</p>
 <nav class="gnav" aria-label="実務ガイド"><a href="/guide/freight-cost/">国際輸送の費用</a><a href="/guide/incoterms/">インコタームズ早見表</a><a href="/guide/cbm-calculator/">容積重量・CBM計算</a><a href="/guide/invoice-generator/">インボイス作成</a><a href="/guide/epa-origin/">EPA・原産地証明</a><a href="/guide/dangerous-goods/">危険物資格と実務</a><a href="/guide/mock-exam/" aria-current="page">模擬試験</a><a href="/guide/tsukanshi/">通関士試験</a></nav>
 </div></section>
-<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap"><div id="mx" class="mx"><noscript><p>模擬試験を利用するにはJavaScriptを有効にしてください。</p></noscript></div></div></section>
+<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap"><div class="gbody"><aside class="mipu-tip"><picture><source srcset="/mipu.webp" type="image/webp"><img src="/mipu.png" alt="MTL公式マスコット ミプ（MIPU）" width="84" height="94" loading="lazy" decoding="async"></picture>
+<div><p class="mipu-kick">ミプのワンポイント</p>
+<p>まず本試験と同じ4形式で1回通して解き、分野別の正答率で弱点を確認してください。間違えた問題は解説の根拠条文と、関連する実務ガイドのページに戻って読み直すと定着します。 <a href="/guide/tsukanshi/">通関士試験の学習ガイドへ</a></p></div>
+</aside></div><div id="mx" class="mx"><noscript><p>模擬試験を利用するにはJavaScriptを有効にしてください。</p></noscript></div></div></section>
 <section class="band" style="background:var(--soft)"><div class="wrap gbody">
 <h2>この模擬試験について</h2>
 <p>貿易実務検定®C級の「貿易実務」科目と同じ4つの出題形式・問題数・制限時間で構成しています。1回ごとに300問の問題バンクから分野が偏らないように出題するため、繰り返し挑戦できます。</p>

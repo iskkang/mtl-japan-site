@@ -23,6 +23,13 @@ p{color:var(--mute);margin:4px 0;line-height:1.7}
 .langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:24px;border-top:1px solid var(--line);max-width:560px;width:100%}
 .langs a{padding:8px 14px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14px}
 .langs a:hover{background:var(--line)}
+.mipu{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;max-width:560px;width:100%;margin:4px 0 0;padding:16px 20px 16px 14px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px;text-align:left}
+.mipu img{width:84px;height:auto;display:block}
+.mipu .kick{display:inline-block;margin:0 0 6px;font-weight:700;font-size:12px;letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:5px 10px}
+.mipu p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink);text-align:left}
+.mipu a{color:#0F766E;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.4)}
+.mipu a:hover{border-bottom-color:#0F766E}
+@media(max-width:420px){.mipu{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.mipu img{width:62px}.mipu p{font-size:14px}}
 </style>
 </head>
 <body>
@@ -31,6 +38,9 @@ p{color:var(--mute);margin:4px 0;line-height:1.7}
 <h1>ページが見つかりません</h1>
 <p>お探しのページは移動または削除された可能性があります。</p>
 <p lang="en">The page you are looking for could not be found.</p>
+<aside class="mipu"><picture><source srcset="/mipu.webp" type="image/webp"><img src="/mipu.png" alt="MTL公式マスコット ミプ（MIPU）" width="84" height="94" loading="lazy" decoding="async"></picture>
+<div><span class="kick">ミプのワンポイント</span>
+<p>輸送や通関の実務ガイドをお探しでしたら、<a href="/guide/">アカデミー</a>に費用の内訳・インコタームズ・通関士試験の教材をまとめています。貨物のご相談は<a href="/#contact">お問い合わせ</a>からどうぞ。</p></div></aside>
 <a class="btn" href="/">トップページへ戻る</a>
 <nav class="langs" aria-label="Language">
 <a href="/" lang="ja">日本語</a>

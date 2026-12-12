@@ -370,7 +370,11 @@ const EXAM_CSS = `
   const counts = Object.keys(CATS).map(k => [CATS[k][0], BANK.filter(q => q.c === k).length, CATS[k][1]]);
   const fmtTable = `<div class="tscroll"><table class="gt"><thead><tr><th>パート</th><th>形式</th><th>問題数</th><th>配点</th><th>制限時間</th></tr></thead><tbody>${PARTS.map(p => `<tr><td>${esc(p.name.split(' ')[0])}</td><td>${esc(p.name.split(' ')[1])}</td><td>${p.n}問</td><td>${p.n * p.pt}点</td><td>${p.min}分</td></tr>`).join('')}<tr><td><b>合計</b></td><td></td><td><b>65問</b></td><td><b>150点</b></td><td><b>60分</b></td></tr></tbody></table></div>`;
   const catTable = `<div class="tscroll"><table class="gt"><thead><tr><th>出題分野</th><th>収録問題数</th><th>関連ガイド</th></tr></thead><tbody>${counts.map(([n, c, g]) => `<tr><td>${esc(n)}</td><td>${c}問</td><td>${g ? `<a href="/guide/${g}/">${esc(GUIDES.find(x => x.slug === g)?.nav || '')}</a>` : '—'}</td></tr>`).join('')}</tbody></table></div>`;
-  const body = `<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap"><div id="mx" class="mx"><noscript><p>模擬試験を利用するにはJavaScriptを有効にしてください。</p></noscript></div></div></section>
+  const tip = mipuTip({
+    text: 'まず本試験と同じ4形式で1回通して解き、分野別の正答率で弱点を確認してください。間違えた問題は解説の根拠条文と、関連する実務ガイドのページに戻って読み直すと定着します。',
+    link: { href: '/guide/tsukanshi/', label: '通関士試験の学習ガイドへ' },
+  });
+  const body = `<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap"><div class="gbody">${tip}</div><div id="mx" class="mx"><noscript><p>模擬試験を利用するにはJavaScriptを有効にしてください。</p></noscript></div></div></section>
 <section class="band" style="background:var(--soft)"><div class="wrap gbody">
 <h2>この模擬試験について</h2>
 <p>貿易実務検定®C級の「貿易実務」科目と同じ4つの出題形式・問題数・制限時間で構成しています。1回ごとに${BANK.length}問の問題バンクから分野が偏らないように出題するため、繰り返し挑戦できます。</p>
@@ -391,7 +395,7 @@ ${catTable}
   const jsonld = [bc(['アカデミー', '/guide/'], ['模擬試験', `/guide/${slug}/`]),
     { '@context': 'https://schema.org', '@type': 'WebPage', name: '貿易実務 模擬試験（C級レベル）', description: desc, inLanguage: 'ja', url, publisher: ORG, isAccessibleForFree: true }];
   let html = shell({ url, title, desc, jsonld, crumb: crumbs(['アカデミー', '/guide/'], ['模擬試験', '']), kick: '貿易実務 模擬試験', h1: '貿易実務検定C級レベル 模擬試験', lead: `本番と同じ4つの出題形式・制限時間で、65問・150点満点の模擬試験に挑戦できます。分野別の練習モードもあり、全問に解説付き。登録不要・無料です。`, main: body, nav: gnav(slug) });
-  html = html.replace('</style>', EXAM_CSS + '</style>').replace('</main>', `</main>\n<script src="/guide/${slug}/bank.js"></script>\n<script>\n${app}</script>`);
+  html = html.replace('</style>', EXAM_CSS + MIPU_CSS + '</style>').replace('</main>', `</main>\n<script src="/guide/${slug}/bank.js"></script>\n<script>\n${app}</script>`);
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   console.log('guide/' + slug, (html.length / 1024).toFixed(1) + 'KB', 'bank', BANK.length);
 }
@@ -475,11 +479,11 @@ ${catTable}
 <li>本ページは財務省・税関とは関係ありません。通関士試験は、各年の7月1日時点で施行されている法令に基づいて出題されます。受験する年度の受験案内と最新の条文を必ず確認してください。</li>
 <li>過去の試験問題と正解は<a href="https://www.customs.go.jp/tsukanshi/" target="_blank" rel="noopener">税関ホームページ（通関士試験）</a>で公開されています。</li>
 </ul>`;
-  const write = (rel, opt, withApp) => {
+  const write = (rel, opt, withApp, withMipu) => {
     const dir = path.join(out, ...rel.split('/').filter(Boolean));
     fs.mkdirSync(dir, { recursive: true });
     let html = shell(opt);
-    html = html.replace('</style>', css3 + '.tsub{font-size:14px;color:var(--mute);margin:0 0 20px}.tsub a{color:var(--deep)}' + (withApp ? EXAM_CSS : '') + '</style>');
+    html = html.replace('</style>', css3 + '.tsub{font-size:14px;color:var(--mute);margin:0 0 20px}.tsub a{color:var(--deep)}' + (withApp ? EXAM_CSS : '') + (withMipu ? MIPU_CSS : '') + '</style>');
     if (withApp) html = html.replace('</main>', `</main>\n<script src="${rel}bank.js"></script>\n<script>\n${app}</script>`);
     fs.writeFileSync(path.join(dir, 'index.html'), html);
     console.log(rel, (html.length / 1024).toFixed(1) + 'KB');
@@ -493,6 +497,7 @@ ${catTable}
     const desc = '通関士試験の科目・配点・出題形式・合格基準と、無料で使える学習教材（基本テキスト・要点まとめ・出題傾向・本試験形式の問題演習）。通関業法と関税法等を公開中。';
     const card = x => `<a href="${T}${x.slug}/"><em>公開中</em><b>${x.name}</b><small>${x.min}分・${x.max}点。テキスト${x.text.CHAPTERS.length}章、問題${x.bank.length}問、本試験形式の模試</small></a>`;
     const main = `<section class="band"><div class="wrap gbody">
+${mipuTip({ text: '通関業法は17問・45点で、前半の語群選択式（5点×5問）だけで25点あります。ここを取りこぼさないことが合格への近道です。テキストで条文を確認してから、同じ章の問題演習に進んでください。', link: { href: '/guide/tsukanshi/gyoho/', label: '通関業法のテキストを読む' } })}
 <h2>学習の進め方（4ステップ）</h2>
 <div class="steps4">
 <div><i>STEP 1</i><b>基本テキスト</b><small>条文に沿って論点を整理。各章に「この章のポイント」付き</small></div>
@@ -522,7 +527,7 @@ ${catTable}
 ${disclaimer}
 </div></section>${SERVICES}`;
     const title = '通関士試験 無料学習ガイド｜科目・配点・合格基準とテキスト・問題演習｜MTL JAPAN';
-    write(T, { url: BASE + T, title, desc, jsonld: [bc(['アカデミー', '/guide/'], ['通関士試験', T]), page({ name: '通関士試験 学習ガイド', desc, u: T })], crumb: crumbs(['アカデミー', '/guide/'], ['通関士試験', '']), kick: '通関士試験 学習ガイド', h1: '通関士試験 無料学習ガイド', lead: '貿易関連で唯一の国家資格、通関士。科目ごとに「基本テキスト→問題演習→要点まとめ→出題傾向」の4ステップで学べる無料教材を公開しています。', main, nav: tnav('hub') });
+    write(T, { url: BASE + T, title, desc, jsonld: [bc(['アカデミー', '/guide/'], ['通関士試験', T]), page({ name: '通関士試験 学習ガイド', desc, u: T })], crumb: crumbs(['アカデミー', '/guide/'], ['通関士試験', '']), kick: '通関士試験 学習ガイド', h1: '通関士試験 無料学習ガイド', lead: '貿易関連で唯一の国家資格、通関士。科目ごとに「基本テキスト→問題演習→要点まとめ→出題傾向」の4ステップで学べる無料教材を公開しています。', main, nav: tnav('hub') }, false, true);
   }
 
   for (const x of SUBJ) {
