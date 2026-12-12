@@ -5,7 +5,7 @@
 <p class="inv-sub">左の欄を埋めると、下のA4プレビューがその場で更新されます。入力内容はご利用のブラウザにだけ保存され、どこにも送信されません。登録は不要です。</p>
 </div>
 <div class="inv-acts">
-<button type="button" class="btn sec inv-sm" data-act="sample">サンプルを入力</button>
+<button type="button" class="btn inv-sm" data-act="sample">サンプルを入力</button>
 <button type="button" class="btn inv-sm inv-clear" data-act="clear">入力をクリア</button>
 </div>
 </div>
@@ -64,8 +64,9 @@
 <dt>品目数</dt><dd id="sumRows">—</dd>
 </dl>
 </div>
-<button type="button" class="btn pri inv-full" data-act="print">PDF保存 / 印刷</button>
-<button type="button" class="btn sec inv-full inv-xlb" data-act="xlsx">Excel（.xlsx）を保存</button>
+<p class="inv-outk">出力 / EXPORT</p>
+<button type="button" class="inv-btn inv-pdf inv-full" data-act="print">PDF保存 / 印刷</button>
+<button type="button" class="inv-btn inv-xls inv-full" data-act="xlsx">Excel（.xlsx）を保存</button>
 <p class="inv-hint">Excelは「Commercial Invoice」と「Packing List」の2シートで出力します。PDFは印刷ダイアログで送信先に「PDFに保存」を選び、用紙A4・余白は既定のままでかまいません。</p>
 </aside>
 </div>
@@ -78,8 +79,8 @@
 <button type="button" role="tab" id="tab-pl" aria-selected="false" aria-controls="pl" data-view="pl">Packing List</button>
 </div>
 <div class="inv-acts">
-<button type="button" class="btn pri" data-act="print">PDF保存 / 印刷</button>
-<button type="button" class="btn sec inv-xlb" data-act="xlsx">Excel（.xlsx）</button>
+<button type="button" class="inv-btn inv-pdf" data-act="print">PDF保存 / 印刷</button>
+<button type="button" class="inv-btn inv-xls" data-act="xlsx">Excel（.xlsx）</button>
 </div>
 </div>
 <p class="inv-warn" id="warn" hidden></p>
