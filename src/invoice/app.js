@@ -46,9 +46,9 @@
   function cur() { return CUR[S.meta.currency] || CUR.USD; }
   function money(v) { return cur().s + fmt(v, cur().d); }
   function amt(v) { return fmt(v, cur().d); }
-  function wgt(v) { return v ? (v.toLocaleString('ja-JP', { maximumFractionDigits: 3 }) + ' kg') : '—'; }
+  function wgt(v) { return v ? (fmt(v, 2) + ' kg') : '—'; }
   function vol(v) { return v ? (v.toLocaleString('ja-JP', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' m³') : '—'; }
-  function wnum(v) { return v ? Math.round(v * 1000) / 1000 : ''; }
+  function wnum(v) { return v ? Math.round(v * 100) / 100 : ''; }
   function cnum(v) { return v ? Math.round(v * 10000) / 10000 : ''; }
 
   function totals() {
@@ -87,7 +87,7 @@
           '" data-i="' + i + '" data-k="' + f[0] + '" value="' + esc(it[f[0]]) + '" placeholder="' + f[3] + '" aria-label="' + (i + 1) + '行目 ' + f[1] + '"></label>';
       }).join('');
       return '<div class="inv-itrow">' + cells +
-        '<div class="inv-amt"><span class="inv-itl">金額</span><b>' + amt(num(it.qty) * num(it.price)) + '</b></div>' +
+        '<div class="inv-amt"><span class="inv-itl">金額</span><b>' + (num(it.qty) && num(it.price) ? amt(num(it.qty) * num(it.price)) : '—') + '</b></div>' +
         '<button type="button" class="inv-del" data-del="' + i + '" aria-label="' + (i + 1) + '行目を削除"' + dis + '>×</button></div>';
     }).join('');
   }
@@ -111,7 +111,7 @@
       out += '<tr><th>' + a[0] + '</th><td>' + (a[1] || '') + '</td>' +
         (b ? '<th>' + b[0] + '</th><td>' + (b[1] || '') + '</td>' : '<th></th><td></td>') + '</tr>';
     }
-    return '<table class="doc-kv"><tbody>' + out + '</tbody></table>';
+    return '<table class="doc-kv"><colgroup><col style="width:27mm"><col><col style="width:27mm"><col></colgroup><tbody>' + out + '</tbody></table>';
   }
   function inco() {
     var m = S.meta, t = (m.incoterms || '').trim(), p = (m.incoPlace || '').trim();
@@ -139,9 +139,9 @@
       return '<tr><td class="c">' + (i + 1) + '</td><td class="d">' + (esc(it.desc) || '—') + '</td><td>' + esc(it.hs) + '</td>' +
         '<td class="n">' + (num(it.qty) ? fmt(num(it.qty), 0) : '') + '</td><td>' + esc(it.unit) + '</td>' +
         '<td class="n">' + (num(it.price) ? amt(num(it.price)) : '') + '</td>' +
-        '<td class="n">' + amt(num(it.qty) * num(it.price)) + '</td>' +
-        '<td class="n">' + (num(it.nw) ? fmt(num(it.nw), num(it.nw) % 1 ? 3 : 0) : '') + '</td>' +
-        '<td class="n">' + (num(it.gw) ? fmt(num(it.gw), num(it.gw) % 1 ? 3 : 0) : '') + '</td>' +
+        '<td class="n">' + (num(it.qty) || num(it.price) ? amt(num(it.qty) * num(it.price)) : '') + '</td>' +
+        '<td class="n">' + (num(it.nw) ? fmt(num(it.nw), 2) : '') + '</td>' +
+        '<td class="n">' + (num(it.gw) ? fmt(num(it.gw), 2) : '') + '</td>' +
         '<td class="n">' + (num(it.cbm) ? fmt(num(it.cbm), 3) : '') + '</td></tr>';
     }).join('');
     return '<div class="doc">' + docHead('COMMERCIAL INVOICE', '商業送り状') + docParties() +
@@ -174,8 +174,8 @@
     var rows = S.items.map(function (it, i) {
       return '<tr><td class="c">' + (i + 1) + '</td><td class="d">' + (esc(it.desc) || '—') + '</td><td>' + esc(it.hs) + '</td>' +
         '<td class="n">' + (num(it.qty) ? fmt(num(it.qty), 0) : '') + '</td><td>' + esc(it.unit) + '</td>' +
-        '<td class="n">' + (num(it.nw) ? fmt(num(it.nw), num(it.nw) % 1 ? 3 : 0) : '') + '</td>' +
-        '<td class="n">' + (num(it.gw) ? fmt(num(it.gw), num(it.gw) % 1 ? 3 : 0) : '') + '</td>' +
+        '<td class="n">' + (num(it.nw) ? fmt(num(it.nw), 2) : '') + '</td>' +
+        '<td class="n">' + (num(it.gw) ? fmt(num(it.gw), 2) : '') + '</td>' +
         '<td class="n">' + (num(it.cbm) ? fmt(num(it.cbm), 3) : '') + '</td></tr>';
     }).join('');
     return '<div class="doc">' + docHead('PACKING LIST', '梱包明細書') + docParties() +
@@ -236,7 +236,7 @@
     $('#pl').innerHTML = plHtml(T);
     $$('.inv-itrow').forEach(function (row, i) {
       var b = row.querySelector('.inv-amt b');
-      if (b && T.lines[i]) b.textContent = amt(T.lines[i].amount);
+      if (b && T.lines[i]) b.textContent = (num(S.items[i].qty) && num(S.items[i].price)) ? amt(T.lines[i].amount) : '—';
     });
     fitStage();
     save();
@@ -499,8 +499,8 @@
         { c: 4, v: it.unit, s: ST.txtc },
         { c: 5, v: num(it.price) || '', t: 'n', s: nA },
         { c: 6, v: num(it.qty) * num(it.price), t: 'n', s: nA },
-        { c: 7, v: wnum(num(it.nw)), t: 'n', s: ST.n3 },
-        { c: 8, v: wnum(num(it.gw)), t: 'n', s: ST.n3 },
+        { c: 7, v: wnum(num(it.nw)), t: 'n', s: ST.n2 },
+        { c: 8, v: wnum(num(it.gw)), t: 'n', s: ST.n2 },
         { c: 9, v: cnum(num(it.cbm)), t: 'n', s: ST.n3 }
       ]);
     });
@@ -508,8 +508,8 @@
       { c: 0, v: 'TOTAL', s: ST.tl, span: 3 }, { c: 3, v: T.qty || '', t: 'n', s: ST.tn0 },
       { c: 4, v: '', s: ST.tl }, { c: 5, v: '', s: ST.tl },
       { c: 6, v: T.amt, t: 'n', s: tA },
-      { c: 7, v: wnum(T.nw), t: 'n', s: ST.tn3 },
-      { c: 8, v: wnum(T.gw), t: 'n', s: ST.tn3 },
+      { c: 7, v: wnum(T.nw), t: 'n', s: ST.tn2 },
+      { c: 8, v: wnum(T.gw), t: 'n', s: ST.tn2 },
       { c: 9, v: cnum(T.cbm), t: 'n', s: ST.tn3 }
     ], 20);
     ci.add([{ c: 0, v: 'TOTAL AMOUNT（' + (m.currency || '') + '）', s: ST.kvl, span: 5 }, { c: 5, v: T.amt, t: 'n', s: tA, span: 2 }], 20);
@@ -540,14 +540,14 @@
         { c: 2, v: it.hs, s: ST.txt },
         { c: 3, v: num(it.qty) || '', t: 'n', s: ST.n0 },
         { c: 4, v: it.unit, s: ST.txtc },
-        { c: 5, v: wnum(num(it.nw)), t: 'n', s: ST.n3 },
-        { c: 6, v: wnum(num(it.gw)), t: 'n', s: ST.n3 },
+        { c: 5, v: wnum(num(it.nw)), t: 'n', s: ST.n2 },
+        { c: 6, v: wnum(num(it.gw)), t: 'n', s: ST.n2 },
         { c: 7, v: cnum(num(it.cbm)), t: 'n', s: ST.n3 }
       ]);
     });
     pl.add([
       { c: 0, v: 'TOTAL', s: ST.tl, span: 3 }, { c: 3, v: T.qty || '', t: 'n', s: ST.tn0 }, { c: 4, v: '', s: ST.tl },
-      { c: 5, v: wnum(T.nw), t: 'n', s: ST.tn3 }, { c: 6, v: wnum(T.gw), t: 'n', s: ST.tn3 }, { c: 7, v: cnum(T.cbm), t: 'n', s: ST.tn3 }
+      { c: 5, v: wnum(T.nw), t: 'n', s: ST.tn2 }, { c: 6, v: wnum(T.gw), t: 'n', s: ST.tn2 }, { c: 7, v: cnum(T.cbm), t: 'n', s: ST.tn3 }
     ], 20);
     footRows(pl, m, 8);
 

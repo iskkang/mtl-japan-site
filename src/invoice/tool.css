@@ -8,7 +8,7 @@
 .inv-clear{color:var(--mute)}
 .inv-clear:hover{background:var(--soft);color:var(--ink)}
 .inv-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
-.inv-form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 20px 20px;margin:0}
+.inv-form{display:block;max-width:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 20px 20px;margin:0}
 .inv-fs{border:0;margin:0;padding:16px 0;min-width:0}
 .inv-fs+.inv-fs{border-top:1px solid var(--line)}
 .inv-fs legend{font:800 13px/1 var(--fb);color:var(--acc-ink);letter-spacing:.02em;padding:0;margin:0 0 12px}
@@ -72,7 +72,7 @@
 .doc-box p{margin:0;font-size:8pt;line-height:1.5;color:#24363d;white-space:pre-line}
 .doc-kv{width:100%;border-collapse:collapse;margin-top:3mm;table-layout:fixed}
 .doc-kv th,.doc-kv td{border:.5pt solid #b9c1c7;padding:1.6mm 2.2mm;font-size:8pt;vertical-align:top}
-.doc-kv th{background:#f2f4f5;font-weight:700;width:16mm;white-space:nowrap;color:#24363d}
+.doc-kv th{background:#f2f4f5;font-weight:700;color:#24363d;line-height:1.35}
 .doc-kv td{font-size:8.2pt}
 
 /* items table */
