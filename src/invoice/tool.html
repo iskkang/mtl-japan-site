@@ -1,0 +1,91 @@
+<section class="band" id="gen"><div class="wrap">
+<div class="inv-top">
+<div>
+<h2 class="inv-h2">インボイス・パッキングリスト 作成ツール</h2>
+<p class="inv-sub">左の欄を埋めると、下のA4プレビューがその場で更新されます。入力内容はご利用のブラウザにだけ保存され、どこにも送信されません。登録は不要です。</p>
+</div>
+<div class="inv-acts">
+<button type="button" class="btn sec inv-sm" data-act="sample">サンプルを入力</button>
+<button type="button" class="btn inv-sm inv-clear" data-act="clear">入力をクリア</button>
+</div>
+</div>
+<div class="inv-grid">
+<form class="inv-form" id="invForm" autocomplete="off" novalidate>
+<fieldset class="inv-fs"><legend>Shipper（輸出者）</legend>
+<div class="inv-fg">
+<label class="inv-w2">会社名 / Company<input type="text" name="shipperName" placeholder="例：株式会社サンプル商事 / Sample Trading Co., Ltd."></label>
+<label class="inv-w2">住所 / Address<textarea name="shipperAddr" rows="2" placeholder="例：〒100-0005 東京都千代田区丸の内1-1-1 サンプルビル5F"></textarea></label>
+<label>TEL / Email<input type="text" name="shipperTel" placeholder="+81-3-1234-5678"></label>
+<label>担当 / Attn.<input type="text" name="shipperAttn" placeholder="輸出課 山田"></label>
+</div></fieldset>
+<fieldset class="inv-fs"><legend>Consignee（輸入者）</legend>
+<div class="inv-fg">
+<label class="inv-w2">会社名 / Company<input type="text" name="consigneeName" placeholder="例：Hanul Trading Co., Ltd."></label>
+<label class="inv-w2">住所 / Address<textarea name="consigneeAddr" rows="2" placeholder="例：110 Sejong-daero, Jung-gu, Seoul, Korea"></textarea></label>
+<label>TEL / Email<input type="text" name="consigneeTel" placeholder="+82-2-1234-5678"></label>
+<label>担当 / Attn.<input type="text" name="consigneeAttn" placeholder="Import Dept."></label>
+</div></fieldset>
+<fieldset class="inv-fs"><legend>書類情報 / Document</legend>
+<div class="inv-fg">
+<label>Invoice No.<input type="text" name="invoiceNo" placeholder="例：MTL-2026-0012"></label>
+<label>発行日 / Date<input type="date" name="date"></label>
+<label>インコタームズ<select name="incoterms"><option value="">（指定なし）</option><option>EXW</option><option>FCA</option><option>FAS</option><option>FOB</option><option>CFR</option><option>CIF</option><option>CPT</option><option>CIP</option><option>DAP</option><option>DPU</option><option>DDP</option></select></label>
+<label>条件の場所 / Place<input type="text" name="incoPlace" placeholder="例：Busan（CIF Busan）"></label>
+<label>通貨 / Currency<select name="currency"><option value="USD">USD — 米ドル</option><option value="JPY">JPY — 円</option><option value="KRW">KRW — ウォン</option><option value="EUR">EUR — ユーロ</option><option value="CNY">CNY — 人民元</option></select></label>
+<label>支払条件 / Payment<input type="text" name="payment" placeholder="例：T/T 30 days after B/L"></label>
+</div></fieldset>
+<fieldset class="inv-fs"><legend>輸送情報 / Shipment</legend>
+<div class="inv-fg">
+<label>積出港 / Port of Loading<input type="text" name="pol" placeholder="例：Tokyo, Japan"></label>
+<label>仕向港 / Port of Destination<input type="text" name="pod" placeholder="例：Busan, Korea"></label>
+<label>原産国 / Country of Origin<input type="text" name="origin" placeholder="例：Japan"></label>
+<label>船名・便名 / Vessel / Flight<input type="text" name="vessel" placeholder="例：ONE HARMONY V.028E"></label>
+<label>B/L・AWB No.<input type="text" name="bl" placeholder="例：MTLJT2412001"></label>
+<label>荷印 / Marks &amp; Nos.<input type="text" name="marks" placeholder="例：MTL / BUSAN / C/No.1-3"></label>
+</div></fieldset>
+<fieldset class="inv-fs"><legend>品目 / Items</legend>
+<div class="inv-items">
+<div class="inv-ithead" aria-hidden="true"><span>品名 / Description</span><span>HS Code</span><span>数量</span><span>単位</span><span>単価</span><span>N.W.(kg)</span><span>G.W.(kg)</span><span>CBM</span><span>金額</span><span></span></div>
+<div id="rows"></div>
+<button type="button" class="addr" id="addBtn">＋ 品目を追加</button>
+<p class="inv-note">金額は「数量 × 単価」で自動計算します。重量・CBMは任意で、空欄の行は集計に入りません。</p>
+</div>
+</fieldset>
+</form>
+<aside class="inv-side">
+<div class="inv-sum">
+<p class="inv-sumk">合計金額 / TOTAL</p>
+<p class="inv-big" id="sumAmt">—</p>
+<dl>
+<dt>数量合計</dt><dd id="sumQty">—</dd>
+<dt>N.W. 合計</dt><dd id="sumNw">—</dd>
+<dt>G.W. 合計</dt><dd id="sumGw">—</dd>
+<dt>CBM 合計</dt><dd id="sumCbm">—</dd>
+<dt>品目数</dt><dd id="sumRows">—</dd>
+</dl>
+</div>
+<button type="button" class="btn pri inv-full" data-act="print">PDF保存 / 印刷</button>
+<button type="button" class="btn sec inv-full inv-xlb" data-act="xlsx">Excel（.xlsx）を保存</button>
+<p class="inv-hint">Excelは「Commercial Invoice」と「Packing List」の2シートで出力します。PDFは印刷ダイアログで送信先に「PDFに保存」を選び、用紙A4・余白は既定のままでかまいません。</p>
+</aside>
+</div>
+</div></section>
+<section class="band inv-pvband" id="preview"><div class="wrap">
+<div class="inv-pvhead">
+<h2 class="inv-h2">A4プレビュー</h2>
+<div class="inv-tabs" role="tablist" aria-label="プレビューする書類">
+<button type="button" role="tab" id="tab-ci" aria-selected="true" aria-controls="ci" data-view="ci">Commercial Invoice</button>
+<button type="button" role="tab" id="tab-pl" aria-selected="false" aria-controls="pl" data-view="pl">Packing List</button>
+</div>
+<div class="inv-acts">
+<button type="button" class="btn pri" data-act="print">PDF保存 / 印刷</button>
+<button type="button" class="btn sec inv-xlb" data-act="xlsx">Excel（.xlsx）</button>
+</div>
+</div>
+<p class="inv-warn" id="warn" hidden></p>
+<div class="inv-pv" id="pvWrap"><div class="inv-stage" id="stage">
+<div class="sheet" id="ci" role="tabpanel" aria-labelledby="tab-ci" aria-label="Commercial Invoice プレビュー"></div>
+<div class="sheet" id="pl" role="tabpanel" aria-labelledby="tab-pl" aria-label="Packing List プレビュー"></div>
+</div></div>
+<p class="inv-note inv-pvnote">プレビューは入力内容をそのまま反映します。実際の通関では、仕向国・品目・条件により必要な記載が異なります。最終的な書類の内容は、取引先と通関業者にご確認ください。</p>
+</div></section>

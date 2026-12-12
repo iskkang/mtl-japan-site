@@ -162,12 +162,26 @@ const gnav = cur => `<nav class="gnav" aria-label="実務ガイド">${GUIDES.map
 const crumbs = (...items) => [['MTL JAPAN', '/'], ...items].map(([n, u], i, a) => i < a.length - 1 ? `<a href="${u}">${esc(n)}</a>` : esc(n)).join(' ／ ');
 const bc = (...items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['MTL JAPAN', '/'], ...items].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: BASE + u })) });
 
+// The invoice / packing-list generator is an app rather than an article: its markup, styles and
+// client script live in src/invoice/ so the tool can be edited without touching this build.
+const invoiceDir = path.join(here, 'invoice');
+const INVOICE_TOOL = fs.readFileSync(path.join(invoiceDir, 'tool.html'), 'utf8');
+const INVOICE_CSS = fs.readFileSync(path.join(invoiceDir, 'tool.css'), 'utf8');
+const INVOICE_JS = fs.readFileSync(path.join(invoiceDir, 'app.js'), 'utf8');
+
 for (const g of GUIDES) {
   const url = `${BASE}/guide/${g.slug}/`;
-  const main = `<section class="band"><div class="wrap gbody">${g.tool ? TOOL : ''}${g.body}${g.faq ? `<h2>よくあるご質問</h2><div class="faq">${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}</div></section>${SERVICES}`;
+  const faq = g.faq ? `<h2>よくあるご質問</h2><div class="faq">${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : '';
+  const isApp = g.tool === 'invoice';
+  const main = isApp
+    ? `${INVOICE_TOOL}<section class="band"><div class="wrap gbody">${g.body}${faq}</div></section>${SERVICES}`
+    : `<section class="band"><div class="wrap gbody">${g.tool ? TOOL : ''}${g.body}${faq}</div></section>${SERVICES}`;
   const jsonld = [bc(['アカデミー', '/guide/'], [g.nav, `/guide/${g.slug}/`]),
-    { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'ja', author: ORG, publisher: ORG, mainEntityOfPage: url, ...(g.date ? { datePublished: g.date, dateModified: g.date } : {}) }, ...(g.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])];
-  const html = shell({ url, title: g.title, desc: g.desc, jsonld, crumb: crumbs(['アカデミー', '/guide/'], [g.nav, '']), kick: '国際物流 実務ガイド', h1: g.h1, lead: g.lead, main, nav: gnav(g.slug) });
+    { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'ja', author: ORG, publisher: ORG, mainEntityOfPage: url, ...(g.date ? { datePublished: g.date, dateModified: g.date } : {}) },
+    ...(isApp ? [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: g.h1, description: g.desc, url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'ja', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, publisher: ORG }] : []),
+    ...(g.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])];
+  let html = shell({ url, title: g.title, desc: g.desc, jsonld, crumb: crumbs(['アカデミー', '/guide/'], [g.nav, '']), kick: isApp ? '無料ツール' : '国際物流 実務ガイド', h1: g.h1, lead: g.lead, main, nav: gnav(g.slug) });
+  if (isApp) html = html.replace('</style>', () => INVOICE_CSS + '\n</style>').replace('</main>', () => `</main>\n<script>\n${INVOICE_JS}</script>`);
   fs.mkdirSync(path.join(out, 'guide', g.slug), { recursive: true });
   fs.writeFileSync(path.join(out, 'guide', g.slug, 'index.html'), html);
   console.log('guide/' + g.slug, (html.length / 1024).toFixed(1) + 'KB');
