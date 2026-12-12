@@ -429,9 +429,17 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 .inv-pv{display:flex;justify-content:center;overflow:auto;padding:2px 0}
 .inv-stage{position:relative;flex:none}
 .inv-pvnote{max-width:70ch;margin:14px auto 0;text-align:center}
-.sheet{width:210mm;min-height:297mm;background:#fff;box-shadow:0 10px 30px rgba(10,30,40,.14);padding:13mm 12mm;color:#10232a;font-family:var(--fb);font-size:9pt;line-height:1.45;transform-origin:top center;box-sizing:border-box}
+.sheet{width:210mm;min-height:297mm;background:#fff;box-shadow:0 10px 30px rgba(10,30,40,.14);padding:13mm 12mm;color:#10232a;font-family:var(--fb);font-size:9pt;line-height:1.45;transform-origin:top left;box-sizing:border-box}
 .sheet[hidden]{display:none}
 .sheet+.sheet{margin-top:22px}
+/* The site's global mobile rule turns every table into stacked cards (style.css, ≤600px).
+   The A4 document is a fixed 210mm page, so it keeps real tables at every viewport width. */
+.sheet table{display:table;border-collapse:collapse;font-size:9pt}
+.sheet thead{display:table-header-group}
+.sheet tbody{display:table-row-group}
+.sheet tr{display:table-row;padding:0;border:0}
+.sheet th,.sheet td{display:table-cell}
+.sheet td[data-l]::before{content:none}
 
 /* document inside the A4 sheet */
 .doc{display:flex;flex-direction:column;min-height:100%}
@@ -530,7 +538,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <section class="band" id="gen"><div class="wrap">
 <div class="inv-top">
 <div>
-<h2 class="inv-h2">インボイス・パッキングリスト 作成ツール</h2>
+<h2 class="inv-h2">① 取引条件と品目を入力</h2>
 <p class="inv-sub">左の欄を埋めると、下のA4プレビューがその場で更新されます。入力内容はご利用のブラウザにだけ保存され、どこにも送信されません。登録は不要です。</p>
 </div>
 <div class="inv-acts">
@@ -601,7 +609,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 </div></section>
 <section class="band inv-pvband" id="preview"><div class="wrap">
 <div class="inv-pvhead">
-<h2 class="inv-h2">A4プレビュー</h2>
+<h2 class="inv-h2">② A4プレビュー</h2>
 <div class="inv-tabs" role="tablist" aria-label="プレビューする書類">
 <button type="button" role="tab" id="tab-ci" aria-selected="true" aria-controls="ci" data-view="ci">Commercial Invoice</button>
 <button type="button" role="tab" id="tab-pl" aria-selected="false" aria-controls="pl" data-view="pl">Packing List</button>
