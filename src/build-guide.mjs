@@ -166,7 +166,7 @@ for (const g of GUIDES) {
   const url = `${BASE}/guide/${g.slug}/`;
   const main = `<section class="band"><div class="wrap gbody">${g.tool ? TOOL : ''}${g.body}${g.faq ? `<h2>よくあるご質問</h2><div class="faq">${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}</div></section>${SERVICES}`;
   const jsonld = [bc(['アカデミー', '/guide/'], [g.nav, `/guide/${g.slug}/`]),
-    { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'ja', author: ORG, publisher: ORG, mainEntityOfPage: url }, ...(g.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])];
+    { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'ja', author: ORG, publisher: ORG, mainEntityOfPage: url, ...(g.date ? { datePublished: g.date, dateModified: g.date } : {}) }, ...(g.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])];
   const html = shell({ url, title: g.title, desc: g.desc, jsonld, crumb: crumbs(['アカデミー', '/guide/'], [g.nav, '']), kick: '国際物流 実務ガイド', h1: g.h1, lead: g.lead, main, nav: gnav(g.slug) });
   fs.mkdirSync(path.join(out, 'guide', g.slug), { recursive: true });
   fs.writeFileSync(path.join(out, 'guide', g.slug, 'index.html'), html);
