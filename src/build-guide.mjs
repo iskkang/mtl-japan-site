@@ -60,6 +60,41 @@ const extra = `
 .faq p{margin:0 0 16px;color:var(--mute)}
 `;
 
+// Styles for the MIPU blocks, injected only into the pages that show them (hub, invoice, DG).
+const MIPU_CSS = `/* MIPU（ミプ） — MTL公式マスコット。アカデミーの案内役として、ハブの導入カードと各ガイドの
+   ワンポイント・カードにだけ使う。主要なB2Bページ（トップ・見積・問い合わせ）には置かない。 */
+.mipu-intro{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:28px;align-items:center;margin:0 0 26px;padding:24px 28px;background:linear-gradient(135deg,#F0FDFA 0%,#F6FBFD 60%,#FFF9E8 100%);border:1px solid #C6EDE6;border-radius:18px}
+.mipu-kick{display:inline-block;margin:0 0 10px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
+.mipu-name{margin:0 0 10px;font:900 clamp(22px,2.4vw,28px)/1.25 var(--fh);color:#0F2942}
+.mipu-name span{margin-left:8px;font:800 12px Archivo,var(--fb);letter-spacing:.14em;color:#0F766E;vertical-align:2px}
+.mipu-copy{margin:0;font-size:15px;line-height:1.8;color:var(--mute);max-width:52ch}
+.mipu-intro figure{margin:0;display:flex;justify-content:center}
+.mipu-intro img{width:100%;max-width:248px;height:auto;filter:drop-shadow(0 12px 22px rgba(15,41,66,.14))}
+.mipu-tip{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 26px;padding:16px 20px 16px 14px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px}
+.mipu-tip img{width:84px;height:auto;display:block}
+.mipu-tip .mipu-kick{margin-bottom:8px}
+.mipu-tip p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.mipu-tip a{color:#0F766E;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.4)}
+.mipu-tip a:hover{border-bottom-color:#0F766E}
+@media(max-width:760px){.mipu-intro{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px}.mipu-intro figure{order:-1;justify-content:flex-start}.mipu-intro img{max-width:150px}}
+@media(max-width:520px){.mipu-tip{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.mipu-tip img{width:62px}.mipu-tip p{font-size:14px}}
+`;
+
+// MIPU（ミプ） blocks. One pose is used everywhere so the character reads the same on every page.
+const MIPU_PICTURE = (w, alt, lazy) => `<picture><source srcset="/mipu.webp" type="image/webp"><img src="/mipu.png" alt="${esc(alt)}" width="${w}" height="${Math.round(w * 892 / 800)}"${lazy ? ' loading="lazy"' : ''} decoding="async"></picture>`;
+const MIPU_INTRO = `<div class="mipu-intro">
+<div>
+<p class="mipu-kick">MTL 公式マスコット</p>
+<p class="mipu-name">ミプ<span>MIPU</span></p>
+<p class="mipu-copy">「世界の物流を、ひとつにつなぐ」をモットーに、貿易・物流の学びを案内するマスコットです。ガイドの各ページでは、つまずきやすいところに「ミプのワンポイント」を添えています。</p>
+</div>
+<figure>${MIPU_PICTURE(248, 'MTL公式マスコット「ミプ（MIPU）」', false)}</figure>
+</div>`;
+const mipuTip = t => `<aside class="mipu-tip">${MIPU_PICTURE(84, 'MTL公式マスコット ミプ（MIPU）', true)}
+<div><p class="mipu-kick">ミプのワンポイント</p>
+<p>${t.text}${t.link ? ` <a href="${t.link.href}">${esc(t.link.label)}</a>` : ''}</p></div>
+</aside>`;
+
 const TOOL = `
 <div class="calc" id="cbm">
 <div class="in">
@@ -192,15 +227,17 @@ for (const g of GUIDES) {
   const url = `${BASE}/guide/${g.slug}/`;
   const faq = g.faq ? `<h2>よくあるご質問</h2><div class="faq">${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : '';
   const isApp = g.tool === 'invoice';
+  const tip = g.mipuTip ? mipuTip(g.mipuTip) : '';
   const main = isApp
-    ? `${INVOICE_TOOL}<section class="band"><div class="wrap gbody">${g.body}${faq}</div></section>${INVOICE_SERVICES}`
-    : `<section class="band"><div class="wrap gbody">${g.tool ? TOOL : ''}${g.body}${faq}</div></section>${SERVICES}`;
+    ? `${INVOICE_TOOL}<section class="band"><div class="wrap gbody">${tip}${g.body}${faq}</div></section>${INVOICE_SERVICES}`
+    : `<section class="band"><div class="wrap gbody">${g.tool ? TOOL : ''}${tip}${g.body}${faq}</div></section>${SERVICES}`;
   const jsonld = [bc(['アカデミー', '/guide/'], [g.nav, `/guide/${g.slug}/`]),
     { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'ja', author: ORG, publisher: ORG, mainEntityOfPage: url, ...(g.date ? { datePublished: g.date, dateModified: g.date } : {}) },
     ...(isApp ? [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: g.h1, description: g.desc, url, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'ja', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, publisher: ORG }] : []),
     ...(g.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])];
   let html = shell({ url, title: g.title, desc: g.desc, jsonld, crumb: crumbs(['アカデミー', '/guide/'], [g.nav, '']), kick: isApp ? '無料ツール' : '国際物流 実務ガイド', h1: g.h1, lead: g.lead, main, nav: gnav(g.slug) });
   if (isApp) html = html.replace('</style>', () => INVOICE_CSS + '\n</style>').replace('</main>', () => `</main>\n<script>\n${INVOICE_JS}</script>`);
+  if (tip) html = html.replace('</style>', () => MIPU_CSS + '\n</style>');
   fs.mkdirSync(path.join(out, 'guide', g.slug), { recursive: true });
   fs.writeFileSync(path.join(out, 'guide', g.slug, 'index.html'), html);
   console.log('guide/' + g.slug, (html.length / 1024).toFixed(1) + 'KB');
@@ -236,6 +273,7 @@ for (const g of GUIDES) {
 @media(max-width:760px){.acfeat{grid-template-columns:minmax(0,1fr)}.acf{padding:24px 20px}}
 </style>`;
   const main = `${acss}<section class="band"><div class="wrap gbody">
+${MIPU_INTRO}
 <div class="acpills"><span>完全無料</span><span>登録不要</span><span>本試験と同じ形式</span><span>全問解説付き</span></div>
 <h2 class="acsec">試験対策 <small>EXAM PREP</small></h2>
 <div class="acfeat">
@@ -243,7 +281,7 @@ ${feat('/guide/tsukanshi/', 'tsk', icoBook, '国家資格', '通関士試験 学
 ${feat('/guide/mock-exam/', 'bjm', icoCheck, '検定対策', '貿易実務 模擬試験（C級レベル）', '本番と同じ4つの出題形式・65問・60分。300問の問題バンクから毎回出題し、分野ごとの弱点がわかります。', ['300問バンク', '65問・150点', '分野別練習'], '模擬試験に挑戦')}
 </div>
 <h2 class="acsec">国際物流 実務ガイド <small>PRACTICAL GUIDES</small></h2><div class="gcards">${GUIDES.map(g => card(`/guide/${g.slug}/`, g.h1, g.lead.split('。')[0] + '。')).join('')}</div></div></section>${SERVICES}`;
-  const html = shell({ url, title, desc, jsonld: [bc(['アカデミー', '/guide/'])], crumb: crumbs(['アカデミー', '']), kick: 'MTL ACADEMY', h1: 'MTL アカデミー', lead: '貿易・物流の仕事に必要な知識を、無料で学べる場所です。通関士試験と貿易実務検定の対策教材、輸出入担当者のための実務ガイドを公開しています。', main, nav: '' });
+  const html = shell({ url, title, desc, jsonld: [bc(['アカデミー', '/guide/'])], crumb: crumbs(['アカデミー', '']), kick: 'MTL ACADEMY', h1: 'MTL アカデミー', lead: '貿易・物流の仕事に必要な知識を、無料で学べる場所です。通関士試験と貿易実務検定の対策教材、輸出入担当者のための実務ガイドを公開しています。', main, nav: '' }).replace('</style>', () => MIPU_CSS + '\n</style>');
   fs.mkdirSync(path.join(out, 'guide'), { recursive: true });
   fs.writeFileSync(path.join(out, 'guide', 'index.html'), html);
   console.log('guide/', (html.length / 1024).toFixed(1) + 'KB');

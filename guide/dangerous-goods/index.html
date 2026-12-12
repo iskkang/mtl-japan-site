@@ -377,6 +377,24 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 .faq summary::-webkit-details-marker{display:none}
 .faq p{margin:0 0 16px;color:var(--mute)}
 
+/* MIPU（ミプ） — MTL公式マスコット。アカデミーの案内役として、ハブの導入カードと各ガイドの
+   ワンポイント・カードにだけ使う。主要なB2Bページ（トップ・見積・問い合わせ）には置かない。 */
+.mipu-intro{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:28px;align-items:center;margin:0 0 26px;padding:24px 28px;background:linear-gradient(135deg,#F0FDFA 0%,#F6FBFD 60%,#FFF9E8 100%);border:1px solid #C6EDE6;border-radius:18px}
+.mipu-kick{display:inline-block;margin:0 0 10px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
+.mipu-name{margin:0 0 10px;font:900 clamp(22px,2.4vw,28px)/1.25 var(--fh);color:#0F2942}
+.mipu-name span{margin-left:8px;font:800 12px Archivo,var(--fb);letter-spacing:.14em;color:#0F766E;vertical-align:2px}
+.mipu-copy{margin:0;font-size:15px;line-height:1.8;color:var(--mute);max-width:52ch}
+.mipu-intro figure{margin:0;display:flex;justify-content:center}
+.mipu-intro img{width:100%;max-width:248px;height:auto;filter:drop-shadow(0 12px 22px rgba(15,41,66,.14))}
+.mipu-tip{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 26px;padding:16px 20px 16px 14px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px}
+.mipu-tip img{width:84px;height:auto;display:block}
+.mipu-tip .mipu-kick{margin-bottom:8px}
+.mipu-tip p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.mipu-tip a{color:#0F766E;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.4)}
+.mipu-tip a:hover{border-bottom-color:#0F766E}
+@media(max-width:760px){.mipu-intro{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px}.mipu-intro figure{order:-1;justify-content:flex-start}.mipu-intro img{max-width:150px}}
+@media(max-width:520px){.mipu-tip{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.mipu-tip img{width:62px}.mipu-tip p{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -393,7 +411,10 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <p class="lead">乙4・毒劇・IATA DGR・IMDGは、どれも「危険物」を扱うための資格・規則ですが、決めている範囲が違います。このガイドは、4つのレッスンと4つの貨物事例、5問の確認テストで、SDS第14項の読み取りから、実際の判定・梱包・書類までを一続きに学ぶ教材です。所要時間の目安は40分です。</p>
 <nav class="gnav" aria-label="実務ガイド"><a href="/guide/freight-cost/">国際輸送の費用</a><a href="/guide/incoterms/">インコタームズ早見表</a><a href="/guide/cbm-calculator/">容積重量・CBM計算</a><a href="/guide/invoice-generator/">インボイス作成</a><a href="/guide/epa-origin/">EPA・原産地証明</a><a href="/guide/dangerous-goods/" aria-current="page">危険物資格と実務</a><a href="/guide/mock-exam/">模擬試験</a><a href="/guide/tsukanshi/">通関士試験</a></nav>
 </div></section>
-<section class="band"><div class="wrap gbody">
+<section class="band"><div class="wrap gbody"><aside class="mipu-tip"><picture><source srcset="/mipu.webp" type="image/webp"><img src="/mipu.png" alt="MTL公式マスコット ミプ（MIPU）" width="84" height="94" loading="lazy" decoding="async"></picture>
+<div><p class="mipu-kick">ミプのワンポイント</p>
+<p>「これは危険物か」で迷ったら、まずSDSの第14項を見てください。UN番号・クラス・容器等級（PG）の3点が揃えば、船社や航空会社への確認もそこから始められます。 <a href="#l4">SDS第14項の読み方へ</a></p></div>
+</aside>
 <style>
 .dg-goal{margin:16px 0 20px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--deep);border-radius:10px;font-size:15px}
 .dg-goal b{color:var(--deep)}
