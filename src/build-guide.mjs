@@ -166,6 +166,21 @@ const bc = (...items) => ({ '@context': 'https://schema.org', '@type': 'Breadcru
 // client script live in src/invoice/ so the tool can be edited without touching this build.
 const invoiceDir = path.join(here, 'invoice');
 const INVOICE_TOOL = fs.readFileSync(path.join(invoiceDir, 'tool.html'), 'utf8');
+// The generator page closes with a CTA about the documents it produces — the shared SERVICES block
+// pitches the Central Asia inland route, which does not fit a page about invoices and packing lists.
+const INVOICE_SERVICES = `
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<p class="kick">輸送・通関のご相談</p>
+<h2>書類の準備ができたら、実際の輸送手配へ</h2>
+<p class="lead">作成したインボイス・パッキングリストをもとに、海上（FCL・LCL）・航空輸送から、日本側の輸出入通関・国内輸送まで一貫して手配します。中国・東南アジア・ロシア極東・中東・欧米などへの海上・航空輸送、中央アジア・モンゴル向けの鉄道・トラック輸送まで、航路ごとにご案内します。</p>
+<ul class="gl">
+<li><b>書類から手配まで一つの窓口</b>：インボイスの内容をもとに、輸送方法の選定、B/L・パッキングリストとの照合、通関手配までを同じ担当が進めます。</li>
+<li><b>コンテナ1本に満たない貨物も</b>：LCLの混載でお預かりし、決まったスケジュールで出荷します。</li>
+<li><b>日本語・英語・中国語・ロシア語で対応</b>：仕向地の取引先や通関業者とのやり取りも支援します。</li>
+</ul>
+<p class="note">仕向地・品名・数量（重量・寸法）・インコタームズが決まっていれば、通関に必要な書類とあわせてお見積りします。<a href="/#contact">お問い合わせフォーム</a>または sales_japan@mtlship.com までご連絡ください。</p>
+<div class="rel"><a href="/guide/freight-cost/">国際輸送の費用の内訳</a><a href="/guide/incoterms/">インコタームズ早見表</a><a href="/guide/cbm-calculator/">容積重量・CBM計算</a><a href="/guide/epa-origin/">EPA・原産地証明</a><a href="/#services">輸送サービス一覧</a></div>
+</div></section>`;
 const INVOICE_CSS = fs.readFileSync(path.join(invoiceDir, 'tool.css'), 'utf8');
 const INVOICE_JS = fs.readFileSync(path.join(invoiceDir, 'app.js'), 'utf8');
 
@@ -174,7 +189,7 @@ for (const g of GUIDES) {
   const faq = g.faq ? `<h2>よくあるご質問</h2><div class="faq">${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : '';
   const isApp = g.tool === 'invoice';
   const main = isApp
-    ? `${INVOICE_TOOL}<section class="band"><div class="wrap gbody">${g.body}${faq}</div></section>${SERVICES}`
+    ? `${INVOICE_TOOL}<section class="band"><div class="wrap gbody">${g.body}${faq}</div></section>${INVOICE_SERVICES}`
     : `<section class="band"><div class="wrap gbody">${g.tool ? TOOL : ''}${g.body}${faq}</div></section>${SERVICES}`;
   const jsonld = [bc(['アカデミー', '/guide/'], [g.nav, `/guide/${g.slug}/`]),
     { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'ja', author: ORG, publisher: ORG, mainEntityOfPage: url, ...(g.date ? { datePublished: g.date, dateModified: g.date } : {}) },
