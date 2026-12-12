@@ -29,6 +29,10 @@ const extra = `
 .src{font-size:13px;color:var(--mute);margin:4px 0 16px}
 .facts2{margin-top:8px}
 .ctab{background:var(--ink);color:#fff}.ctab .lead{color:rgba(255,255,255,.8)}
+/* The related-link pills (.rel a, white background from style.css) sit inside the dark CTA band,
+   where text inherits #fff — white on white. Give them the dark-band treatment on every width. */
+.ctab .rel a{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.ctab .rel a:hover{border-color:#fff;color:#fff}
 .gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
 .gcards a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none}
 .gcards a:hover{border-color:var(--acc)}.gcards b{display:block;font-family:var(--fh);font-size:19px;margin-bottom:6px}.gcards span{color:var(--mute);font-size:14px}
