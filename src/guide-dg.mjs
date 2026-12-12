@@ -38,7 +38,7 @@ ${tx(720, exY + 60, '1つの物質が3つに載る', { a: 'end', fs: 10.5, c: C.
 
 // 2) Where each rule applies along the physical flow of a shipment
 const SVG_DG_FLOW = (() => {
-  const n = 5, w = 134, gap = 12, x0 = 24, top = 34, h1 = 74, cy = 140, h2 = 132;
+  const n = 5, w = 134, gap = 12, x0 = 24, top = 34, h1 = 74, cy = 140, h2 = 104;
   const stage = (i, place, what, rule) => {
     const x = x0 + i * (w + gap);
     return `${tx(x + w / 2, top - 10, place, { fs: 12, fw: 700, c: C.ink })}
@@ -50,7 +50,7 @@ ${lines(x + w / 2, cy + 22, rule, { lh: 15, fs: 10.5, c: C.mute })}
 `;
   };
   const arrow = i => `<path d="M${x0 + i * (w + gap) + w + 1} ${top + h1 / 2}h${gap - 2}" stroke="${C.mute}" stroke-width="1.4" marker-end="url(#dga)"/>`;
-  return `<svg viewBox="0 0 760 300" role="img" aria-label="倉庫・国内輸送・空港や港・船内や機内・相手国で、適用される資格と規則が変わる"><defs><marker id="dga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${C.mute}"/></marker></defs>
+  return `<svg viewBox="0 0 760 272" role="img" aria-label="倉庫・国内輸送・空港や港・船内や機内・相手国で、適用される資格と規則が変わる"><defs><marker id="dga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${C.mute}"/></marker></defs>
 ${stage(0, '① 倉庫・工場', '保管・小分け\nこん包', '消防法：指定数量・\n危険物取扱者（乙4）\n毒劇法：取扱責任者')}
 ${stage(1, '② 国内トラック', '港・空港へ\n運搬', '危険物の運搬基準\n（少量は緩和）\n積載・混載の制限')}
 ${stage(2, '③ 空港・港', '受託・検品\n通関', '航空法・ICAO/IATA\n（7.1／7.2／7.3）\n船舶安全法・IMDG')}
@@ -160,7 +160,7 @@ const QUIZ = `
 <button type="button"><b>ウ</b><span>合計量が1,000Lを超えるまで、指定数量の規制はかからない。</span></button>
 <button type="button"><b>エ</b><span>灯油とガソリンは同じ第4類なので、多いほうの数量だけで判断する。</span></button>
 </div>
-<div class="qz-f" hidden><span class="qz-v"></span>灯油900L÷1,000L＝0.9、ガソリン30L÷200L＝0.15で、合計1.05倍。品名が異なる危険物は倍数を合計して判断するため、指定数量以上となり、製造所等の許可と危険物保安監督者の選任が必要になります。1つずつ見て「どちらも1未満」と判断すると誤ります。<a href="#l1">レッスン1へ</a></div>
+<div class="qz-f" role="status" aria-live="polite" hidden><span class="qz-v"></span>灯油900L÷1,000L＝0.9、ガソリン30L÷200L＝0.15で、合計1.05倍。品名が異なる危険物は倍数を合計して判断するため、指定数量以上となり、製造所等の許可と危険物保安監督者の選任が必要になります。1つずつ見て「どちらも1未満」と判断すると誤ります。<a href="#l1">レッスン1へ</a></div>
 </li>
 <li class="qz-q" data-a="1">
 <p class="qz-n">Q2 ／ 毒劇法</p>
@@ -171,7 +171,7 @@ const QUIZ = `
 <button type="button"><b>ウ</b><span>都道府県知事の許可を受け、3年ごとに更新する。</span></button>
 <button type="button"><b>エ</b><span>輸入する場合は届出だけでよく、責任者の設置は販売業者の義務である。</span></button>
 </div>
-<div class="qz-f" hidden><span class="qz-v"></span>毒物劇物を販売・授与の目的で輸入するには輸入業の登録が必要で（法第3条）、直接取り扱う営業所ごとに専任の毒物劇物取扱責任者を置き（第7条第1項）、30日以内に知事へ届け出ます（同条第3項）。登録は「許可」ではなく「登録」で、有効期間は製造・輸入が5年、販売が6年です。<a href="#l1">レッスン1へ</a></div>
+<div class="qz-f" role="status" aria-live="polite" hidden><span class="qz-v"></span>毒物劇物を販売・授与の目的で輸入するには輸入業の登録が必要で（法第3条）、直接取り扱う営業所ごとに専任の毒物劇物取扱責任者を置き（第7条第1項）、30日以内に知事へ届け出ます（同条第3項）。登録は「許可」ではなく「登録」で、有効期間は製造・輸入が5年、販売が6年です。<a href="#l1">レッスン1へ</a></div>
 </li>
 <li class="qz-q" data-a="1">
 <p class="qz-n">Q3 ／ 航空</p>
@@ -182,7 +182,7 @@ const QUIZ = `
 <button type="button"><b>ウ</b><span>100Wh以下なので、危険物の申告は不要で、一般貨物として出せる。</span></button>
 <button type="button"><b>エ</b><span>リチウム金属電池のUN3090として申告する。</span></button>
 </div>
-<div class="qz-f" hidden><span class="qz-v"></span>電池単体はUN3480（リチウムイオン電池）で、包装指示965。旅客機の貨物室には積めず、貨物機のみです。SOC（充電状態）は30%以下が必須で、区分に応じて危険物申告書とClass 9ラベル、リチウム電池マークが必要になります。100Wh以下でも「非危険物」にはなりません。<a href="#l2">レッスン2へ</a></div>
+<div class="qz-f" role="status" aria-live="polite" hidden><span class="qz-v"></span>電池単体はUN3480（リチウムイオン電池）で、包装指示965。旅客機の貨物室には積めず、貨物機のみです。SOC（充電状態）は30%以下が必須で、区分に応じて危険物申告書とClass 9ラベル、リチウム電池マークが必要になります。100Wh以下でも「非危険物」にはなりません。<a href="#l2">レッスン2へ</a></div>
 </li>
 <li class="qz-q" data-a="1">
 <p class="qz-n">Q4 ／ 海上</p>
@@ -193,7 +193,7 @@ const QUIZ = `
 <button type="button"><b>ウ</b><span>UN3480（リチウムイオン電池）</span></button>
 <button type="button"><b>エ</b><span>UN3166（引火性液体を動力源とする車両）</span></button>
 </div>
-<div class="qz-f" hidden><span class="qz-v"></span>改正42-24で、UN3556（リチウムイオン電池）、UN3557（リチウム金属電池）、UN3558（ナトリウムイオン電池）が新設されました。UN3171は湿式電池などを動力源とする車両に限定され、リチウム電池車は新しい番号で輸送します。ラベルはClass 9Aです。<a href="#l3">レッスン3へ</a></div>
+<div class="qz-f" role="status" aria-live="polite" hidden><span class="qz-v"></span>改正42-24で、UN3556（リチウムイオン電池）、UN3557（リチウム金属電池）、UN3558（ナトリウムイオン電池）が新設されました。UN3171は湿式電池などを動力源とする車両に限定され、リチウム電池車は新しい番号で輸送します。ラベルはClass 9Aです。<a href="#l3">レッスン3へ</a></div>
 </li>
 <li class="qz-q" data-a="1">
 <p class="qz-n">Q5 ／ SDS</p>
@@ -204,7 +204,7 @@ const QUIZ = `
 <button type="button"><b>ウ</b><span>輸出は規制の対象外なので、輸入のときだけ確認すればよい。</span></button>
 <button type="button"><b>エ</b><span>SDSに書かれていない物質は、法律上も危険物にならない。</span></button>
 </div>
-<div class="qz-f" hidden><span class="qz-v"></span>第14項は「該当する場合」に記載する項目で、電池内蔵の機器などでは情報が薄いことがあります。GHSの分類から国連番号や容器等級を機械的に導くこともできません。判定は国連勧告と輸送規則の基準で行い、不明な点はメーカー、船社、航空会社に確認します。<a href="#l4">レッスン4へ</a></div>
+<div class="qz-f" role="status" aria-live="polite" hidden><span class="qz-v"></span>第14項は「該当する場合」に記載する項目で、電池内蔵の機器などでは情報が薄いことがあります。GHSの分類から国連番号や容器等級を機械的に導くこともできません。判定は国連勧告と輸送規則の基準で行い、不明な点はメーカー、船社、航空会社に確認します。<a href="#l4">レッスン4へ</a></div>
 </li>
 </ol>
 <button type="button" class="qz-reset" hidden>もう一度解く</button>
