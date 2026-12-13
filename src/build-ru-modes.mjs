@@ -144,7 +144,7 @@ ${faqHtml(p.faq.items)}
 <section class="band ctab" id="contact"><div class="wrap">
 <h2>${esc(p.cta.h2)}</h2>
 <p class="lead">${esc(p.cta.lead)}</p>
-<div class="ctas"><a class="btn pri" href="/ru/#contact">Форма запроса</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="tel:+81362844506">+81-3-6284-4506</a></div>
+<div class="ctas"><a class="btn pri" href="/ru/#contact">Открыть форму запроса</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="tel:+81362844506">+81-3-6284-4506</a></div>
 </div></section>
 
 </main>`;
