@@ -26,6 +26,8 @@
 - [中文](https://jpn.mtlship.com/zh/)
 - [한국어](https://jpn.mtlship.com/ko/)
 - [Русский](https://jpn.mtlship.com/ru/)
+- [Морские перевозки из Японии — FCL, LCL, SOC-контейнеры (RU)](https://jpn.mtlship.com/ru/sea-freight/): ocean freight from Japan — FCL 20GP/40GP/40HC, LCL from 1 CBM, SOC containers; ports Tokyo, Yokohama, Osaka, Kobe, Nagoya, Hakata and other major and regional ports; routes to China, SE Asia, Vladivostok via Busan, the Middle East (Jebel Ali), Central Asia and Mongolia; Japan-side pickup and export customs clearance
+- [Авиаперевозки из Японии — срочная доставка (RU)](https://jpn.mtlship.com/ru/air-freight/): air freight from Narita (NRT), Haneda (HND) and Kansai (KIX) — urgent auto parts, machinery and semiconductor parts, samples, cosmetics and electronics; chargeable weight (1 m³ ≈ 167 kg); Japan-side pickup and export customs clearance
 - [日本からカザフスタン（アルマティ）への輸送](https://jpn.mtlship.com/kazakhstan/)
 - [日本からキルギス（ビシュケク）への輸送](https://jpn.mtlship.com/kyrgyzstan/)
 - [日本からウズベキスタン（タシケント）への輸送](https://jpn.mtlship.com/uzbekistan/)

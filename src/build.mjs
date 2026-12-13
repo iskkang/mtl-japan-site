@@ -22,6 +22,7 @@ fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="U
   ['/guide/', ...GUIDES.map(g => `/guide/${g.slug}/`), '/guide/mock-exam/', '/guide/tsukanshi/', '/guide/tsukanshi/gyoho/', '/guide/tsukanshi/gyoho/matome/', '/guide/tsukanshi/gyoho/mondai/', '/guide/tsukanshi/kanzei/', '/guide/tsukanshi/kanzei/matome/', '/guide/tsukanshi/kanzei/mondai/', ...(await import('./exam/tsukanshi/gyoho-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/gyoho/${c.id}/`), ...(await import('./exam/tsukanshi/kanzei-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/kanzei/${c.id}/`)].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
   CROSS_PAGES.map(s => `<url><loc>${BASE}/${s}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
   GOODS_PAGES.map(s => `<url><loc>${BASE}/${s}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
+  ['/ru/sea-freight/', '/ru/air-freight/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="ru" href="${BASE}${u}"/></url>`).join('\n') + '\n' +
   ['/intelligence/', '/en/intelligence/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="ja" href="${BASE}/intelligence/"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}/en/intelligence/"/><xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/intelligence/"/></url>`).join('\n') + '\n' +
   '</urlset>\n');
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
@@ -88,11 +89,17 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
   // MYAKU（ミャック）— 日本語ページのお問い合わせフォームに、質問を歓迎する案内役として置く。
   const ctMipu = ja ? `<aside class="ct-guide"><picture><source srcset="/mipu-question.webp" type="image/webp"><img src="/mipu-question.png" alt="MTL公式マスコット ミャック（MYAKU）" width="88" height="122" loading="lazy" decoding="async"></picture>
 <p><b>何から書けばいいか迷ったら。</b>出発地・仕向地・品名の3つだけで大丈夫です。まずはご相談だけでも。</p></aside>` : '';
-  const vals = { ...d, ctmipu: ctMipu, home: m.path, langs, dest, ptlink: ja ? '/partner-lcl/' : '#contact', lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
+  // Russian home page links out to the two dedicated service pages (/ru/sea-freight/, /ru/air-freight/).
+  const ruModes = lg === 'ru' ? {
+    md_sea: '<p><a href="/ru/sea-freight/" style="color:var(--acc-ink)"><b>Подробнее: морские перевозки →</b></a></p>',
+    md_air: '<p><a href="/ru/air-freight/" style="color:var(--acc-ink)"><b>Подробнее: авиаперевозки →</b></a></p>',
+    relmodes: '<div class="rel"><a href="/ru/sea-freight/">Морские перевозки из Японии</a><a href="/ru/air-freight/">Авиаперевозки из Японии</a></div>',
+  } : { md_sea: '', md_air: '', relmodes: '' };
+  const vals = { ...d, ...ruModes, ctmipu: ctMipu, home: m.path, langs, dest, ptlink: ja ? '/partner-lcl/' : '#contact', lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
     soclink: ja ? '/soc-container/' : '#soc', socmore: ja ? ' <a href="/soc-container/">詳しく見る</a>' : '' };
   let html = body.replace(/\{\{(\w+)\}\}/g, (all, k) => {
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
-    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'socmore', 'ctmipu'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
+    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'socmore', 'ctmipu', 'md_sea', 'md_air', 'relmodes'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
   });
   html = html.replace('__T__', JSON.stringify(d.js).replace(/</g, '\\u003c'));
   const dir = lg === 'ja' ? out : path.join(out, lg);
@@ -105,6 +112,9 @@ await import('./build-dest.mjs');
 await import('./build-guide.mjs');
 await import('./build-cross.mjs');
 await import('./build-goods.mjs');
+// Russian service pages are built before build-intel.mjs, whose own run ends with the
+// mobile menu / sticky CTA passes — so those pages always get both.
+await import('./build-ru-modes.mjs');
 await import('./build-intel.mjs');
 await import('./post-mmenu.mjs');
 await import('./post-mcta.mjs');
