@@ -151,6 +151,13 @@ const $=id=>document.getElementById(id);let rows=[[120,100,100,2,40]];
 try{const s=JSON.parse(localStorage.getItem('mtljp-cbm'));if(Array.isArray(s)&&s.length)rows=s}catch(e){}
 const n=v=>Math.max(0,parseFloat(v)||0),f1=v=>v.toLocaleString('ja-JP',{maximumFractionDigits:1}),f3=v=>v.toLocaleString('ja-JP',{minimumFractionDigits:3,maximumFractionDigits:3});
 const L=['縦','横','高さ','箱数','1箱の重量'];
+// GA4: one cbm_calculate per burst of edits (1.2s idle), capped per page view so typing does not spam.
+// Only the transport type, the number of box rows and a CBM bucket are sent — never the entered values.
+const track=(t,p)=>{try{if(window.gtag)gtag('event',t,p)}catch(e){}};
+const tb=v=>v<0.5?'under_0.5':v<1?'0.5_to_1':v<5?'1_to_5':v<20?'5_to_20':'over_20';
+let pcT=0,pcN=0;
+function ping(){clearTimeout(pcT);pcT=setTimeout(()=>{const r=calc();if(pcN>=8)return;pcN++;const m=$('cm').value;
+ track('cbm_calculate',{transport:m==='lcl'?'lcl':m==='5000'?'courier':'air',box_rows:rows.length,cbm_bucket:tb(r.cbm)})},1200)}
 function draw(){$('rows').innerHTML=rows.map((r,i)=>'<div class="prow">'+r.map((v,j)=>'<label><span class="hp">'+L[j]+'</span><input type="number" inputmode="decimal" min="0" step="'+(j===4?'0.1':'1')+'" value="'+n(v)+'" data-i="'+i+'" data-j="'+j+'" aria-label="'+(i+1)+'行目 '+L[j]+'"></label>').join('')+'<button type="button" data-del="'+i+'" aria-label="'+(i+1)+'行目を削除"'+(rows.length<2?' disabled':'')+'>×</button></div>').join('')}
 function calc(){const m=$('cm').value;let cm3=0,kg=0;rows.forEach(([l,w,h,q,k])=>{cm3+=n(l)*n(w)*n(h)*n(q);kg+=n(k)*n(q)});
  const cbm=cm3/1e6;$('r1').textContent=f3(cbm)+' m³';$('r2').textContent=f1(cbm*35.94)+' 才';$('r3').textContent=f1(kg)+' kg';
@@ -160,11 +167,13 @@ function calc(){const m=$('cm').value;let cm3=0,kg=0;rows.forEach(([l,w,h,q,k])=
   $('rh').textContent=vw>kg?'容積重量の方が大きいため「容積建て」です。梱包を小さくすると課金重量が下がります。':'実重量の方が大きいため「重量建て」です。'}
  try{localStorage.setItem('mtljp-cbm',JSON.stringify(rows))}catch(e){}
  return{cbm,kg,m}}
-$('rows').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;rows[+t.dataset.i][+t.dataset.j]=n(t.value);calc()});
-$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;rows.splice(+b.dataset.del,1);draw();calc()});
-$('add').addEventListener('click',()=>{rows.push([50,40,40,1,10]);draw();calc()});
-$('cm').addEventListener('change',calc);
-$('toq').addEventListener('click',()=>{const r=calc();try{const q=JSON.parse(localStorage.getItem('mtljp-q')||'{}');
+$('rows').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;rows[+t.dataset.i][+t.dataset.j]=n(t.value);calc();ping()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;rows.splice(+b.dataset.del,1);draw();calc();ping()});
+$('add').addEventListener('click',()=>{rows.push([50,40,40,1,10]);draw();calc();ping()});
+$('cm').addEventListener('change',()=>{calc();ping()});
+$('toq').addEventListener('click',()=>{const r=calc();
+ track('cbm_quote_click',{transport:$('cm').value==='lcl'?'lcl':$('cm').value==='5000'?'courier':'air',box_rows:rows.length,cbm_bucket:tb(r.cbm)});
+ try{const q=JSON.parse(localStorage.getItem('mtljp-q')||'{}');
  q.size=rows.map(([l,w,h,c,k])=>n(l)+'×'+n(w)+'×'+n(h)+'cm ×'+n(c)+'箱（1箱'+n(k)+'kg）').join('、')+' ／ 合計 '+f3(r.cbm)+'m³・'+f1(r.kg)+'kg';
  localStorage.setItem('mtljp-q',JSON.stringify(q))}catch(e){}});
 draw();calc();
