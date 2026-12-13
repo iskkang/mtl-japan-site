@@ -85,11 +85,14 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
   // Hero button to the market intelligence page (ja/en only), opens in a new tab
   const INTEL = { ja: ['/intelligence/', '物流マーケット情報'], en: ['/en/intelligence/', 'Market intelligence'] };
   const intel = INTEL[lg] ? `<a class="btn sec" href="${INTEL[lg][0]}" target="_blank" rel="noopener">${esc(INTEL[lg][1])} <span aria-hidden="true">↗</span><span class="hp">${lg === 'ja' ? '（新しいタブで開きます）' : ' (opens in a new tab)'}</span></a>` : '';
-  const vals = { ...d, home: m.path, langs, dest, ptlink: ja ? '/partner-lcl/' : '#contact', lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
+  // MYAKU（ミャック）— 日本語ページのお問い合わせフォームに、質問を歓迎する案内役として置く。
+  const ctMipu = ja ? `<aside class="ct-guide"><picture><source srcset="/mipu-question.webp" type="image/webp"><img src="/mipu-question.png" alt="MTL公式マスコット ミャック（MYAKU）" width="88" height="122" loading="lazy" decoding="async"></picture>
+<p><b>何から書けばいいか迷ったら。</b>出発地・仕向地・品名の3つだけで大丈夫です。まずはご相談だけでも。</p></aside>` : '';
+  const vals = { ...d, ctmipu: ctMipu, home: m.path, langs, dest, ptlink: ja ? '/partner-lcl/' : '#contact', lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
     soclink: ja ? '/soc-container/' : '#soc', socmore: ja ? ' <a href="/soc-container/">詳しく見る</a>' : '' };
   let html = body.replace(/\{\{(\w+)\}\}/g, (all, k) => {
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
-    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'socmore'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
+    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'socmore', 'ctmipu'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
   });
   html = html.replace('__T__', JSON.stringify(d.js).replace(/</g, '\\u003c'));
   const dir = lg === 'ja' ? out : path.join(out, lg);
