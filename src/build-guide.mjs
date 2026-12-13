@@ -80,8 +80,31 @@ const MIPU_CSS = `/* MIPU（ミプ） — MTL公式マスコット。アカデ�
 @media(max-width:520px){.mipu-tip{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.mipu-tip img{width:62px}.mipu-tip p{font-size:14px}}
 `;
 
-// MIPU（ミプ） blocks. One pose is used everywhere so the character reads the same on every page.
-const MIPU_PICTURE = (w, alt, lazy) => `<picture><source srcset="/mipu.webp" type="image/webp"><img src="/mipu.png" alt="${esc(alt)}" width="${w}" height="${Math.round(w * 892 / 800)}"${lazy ? ' loading="lazy"' : ''} decoding="async"></picture>`;
+// MIPU（ミプ） blocks. The character design stays identical on every page, but the pose
+// follows the page: greeting on the hub, glasses and pointer in the study guides,
+// clipboard in the calculators and invoice tool, check gesture on dangerous goods,
+// magnifying glass on the 404 page.
+const MIPU_POSES = {
+  greet:  { file: 'mipu',        w: 800, h: 892 },
+  study:  { file: 'mipu-study',  w: 800, h: 865 },
+  work:   { file: 'mipu-work',   w: 880, h: 986 },
+  alert:  { file: 'mipu-alert',  w: 800, h: 858 },
+  search: { file: 'mipu-404',    w: 800, h: 807 },
+};
+const MIPU_POSE_BY_SLUG = {
+  'tsukanshi': 'study',
+  'mock-exam': 'study',
+  'incoterms': 'study',
+  'epa-origin': 'study',
+  'invoice-generator': 'work',
+  'cbm-calculator': 'work',
+  'freight-cost': 'work',
+  'dangerous-goods': 'alert',
+};
+const MIPU_PICTURE = (w, alt, lazy, pose = 'greet') => {
+  const p = MIPU_POSES[pose] || MIPU_POSES.greet;
+  return `<picture><source srcset="/${p.file}.webp" type="image/webp"><img src="/${p.file}.png" alt="${esc(alt)}" width="${w}" height="${Math.round(w * p.h / p.w)}"${lazy ? ' loading="lazy"' : ''} decoding="async"></picture>`;
+};
 const MIPU_INTRO = `<div class="mipu-intro">
 <div>
 <p class="mipu-kick">MTL 公式マスコット</p>
@@ -90,7 +113,7 @@ const MIPU_INTRO = `<div class="mipu-intro">
 </div>
 <figure>${MIPU_PICTURE(248, 'MTL公式マスコット「ミプ（MIPU）」', false)}</figure>
 </div>`;
-const mipuTip = t => `<aside class="mipu-tip">${MIPU_PICTURE(84, 'MTL公式マスコット ミプ（MIPU）', true)}
+const mipuTip = (t, pose) => `<aside class="mipu-tip">${MIPU_PICTURE(84, 'MTL公式マスコット ミプ（MIPU）', true, pose)}
 <div><p class="mipu-kick">ミプのワンポイント</p>
 <p>${t.text}${t.link ? ` <a href="${t.link.href}">${esc(t.link.label)}</a>` : ''}</p></div>
 </aside>`;
@@ -227,7 +250,7 @@ for (const g of GUIDES) {
   const url = `${BASE}/guide/${g.slug}/`;
   const faq = g.faq ? `<h2>よくあるご質問</h2><div class="faq">${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : '';
   const isApp = g.tool === 'invoice';
-  const tip = g.mipuTip ? mipuTip(g.mipuTip) : '';
+  const tip = g.mipuTip ? mipuTip(g.mipuTip, MIPU_POSE_BY_SLUG[g.slug]) : '';
   const main = isApp
     ? `${INVOICE_TOOL}<section class="band"><div class="wrap gbody">${tip}${g.body}${faq}</div></section>${INVOICE_SERVICES}`
     : `<section class="band"><div class="wrap gbody">${g.tool ? TOOL : ''}${tip}${g.body}${faq}</div></section>${SERVICES}`;
@@ -373,7 +396,7 @@ const EXAM_CSS = `
   const tip = mipuTip({
     text: 'まず本試験と同じ4形式で1回通して解き、分野別の正答率で弱点を確認してください。間違えた問題は解説の根拠条文と、関連する実務ガイドのページに戻って読み直すと定着します。',
     link: { href: '/guide/tsukanshi/', label: '通関士試験の学習ガイドへ' },
-  });
+  }, 'study');
   const body = `<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap"><div class="gbody">${tip}</div><div id="mx" class="mx"><noscript><p>模擬試験を利用するにはJavaScriptを有効にしてください。</p></noscript></div></div></section>
 <section class="band" style="background:var(--soft)"><div class="wrap gbody">
 <h2>この模擬試験について</h2>
@@ -497,7 +520,7 @@ ${catTable}
     const desc = '通関士試験の科目・配点・出題形式・合格基準と、無料で使える学習教材（基本テキスト・要点まとめ・出題傾向・本試験形式の問題演習）。通関業法と関税法等を公開中。';
     const card = x => `<a href="${T}${x.slug}/"><em>公開中</em><b>${x.name}</b><small>${x.min}分・${x.max}点。テキスト${x.text.CHAPTERS.length}章、問題${x.bank.length}問、本試験形式の模試</small></a>`;
     const main = `<section class="band"><div class="wrap gbody">
-${mipuTip({ text: '通関業法は17問・45点で、前半の語群選択式（5点×5問）だけで25点あります。ここを取りこぼさないことが合格への近道です。テキストで条文を確認してから、同じ章の問題演習に進んでください。', link: { href: '/guide/tsukanshi/gyoho/', label: '通関業法のテキストを読む' } })}
+${mipuTip({ text: '通関業法は17問・45点で、前半の語群選択式（5点×5問）だけで25点あります。ここを取りこぼさないことが合格への近道です。テキストで条文を確認してから、同じ章の問題演習に進んでください。', link: { href: '/guide/tsukanshi/gyoho/', label: '通関業法のテキストを読む' } }, 'study')}
 <h2>学習の進め方（4ステップ）</h2>
 <div class="steps4">
 <div><i>STEP 1</i><b>基本テキスト</b><small>条文に沿って論点を整理。各章に「この章のポイント」付き</small></div>
