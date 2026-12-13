@@ -137,6 +137,16 @@ dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);border-top:1px 
 dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{color:var(--mute);font-size:14px}
 /* contact */
 .ct{background:var(--soft)}
+/* MYAKU — contact guide, sent dialog, footer brand lockup. Asset files keep the /mipu-* names. */
+.ct-guide{display:flex;align-items:center;gap:16px;margin:22px 0 2px;max-width:900px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px;padding:14px 20px 14px 14px}
+.ct-guide picture{flex:none;display:block}
+.ct-guide img{width:88px;height:auto;display:block}
+.ct-guide p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.ct-guide b{color:#0F2942}
+.done-head{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;text-align:left}
+.done-head h3{margin:0}
+.done-head .done-myaku{flex:none;width:60px;height:auto;display:block}
+footer .flock{display:block;width:172px;height:auto;margin:4px 0 12px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:28px;max-width:900px}
 label{display:grid;gap:6px;font-size:14px;font-weight:500}
 label.full{grid-column:1/-1}
@@ -321,6 +331,11 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
   /* room for the bottom bar */
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   footer{padding-bottom:24px}
+  footer .flock{width:140px;margin-bottom:10px}
+  .ct-guide{gap:12px;padding:12px 14px 12px 10px;margin:18px 0 2px}
+  .ct-guide img{width:56px}
+  .ct-guide p{font-size:14px}
+  .done-head .done-myaku{width:52px}
   .mcta{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(10,30,40,.10)}
   .mcta a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:11px;text-decoration:none;font-weight:700;font-size:15px}
   .mcta-t{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13.5px!important;white-space:nowrap}
@@ -413,7 +428,8 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 .mx-score em{font-style:normal;font-weight:700;border-radius:999px;padding:6px 12px;font-size:14px}.mx-score em.pass{background:#e9f7ef;color:#1e6b45}.mx-score em.fail{background:#fff3e8;color:var(--acc-ink)}
 .mx-res h3{margin:26px 0 12px}
 .mx-hero{display:flex;align-items:center;gap:clamp(14px,3vw,28px);margin:4px 0 12px}.mx-hero .mx-score{margin:0 0 6px}
-.mx-face{flex:none;width:clamp(96px,16vw,132px);height:auto;overflow:visible}
+.mx-hero .mx-face-pic{flex:none;display:block;line-height:0}
+.mx-face{flex:none;width:clamp(112px,17vw,152px);height:auto;overflow:visible}
 .mx-msg{margin:0;font-size:15px;color:var(--ink)}.mx-msg b{display:block;font-size:17px;color:var(--deep)}.mx-t8 .mx-msg b,.mx-t9 .mx-msg b{color:var(--acc-ink)}
 @media(prefers-reduced-motion:no-preference){.mx-t9 .mx-face,.mx-t8 .mx-face{animation:mxhop .9s ease-out 2}.mx-t0 .mx-face{animation:mxfall 1.1s cubic-bezier(.5,0,.75,0) both}.mx-t1 .mx-face,.mx-t2 .mx-face{animation:mxshake .5s ease-in-out 2}}
 @keyframes mxhop{0%,100%{transform:translateY(0)}35%{transform:translateY(-14px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
@@ -446,8 +462,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 .mx-ro{list-style:decimal;padding-left:1.6em!important;margin:4px 0!important;font-size:14px;color:var(--ink)}.mx-rv .mx-ro li{border:0;padding:2px 0}
 @media(max-width:860px){.mx-modes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.mx-opts.tf{grid-template-columns:1fr}.mx-cb{grid-template-columns:7.5em minmax(0,1fr) 3em}.mx-cb small{display:none}}
-/* MIPU（ミプ） — MTL公式マスコット。アカデミーの案内役として、ハブの導入カードと各ガイドの
-   ワンポイント・カードにだけ使う。主要なB2Bページ（トップ・見積・問い合わせ）には置かない。 */
+/* MYAKU — MTL official mascot. Used only for the academy intro card and the tip card. */
 .mipu-intro{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:28px;align-items:center;margin:0 0 26px;padding:24px 28px;background:linear-gradient(135deg,#F0FDFA 0%,#F6FBFD 60%,#FFF9E8 100%);border:1px solid #C6EDE6;border-radius:18px}
 .mipu-kick{display:inline-block;margin:0 0 10px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
 .mipu-name{margin:0 0 10px;font:900 clamp(22px,2.4vw,28px)/1.25 var(--fh);color:#0F2942}
@@ -479,8 +494,8 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <p class="lead">本番と同じ4つの出題形式・制限時間で、65問・150点満点の模擬試験に挑戦できます。分野別の練習モードもあり、全問に解説付き。登録不要・無料です。</p>
 <nav class="gnav" aria-label="実務ガイド"><a href="/guide/freight-cost/">国際輸送の費用</a><a href="/guide/incoterms/">インコタームズ早見表</a><a href="/guide/cbm-calculator/">容積重量・CBM計算</a><a href="/guide/invoice-generator/">インボイス作成</a><a href="/guide/epa-origin/">EPA・原産地証明</a><a href="/guide/dangerous-goods/">危険物資格と実務</a><a href="/guide/mock-exam/" aria-current="page">模擬試験</a><a href="/guide/tsukanshi/">通関士試験</a></nav>
 </div></section>
-<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap"><div class="gbody"><aside class="mipu-tip"><picture><source srcset="/mipu-study.webp" type="image/webp"><img src="/mipu-study.png" alt="MTL公式マスコット ミプ（MIPU）" width="84" height="91" loading="lazy" decoding="async"></picture>
-<div><p class="mipu-kick">ミプのワンポイント</p>
+<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap"><div class="gbody"><aside class="mipu-tip"><picture><source srcset="/mipu-study.webp" type="image/webp"><img src="/mipu-study.png" alt="MTL公式マスコット ミャック（MYAKU）" width="84" height="91" loading="lazy" decoding="async"></picture>
+<div><p class="mipu-kick">ミャックのワンポイント</p>
 <p>まず本試験と同じ4形式で1回通して解き、分野別の正答率で弱点を確認してください。間違えた問題は解説の根拠条文と、関連する実務ガイドのページに戻って読み直すと定着します。 <a href="/guide/tsukanshi/">通関士試験の学習ガイドへ</a></p></div>
 </aside></div><div id="mx" class="mx"><noscript><p>模擬試験を利用するにはJavaScriptを有効にしてください。</p></noscript></div></div></section>
 <section class="band" style="background:var(--soft)"><div class="wrap gbody">
@@ -760,7 +775,7 @@ ${optsHtml(it, done)}${fb}${nav}${dots}</div>`;
     return `<a class="mx-link" href="${href}">${esc(M.guideLabel || '関連する実務ガイドを読む')} →</a>`;
   }
 
-  // ── 結果の表情（10段階・オリジナルSVG） ──
+  // ── 結果の表情（10段階の気分テキスト＋ミャックのポーズ） ──
   const MOODS = [
     ['奈落…', 'ここが底です。基本の用語から一緒に積み上げましょう。'],
     ['号泣', 'まずは分野別練習で、1分野ずつ確実に。'],
@@ -773,42 +788,17 @@ ${optsHtml(it, done)}${fb}${nav}${dots}</div>`;
     ['うれしい！', '合格ライン突破！この調子で本番へ。'],
     ['大喜び！', '素晴らしい！本番も自信を持って臨めます。']
   ];
-  function faceSvg(t) {
-    const ink = '#1d2a33', red = '#d9361c', tear = '#7cc4e8';
-    const eyeDot = (x) => `<circle cx="${x}" cy="46" r="5.2" fill="${ink}"/><circle cx="${x + 1.8}" cy="44.2" r="1.7" fill="#fff"/>`;
-    const happy = (x) => `<path d="M${x - 6} 47 Q${x} 39 ${x + 6} 47" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
-    const shut = (x) => `<path d="M${x - 6} 45 Q${x} 50 ${x + 6} 45" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
-    const xeye = (x) => `<path d="M${x - 5} 41 L${x + 5} 51 M${x + 5} 41 L${x - 5} 51" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
-    const worry = `<path d="M34 35 L47 31 M73 31 L86 35" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
-    const drops = (n) => `<path d="M41 54 q-3 6 0 8 q3 -2 0 -8Z M79 54 q-3 6 0 8 q3 -2 0 -8Z" fill="${tear}"/>` + (n > 1 ? `<path d="M41 52 L40 70 M79 52 L80 70" stroke="${tear}" stroke-width="4" stroke-linecap="round" opacity=".85"/>` : '');
-    const mouths = {
-      big: `<path d="M46 58 Q60 80 74 58 Z" fill="${red}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="M53 68 Q60 74 67 68" fill="#f08a73"/>`,
-      open: `<path d="M50 59 Q60 74 70 59 Z" fill="${red}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>`,
-      omega: `<path d="M51 60 Q55.5 67 60 61 Q64.5 67 69 60" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`,
-      smile: `<path d="M53 61 Q60 67 67 61" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`,
-      wavy: `<path d="M48 64 q4 -5 8 0 t8 0 t8 0" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`,
-      o: `<ellipse cx="60" cy="64" rx="4" ry="5" fill="${red}" stroke="${ink}" stroke-width="2"/>`,
-      frown: `<path d="M52 67 Q60 59 68 67" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`,
-      wail: `<path d="M47 72 Q60 50 73 72 Z" fill="${red}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>`,
-      zig: `<path d="M49 66 l4 -4 l4 4 l4 -4 l4 4 l4 -4" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
-    };
-    const parts = [
-      xeye(42) + xeye(78) + mouths.zig,
-      worry + shut(42) + shut(78) + drops(2) + mouths.wail,
-      worry + eyeDot(42) + eyeDot(78) + drops(1) + mouths.frown,
-      worry + eyeDot(42) + eyeDot(78) + mouths.frown,
-      worry + eyeDot(42) + eyeDot(78) + mouths.o + `<path d="M97 30 q-5 8 0 11 q5 -3 0 -11Z" fill="${tear}"/>`,
-      worry + eyeDot(42) + eyeDot(78) + mouths.wavy,
-      eyeDot(42) + eyeDot(78) + mouths.smile,
-      eyeDot(42) + eyeDot(78) + mouths.omega,
-      eyeDot(42) + eyeDot(78) + mouths.open,
-      happy(42) + happy(78) + mouths.big
-    ];
-    const blush = t >= 5 || t === 1 ? `<ellipse cx="31" cy="57" rx="6" ry="3.2" fill="#f7b5b5" opacity=".75"/><ellipse cx="89" cy="57" rx="6" ry="3.2" fill="#f7b5b5" opacity=".75"/>` : '';
-    const star = (x, y, r) => `<path d="M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r}Z" fill="#f2b51d"/>`;
-    const extra = t === 9 ? star(10, 14, 7) + star(110, 10, 6) + star(114, 70, 5) : t === 8 ? star(110, 12, 6) : t === 0 ? `<path d="M30 0 v8 M60 -4 v8 M90 0 v8" stroke="#9aa7b0" stroke-width="2.4" stroke-linecap="round"/>` : '';
-    const fill = t === 0 ? '#e6eaee' : '#fff';
-    return `<svg class="mx-face" viewBox="-4 -8 128 118" role="img" aria-label="${MOODS[t][0]}"><defs><linearGradient id="mxg" x1="0" y1="0" x2="1" y2="1"><stop offset=".55" stop-color="${fill}"/><stop offset="1" stop-color="#dbeaf4"/></linearGradient></defs>${extra}<path d="M60 10 C93 10 113 28 113 50 C113 72 93 88 64 88 L58 88 L42 104 L46 87 C24 83 7 68 7 50 C7 28 27 10 60 10Z" fill="url(#mxg)" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round"/>${blush}${parts[t]}</svg>`;
+  // ── 結果の表情：ミャック（MYAKU）が得点に合わせて喜ぶ／心配する／しょんぼりする ──
+  // 60%以上＝大喜び、40〜59%＝心配、40%未満＝しょんぼり。画像のファイル名は mipu-* のまま。
+  const MYAKU_FACE = {
+    happy:   { file: 'mipu-happy',   w: 800, h: 882, label: '大喜びのミャック（MYAKU）' },
+    worried: { file: 'mipu-worried', w: 800, h: 982, label: '心配そうなミャック（MYAKU）' },
+    sad:     { file: 'mipu-sad',     w: 800, h: 826, label: 'しょんぼりしたミャック（MYAKU）' }
+  };
+  function myakuFace(pc) {
+    const p = MYAKU_FACE[pc >= 60 ? 'happy' : pc >= 40 ? 'worried' : 'sad'];
+    const w = 300, h = Math.round(w * p.h / p.w);
+    return `<picture class="mx-face-pic"><source srcset="/${p.file}.webp" type="image/webp"><img class="mx-face" src="/${p.file}.png" alt="${p.label}" width="${w}" height="${h}" decoding="async"></picture>`;
   }
   const tierOf = (pc) => Math.max(0, Math.min(9, Math.floor(pc / 10)));
 
@@ -823,7 +813,8 @@ ${optsHtml(it, done)}${fb}${nav}${dots}</div>`;
     if (exam && M.pass.type === 'each') {
       pass = partScore.every(x => x.s >= x.p.max * M.pass.rate - 1e-9);
     } else if (exam) { pass = score >= M.pass.line; gap = M.pass.line - score; }
-    let tier = tierOf((score / max) * 100);
+    const pc = max ? (score / max) * 100 : 0;
+    let tier = tierOf(pc);
     if (exam && !pass) tier = Math.min(tier, 7);
     if (exam && pass) tier = Math.max(tier, 8);
     const cs = {};
@@ -845,7 +836,7 @@ ${optsHtml(it, done)}${fb}${nav}${dots}</div>`;
     const review = items.map((it, i) => `<li class="${isOk(it) ? 'ok' : 'ng'}"><p class="mx-rq"><span>${i + 1}</span>${esc(it.q.q)}</p>${it.t === 'multi' || (it.t === 'mc' && it.opts.length > 4) ? `<ol class="mx-ro">${it.opts.map(o => `<li>${esc(o)}</li>`).join('')}</ol>` : ''}<p>あなたの回答：${esc(text(it, 'pick'))}${isOk(it) ? '' : `／正解：<b>${esc(text(it, 'ans'))}</b>`}</p><p class="mx-re">${esc(it.q.e)}${it.q.r ? `（根拠：${esc(it.q.r)}）` : ''}</p></li>`).join('');
     root.innerHTML = `<div class="mx-box mx-res">
 <p class="mx-step">${exam ? esc(M.resultTitle) : esc(S.parts[0].name) + ' 10問の結果'}</p>
-<div class="mx-hero mx-t${tier}">${faceSvg(tier)}<div><div class="mx-score"><b>${fmt(score)}</b><span>/ ${fmt(max)}${exam ? '点' : '問'}</span>${badge}</div><p class="mx-msg"><b>${MOODS[tier][0]}</b>${MOODS[tier][1]}</p></div></div>
+<div class="mx-hero mx-t${tier}">${myakuFace(pc)}<div><div class="mx-score"><b>${fmt(score)}</b><span>/ ${fmt(max)}${exam ? '点' : '問'}</span>${badge}</div><p class="mx-msg"><b>${MOODS[tier][0]}</b>${MOODS[tier][1]}</p></div></div>
 ${exam && M.note ? `<p class="mx-note">${esc(M.note)}</p>` : ''}
 ${partRows}
 <h3>${esc(M.catLabel)}別の正答率</h3><div class="mx-cbs">${bars}</div>

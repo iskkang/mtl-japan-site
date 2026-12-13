@@ -60,9 +60,8 @@ const extra = `
 .faq p{margin:0 0 16px;color:var(--mute)}
 `;
 
-// Styles for the MIPU blocks, injected only into the pages that show them (hub, invoice, DG).
-const MIPU_CSS = `/* MIPU（ミプ） — MTL公式マスコット。アカデミーの案内役として、ハブの導入カードと各ガイドの
-   ワンポイント・カードにだけ使う。主要なB2Bページ（トップ・見積・問い合わせ）には置かない。 */
+// Styles for the MYAKU blocks, injected only into the pages that show them (hub, invoice, DG).
+const MIPU_CSS = `/* MYAKU — MTL official mascot. Used only for the academy intro card and the tip card. */
 .mipu-intro{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:28px;align-items:center;margin:0 0 26px;padding:24px 28px;background:linear-gradient(135deg,#F0FDFA 0%,#F6FBFD 60%,#FFF9E8 100%);border:1px solid #C6EDE6;border-radius:18px}
 .mipu-kick{display:inline-block;margin:0 0 10px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
 .mipu-name{margin:0 0 10px;font:900 clamp(22px,2.4vw,28px)/1.25 var(--fh);color:#0F2942}
@@ -80,16 +79,23 @@ const MIPU_CSS = `/* MIPU（ミプ） — MTL公式マスコット。アカデ�
 @media(max-width:520px){.mipu-tip{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.mipu-tip img{width:62px}.mipu-tip p{font-size:14px}}
 `;
 
-// MIPU（ミプ） blocks. The character design stays identical on every page, but the pose
+// MYAKU（ミャック） blocks. The character design stays identical on every page, but the pose
 // follows the page: greeting on the hub, glasses and pointer in the study guides,
 // clipboard in the calculators and invoice tool, check gesture on dangerous goods,
-// magnifying glass on the 404 page.
+// magnifying glass on the 404 page, question mark on the contact form, ojigi in the sent dialog,
+// and happy / worried / sad on the mock-exam result screen.
 const MIPU_POSES = {
-  greet:  { file: 'mipu',        w: 800, h: 892 },
-  study:  { file: 'mipu-study',  w: 800, h: 865 },
-  work:   { file: 'mipu-work',   w: 880, h: 986 },
-  alert:  { file: 'mipu-alert',  w: 800, h: 858 },
-  search: { file: 'mipu-404',    w: 800, h: 807 },
+  greet:    { file: 'mipu',            w: 800, h: 892 },
+  study:    { file: 'mipu-study',      w: 800, h: 865 },
+  work:     { file: 'mipu-work',       w: 880, h: 986 },
+  alert:    { file: 'mipu-alert',      w: 800, h: 858 },
+  search:   { file: 'mipu-404',        w: 800, h: 807 },
+  question: { file: 'mipu-question',   w: 800, h: 1108 },
+  bow:      { file: 'mipu-bow',        w: 800, h: 794 },
+  happy:    { file: 'mipu-happy',      w: 800, h: 882 },
+  worried:  { file: 'mipu-worried',    w: 800, h: 982 },
+  sad:      { file: 'mipu-sad',        w: 800, h: 826 },
+  logo:     { file: 'mipu-logo-wave',  w: 800, h: 581 },
 };
 const MIPU_POSE_BY_SLUG = {
   'tsukanshi': 'study',
@@ -108,13 +114,13 @@ const MIPU_PICTURE = (w, alt, lazy, pose = 'greet') => {
 const MIPU_INTRO = `<div class="mipu-intro">
 <div>
 <p class="mipu-kick">MTL 公式マスコット</p>
-<p class="mipu-name">ミプ<span>MIPU</span></p>
-<p class="mipu-copy">「世界の物流を、ひとつにつなぐ」をモットーに、貿易・物流の学びを案内するマスコットです。ガイドの各ページでは、つまずきやすいところに「ミプのワンポイント」を添えています。</p>
+<p class="mipu-name">ミャック<span>MYAKU</span></p>
+<p class="mipu-copy">「世界の物流を、ひとつにつなぐ」をモットーに、貿易・物流の学びを案内するマスコットです。ガイドの各ページでは、つまずきやすいところに「ミャックのワンポイント」を添えています。</p>
 </div>
-<figure>${MIPU_PICTURE(248, 'MTL公式マスコット「ミプ（MIPU）」', false)}</figure>
+<figure>${MIPU_PICTURE(248, 'MTL公式マスコット「ミャック（MYAKU）」', false)}</figure>
 </div>`;
-const mipuTip = (t, pose) => `<aside class="mipu-tip">${MIPU_PICTURE(84, 'MTL公式マスコット ミプ（MIPU）', true, pose)}
-<div><p class="mipu-kick">ミプのワンポイント</p>
+const mipuTip = (t, pose) => `<aside class="mipu-tip">${MIPU_PICTURE(84, 'MTL公式マスコット ミャック（MYAKU）', true, pose)}
+<div><p class="mipu-kick">ミャックのワンポイント</p>
 <p>${t.text}${t.link ? ` <a href="${t.link.href}">${esc(t.link.label)}</a>` : ''}</p></div>
 </aside>`;
 
@@ -347,7 +353,8 @@ const EXAM_CSS = `
 .mx-score em{font-style:normal;font-weight:700;border-radius:999px;padding:6px 12px;font-size:14px}.mx-score em.pass{background:#e9f7ef;color:#1e6b45}.mx-score em.fail{background:#fff3e8;color:var(--acc-ink)}
 .mx-res h3{margin:26px 0 12px}
 .mx-hero{display:flex;align-items:center;gap:clamp(14px,3vw,28px);margin:4px 0 12px}.mx-hero .mx-score{margin:0 0 6px}
-.mx-face{flex:none;width:clamp(96px,16vw,132px);height:auto;overflow:visible}
+.mx-hero .mx-face-pic{flex:none;display:block;line-height:0}
+.mx-face{flex:none;width:clamp(112px,17vw,152px);height:auto;overflow:visible}
 .mx-msg{margin:0;font-size:15px;color:var(--ink)}.mx-msg b{display:block;font-size:17px;color:var(--deep)}.mx-t8 .mx-msg b,.mx-t9 .mx-msg b{color:var(--acc-ink)}
 @media(prefers-reduced-motion:no-preference){.mx-t9 .mx-face,.mx-t8 .mx-face{animation:mxhop .9s ease-out 2}.mx-t0 .mx-face{animation:mxfall 1.1s cubic-bezier(.5,0,.75,0) both}.mx-t1 .mx-face,.mx-t2 .mx-face{animation:mxshake .5s ease-in-out 2}}
 @keyframes mxhop{0%,100%{transform:translateY(0)}35%{transform:translateY(-14px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}

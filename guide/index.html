@@ -136,6 +136,16 @@ dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);border-top:1px 
 dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{color:var(--mute);font-size:14px}
 /* contact */
 .ct{background:var(--soft)}
+/* MYAKU — contact guide, sent dialog, footer brand lockup. Asset files keep the /mipu-* names. */
+.ct-guide{display:flex;align-items:center;gap:16px;margin:22px 0 2px;max-width:900px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px;padding:14px 20px 14px 14px}
+.ct-guide picture{flex:none;display:block}
+.ct-guide img{width:88px;height:auto;display:block}
+.ct-guide p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.ct-guide b{color:#0F2942}
+.done-head{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;text-align:left}
+.done-head h3{margin:0}
+.done-head .done-myaku{flex:none;width:60px;height:auto;display:block}
+footer .flock{display:block;width:172px;height:auto;margin:4px 0 12px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:28px;max-width:900px}
 label{display:grid;gap:6px;font-size:14px;font-weight:500}
 label.full{grid-column:1/-1}
@@ -320,6 +330,11 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
   /* room for the bottom bar */
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   footer{padding-bottom:24px}
+  footer .flock{width:140px;margin-bottom:10px}
+  .ct-guide{gap:12px;padding:12px 14px 12px 10px;margin:18px 0 2px}
+  .ct-guide img{width:56px}
+  .ct-guide p{font-size:14px}
+  .done-head .done-myaku{width:52px}
   .mcta{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(10,30,40,.10)}
   .mcta a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:11px;text-decoration:none;font-weight:700;font-size:15px}
   .mcta-t{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13.5px!important;white-space:nowrap}
@@ -375,8 +390,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 .faq summary::-webkit-details-marker{display:none}
 .faq p{margin:0 0 16px;color:var(--mute)}
 
-/* MIPU（ミプ） — MTL公式マスコット。アカデミーの案内役として、ハブの導入カードと各ガイドの
-   ワンポイント・カードにだけ使う。主要なB2Bページ（トップ・見積・問い合わせ）には置かない。 */
+/* MYAKU — MTL official mascot. Used only for the academy intro card and the tip card. */
 .mipu-intro{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:28px;align-items:center;margin:0 0 26px;padding:24px 28px;background:linear-gradient(135deg,#F0FDFA 0%,#F6FBFD 60%,#FFF9E8 100%);border:1px solid #C6EDE6;border-radius:18px}
 .mipu-kick{display:inline-block;margin:0 0 10px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
 .mipu-name{margin:0 0 10px;font:900 clamp(22px,2.4vw,28px)/1.25 var(--fh);color:#0F2942}
@@ -430,10 +444,10 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <div class="mipu-intro">
 <div>
 <p class="mipu-kick">MTL 公式マスコット</p>
-<p class="mipu-name">ミプ<span>MIPU</span></p>
-<p class="mipu-copy">「世界の物流を、ひとつにつなぐ」をモットーに、貿易・物流の学びを案内するマスコットです。ガイドの各ページでは、つまずきやすいところに「ミプのワンポイント」を添えています。</p>
+<p class="mipu-name">ミャック<span>MYAKU</span></p>
+<p class="mipu-copy">「世界の物流を、ひとつにつなぐ」をモットーに、貿易・物流の学びを案内するマスコットです。ガイドの各ページでは、つまずきやすいところに「ミャックのワンポイント」を添えています。</p>
 </div>
-<figure><picture><source srcset="/mipu.webp" type="image/webp"><img src="/mipu.png" alt="MTL公式マスコット「ミプ（MIPU）」" width="248" height="277" decoding="async"></picture></figure>
+<figure><picture><source srcset="/mipu.webp" type="image/webp"><img src="/mipu.png" alt="MTL公式マスコット「ミャック（MYAKU）」" width="248" height="277" decoding="async"></picture></figure>
 </div>
 <div class="acpills"><span>完全無料</span><span>登録不要</span><span>本試験と同じ形式</span><span>全問解説付き</span></div>
 <h2 class="acsec">試験対策 <small>EXAM PREP</small></h2>

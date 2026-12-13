@@ -137,6 +137,16 @@ dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);border-top:1px 
 dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{color:var(--mute);font-size:14px}
 /* contact */
 .ct{background:var(--soft)}
+/* MYAKU — contact guide, sent dialog, footer brand lockup. Asset files keep the /mipu-* names. */
+.ct-guide{display:flex;align-items:center;gap:16px;margin:22px 0 2px;max-width:900px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px;padding:14px 20px 14px 14px}
+.ct-guide picture{flex:none;display:block}
+.ct-guide img{width:88px;height:auto;display:block}
+.ct-guide p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.ct-guide b{color:#0F2942}
+.done-head{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;text-align:left}
+.done-head h3{margin:0}
+.done-head .done-myaku{flex:none;width:60px;height:auto;display:block}
+footer .flock{display:block;width:172px;height:auto;margin:4px 0 12px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:28px;max-width:900px}
 label{display:grid;gap:6px;font-size:14px;font-weight:500}
 label.full{grid-column:1/-1}
@@ -321,6 +331,11 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
   /* room for the bottom bar */
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
   footer{padding-bottom:24px}
+  footer .flock{width:140px;margin-bottom:10px}
+  .ct-guide{gap:12px;padding:12px 14px 12px 10px;margin:18px 0 2px}
+  .ct-guide img{width:56px}
+  .ct-guide p{font-size:14px}
+  .done-head .done-myaku{width:52px}
   .mcta{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(10,30,40,.10)}
   .mcta a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:11px;text-decoration:none;font-weight:700;font-size:15px}
   .mcta-t{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13.5px!important;white-space:nowrap}
@@ -467,6 +482,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <p class="kick">문의·견적</p>
 <h2>출발지와 도착지, 품명을 알려 주시면 구체적으로 안내해 드립니다</h2>
 <p class="lead">중량·치수·희망 시기도 함께 알려 주세요. 담당자가 이메일로 연락드립니다.</p>
+
 <form id="qf" novalidate>
 <p class="fs">화물·운송 정보</p>
 <label><span>운송 방법</span><select name="mode"><option>추천받기</option><option>해상 FCL</option><option>해상 LCL·혼재</option><option>항공</option><option>철도(익스프레스)</option><option>철도(노멀)</option></select></label>
@@ -493,10 +509,10 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 </section>
 </main>
 
-<dialog id="done" class="done" aria-labelledby="doneT"><div class="dck" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3 id="doneT"></h3><p id="doneP"></p><button type="button" class="btn pri" id="doneOk"></button></dialog>
+<dialog id="done" class="done" aria-labelledby="doneT"><div class="dck" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="done-head"><img class="done-myaku" src="/mipu-bow.png" alt="MYAKU" width="60" height="60" loading="lazy" decoding="async"><h3 id="doneT"></h3></div><p id="doneP"></p><button type="button" class="btn pri" id="doneOk"></button></dialog>
 
 <footer class="band"><div class="wrap">
-<div><b>MTL JAPAN CO., LTD.</b><br>(우)102-0073 일본 도쿄도 지요다구 구단키타 1-4-4 구단시타 ASN빌딩 7층<br>TEL +81-3-6284-4506 ／ sales_japan@mtlship.com</div>
+<div><img class="flock" src="/mipu-logo-wave.png" alt="MTL JAPAN × MYAKU" width="172" height="125" loading="lazy" decoding="async"><b>MTL JAPAN CO., LTD.</b><br>(우)102-0073 일본 도쿄도 지요다구 구단키타 1-4-4 구단시타 ASN빌딩 7층<br>TEL +81-3-6284-4506 ／ sales_japan@mtlship.com</div>
 <div><nav class="lsw" aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav>© MTL JAPAN CO., LTD.</div>
 </div></footer>
 
