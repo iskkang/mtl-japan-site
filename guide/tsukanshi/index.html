@@ -409,7 +409,24 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 @media(max-width:860px){.chgrid{grid-template-columns:minmax(0,1fr)}.chside{position:static;max-height:none}.chcards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.chpn{grid-template-columns:minmax(0,1fr)}.chpn .nx{grid-column:1}}
 @media(max-width:860px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.subj{grid-template-columns:minmax(0,1fr)}}
-.tsub{font-size:14px;color:var(--mute);margin:0 0 20px}.tsub a{color:var(--deep)}</style>
+.tsub{font-size:14px;color:var(--mute);margin:0 0 20px}.tsub a{color:var(--deep)}/* MIPU（ミプ） — MTL公式マスコット。アカデミーの案内役として、ハブの導入カードと各ガイドの
+   ワンポイント・カードにだけ使う。主要なB2Bページ（トップ・見積・問い合わせ）には置かない。 */
+.mipu-intro{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:28px;align-items:center;margin:0 0 26px;padding:24px 28px;background:linear-gradient(135deg,#F0FDFA 0%,#F6FBFD 60%,#FFF9E8 100%);border:1px solid #C6EDE6;border-radius:18px}
+.mipu-kick{display:inline-block;margin:0 0 10px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
+.mipu-name{margin:0 0 10px;font:900 clamp(22px,2.4vw,28px)/1.25 var(--fh);color:#0F2942}
+.mipu-name span{margin-left:8px;font:800 12px Archivo,var(--fb);letter-spacing:.14em;color:#0F766E;vertical-align:2px}
+.mipu-copy{margin:0;font-size:15px;line-height:1.8;color:var(--mute);max-width:52ch}
+.mipu-intro figure{margin:0;display:flex;justify-content:center}
+.mipu-intro img{width:100%;max-width:248px;height:auto;filter:drop-shadow(0 12px 22px rgba(15,41,66,.14))}
+.mipu-tip{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 26px;padding:16px 20px 16px 14px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px}
+.mipu-tip img{width:84px;height:auto;display:block}
+.mipu-tip .mipu-kick{margin-bottom:8px}
+.mipu-tip p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.mipu-tip a{color:#0F766E;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.4);white-space:nowrap}
+.mipu-tip a:hover{border-bottom-color:#0F766E}
+@media(max-width:760px){.mipu-intro{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px}.mipu-intro figure{order:-1;justify-content:flex-start}.mipu-intro img{max-width:150px}}
+@media(max-width:520px){.mipu-tip{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.mipu-tip img{width:62px}.mipu-tip p{font-size:14px}}
+</style>
 </head>
 <body>
 <header><div class="hd">
@@ -426,6 +443,10 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <nav class="tnav" aria-label="通関士試験"><a href="/guide/tsukanshi/" aria-current="page">試験ガイド</a><a href="/guide/tsukanshi/gyoho/">通関業法 テキスト</a><a href="/guide/tsukanshi/gyoho/mondai/">通関業法 問題演習</a><a href="/guide/tsukanshi/kanzei/">関税法等 テキスト</a><a href="/guide/tsukanshi/kanzei/mondai/">関税法等 問題演習</a></nav>
 </div></section>
 <section class="band"><div class="wrap gbody">
+<aside class="mipu-tip"><picture><source srcset="/mipu-study.webp" type="image/webp"><img src="/mipu-study.png" alt="MTL公式マスコット ミプ（MIPU）" width="84" height="91" loading="lazy" decoding="async"></picture>
+<div><p class="mipu-kick">ミプのワンポイント</p>
+<p>通関業法は17問・45点で、前半の語群選択式（5点×5問）だけで25点あります。ここを取りこぼさないことが合格への近道です。テキストで条文を確認してから、同じ章の問題演習に進んでください。 <a href="/guide/tsukanshi/gyoho/">通関業法のテキストを読む</a></p></div>
+</aside>
 <h2>学習の進め方（4ステップ）</h2>
 <div class="steps4">
 <div><i>STEP 1</i><b>基本テキスト</b><small>条文に沿って論点を整理。各章に「この章のポイント」付き</small></div>
