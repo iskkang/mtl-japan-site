@@ -27,6 +27,7 @@ const footer = `<footer class="band"><div class="wrap">
 </div></footer>`;
 
 const EXTRA_CSS = `
+.facts2 th{width:13.5em;vertical-align:top}
 .modtable td:first-child{font-weight:700}
 @media(max-width:600px){.modtable td:first-child{font-weight:700}}
 `;
@@ -98,7 +99,7 @@ const build = p => {
 <p class="kick">Кратко</p>
 <h2>${esc(p.crumb)}: основные условия</h2>
 <table class="facts2"><tbody>
-${p.facts.map(([k, v]) => `<tr><th scope="row" style="width:12em">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n')}
+${p.facts.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n')}
 </tbody></table>
 <p class="note">${esc(p.factsNote)}</p>
 </div></section>
