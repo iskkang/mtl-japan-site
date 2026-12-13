@@ -137,13 +137,15 @@ dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);border-top:1px 
 dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{color:var(--mute);font-size:14px}
 .co-main{min-width:0}
 /* MYAKU — official mascot card, directly under the company table (all languages) */
-.myaku{display:flex;align-items:center;gap:16px;margin-top:22px;background:var(--bg);border:1px solid #C6EDE6;border-radius:14px;padding:14px 20px 14px 14px}
-.myaku picture{flex:none;display:block}
-.myaku img{width:84px;height:auto;display:block}
+.co-main{min-width:0}
+/* MYAKU — official mascot card, directly under the company table (all languages) */
+.myaku{grid-column:1/-1;display:grid;grid-template-columns:clamp(180px,24%,290px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:clamp(22px,3.5vw,38px);background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,1.6vw,18px) clamp(16px,2.4vw,28px) clamp(12px,1.6vw,18px) clamp(12px,1.6vw,18px)}
+.myaku picture{display:block}
+.myaku img{display:block;width:100%;height:auto;border-radius:12px}
 .myaku-tx{min-width:0}
-.myaku-name{margin:0;font:800 15px/1.5 var(--fh);color:#0F2942;letter-spacing:.01em}
-.myaku-body{margin:6px 0 0;font-size:14.5px;line-height:1.75;color:var(--ink)}
-.myaku-link{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--acc-ink);text-decoration:none}
+.myaku-name{margin:0;font:800 clamp(15px,1.3vw,17px)/1.5 var(--fh);color:#0F2942;letter-spacing:.01em}
+.myaku-body{margin:8px 0 0;font-size:15px;line-height:1.8;color:var(--ink);max-width:62ch}
+.myaku-link{display:inline-block;margin-top:12px;font-size:14.5px;font-weight:700;color:var(--acc-ink);text-decoration:none}
 .myaku-link:hover,.myaku-link:focus-visible{text-decoration:underline}
 /* contact */
 .ct{background:var(--soft)}
@@ -319,11 +321,11 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
   dt{padding:14px 0 3px;border-bottom:0;font-size:13px;font-weight:700}
   dd{padding:0 0 14px;font-size:15px;line-height:1.7;border-bottom:1px solid var(--line)}
   dd:last-child{padding-bottom:0;border-bottom:0}
-  .myaku{gap:12px;align-items:flex-start;margin-top:18px;padding:12px 14px 12px 10px;border-radius:12px}
-  .myaku img{width:60px}
-  .myaku-name{font-size:13.5px}
-  .myaku-body{font-size:13.5px;line-height:1.7;margin-top:5px}
-  .myaku-link{font-size:13.5px;margin-top:6px}
+  .myaku{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px;padding:12px;border-radius:16px}
+  .myaku picture{margin:0 auto;max-width:240px;width:100%}
+  .myaku-name{font-size:14px}
+  .myaku-body{font-size:13.5px;line-height:1.72;margin-top:6px}
+  .myaku-link{font-size:13.5px;margin-top:10px}
 
   /* related links */
   .relnav{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
@@ -480,7 +482,6 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <section class="band" id="company" style="background:var(--soft)">
 <div class="wrap co">
 <div><p class="kick">회사 소개</p><h2>MTL JAPAN</h2><p class="lead">일본의 독립 법인으로서 일본발 국제 운송을 맡고 있습니다.</p></div>
-<div class="co-main">
 <dl>
 <dt>회사명</dt><dd>MTL JAPAN CO., LTD.</dd>
 <dt>주소</dt><dd>(우)102-0073 일본 도쿄도 지요다구 구단키타 1-4-4 구단시타 ASN빌딩 7층</dd>
@@ -491,14 +492,13 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <dt>응대 언어</dt><dd>일본어·한국어·중국어·영어·러시아어</dd>
 </dl>
 <aside class="myaku">
-<picture><source srcset="/mipu-bow.webp" type="image/webp"><img src="/mipu-bow.png" alt="공식 마스코트 먀쿠 (MYAKU)" width="84" height="83" loading="lazy" decoding="async"></picture>
+<picture><source srcset="/myaku-about.webp" type="image/webp"><img src="/myaku-about.png" alt="공식 마스코트 먀쿠 (MYAKU)" width="300" height="300" loading="lazy" decoding="async"></picture>
 <div class="myaku-tx">
 <p class="myaku-name">공식 마스코트 먀쿠 (MYAKU)</p>
 <p class="myaku-body">일본 법인명 '맥일통운(脈日通運)'의 '맥(脈)'에서 이름을 따왔습니다. &quot;세계의 물류를 하나로 잇는다&quot;는 모토로 MTL 아카데미에서 무역·물류 가이드를 안내합니다.</p>
 <a class="myaku-link" href="/guide/"><span aria-hidden="true">→</span> MTL 아카데미 보기</a>
 </div>
 </aside>
-</div>
 </div>
 </section>
 
