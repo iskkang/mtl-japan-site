@@ -50,21 +50,19 @@ export const SVG_INCO = (() => {
   return s;
 })();
 
-// 3) MTL JAPAN routes (no transit days, no local bases)
-export const SVG_ROUTES = (() => {
+// 3) Coverage: the three ways cargo leaves Japan — sea, air, and rail/truck for inland Asia
+//    (no transit days, no local bases). Used by the shared SERVICES block on every guide page.
+export const SVG_COVERAGE = (() => {
   const H = 72, r = [92, 188, 284], c2 = 184, c3 = 384, c4 = 584, w = 160;
-  const cell = (x, cy, wd, n, a, b) => box(x, cy - H / 2, wd, H, '#fff') + (b
-    ? t(x + wd / 2, cy - 12, n, { fw: 700 }) + t(x + wd / 2, cy + 8, a, { fs: 11.5, c: C.mute }) + t(x + wd / 2, cy + 24, b, { fs: 11.5, c: C.mute })
-    : t(x + wd / 2, cy - 4, n, { fw: 700 }) + t(x + wd / 2, cy + 16, a, { fs: 11.5, c: C.mute }));
+  const cell = (x, cy, wd, n, a, b) => box(x, cy - H / 2, wd, H, '#fff') + t(x + wd / 2, cy - 12, n, { fw: 700 }) + t(x + wd / 2, cy + 8, a, { fs: 11.5, c: C.mute }) + (b ? t(x + wd / 2, cy + 24, b, { fs: 11.5, c: C.mute }) : '');
   let p = '';
-  r.forEach(y => { p += `<path d="M144 ${y}H${c2}" marker-end="url(#ga3)"/><path d="M${c2 + w} ${y}H${c3}" marker-end="url(#ga3)"/>`; });
-  p += `<path d="M${c3 + w} ${r[0]}H${c4}" marker-end="url(#ga3)"/><path d="M${c3 + w} ${r[1]}H${c4}" marker-end="url(#ga3)"/>`;
-  return `<svg viewBox="0 0 760 344" role="img" aria-label="日本の港から中国を経由して、中央アジア・モンゴル・中国経由鉄道の3方面へ">${arrowDefs('ga3')}
+  r.forEach(y => { p += `<path d="M144 ${y}H${c2}" marker-end="url(#ga3)"/><path d="M${c2 + w} ${y}H${c3}" marker-end="url(#ga3)"/><path d="M${c3 + w} ${y}H${c4}" marker-end="url(#ga3)"/>`; });
+  return `<svg viewBox="0 0 760 344" role="img" aria-label="日本の港と空港から、海上・航空・鉄道とトラックの3つの方法で世界各地へ運ぶ">${arrowDefs('ga3')}
 <g fill="none" stroke="${C.mute}" stroke-width="1.4">${p}</g>
-${box(24, 56, 120, 264, C.deep2, C.deep, 2)}${t(84, 184, '日本の主要港', { fw: 700 })}${t(84, 204, '海上で中国へ', { fs: 11.5, c: C.mute })}
-${cell(c2, r[0], w, '中国の港', '海上・直送')}${cell(c3, r[0], w, '中国区間', 'トラック')}${cell(c4, r[0], 152, '中央アジア', 'アルマティ・ビシュケク', 'タシケント')}
-${cell(c2, r[1], w, '天津新港', '海上')}${cell(c3, r[1], w, 'ザミンウード', '鉄道かトラック')}${cell(c4, r[1], 152, 'モンゴル', 'ウランバートル')}
-${cell(c2, r[2], w, '青島・連雲港', '天津・煙台も可')}${cell(c3, r[2], 352, 'TCR（中国経由の鉄道）', '中国の接続港から鉄道で内陸へ')}</svg>`;
+${box(24, 56, 120, 264, C.deep2, C.deep, 2)}${t(84, 176, '日本国内', { fw: 700 })}${t(84, 196, '通関・国内輸送', { fs: 11.5, c: C.mute })}
+${cell(c2, r[0], w, '日本の主要港', 'FCL・LCL')}${cell(c3, r[0], w, '海上輸送', '主要航路')}${cell(c4, r[0], 152, '中国・東南アジア', '中東・欧米')}
+${cell(c2, r[1], w, '日本の主要空港', '航空貨物')}${cell(c3, r[1], w, '航空輸送', '急ぎ・重量物')}${cell(c4, r[1], 152, '世界の主要空港', 'ドバイ・欧米など')}
+${cell(c2, r[2], w, '中国の港', '積み替え・通関')}${cell(c3, r[2], w, '鉄道・トラック', '内陸輸送')}${cell(c4, r[2], 152, '中央アジア', 'モンゴル')}</svg>`;
 })();
 
 const fig = (svg, cap) => `<figure class="gfig">${svg}<figcaption>${cap}</figcaption></figure>`;
@@ -287,15 +285,15 @@ ${src([['税関 カスタムスアンサー1524', 'https://www.customs.go.jp/tet
 
 export const SERVICES = `
 <section class="band" style="background:var(--soft)"><div class="wrap">
-<p class="kick">MTL JAPANの輸送サービス</p>
-<h2>日本から、海のない国へ</h2>
-<p class="lead">中央アジアやモンゴルは海に面していないため、船だけでは届きません。日本の主要港からの海上輸送に、鉄道やトラックを組み合わせて、内陸の都市まで一貫して手配します。国境での積み替えや通関も、経路に合わせて対応します。</p>
-${fig(SVG_ROUTES, 'MTL JAPANのルート · 3方面')}
-<p class="note">所要日数は中国国内の鉄道の混雑状況などで大きく変わるため、出荷ごとに最新の見込みをご案内します。</p>
+<p class="kick">輸送・通関のご相談</p>
+<h2>輸出入手続きも、輸送の手配も、一つの窓口で</h2>
+<p class="lead">ここで紹介した手続きや書類は、実務での輸送・通関の手配とあわせてご相談いただけます。海上（FCL・LCL）・航空輸送から、日本側の輸出入通関・国内輸送まで一貫して手配します。中国・東南アジア・ロシア極東・中東・欧米などへの海上・航空輸送、中央アジア・モンゴル向けの鉄道・トラック輸送まで、貨物と日程に合う方法をご案内します。</p>
+${fig(SVG_COVERAGE, 'MTL JAPANの輸送モード · 海上・航空・鉄道')}
 <ul class="gl">
-<li><b>内陸まで一窓口</b>：海上、積み替え、鉄道・トラック、国境通関をまとめて手配します。日本への輸入では、日本側の輸入通関も自社で行います。</li>
-<li><b>小口から対応</b>：コンテナ1本に満たない貨物も、LCLでお預かりします。</li>
-<li><b>日本語・英語・ロシア語などで対応</b>：現地の取引先とのやり取りも支援します。</li>
+<li><b>輸送から通関まで一つの窓口</b>：船腹・航空便の選定、日本側の輸出入通関、国内輸送までを同じ担当が進めます。国境での積み替えが入る経路も、まとめて手配します。</li>
+<li><b>コンテナ1本に満たない貨物も</b>：LCLの混載でお預かりし、決まったスケジュールで出荷します。日程を優先する貨物は航空便でご案内します。</li>
+<li><b>日本語・英語・中国語・ロシア語で対応</b>：仕向地の取引先や通関業者とのやり取りも支援します。</li>
 </ul>
-<div class="rel"><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/mongolia/">モンゴル向け輸送</a><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナ</a><a href="/#routes">輸送ルート図</a></div>
+<p class="note">運賃は貨物の内容と日程で変わります。仕向地・品名・数量（重量・寸法）・インコタームズが決まっていれば、通関に必要な書類とあわせてお見積りします。<a href="/#contact">お問い合わせフォーム</a>または sales_japan@mtlship.com までご連絡ください。</p>
+<div class="rel"><a href="/#services">輸送サービス一覧</a><a href="/#routes">輸送ルート図</a><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナ</a><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/mongolia/">モンゴル向け輸送</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a></div>
 </div></section>`;
