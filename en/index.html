@@ -135,6 +135,16 @@ td.n{white-space:nowrap;font-weight:700}
 .co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
 dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);border-top:1px solid var(--line)}
 dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{color:var(--mute);font-size:14px}
+.co-main{min-width:0}
+/* MYAKU — official mascot card, directly under the company table (all languages) */
+.myaku{display:flex;align-items:center;gap:16px;margin-top:22px;background:var(--bg);border:1px solid #C6EDE6;border-radius:14px;padding:14px 20px 14px 14px}
+.myaku picture{flex:none;display:block}
+.myaku img{width:84px;height:auto;display:block}
+.myaku-tx{min-width:0}
+.myaku-name{margin:0;font:800 15px/1.5 var(--fh);color:#0F2942;letter-spacing:.01em}
+.myaku-body{margin:6px 0 0;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.myaku-link{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--acc-ink);text-decoration:none}
+.myaku-link:hover,.myaku-link:focus-visible{text-decoration:underline}
 /* contact */
 .ct{background:var(--soft)}
 /* MYAKU — contact guide, sent dialog, footer brand lockup. Asset files keep the /mipu-* names. */
@@ -309,6 +319,11 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
   dt{padding:14px 0 3px;border-bottom:0;font-size:13px;font-weight:700}
   dd{padding:0 0 14px;font-size:15px;line-height:1.7;border-bottom:1px solid var(--line)}
   dd:last-child{padding-bottom:0;border-bottom:0}
+  .myaku{gap:12px;align-items:flex-start;margin-top:18px;padding:12px 14px 12px 10px;border-radius:12px}
+  .myaku img{width:60px}
+  .myaku-name{font-size:13.5px}
+  .myaku-body{font-size:13.5px;line-height:1.7;margin-top:5px}
+  .myaku-link{font-size:13.5px;margin-top:6px}
 
   /* related links */
   .relnav{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
@@ -465,6 +480,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <section class="band" id="company" style="background:var(--soft)">
 <div class="wrap co">
 <div><p class="kick">Company</p><h2>MTL JAPAN</h2><p class="lead">An independent company in Japan, handling international shipments from Japan.</p></div>
+<div class="co-main">
 <dl>
 <dt>Company</dt><dd>MTL JAPAN CO., LTD.</dd>
 <dt>Address</dt><dd>7F Kudanshita ASN Bldg., 1-4-4 Kudankita, Chiyoda-ku, Tokyo 102-0073, Japan</dd>
@@ -474,6 +490,15 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <dt>Main destinations</dt><dd>China, Southeast Asia, the Middle East, Kazakhstan, Kyrgyzstan, Uzbekistan, Mongolia, Russia</dd>
 <dt>Languages</dt><dd>Japanese, Korean, Chinese, English, Russian</dd>
 </dl>
+<aside class="myaku">
+<picture><source srcset="/mipu-bow.webp" type="image/webp"><img src="/mipu-bow.png" alt="Official Mascot MYAKU" width="84" height="83" loading="lazy" decoding="async"></picture>
+<div class="myaku-tx">
+<p class="myaku-name">Official Mascot MYAKU</p>
+<p class="myaku-body">Named after &quot;Myaku&quot; in our Japanese name, Myakunichi Tsuun. Guided by the motto &quot;Connecting global logistics as one,&quot; MYAKU introduces trade and logistics guides in MTL Academy.</p>
+<a class="myaku-link" href="/guide/"><span aria-hidden="true">→</span> Visit MTL Academy</a>
+</div>
+</aside>
+</div>
 </div>
 </section>
 
