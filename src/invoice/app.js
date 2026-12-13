@@ -12,6 +12,11 @@
   var form = $('#invForm'), rowsEl = $('#rows'), pvWrap = $('#pvWrap'), stage = $('#stage');
   if (!form || !rowsEl) return;
 
+  /* ── analytics ────────────────────────────────────────────────────────────
+     GA4 interaction events only: no field values or customer names leave the page,
+     just which control was used and how many item rows were in play. */
+  function track(name, p) { try { if (window.gtag) gtag('event', name, p); } catch (e) { } }
+
   /* ── state ─────────────────────────────────────────────────────────────── */
   function pad(n) { return String(n).padStart(2, '0'); }
   function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -242,9 +247,17 @@
 
   /* ── events ────────────────────────────────────────────────────────────── */
   form.addEventListener('submit', function (e) { e.preventDefault(); });
+  var edited = false;
+  function firstEdit(el) {
+    if (edited) return;
+    edited = true;
+    // Which field was touched first — the key only, never the value.
+    track('invoice_first_edit', { field: (el && el.dataset && el.dataset.k) || (el && el.name) || '' });
+  }
   function onMeta(e) {
     var n = e.target && e.target.name;
     if (!n || META.indexOf(n) < 0) return;
+    firstEdit(e.target);
     S.meta[n] = e.target.value;
     update();
   }
@@ -253,6 +266,7 @@
   rowsEl.addEventListener('input', function (e) {
     var t = e.target;
     if (!t || t.dataset.k == null) return;
+    firstEdit(t);
     S.items[+t.dataset.i][t.dataset.k] = t.value;
     update();
   });
@@ -283,9 +297,9 @@
   $$('[data-act]').forEach(function (b) {
     b.addEventListener('click', function () {
       var a = b.dataset.act;
-      if (a === 'sample') { fillSample(); }
+      if (a === 'sample') { fillSample(); track('invoice_sample_load', { items_count: S.items.length }); }
       else if (a === 'clear') { clearAll(); }
-      else if (a === 'print') { window.print(); }
+      else if (a === 'print') { track('invoice_print_pdf', { items_count: S.items.length }); window.print(); }
       else if (a === 'xlsx') { exportXlsx(b); }
     });
   });
@@ -599,6 +613,7 @@
       var a = document.createElement('a'), url = URL.createObjectURL(blob);
       a.href = url; a.download = f.name; a.rel = 'noopener';
       document.body.appendChild(a); a.click();
+      track('invoice_download_excel', { items_count: S.items.length });
       setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 3000);
     } catch (e) {
       btn.textContent = '作成できませんでした';
