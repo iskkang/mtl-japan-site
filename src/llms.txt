@@ -4,7 +4,7 @@
 > 東京・九段下の国際フォワーダー。日本発 中央アジア（カザフスタン・キルギス・ウズベキスタン）・モンゴル・ロシア（ウラジオストク）向けの海上・中国経由鉄道輸送、FCL・LCL・航空、ドレージ、通関、コンテナ販売・SOC。
 
 ## Key facts
-- Central Asia LCL (consolidated, less than a container): departs twice a month; Japan → Incheon → by truck via China → Almaty / Bishkek / Tashkent; about 40 days (approximate).
+- Central Asia LCL (consolidated, less than a container): departs twice a month; Japan → Incheon → by truck via China → Almaty / Bishkek / Tashkent; about 30 days (approximate).
 - Central Asia FCL: rail via Qingdao or Lianyungang (express / normal service).
 - Mongolia: Japan → Tianjin Xingang by sea → rail to Ulaanbaatar.
 - Russia: Japan → Busan → Vladivostok by sea, FCL and LCL; also from Busan, Taiwan and Vietnam.
@@ -31,7 +31,7 @@
 - [日本からウズベキスタン（タシケント）への輸送](https://jpn.mtlship.com/uzbekistan/)
 - [日本からモンゴル（ウランバートル）への輸送](https://jpn.mtlship.com/mongolia/)
 - [日本からロシア（ウラジオストク）への輸送](https://jpn.mtlship.com/russia/)
-- [フォワーダー様向け 中央アジアLCL（ニュートラル・コンソリ）](https://jpn.mtlship.com/partner-lcl/): Japan-origin LCL consolidation for forwarders at neutral terms — twice-monthly, about 40 days, from 1 CBM; no direct sales to the partner's shippers
+- [フォワーダー様向け 中央アジアLCL（ニュートラル・コンソリ）](https://jpn.mtlship.com/partner-lcl/): Japan-origin LCL consolidation for forwarders at neutral terms — twice-monthly, about 30 days, from 1 CBM; no direct sales to the partner's shippers
 - [中国経由鉄道（TCR）とトラックの比較](https://jpn.mtlship.com/central-asia-truck-vs-rail/): rail (express / normal) vs truck via Incheon and China for Central Asia — schedule, transit and which cargo fits which route
 - [中古車・中古自動車部品の輸出輸送](https://jpn.mtlship.com/used-cars-machinery/): used cars, used auto parts (Used Auto Parts) and auto parts (Auto Parts) export from Japan to Central Asia, Mongolia and Russia — door pickup, export customs, container loading (vanning), 20GP/40GP/40HC, LCL twice a month from 1 CBM
 - [SOCコンテナの販売・調達](https://jpn.mtlship.com/soc-container/): 20GP / 40GP / 40HC SOC container sales and procurement at major and regional ports across Japan — one-way use without return, no demurrage/detention, competitive prices on inquiry
