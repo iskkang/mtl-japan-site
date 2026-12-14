@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { DEST_PAGES, faqFor, STEPS } from './dest.mjs';
-import { BASE, esc, out, pageHtml } from './page-shell.mjs';
+import { BASE, esc, out, pageHtml, ctabIn } from './page-shell.mjs';
 
 // Cross links shown on the Central Asia destination pages (added by build-cross.mjs).
 const CA = ['kazakhstan', 'kyrgyzstan', 'uzbekistan'];
@@ -53,9 +53,9 @@ ${p.facts.map(([k, v]) => `<tr><th scope="row" style="width:12em">${esc(k)}</th>
 </div></section>
 
 <section class="band ctab"><div class="wrap">
-<h2>${esc(p.city)}向けの貨物、まずはご相談ください</h2>
+${ctabIn(`<h2>${esc(p.city)}向けの貨物、まずはご相談ください</h2>
 <p class="lead">出発地・品名・数量（重量・寸法）・希望時期をお知らせいただければ、具体的にご案内します。送信後、受付確認メールが自動で届きます。</p>
-<div class="ctas"><a class="btn pri" href="/#contact">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></div>
+<div class="ctas"><a class="btn pri" href="/#contact">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></div>`)}
 </div></section>`;
 
   const html = pageHtml({ title: p.title, desc: p.desc, url, main, jsonld });

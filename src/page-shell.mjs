@@ -12,6 +12,16 @@ export const ld = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
 export const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1768813387248-9d46c8a515f1?w=1200&h=630&q=70&auto=format&fit=crop';
 
+// ミャック（公式マスコット）— 問い合わせCTA帯の案内役。左右を見回すGIF、prefers-reduced-motion では静止画。
+// 置き場所は .ctab-in（左に文とボタン、右にこのブロック。900px以下では上に回り込む）。CSSは style.css。
+export const MYAKU_CTA = `<div class="ctab-myaku">
+<p class="ctab-bubble">ご不明な点は<br>お気軽にご相談ください</p>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="/myaku-peek.png"><img src="/myaku-peek.gif" alt="MTL公式マスコット ミャック（MYAKU）が左右を見回している" width="240" height="240" loading="lazy" decoding="async"></picture>
+</div>`;
+
+// CTA帯の中身を組む。inner は左半分（見出し・本文・ボタン）。
+export const ctabIn = inner => `<div class="ctab-in"><div class="ctab-tx">${inner}</div>${MYAKU_CTA}</div>`;
+
 // Landing-page CSS: breadcrumb, hero band, fact table, step cards and FAQ accordion.
 export const PAGE_CSS = `
 .crumb{font-size:13px;color:var(--mute);margin:0 0 14px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}

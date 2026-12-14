@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { PARTNER, COMPARE } from './cross.mjs';
-import { BASE, esc, out, pageHtml } from './page-shell.mjs';
+import { BASE, esc, out, pageHtml, ctabIn } from './page-shell.mjs';
 
 const extraCss = `
 .cmp th:first-child,.cmp td:first-child{width:11em}
@@ -42,9 +42,9 @@ const hero = (p, primary, secondary) => `<section class="band dhero"><div class=
 </div></section>`;
 
 const ctaBand = (p, lead1) => `<section class="band ctab"><div class="wrap">
-<h2>${esc(p.h2)}</h2>
+${ctabIn(`<h2>${esc(p.h2)}</h2>
 <p class="lead">${esc(p.p)}</p>
-<div class="ctas"><a class="btn pri" href="/#contact">${esc(lead1)}</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="tel:+81362844506">03-6284-4506</a></div>
+<div class="ctas"><a class="btn pri" href="/#contact">${esc(lead1)}</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="tel:+81362844506">03-6284-4506</a></div>`)}
 </div></section>`;
 
 const relRow = extra => `<div class="rel">${extra}<a href="/small-lot/">小口貨物の国際輸送</a><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/#lcl">中央アジアLCLの一覧</a></div>`;
