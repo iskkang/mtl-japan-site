@@ -150,6 +150,25 @@ dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{color:var(-
 html[lang="ko"] .myaku-body{word-break:keep-all}
 .myaku-link{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;background:#0F2942;color:#fff;font-size:14.5px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .18s}
 .myaku-link:hover,.myaku-link:focus-visible{background:#1C3D70}
+/* MYAKU — ミャックのワンポイント（本文中の要約ボックス）。
+   /small-lot/ と中央アジア3国の仕向地ページ（68px）と、実務ガイドの冒頭（.tipbox--guide、84px）で共通に使う。
+   画像は /myaku-point.webp（prefers-reduced-motion でも静止画なので共通）。 */
+.tipbox{display:grid;grid-template-columns:68px minmax(0,1fr);gap:16px;align-items:center;max-width:920px;margin:26px 0 0;padding:16px 20px 16px 16px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px}
+.tipbox picture{display:block}
+.tipbox img{display:block;width:68px;height:68px}
+.tipbox .tipbox-kick{display:inline-block;margin:0 0 8px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
+.tipbox p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.tipbox a{color:#0F766E;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.4)}
+.tipbox a:hover{border-bottom-color:#0F766E}
+.tipbox--guide{grid-template-columns:84px minmax(0,1fr);margin:0 0 26px;padding:16px 20px 16px 14px}
+.tipbox--guide img{width:84px;height:auto}
+@media(max-width:520px){
+  .tipbox{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px;align-items:start}
+  .tipbox img{width:56px;height:56px}
+  .tipbox p{font-size:14px}
+  .tipbox--guide{grid-template-columns:62px minmax(0,1fr)}
+  .tipbox--guide img{width:62px;height:auto}
+}
 /* contact */
 .ct{background:var(--soft)}
 /* MYAKU — contact guide, sent dialog, footer brand lockup. Asset files keep the /mipu-* names. */
@@ -654,7 +673,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
  a{color:inherit!important;text-decoration:none!important}
 }
 
-/* MYAKU — MTL official mascot. Used only for the academy intro card and the tip card. */
+/* MYAKU — MTL official mascot. Intro card only; the tip card is .tipbox in style.css. */
 .mipu-intro{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:28px;align-items:center;margin:0 0 26px;padding:24px 28px;background:linear-gradient(135deg,#F0FDFA 0%,#F6FBFD 60%,#FFF9E8 100%);border:1px solid #C6EDE6;border-radius:18px}
 .mipu-kick{display:inline-block;margin:0 0 10px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
 .mipu-name{margin:0 0 10px;font:900 clamp(22px,2.4vw,28px)/1.25 var(--fh);color:#0F2942}
@@ -662,14 +681,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 .mipu-copy{margin:0;font-size:15px;line-height:1.8;color:var(--mute);max-width:52ch}
 .mipu-intro figure{margin:0;display:flex;justify-content:center}
 .mipu-intro img{width:100%;max-width:248px;height:auto;filter:drop-shadow(0 12px 22px rgba(15,41,66,.14))}
-.mipu-tip{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 26px;padding:16px 20px 16px 14px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px}
-.mipu-tip img{width:84px;height:auto;display:block}
-.mipu-tip .mipu-kick{margin-bottom:8px}
-.mipu-tip p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
-.mipu-tip a{color:#0F766E;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.4);white-space:nowrap}
-.mipu-tip a:hover{border-bottom-color:#0F766E}
 @media(max-width:760px){.mipu-intro{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px}.mipu-intro figure{order:-1;justify-content:flex-start}.mipu-intro img{max-width:150px}}
-@media(max-width:520px){.mipu-tip{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.mipu-tip img{width:62px}.mipu-tip p{font-size:14px}}
 
 </style>
 </head>
@@ -779,8 +791,8 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 </div></div>
 <p class="inv-note inv-pvnote">プレビューは入力内容をそのまま反映します。実際の通関では、仕向国・品目・条件により必要な記載が異なります。最終的な書類の内容は、取引先と通関業者にご確認ください。</p>
 </div></section>
-<section class="band"><div class="wrap gbody"><aside class="mipu-tip"><picture><source srcset="/mipu-work.webp" type="image/webp"><img src="/mipu-work.png" alt="MTL公式マスコット ミャック（MYAKU）" width="84" height="94" loading="lazy" decoding="async"></picture>
-<div><p class="mipu-kick">ミャックのワンポイント</p>
+<section class="band"><div class="wrap gbody"><aside class="tipbox tipbox--guide"><picture><source srcset="/mipu-work.webp" type="image/webp"><img src="/mipu-work.png" alt="MTL公式マスコット ミャック（MYAKU）" width="84" height="94" loading="lazy" decoding="async"></picture>
+<div><p class="tipbox-kick">ミャックのワンポイント</p>
 <p>通貨とインコタームズ（版と場所まで）を先に決めると、出力したあとの修正が少なく済みます。単価×数量の金額と通貨が揃っているかを、プレビューで確かめてから保存してください。 <a href="/guide/incoterms/">インコタームズ早見表を見る</a></p></div>
 </aside>
 <h2>インボイスに必ず書く6項目</h2>

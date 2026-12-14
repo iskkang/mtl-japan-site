@@ -4,7 +4,7 @@
 import fs from 'fs';
 import path from 'path';
 import { SMALL_LOT } from './small-lot.mjs';
-import { BASE, esc, out, pageHtml, ctabIn } from './page-shell.mjs';
+import { BASE, esc, out, pageHtml, ctabIn, tipbox } from './page-shell.mjs';
 
 const extraCss = `
 .cmp th:first-child,.cmp td:first-child{width:15em}
@@ -73,6 +73,7 @@ ${p.modes.rows.map(r => `<tr><td data-l="${esc(p.modes.head[0])}"><b>${esc(r[0])
 </tbody>
 </table>
 <p class="note">${esc(p.modes.note)}</p>
+${p.modes.tip ? tipbox(p.modes.tip) : ''}
 <div class="pick">
 ${p.modes.pick.map(([h, b]) => `<div><h3>${esc(h)}</h3><p>${esc(b)}</p></div>`).join('\n')}
 </div>
