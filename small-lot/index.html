@@ -149,6 +149,25 @@ dt,dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}dt{color:var(-
 html[lang="ko"] .myaku-body{word-break:keep-all}
 .myaku-link{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;background:#0F2942;color:#fff;font-size:14.5px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .18s}
 .myaku-link:hover,.myaku-link:focus-visible{background:#1C3D70}
+/* MYAKU — ミャックのワンポイント（本文中の要約ボックス）。
+   /small-lot/ と中央アジア3国の仕向地ページ（68px）と、実務ガイドの冒頭（.tipbox--guide、84px）で共通に使う。
+   画像は /myaku-point.webp（prefers-reduced-motion でも静止画なので共通）。 */
+.tipbox{display:grid;grid-template-columns:68px minmax(0,1fr);gap:16px;align-items:center;max-width:920px;margin:26px 0 0;padding:16px 20px 16px 16px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px}
+.tipbox picture{display:block}
+.tipbox img{display:block;width:68px;height:68px}
+.tipbox .tipbox-kick{display:inline-block;margin:0 0 8px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
+.tipbox p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
+.tipbox a{color:#0F766E;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.4)}
+.tipbox a:hover{border-bottom-color:#0F766E}
+.tipbox--guide{grid-template-columns:84px minmax(0,1fr);margin:0 0 26px;padding:16px 20px 16px 14px}
+.tipbox--guide img{width:84px;height:auto}
+@media(max-width:520px){
+  .tipbox{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px;align-items:start}
+  .tipbox img{width:56px;height:56px}
+  .tipbox p{font-size:14px}
+  .tipbox--guide{grid-template-columns:62px minmax(0,1fr)}
+  .tipbox--guide img{width:62px;height:auto}
+}
 /* contact */
 .ct{background:var(--soft)}
 /* MYAKU — contact guide, sent dialog, footer brand lockup. Asset files keep the /mipu-* names. */
@@ -482,6 +501,11 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 </tbody>
 </table>
 <p class="note">3と4は区間が重なります。中央アジアは内陸のため、海上コンテナ（FCL）は青島・連雲港まで海上輸送し、そこから鉄道で運びます。TCRはその鉄道区間を指し、エクスプレスとノーマルで日程と運賃の考え方が変わります。所要日数はいずれも目安で、国境での通関や輸送区間の状況により前後します。</p>
+<aside class="tipbox">
+<picture><source srcset="/myaku-point.webp" type="image/webp"><img src="/myaku-point.png" alt="MTL公式マスコット ミャック（MYAKU）" width="68" height="68" loading="lazy" decoding="async"></picture>
+<div><p class="tipbox-kick">ミャックのワンポイント</p>
+<p>初めてのご利用でも1CBMから手配可能です。航空便より費用を抑えつつ、毎月2回の定日出荷でスケジュールも組みやすくなります。</p></div>
+</aside>
 <div class="pick">
 <div><h3>1本に満たない荷物</h3><p>中央アジア向け混載便（LCL）。1CBM程度から、毎月2回の定日出荷です。</p></div>
 <div><h3>コンテナ1本にまとまる荷物</h3><p>海上コンテナ（FCL）＋中国経由鉄道（TCR）。エクスプレスとノーマルから選べます。</p></div>

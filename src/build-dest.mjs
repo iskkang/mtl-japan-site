@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { DEST_PAGES, faqFor, STEPS } from './dest.mjs';
-import { BASE, esc, out, pageHtml, ctabIn } from './page-shell.mjs';
+import { BASE, esc, out, pageHtml, ctabIn, tipbox } from './page-shell.mjs';
 
 // Cross links shown on the Central Asia destination pages (added by build-cross.mjs).
 const CA = ['kazakhstan', 'kyrgyzstan', 'uzbekistan'];
@@ -36,6 +36,7 @@ for (const p of DEST_PAGES) {
 ${p.facts.map(([k, v]) => `<tr><th scope="row" style="width:12em">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n')}
 </tbody></table>
 <p class="note">所要日数は目安です。運賃・次回の締切日・取扱いできない品目は、貨物の内容を伺ったうえでご案内します。</p>
+${p.tip ? tipbox(p.tip) : ''}
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">

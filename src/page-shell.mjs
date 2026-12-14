@@ -19,6 +19,14 @@ export const MYAKU_CTA = `<div class="ctab-myaku">
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="/myaku-peek.png"><img src="/myaku-peek.gif" alt="MTL公式マスコット ミャック（MYAKU）が左右を見回している" width="240" height="240" loading="lazy" decoding="async"></picture>
 </div>`;
 
+// ミャックのワンポイント — 本文の途中に置く要約ボックス（指でポイントするポーズ）。
+// 文言は呼び出し側のデータ（small-lot.mjs / dest.mjs）に置き、ここでは組み立てだけを行う。CSSは style.css の .tipbox。
+export const tipbox = ({ text, link, alt = 'MTL公式マスコット ミャック（MYAKU）' }) => `<aside class="tipbox">
+<picture><source srcset="/myaku-point.webp" type="image/webp"><img src="/myaku-point.png" alt="${esc(alt)}" width="68" height="68" loading="lazy" decoding="async"></picture>
+<div><p class="tipbox-kick">ミャックのワンポイント</p>
+<p>${text}${link ? ` <a href="${link.href}">${esc(link.label)}</a>` : ''}</p></div>
+</aside>`;
+
 // CTA帯の中身を組む。inner は左半分（見出し・本文・ボタン）。
 export const ctabIn = inner => `<div class="ctab-in"><div class="ctab-tx">${inner}</div>${MYAKU_CTA}</div>`;
 

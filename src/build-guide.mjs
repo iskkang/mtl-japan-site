@@ -62,7 +62,7 @@ const extra = `
 `;
 
 // Styles for the MYAKU blocks, injected only into the pages that show them (hub, invoice, DG).
-const MIPU_CSS = `/* MYAKU — MTL official mascot. Used only for the academy intro card and the tip card. */
+const MIPU_CSS = `/* MYAKU — MTL official mascot. Intro card only; the tip card is .tipbox in style.css. */
 .mipu-intro{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:28px;align-items:center;margin:0 0 26px;padding:24px 28px;background:linear-gradient(135deg,#F0FDFA 0%,#F6FBFD 60%,#FFF9E8 100%);border:1px solid #C6EDE6;border-radius:18px}
 .mipu-kick{display:inline-block;margin:0 0 10px;font:700 12px/1 var(--fb);letter-spacing:.08em;color:#0F2942;background:#FFD84D;border-radius:999px;padding:6px 11px}
 .mipu-name{margin:0 0 10px;font:900 clamp(22px,2.4vw,28px)/1.25 var(--fh);color:#0F2942}
@@ -70,14 +70,7 @@ const MIPU_CSS = `/* MYAKU — MTL official mascot. Used only for the academy in
 .mipu-copy{margin:0;font-size:15px;line-height:1.8;color:var(--mute);max-width:52ch}
 .mipu-intro figure{margin:0;display:flex;justify-content:center}
 .mipu-intro img{width:100%;max-width:248px;height:auto;filter:drop-shadow(0 12px 22px rgba(15,41,66,.14))}
-.mipu-tip{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 26px;padding:16px 20px 16px 14px;background:#F0FDFA;border:1px solid #C6EDE6;border-radius:14px}
-.mipu-tip img{width:84px;height:auto;display:block}
-.mipu-tip .mipu-kick{margin-bottom:8px}
-.mipu-tip p{margin:0;font-size:14.5px;line-height:1.8;color:var(--ink)}
-.mipu-tip a{color:#0F766E;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(15,118,110,.4);white-space:nowrap}
-.mipu-tip a:hover{border-bottom-color:#0F766E}
 @media(max-width:760px){.mipu-intro{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px}.mipu-intro figure{order:-1;justify-content:flex-start}.mipu-intro img{max-width:150px}}
-@media(max-width:520px){.mipu-tip{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.mipu-tip img{width:62px}.mipu-tip p{font-size:14px}}
 `;
 
 // MYAKU（ミャック） blocks. The character design stays identical on every page, but the pose
@@ -120,8 +113,9 @@ const MIPU_INTRO = `<div class="mipu-intro">
 </div>
 <figure>${MIPU_PICTURE(248, 'MTL公式マスコット「ミャック（MYAKU）」', false)}</figure>
 </div>`;
-const mipuTip = (t, pose) => `<aside class="mipu-tip">${MIPU_PICTURE(84, 'MTL公式マスコット ミャック（MYAKU）', true, pose)}
-<div><p class="mipu-kick">ミャックのワンポイント</p>
+// ガイド冒頭のワンポイント。枠・色・文字組みは style.css の .tipbox（--guide：画像84px）に集約している。
+const mipuTip = (t, pose) => `<aside class="tipbox tipbox--guide">${MIPU_PICTURE(84, 'MTL公式マスコット ミャック（MYAKU）', true, pose)}
+<div><p class="tipbox-kick">ミャックのワンポイント</p>
 <p>${t.text}${t.link ? ` <a href="${t.link.href}">${esc(t.link.label)}</a>` : ''}</p></div>
 </aside>`;
 
