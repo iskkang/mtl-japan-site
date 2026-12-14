@@ -20,6 +20,7 @@ fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="U
   LANGS.map(l => `<url><loc>${BASE}${META[l].path}</loc><lastmod>${today}</lastmod>` + LANGS.map(a => `<xhtml:link rel="alternate" hreflang="${META[a].html}" href="${BASE}${META[a].path}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/"/></url>`).join('\n') + '\n' +
   DEST_PAGES.map(p => `<url><loc>${BASE}/${p.slug}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
   ['/guide/', ...GUIDES.map(g => `/guide/${g.slug}/`), '/guide/mock-exam/', '/guide/tsukanshi/', '/guide/tsukanshi/gyoho/', '/guide/tsukanshi/gyoho/matome/', '/guide/tsukanshi/gyoho/mondai/', '/guide/tsukanshi/kanzei/', '/guide/tsukanshi/kanzei/matome/', '/guide/tsukanshi/kanzei/mondai/', ...(await import('./exam/tsukanshi/gyoho-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/gyoho/${c.id}/`), ...(await import('./exam/tsukanshi/kanzei-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/kanzei/${c.id}/`)].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
+  ['/small-lot/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
   CROSS_PAGES.map(s => `<url><loc>${BASE}/${s}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
   GOODS_PAGES.map(s => `<url><loc>${BASE}/${s}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
   ['/ru/sea-freight/', '/ru/air-freight/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="ru" href="${BASE}${u}"/></url>`).join('\n') + '\n' +
@@ -67,7 +68,7 @@ ${css}
   const dest = lg === 'ja' ? `<nav class="relnav" aria-label="関連リンク">` +
     relg('仕向地別のご案内', DEST_PAGES.map(p => `<a href="/${p.slug}/">${p.nav}向け輸送</a>`).join('')) +
     relg('実務ガイド', GUIDES.map(g => `<a href="/guide/${g.slug}/">${g.nav}</a>`).join('') + `<a href="/guide/mock-exam/">貿易実務 模擬試験</a><a href="/guide/tsukanshi/">通関士試験 学習ガイド</a>`) +
-    relg('中央アジアLCL', `<a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a>`) +
+    relg('中央アジア小口輸送（混載）', `<a href="/small-lot/">小口貨物の国際輸送</a><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a>`) +
     relg('品目・コンテナ', `<a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a>`) +
     `</nav>` : '';
   const MK = {
@@ -95,11 +96,14 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
     md_air: '<p><a href="/ru/air-freight/" style="color:var(--acc-ink)"><b>Подробнее: авиаперевозки →</b></a></p>',
     relmodes: '<div class="rel"><a href="/ru/sea-freight/">Морские перевозки из Японии</a><a href="/ru/air-freight/">Авиаперевозки из Японии</a></div>',
   } : { md_sea: '', md_air: '', relmodes: '' };
-  const vals = { ...d, ...ruModes, ctmipu: ctMipu, home: m.path, langs, dest, ptlink: ja ? '/partner-lcl/' : '#contact', lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
+  // JA home sends its LCL nav entry to the new shipper page /small-lot/ and offers the same link
+  // under the LCL schedule table. Other languages keep the anchor: that page is Japanese only.
+  const lclmore = ja ? `<p class="more"><a href="/small-lot/"><b>小口貨物の送り方・費用の目安を見る</b> <span aria-hidden="true">→</span></a><br><span class="note">コンテナ1本に満たない荷物を、航空便・混載便・鉄道の4つの方法で比べたページです。</span></p>` : '';
+  const vals = { ...d, ...ruModes, lclhref: ja ? '/small-lot/' : '#lcl', lclmore, ctmipu: ctMipu, home: m.path, langs, dest, ptlink: ja ? '/partner-lcl/' : '#contact', lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
     soclink: ja ? '/soc-container/' : '#soc', socmore: ja ? ' <a href="/soc-container/">詳しく見る</a>' : '' };
   let html = body.replace(/\{\{(\w+)\}\}/g, (all, k) => {
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
-    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'socmore', 'ctmipu', 'md_sea', 'md_air', 'relmodes'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
+    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'socmore', 'ctmipu', 'md_sea', 'md_air', 'relmodes', 'lclmore'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
   });
   html = html.replace('__T__', JSON.stringify(d.js).replace(/</g, '\\u003c'));
   const dir = lg === 'ja' ? out : path.join(out, lg);
@@ -111,6 +115,7 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
 await import('./build-dest.mjs');
 await import('./build-guide.mjs');
 await import('./build-cross.mjs');
+await import('./build-small-lot.mjs');
 await import('./build-goods.mjs');
 // Russian service pages are built before build-intel.mjs, whose own run ends with the
 // mobile menu / sticky CTA passes — so those pages always get both.

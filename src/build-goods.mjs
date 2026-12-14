@@ -109,7 +109,7 @@ ${p.routes.rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(p.routes.head
 <h2>中古車・自動車部品の輸出FAQ</h2>
 ${faqHtml(p.faq)}
 <h3 style="margin-top:40px">あわせてご覧ください</h3>
-<div class="rel"><a href="/partner-lcl/">小口の部品はLCL混載で（フォワーダー様向け）</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/mongolia/">モンゴル向け輸送</a><a href="/russia/">ロシア向け輸送</a></div>
+<div class="rel"><a href="/small-lot/">小口貨物の国際輸送（荷主様向け）</a><a href="/partner-lcl/">小口の部品はLCL混載で（フォワーダー様向け）</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/mongolia/">モンゴル向け輸送</a><a href="/russia/">ロシア向け輸送</a></div>
 </div></section>
 
 ${ctaBand(p)}`;
@@ -164,7 +164,7 @@ ${p.sizes.rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(p.sizes.head[i
 <h2>SOCコンテナの販売・調達FAQ</h2>
 ${faqHtml(p.faq)}
 <h3 style="margin-top:40px">あわせてご覧ください</h3>
-<div class="rel"><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/russia/">ロシア向け輸送</a><a href="/kazakhstan/">カザフスタン向け輸送</a></div>
+<div class="rel"><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/small-lot/">小口貨物の国際輸送</a><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/russia/">ロシア向け輸送</a><a href="/kazakhstan/">カザフスタン向け輸送</a></div>
 </div></section>
 
 ${ctaBand(p)}`;

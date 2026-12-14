@@ -224,7 +224,7 @@ ${main}
 <h2>貨物のこと、まずはご相談ください</h2>
 <p class="lead">出発地・仕向地・品名・数量（重量・寸法）・希望時期をお知らせいただければ、輸送方法ごとにご案内します。送信後、受付確認メールが自動で届き、担当者より2営業日以内にご連絡します。</p>
 <div class="ctas"><a class="btn pri" href="/#contact">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a></div>
-<div class="rel" style="margin-top:20px"><a href="/partner-lcl/">フォワーダー様向け 中央アジアLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/#lcl">LCLのスケジュール</a></div>
+<div class="rel" style="margin-top:20px"><a href="/small-lot/">小口貨物の国際輸送</a><a href="/partner-lcl/">フォワーダー様向け 中央アジアLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/#lcl">LCLのスケジュール</a></div>
 </div></section>
 </main>
 <footer class="band"><div class="wrap">
