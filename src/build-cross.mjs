@@ -47,13 +47,15 @@ const ctaBand = (p, lead1) => `<section class="band ctab"><div class="wrap">
 <div class="ctas"><a class="btn pri" href="/#contact">${esc(lead1)}</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="tel:+81362844506">03-6284-4506</a></div>
 </div></section>`;
 
-const relRow = extra => `<div class="rel">${extra}<a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/#lcl">中央アジアLCLの一覧</a></div>`;
+const relRow = extra => `<div class="rel">${extra}<a href="/small-lot/">小口貨物の国際輸送</a><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/#lcl">中央アジアLCLの一覧</a></div>`;
 
 /* ---------- /partner-lcl/ ---------- */
 {
   const p = PARTNER;
   const url = `${BASE}/${p.slug}/`;
   const main = `${hero(p, '協業について相談する', ['/#lcl', 'LCLのスケジュールを見る'])}
+
+<p class="note" style="max-width:1240px;margin:0 auto;padding:14px max(5vw,16px)">このページはフォワーダー・物流会社様向けです。荷主様は <a href="/small-lot/"><b>小口貨物の国際輸送（コンテナ1本未満の送り方）</b></a> をご覧ください。</p>
 
 <section class="band"><div class="wrap">
 <p class="kick">概要</p>

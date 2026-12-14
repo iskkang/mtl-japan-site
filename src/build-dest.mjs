@@ -6,7 +6,7 @@ import { BASE, esc, out, pageHtml } from './page-shell.mjs';
 
 // Cross links shown on the Central Asia destination pages (added by build-cross.mjs).
 const CA = ['kazakhstan', 'kyrgyzstan', 'uzbekistan'];
-const CROSS_LINKS = `<a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/soc-container/">SOCコンテナの販売・調達</a>`;
+const CROSS_LINKS = `<a href="/small-lot/">小口貨物の国際輸送</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/soc-container/">SOCコンテナの販売・調達</a>`;
 
 for (const p of DEST_PAGES) {
   const url = `${BASE}/${p.slug}/`;

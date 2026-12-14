@@ -13,6 +13,7 @@
 - Used cars and auto parts: used cars, used auto parts (Used Auto Parts) and auto parts (Auto Parts) export, with door pickup, export customs clearance, container loading (vanning) and FCL/LCL from Japan.
 - Japan-origin ocean freight to Vladivostok, Qingdao, Shanghai, Malaysia and Hai Phong (Vietnam) is quoted at competitive rates.
 - Rates, next cut-off and restricted items are quoted after cargo details are known.
+- 小口貨物 (small-lot cargo), 混載便 (consolidated service) and LCL are the same thing in shipper-facing words: cargo under one container. From about 1 CBM / one pallet; Central Asia consolidation departs twice a month (about 30–40 days), cheaper than air and more flexible than taking a whole container. 1 pallet of 110×110×120 cm is about 1.45 m³. No freight amounts are published — quoted after cargo details.
 
 ## Contact
 - Address: 九段下ASNビル7F, 1-4-4 Kudankita, Chiyoda-ku, Tokyo 102-0073, Japan
@@ -28,6 +29,7 @@
 - [Русский](https://jpn.mtlship.com/ru/)
 - [Морские перевозки из Японии — FCL, LCL, SOC-контейнеры (RU)](https://jpn.mtlship.com/ru/sea-freight/): ocean freight from Japan — FCL 20GP/40GP/40HC, LCL from 1 CBM, SOC containers; ports Tokyo, Yokohama, Osaka, Kobe, Nagoya, Hakata and other major and regional ports; routes to China, SE Asia, Vladivostok via Busan, the Middle East (Jebel Ali), Central Asia and Mongolia; Japan-side pickup and export customs clearance
 - [Авиаперевозки из Японии — срочная доставка (RU)](https://jpn.mtlship.com/ru/air-freight/): air freight from Narita (NRT), Haneda (HND) and Kansai (KIX) — urgent auto parts, machinery and semiconductor parts, samples, cosmetics and electronics; chargeable weight (1 m³ ≈ 167 kg); Japan-side pickup and export customs clearance
+- [小口貨物の国際輸送｜コンテナ1本未満を混載便で送る方法と費用の目安](https://jpn.mtlship.com/small-lot/): shipper-side entry page — 小口貨物 / 混載便 / LCL explained, four-mode comparison (air, Central Asia consolidation, FCL, China-transit rail) by cost level, transit and minimum unit, 1 CBM and 1 pallet (about 1.45 m³), CBM calculator link, Central Asia three countries (Almaty about 30 days, Bishkek about 35, Tashkent about 40; twice a month), five-step process, 10 FAQs (Japanese)
 - [日本からカザフスタン（アルマティ）への輸送](https://jpn.mtlship.com/kazakhstan/)
 - [日本からキルギス（ビシュケク）への輸送](https://jpn.mtlship.com/kyrgyzstan/)
 - [日本からウズベキスタン（タシケント）への輸送](https://jpn.mtlship.com/uzbekistan/)

@@ -339,3 +339,9 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
   .mcta-q{background:var(--acc);color:#fff;text-align:center}
   .mcta-q span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* JA home: link from the LCL schedule table to the shipper page /small-lot/ */
+.lcl .more{margin-top:18px;font-size:15px}
+.lcl .more a{color:var(--deep);text-decoration:none}
+.lcl .more a:hover{text-decoration:underline}
+.lcl .more .note{display:inline-block;margin-top:6px}

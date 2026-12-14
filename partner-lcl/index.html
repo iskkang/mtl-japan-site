@@ -363,6 +363,12 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
   .mcta-q span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 
+/* JA home: link from the LCL schedule table to the shipper page /small-lot/ */
+.lcl .more{margin-top:18px;font-size:15px}
+.lcl .more a{color:var(--deep);text-decoration:none}
+.lcl .more a:hover{text-decoration:underline}
+.lcl .more .note{display:inline-block;margin-top:6px}
+
 
 .crumb{font-size:13px;color:var(--mute);margin:0 0 14px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
 .dhero{background:var(--soft);border-bottom:1px solid var(--line)}
@@ -396,9 +402,9 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <body>
 <header><div class="hd">
 <a class="logo" href="/" aria-label="MTL JAPAN トップ"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>株式会社脈日通運</small></span></a>
-<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/#lcl">中央アジアLCL</a><a href="/#company">会社概要</a><a href="/guide/">アカデミー</a></nav>
+<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/small-lot/">中央アジア小口輸送（混載）</a><a href="/#company">会社概要</a><a href="/guide/">アカデミー</a></nav>
 <a class="btn pri" href="/#contact">お問い合わせ</a>
-<details class="mmenu"><summary aria-label="メイン"><span></span><span></span><span></span></summary><nav aria-label="メイン" onclick="if(event.target.closest('a'))this.parentNode.open=false"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/#lcl">中央アジアLCL</a><a href="/#company">会社概要</a><a href="/guide/">アカデミー</a><a class="mm-ct" href="/#contact">お問い合わせ</a></nav></details></div></header>
+<details class="mmenu"><summary aria-label="メイン"><span></span><span></span><span></span></summary><nav aria-label="メイン" onclick="if(event.target.closest('a'))this.parentNode.open=false"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/small-lot/">中央アジア小口輸送（混載）</a><a href="/#company">会社概要</a><a href="/guide/">アカデミー</a><a class="mm-ct" href="/#contact">お問い合わせ</a></nav></details></div></header>
 <main>
 <section class="band dhero"><div class="wrap">
 <p class="crumb"><a href="/">MTL JAPAN</a> ／ <a href="/#lcl">中央アジアLCL</a> ／ フォワーダー様向けLCL</p>
@@ -407,6 +413,8 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <p class="lead">貴社が獲得した中央アジア向けの小口貨物を、ニュートラルな立場でお預かりして混載します。アルマティ・ビシュケク・タシケントへ毎月2回出荷、仁川から中国経由のトラックで約30〜40日（アルマティ約30日・ビシュケク約35日・タシケント約40日）。1CBMの小口から、日本側の集荷・輸出通関まで含めて手配します。貴社のお客様へ直接営業することはありません。</p>
 <div class="ctas"><a class="btn pri" href="/#contact">協業について相談する</a><a class="btn sec" href="/#lcl">LCLのスケジュールを見る</a></div>
 </div></section>
+
+<p class="note" style="max-width:1240px;margin:0 auto;padding:14px max(5vw,16px)">このページはフォワーダー・物流会社様向けです。荷主様は <a href="/small-lot/"><b>小口貨物の国際輸送（コンテナ1本未満の送り方）</b></a> をご覧ください。</p>
 
 <section class="band"><div class="wrap">
 <p class="kick">概要</p>
@@ -488,7 +496,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <h2>フォワーダー様向けLCLのFAQ</h2>
 <div class="faq"><details><summary>ニュートラルとはどういう意味ですか？</summary><p>弊社が貴社のお客様へ直接営業しない、という意味です。案件は貴社を通じて承り、貴社とお客様の関係には入りません。</p></details><details><summary>1CBMに満たない少量でも相談できますか？</summary><p>まずはご相談ください。目安として1CBM程度の小口から承っています。それ以下の少量でも、他の案件とまとめられる場合はご相談いただけます。少量の場合は海上運賃以外の固定費の割合が大きくなるため、複数の案件をまとめてご相談いただくほうが有利です。</p></details><details><summary>出荷はどのくらいの頻度ですか？</summary><p>アルマティ・ビシュケク・タシケント向けを毎月2回出荷しています。次回の締切日は、貨物の内容を伺ったうえでご案内します。</p></details><details><summary>所要日数はどのくらいですか？</summary><p>LCL混載はアルマティ約30日・ビシュケク約35日・タシケント約40日（いずれも目安）です。国境での通関や輸送区間の状況などで前後することがあります。</p></details><details><summary>運送書類は貴社名義にできますか？</summary><p>はい。運送書類は貴社名義でご用意します。書類の種類や仕切りについてはご相談ください。</p></details><details><summary>自動車部品はどのくらいの量から混載できますか？</summary><p>1CBM程度の小口から承ります。新車部品・補修部品・中古部品のいずれも、荷姿と重量をお知らせいただければ、混載の可否と運賃をご案内します。</p></details><details><summary>化粧品は送れますか？</summary><p>化粧品・スキンケア用品などの小口もご相談いただけます。成分・表示・SDS（安全データシート）などの事前確認が必要な場合があるため、品名・成分・数量をお知らせください。</p></details><details><summary>日用品・身の回り品も混載できますか？</summary><p>はい。生活用品・消耗品・雑貨・小物類の小口を、他の貨物とまとめて混載します。荷姿が細かい場合は、パレットにまとめてお預かりします。</p></details><details><summary>中古車や中古部品も扱えますか？</summary><p>中央アジア向けの中古車・中古部品・プロジェクト貨物の取扱い経験があります。貨物の内容を伺ったうえでご案内します。</p></details><details><summary>運賃はいくらですか？</summary><p>貨物の内容・数量・出荷時期によって変わります。仕向地、品名、重量・寸法をお知らせいただければお見積りします。</p></details><details><summary>何語で対応できますか？</summary><p>日本語・韓国語・中国語・英語・ロシア語で対応します。</p></details></div>
 <h3 style="margin-top:40px">あわせてご覧ください</h3>
-<div class="rel"><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/#lcl">中央アジアLCLの一覧</a></div>
+<div class="rel"><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a><a href="/small-lot/">小口貨物の国際輸送</a><a href="/kazakhstan/">カザフスタン向け輸送</a><a href="/kyrgyzstan/">キルギス向け輸送</a><a href="/uzbekistan/">ウズベキスタン向け輸送</a><a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a><a href="/#lcl">中央アジアLCLの一覧</a></div>
 </div></section>
 
 <section class="band ctab"><div class="wrap">
