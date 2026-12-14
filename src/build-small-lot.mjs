@@ -27,6 +27,7 @@ const extraCss = `
 .ctab-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,48px);align-items:center}
 .ctab-myaku{display:flex;flex-direction:column;align-items:flex-end;gap:8px;justify-self:end}
 .ctab-myaku img{display:block;width:120px;height:120px;flex:none}
+.ctab-myaku picture{display:block;flex:none}
 .ctab-bubble{position:relative;margin:0;background:#fff;color:#0F2942;font:700 14px/1.55 var(--fb);padding:11px 16px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
 .ctab-bubble::after{content:"";position:absolute;right:26px;top:100%;border:7px solid transparent;border-top-color:#fff}
 @media(max-width:900px){
@@ -148,7 +149,7 @@ ${relHtml(p.rel)}
 </div>
 <div class="ctab-myaku">
 <p class="ctab-bubble">ご不明な点は<br>お気軽にご相談ください</p>
-<img src="/myaku-peek.gif" alt="MTL公式マスコット ミャック（MYAKU）が左右を見回している" width="240" height="240" loading="lazy" decoding="async">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="/myaku-peek.png"><img src="/myaku-peek.gif" alt="MTL公式マスコット ミャック（MYAKU）が左右を見回している" width="240" height="240" loading="lazy" decoding="async"></picture>
 </div>
 </div>
 </div></section>`;
