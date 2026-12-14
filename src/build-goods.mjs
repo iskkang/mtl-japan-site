@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { USEDCARS, SOC } from './goods.mjs';
-import { BASE, esc, out, pageHtml } from './page-shell.mjs';
+import { BASE, esc, out, pageHtml, ctabIn } from './page-shell.mjs';
 
 const extraCss = `
 .facts2 th{width:12em}
@@ -48,9 +48,9 @@ ${p.facts.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td><
 </div></section>`;
 
 const ctaBand = p => `<section class="band ctab"><div class="wrap">
-<h2>${esc(p.cta.h2)}</h2>
+${ctabIn(`<h2>${esc(p.cta.h2)}</h2>
 <p class="lead">${esc(p.cta.p)}</p>
-<div class="ctas"><a class="btn pri" href="/#contact">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="tel:+81362844506">03-6284-4506</a></div>
+<div class="ctas"><a class="btn pri" href="/#contact">お問い合わせフォームへ</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="mailto:sales_japan@mtlship.com">sales_japan@mtlship.com</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="tel:+81362844506">03-6284-4506</a></div>`)}
 </div></section>`;
 
 /* ---------- /used-cars-machinery/ ---------- */

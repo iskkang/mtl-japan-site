@@ -6,6 +6,7 @@ import { DEST_PAGES } from './dest.mjs';
 import { GUIDES } from './guide.mjs';
 import { CROSS_PAGES } from './cross.mjs';
 import { GOODS_PAGES } from './goods.mjs';
+import { MYAKU_CTA } from './page-shell.mjs';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(here, '..');
@@ -90,6 +91,8 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
   // MYAKU（ミャック）— 日本語ページのお問い合わせフォームに、質問を歓迎する案内役として置く。
   const ctMipu = ja ? `<aside class="ct-guide"><picture><source srcset="/mipu-question.webp" type="image/webp"><img src="/mipu-question.png" alt="MTL公式マスコット ミャック（MYAKU）" width="88" height="122" loading="lazy" decoding="async"></picture>
 <p><b>何から書けばいいか迷ったら。</b>出発地・仕向地・品名の3つだけで大丈夫です。まずはご相談だけでも。</p></aside>` : '';
+  // お問い合わせセクションの見出し脇に、左右を見回すミャックを置く（日本語ページのみ）。
+  const ctMyaku = ja ? MYAKU_CTA : '';
   // Russian home page links out to the two dedicated service pages (/ru/sea-freight/, /ru/air-freight/).
   const ruModes = lg === 'ru' ? {
     md_sea: '<p><a href="/ru/sea-freight/" style="color:var(--acc-ink)"><b>Подробнее: морские перевозки →</b></a></p>',
@@ -99,11 +102,11 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
   // JA home sends its LCL nav entry to the new shipper page /small-lot/ and offers the same link
   // under the LCL schedule table. Other languages keep the anchor: that page is Japanese only.
   const lclmore = ja ? `<p class="more"><a href="/small-lot/"><b>小口貨物の送り方・費用の目安を見る</b> <span aria-hidden="true">→</span></a><br><span class="note">コンテナ1本に満たない荷物を、航空便・混載便・鉄道の4つの方法で比べたページです。</span></p>` : '';
-  const vals = { ...d, ...ruModes, lclhref: ja ? '/small-lot/' : '#lcl', lclmore, ctmipu: ctMipu, home: m.path, langs, dest, ptlink: ja ? '/partner-lcl/' : '#contact', lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
+  const vals = { ...d, ...ruModes, lclhref: ja ? '/small-lot/' : '#lcl', lclmore, ctmipu: ctMipu, ctmyaku: ctMyaku, home: m.path, langs, dest, ptlink: ja ? '/partner-lcl/' : '#contact', lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
     soclink: ja ? '/soc-container/' : '#soc', socmore: ja ? ' <a href="/soc-container/">詳しく見る</a>' : '' };
   let html = body.replace(/\{\{(\w+)\}\}/g, (all, k) => {
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
-    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'socmore', 'ctmipu', 'md_sea', 'md_air', 'relmodes', 'lclmore'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
+    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'socmore', 'ctmipu', 'ctmyaku', 'md_sea', 'md_air', 'relmodes', 'lclmore'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
   });
   html = html.replace('__T__', JSON.stringify(d.js).replace(/</g, '\\u003c'));
   const dir = lg === 'ja' ? out : path.join(out, lg);

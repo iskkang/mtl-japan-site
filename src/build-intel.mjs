@@ -4,6 +4,7 @@
 // JavaScript only draws the interactive charts.
 import fs from 'fs';
 import path from 'path';
+import { ctabIn } from './page-shell.mjs';
 import { META } from './dict.mjs';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
@@ -778,9 +779,11 @@ ${t.me_rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(t.me_cols[i])}">$
 </div></section>
 
 <section class="band ctab"><div class="wrap">
-<h2>${esc(t.cta_h2)}</h2>
+${lg === 'ja' ? ctabIn(`<h2>${esc(t.cta_h2)}</h2>
 <p class="lead">${esc(t.cta_p)}</p>
-<div class="ctas"><a class="btn pri" href="${t.contactHref}">${esc(t.cta1)}</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="${t.home}#services">${esc(t.cta2)}</a></div>
+<div class="ctas"><a class="btn pri" href="${t.contactHref}">${esc(t.cta1)}</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="${t.home}#services">${esc(t.cta2)}</a></div>`) : `<h2>${esc(t.cta_h2)}</h2>
+<p class="lead">${esc(t.cta_p)}</p>
+<div class="ctas"><a class="btn pri" href="${t.contactHref}">${esc(t.cta1)}</a><a class="btn sec" style="color:#fff;border-color:rgba(255,255,255,.8)" href="${t.home}#services">${esc(t.cta2)}</a></div>`}
 </div></section>
 </main>
 <footer class="band"><div class="wrap">

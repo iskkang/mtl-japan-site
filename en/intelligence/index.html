@@ -368,6 +368,23 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
   .ctab .ctas{grid-template-columns:minmax(0,1fr)}
 }
 
+/* ミャック（公式マスコット）— 問い合わせCTA帯の案内役。
+   900px以上: 左に文とボタン、右に吹き出し＋ミャック120px / 900px以下: 上にミャック84px＋吹き出し、下に文とボタン。
+   /small-lot/ から始めて、日本語の問い合わせCTA帯（ホーム・仕向地ページ・実務ガイド・市況ページ）で共通に使う。 */
+.ctab-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,48px);align-items:center}
+.ctab-myaku{display:flex;flex-direction:column;align-items:flex-end;gap:8px;justify-self:end}
+.ctab-myaku img{display:block;width:120px;height:120px;flex:none}
+.ctab-myaku picture{display:block;flex:none}
+.ctab-bubble{position:relative;margin:0;background:#fff;color:#0F2942;font:700 14px/1.55 var(--fb);padding:11px 16px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.ctab-bubble::after{content:"";position:absolute;right:26px;top:100%;border:7px solid transparent;border-top-color:#fff}
+@media(max-width:900px){
+  .ctab-in{grid-template-columns:minmax(0,1fr);gap:14px}
+  .ctab-myaku{flex-direction:row;align-items:center;justify-self:start;order:-1;gap:10px}
+  .ctab-myaku img{width:84px;height:84px}
+  .ctab-bubble{font-size:13px;padding:9px 13px}
+  .ctab-bubble::after{right:auto;top:50%;left:100%;margin-top:-6px;border:6px solid transparent;border-left-color:#fff}
+}
+
 /* JA home: link from the LCL schedule table to the shipper page /small-lot/ */
 .lcl .more{margin-top:18px;font-size:15px}
 .lcl .more a{color:var(--deep);text-decoration:none}
