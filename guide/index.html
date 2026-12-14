@@ -361,6 +361,11 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
   .mcta-q span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 
+/* phone-only: the email button (sales_japan@mtlship.com) cannot fit in a half-width cell */
+@media(max-width:480px){
+  .ctab .ctas{grid-template-columns:minmax(0,1fr)}
+}
+
 /* JA home: link from the LCL schedule table to the shipper page /small-lot/ */
 .lcl .more{margin-top:18px;font-size:15px}
 .lcl .more a{color:var(--deep);text-decoration:none}
