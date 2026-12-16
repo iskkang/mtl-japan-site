@@ -92,8 +92,8 @@ ja: {
 },
 
 en: {
- title: 'MTL JAPAN | Ocean & Air Freight from Japan, Shipping to Central Asia',
- desc: 'MTL JAPAN arranges ocean and air freight from Japan, LCL consolidation to Kazakhstan, Kyrgyzstan and Uzbekistan (twice a month), rail via China, and shipments to Mongolia and Russia.',
+ title: 'MTL JAPAN | Ocean & Air Freight, LCL to Central Asia',
+ desc: 'MTL JAPAN arranges ocean and air freight from Japan, LCL to Kazakhstan, Kyrgyzstan and Uzbekistan twice a month, rail via China, Mongolia and Russia.',
  logo_aria: 'MTL JAPAN home', co_sub: 'Freight forwarder, Tokyo',
  nav_aria: 'Main', nav_services: 'Services', nav_areas: 'Coverage', nav_routes: 'Routes', nav_lcl: 'Central Asia small lots (LCL)', nav_strength: 'Strengths', nav_company: 'Company', cta_contact: 'Contact us',
  mcta_aria: 'Contact', mcta_tel: 'Call us', mcta_quote: 'Get a quote',
@@ -172,7 +172,7 @@ en: {
 },
 
 zh: {
- title: 'MTL JAPAN｜日本出发的国际海运·空运与中亚运输',
+ title: 'MTL JAPAN｜日本出发的海运·空运与中亚拼箱',
  desc: 'MTL JAPAN 提供日本出发的国际海运与空运、发往哈萨克斯坦·吉尔吉斯斯坦·乌兹别克斯坦的拼箱（每月两班）、经中国的铁路运输，以及发往蒙古和俄罗斯的运输。',
  logo_aria: 'MTL JAPAN 首页', co_sub: '东京国际货运代理',
  nav_aria: '主菜单', nav_services: '服务', nav_areas: '服务区域', nav_routes: '运输线路', nav_lcl: '中亚小批量（拼箱）', nav_strength: '优势', nav_company: '公司简介', cta_contact: '联系我们',
@@ -252,7 +252,7 @@ zh: {
 },
 
 ko: {
- title: 'MTL JAPAN｜일본발 국제 해상·항공 운송과 중앙아시아 운송',
+ title: 'MTL JAPAN｜일본발 해상·항공·중앙아시아 혼재',
  desc: 'MTL JAPAN은 일본발 국제 해상·항공 운송과 카자흐스탄·키르기스스탄·우즈베키스탄행 LCL 혼재(월 2회), 중국 경유 철도 운송, 몽골·러시아행 운송을 진행합니다.',
  logo_aria: 'MTL JAPAN 홈', co_sub: '도쿄 국제 포워딩',
  nav_aria: '주 메뉴', nav_services: '서비스', nav_areas: '서비스 지역', nav_routes: '운송 루트', nav_lcl: '중앙아시아 소량(혼재)', nav_strength: '강점', nav_company: '회사 소개', cta_contact: '문의하기',
@@ -332,8 +332,8 @@ ko: {
 },
 
 ru: {
- title: 'MTL JAPAN | Морские и авиаперевозки из Японии, доставка в Центральную Азию',
- desc: 'MTL JAPAN организует морские и авиаперевозки из Японии, сборные грузы (LCL) в Казахстан, Кыргызстан и Узбекистан (два раза в месяц), ж/д перевозки через Китай, а также доставку в Монголию и Россию.',
+ title: 'Морские и авиаперевозки из Японии | Центральная Азия',
+ desc: 'MTL JAPAN: морские и авиаперевозки из Японии, сборные грузы (LCL) в Казахстан, Кыргызстан и Узбекистан дважды в месяц, ж/д через Китай, Монголию и Россию.',
  logo_aria: 'MTL JAPAN — главная', co_sub: 'Экспедитор, Токио',
  nav_aria: 'Главное меню', nav_services: 'Услуги', nav_areas: 'География', nav_routes: 'Маршруты', nav_lcl: 'Малые партии ЦА (LCL)', nav_strength: 'Преимущества', nav_company: 'О компании', cta_contact: 'Связаться',
  mcta_aria: 'Связаться', mcta_tel: 'Позвонить', mcta_quote: 'Запросить ставку',

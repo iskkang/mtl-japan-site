@@ -157,8 +157,8 @@ const T = {
   },
   en: {
     path: '/en/intelligence/', other: '/intelligence/', home: '/en/', html: 'en', og: 'en_US',
-    title: 'Logistics Market Intelligence | Ocean freight, ports, Eurasian rail and trade data | MTL JAPAN',
-    desc: 'Ocean freight indices (SCFI, WCI, FBX), Bank of Japan logistics price indices, container volumes at Japan’s major ports, China–Europe rail and Japan’s trade statistics, updated every morning with sources and reference dates.',
+    title: 'Logistics Market Intelligence: Freight & Rail | MTL JAPAN',
+    desc: 'Ocean freight indices (SCFI, WCI, FBX), BOJ logistics prices, port container volumes, China–Europe rail and Japan trade data, updated each morning.',
     crumb: 'Logistics Market Intelligence', kick: 'MTL JAPAN LOGISTICS INTELLIGENCE', h1: 'Logistics Market Intelligence',
     lead: 'Public data on ocean freight, ports, Eurasian rail and trade in one place. Every figure shows its source and reference date.',
     upd: 'Page updated', updNote: 'Refreshed automatically every morning at 8:00 JST. The reference period of each indicator (week or month) is shown next to its figure.',
