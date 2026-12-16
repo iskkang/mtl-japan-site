@@ -51,6 +51,21 @@ export const PAGE_CSS = `
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 `;
 
+// ── 5-language cluster ─────────────────────────────────────────────────────
+// The Japanese pages are the source language of a cluster that also exists at /en/ /zh/ /ko/ /ru/
+// under the same slug; pageHtml() emits the hreflang links and the language switcher for that slug.
+export const SITE_LANGS = [
+  ['ja', '', '日本語'], ['en', '/en', 'English'], ['zh', '/zh', '中文'], ['ko', '/ko', '한국어'], ['ru', '/ru', 'Русский'],
+];
+export const HL = { ja: 'ja', en: 'en', zh: 'zh-Hans', ko: 'ko', ru: 'ru' };
+export const slugOf = url => String(url).replace(BASE, '').replace(/^\//, '').replace(/\/$/, '');
+export const pathOf = (lang, slug) => (lang === 'ja' ? '' : '/' + lang) + '/' + (slug ? slug + '/' : '');
+const langNav = (lang, slug, cls = 'lsw') => `<nav class="${cls}" aria-label="Language">${SITE_LANGS.map(([l, , name]) =>
+  `<a href="${pathOf(l, slug)}" hreflang="${HL[l]}" lang="${HL[l]}"${l === lang ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`;
+const langMenu = (lang, slug) => `<details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>日本語</span></summary>${langNav(lang, slug, '')}</details>`;
+const altTags = slug => SITE_LANGS.map(([l]) => `<link rel="alternate" hreflang="${HL[l]}" href="${BASE}${pathOf(l, slug)}">`).join('') +
+  `<link rel="alternate" hreflang="x-default" href="${BASE}${pathOf('en', slug)}">`;
+
 export const HEADER = `<header><div class="hd">
 <a class="logo" href="/" aria-label="MTL JAPAN トップ"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>株式会社脈日通運</small></span></a>
 <nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/small-lot/">中央アジア小口輸送（混載）</a><a href="/#company">会社概要</a><a href="/guide/">アカデミー</a></nav>
@@ -64,6 +79,9 @@ export const FOOTER = `<footer class="band"><div class="wrap">
 
 // Builds a complete Japanese landing page. `main` is the inner HTML of <main>.
 export function pageHtml({ title, desc, url, main, jsonld = [], ogType = 'article', image = DEFAULT_IMAGE, extraCss = '' }) {
+  const slug = slugOf(url);
+  const HEADER_HTML = HEADER.replace('<a class="btn pri" href="/#contact">', langMenu('ja', slug) + '<a class="btn pri" href="/#contact">');
+  const FOOTER_HTML = FOOTER.replace(/<nav class="lsw"[^>]*>[\s\S]*?<\/nav>/, langNav('ja', slug));
   return `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -73,6 +91,7 @@ export function pageHtml({ title, desc, url, main, jsonld = [], ogType = 'articl
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="canonical" href="${url}">
+${altTags(slug)}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="${ogType}"><meta property="og:url" content="${url}"><meta property="og:locale" content="ja_JP">
@@ -90,11 +109,11 @@ ${PAGE_CSS}${extraCss ? '\n' + extraCss : ''}
 </style>
 </head>
 <body>
-${HEADER}
+${HEADER_HTML}
 <main>
 ${main}
 </main>
-${FOOTER}
+${FOOTER_HTML}
 </body>
 </html>
 `;
