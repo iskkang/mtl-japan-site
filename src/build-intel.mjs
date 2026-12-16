@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { ctabIn } from './page-shell.mjs';
 import { META } from './dict.mjs';
+import { INTEL_T, NAMES } from './i18n/intel.mjs';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(here, '..');
@@ -245,6 +246,9 @@ const T = {
   },
 };
 
+// zh / ko / ru copy for this page (same figures, sources and dates as ja / en).
+Object.assign(T, INTEL_T);
+
 // ── Helpers ─────────────────────────────────────────────────────────────────
 const nf = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v) ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }));
 const vfmt = v => nf(v, Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2);
@@ -255,12 +259,13 @@ const chgHtml = (v, extra = '') => {
   const mark = v > 0 ? '▲' : v < 0 ? '▼' : '±';
   return `<span class="ch ${cls}">${mark}${nf(Math.abs(v), 1)}%${extra}</span>`;
 };
+const LOC = { ja: 'ja-JP', en: 'en-US', zh: 'zh-CN', ko: 'ko-KR', ru: 'ru-RU' };
 const dfmt = (s, lg) => {
   const d = new Date(s.length === 7 ? s + '-01' : s);
-  if (s.length === 7) return lg === 'ja' ? `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月` : d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-  return lg === 'ja' ? `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}` : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  if (s.length === 7) return lg === 'ja' ? `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月` : d.toLocaleDateString(LOC[lg], { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return lg === 'ja' ? `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}` : d.toLocaleDateString(LOC[lg], { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 };
-const dshort = (s, lg) => { const d = new Date(s); return lg === 'ja' ? `${d.getUTCMonth() + 1}/${d.getUTCDate()}` : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+const dshort = (s, lg) => { const d = new Date(s); return lg === 'ja' ? `${d.getUTCMonth() + 1}/${d.getUTCDate()}` : d.toLocaleDateString(LOC[lg], { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
 const ageDays = s => (GEN - new Date(s.length === 7 ? s + '-28' : s)) / 864e5;
 // weekly series: stale after 14 days; monthly (YYYY-MM or 1st-of-month dates): after ~4 months
 const isStale = (s, monthly) => ageDays(s) > (monthly ? 125 : 14);
@@ -273,7 +278,13 @@ const failBox = (name, lg) => {
 };
 const last2 = arr => (arr && arr.length ? [arr[arr.length - 1], arr.length > 1 ? arr[arr.length - 2] : null] : [null, null]);
 const change = (a, b) => (a && b && b[1] ? pct((a[1] - b[1]) / b[1] * 100) : null);
-const lbl = (o, lg) => (lg === 'ja' ? o[1] : o[2]);
+// English label → zh/ko/ru translation, falling back to the English text if a name is missing.
+const nm = (en, lg) => (lg === 'ja' || lg === 'en' ? en : ((NAMES[lg] || {})[en] || en));
+const lbl = (o, lg) => (lg === 'ja' ? o[1] : nm(o[2], lg));
+// REGION / COUNTRY are [ja, en] pairs (no code), unlike the [code, ja, en] label rows.
+const lbl2 = (o, lg) => (lg === 'ja' ? o[0] : nm(o[1], lg));
+const idxName = (c, lg) => { const o = IDX[c]; if (!o) return c; return lg === 'ja' ? o.ja : nm(o.en, lg); };
+const chipName = (c, lg) => (CHIP[c] ? (lg === 'ja' ? CHIP[c][0] : nm(CHIP[c][1], lg)) : c);
 
 // ── Page ────────────────────────────────────────────────────────────────────
 const extra = `
@@ -375,7 +386,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .panel table.stk td::before{width:7.5em}}
 `;
 
-for (const lg of ['ja', 'en']) {
+for (const lg of ['ja', 'en', 'zh', 'ko', 'ru']) {
   const t = T[lg], m = META[lg];
   const url = BASE + t.path;
   const SP = sec('sppi').data || {};
@@ -387,24 +398,24 @@ for (const lg of ['ja', 'en']) {
   const dlab = (c, d) => (isMonthly(c) ? dfmt(d.slice(0, 7), lg) : wkl(d));
   const genStr = lg === 'ja'
     ? GEN.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' JST'
-    : GEN.toLocaleString('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' JST';
+    : GEN.toLocaleString(LOC[lg], { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' JST';
 
   // Ticker
   const tickCell = code => {
     const o = ix[code]; if (!o || !o.s.length) return '';
     const [a, b] = last2(o.s); const monthly = isMonthly(code);
-    const tag = code.startsWith('SPPI') ? (lg === 'ja' ? '日本銀行 SPPI' : 'BOJ SPPI') : code;
-    return `<div class="f"><small>${tag} · ${dlab(code, a[0])}${staleTag(a[0], lg, monthly)}</small><span class="nm">${esc(IDX[code][lg])}</span><b>${vfmt(a[1])}</b><span>${chgHtml(change(a, b))} <span>${esc(b ? (monthly ? (lg === 'ja' ? '前月比' : 'vs previous month') : t.prevCmp(dlab(code, b[0]))) : '')}</span></span></div>`;
+    const tag = code.startsWith('SPPI') ? (lg === 'ja' ? '日本銀行 SPPI' : nm('BOJ SPPI', lg)) : code;
+    return `<div class="f"><small>${tag} · ${dlab(code, a[0])}${staleTag(a[0], lg, monthly)}</small><span class="nm">${esc(idxName(code, lg))}</span><b>${vfmt(a[1])}</b><span>${chgHtml(change(a, b))} <span>${esc(b ? (monthly ? (lg === 'ja' ? '前月比' : nm('vs previous month', lg)) : t.prevCmp(dlab(code, b[0]))) : '')}</span></span></div>`;
   };
   const jp6 = sec('ports').data?.JP_MAJOR6;
   const jp6cell = jp6 && jp6.s.length ? (() => {
     const a = jp6.s[jp6.s.length - 1];
-    return `<div class="f"><small>JAPAN PORTS · ${dfmt(a[0], lg)}${staleTag(a[0], lg, true)}</small><span class="nm">${esc(lg === 'ja' ? '日本 主要6港 コンテナ取扱量' : 'Japan, 6 major ports, container volume')}</span><b>${nf(a[1])} TEU</b><span>${chgHtml(a[2])} <span>${lg === 'ja' ? '前年同月比' : 'YoY'}</span></span></div>`;
+    return `<div class="f"><small>JAPAN PORTS · ${dfmt(a[0], lg)}${staleTag(a[0], lg, true)}</small><span class="nm">${esc(lg === 'ja' ? '日本 主要6港 コンテナ取扱量' : nm('Japan, 6 major ports', lg))}</span><b>${nf(a[1])} TEU</b><span>${chgHtml(a[2])} <span>${lg === 'ja' ? '前年同月比' : nm('YoY', lg)}</span></span></div>`;
   })() : '';
 
   // Freight chart data
   const chartCodes = ['SCFI', 'CCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'].filter(c => ix[c]?.s?.length);
-  const chartData = Object.fromEntries(chartCodes.map(c => [c, { n: IDX[c][lg], u: IDX[c].unit, s: ix[c].s }]));
+  const chartData = Object.fromEntries(chartCodes.map(c => [c, { n: idxName(c, lg), u: IDX[c].unit, s: ix[c].s }]));
 
   const routeRows = (list, unitNote) => list.map(r => {
     const o = ix[r[0]]; if (!o?.s?.length) return '';
@@ -444,7 +455,7 @@ for (const lg of ['ja', 'en']) {
     const br = o.berth_ratio;
     const brTxt = br === null || br === undefined ? '—' : br > 3 ? '>+200%' : chgHtml(pct((br - 1) * 100));
     return `<tr><td data-l="${esc(t.cg_cols[0])}"><b>${name}</b></td><td data-l="${esc(t.cg_cols[1])}">${wkl(d)}${staleTag(d, lg)}</td>` +
-      `<td class="r" data-l="${esc(t.cg_cols[2])}">${nf(tot)}<br><small class="note">${lg === 'ja' ? '平常' : 'normal'} ${nf(mn)}–${nf(mx)}</small></td>` +
+      `<td class="r" data-l="${esc(t.cg_cols[2])}">${nf(tot)}<br><small class="note">${lg === 'ja' ? '平常' : nm('normal', lg)} ${nf(mn)}–${nf(mx)}</small></td>` +
       `<td data-l="${esc(t.cg_cols[3])}">${x === null ? '—' : `<div class="bandbar" role="img" aria-label="${esc(lab)}"><i style="left:${x.toFixed(1)}%"></i></div><small class="${cls}">${esc(lab)}</small>`}</td>` +
       `<td class="r" data-l="${esc(t.cg_cols[4])}">${brTxt}</td></tr>`;
   }).join('');
@@ -462,7 +473,7 @@ for (const lg of ['ja', 'en']) {
       `<span class="sub"><span>${val && val.hit !== null ? esc(t.mj_valtxt(nf(val.hit * 100, 0), val.n)) : ''}</span></span></div>`;
   })() : '';
   const mjChart = MJ?.s?.length ? MJ.s.map(r => [r[0], r[1]]) : null;
-  const routeDate = codes => { const ds = codes.map(c => ix[c[0]]?.s?.at(-1)?.[0]).filter(Boolean).sort(); return ds.length ? wkl(ds.at(-1)) + (lg === 'ja' ? '・木曜発表' : ', released Thursday') : '—'; };
+  const routeDate = codes => { const ds = codes.map(c => ix[c[0]]?.s?.at(-1)?.[0]).filter(Boolean).sort(); return ds.length ? wkl(ds.at(-1)) + (lg === 'ja' ? '・木曜発表' : nm(', released Thursday', lg)) : '—'; };
 
   // This week's key points (rule-based, from the data on this page)
   const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + nf(Math.abs(v), 1) + '%';
@@ -473,13 +484,13 @@ for (const lg of ['ja', 'en']) {
     if (wks.length) {
       const w = wks.map(x => x[0]).sort().at(-1);
       const hi = jp.filter(p => { const x = Y[p[0]]?.weeks?.at(-1); return x && x[0] === w && x[3] > x[2] && x[1] > x[3]; });
-      const names = hi.map(p => lbl(p, lg)).join(lg === 'ja' ? '・' : ', ');
+      const names = hi.map(p => lbl(p, lg)).join(lg === 'ja' ? '・' : lg === 'zh' ? '、' : ', ');
       points.push({ id: 'congestion', obs: hi.length ? t.pt_cg_hi(names, wkl(w)) : t.pt_cg_ok(wkl(w)), chk: hi.length ? t.pt_cg_chk_hi : t.pt_cg_chk_ok, stale: isStale(w) });
     }
     const wci = ix.WCI?.s;
     if (wci?.length > 1) {
       const [a, b] = last2(wci); const c = change(a, b);
-      if (c !== null) points.push({ id: 'freight', obs: t.pt_fr(nf(a[1]), sgn(c), wkl(a[0]) + (lg === 'ja' ? '・木曜発表' : ', released Thursday')), chk: Math.abs(c) >= 3 ? t.pt_fr_chk_mv : t.pt_fr_chk_flat, stale: isStale(a[0]) });
+      if (c !== null) points.push({ id: 'freight', obs: t.pt_fr(nf(a[1]), sgn(c), wkl(a[0]) + (lg === 'ja' ? '・木曜発表' : nm(', released Thursday', lg))), chk: Math.abs(c) >= 3 ? t.pt_fr_chk_mv : t.pt_fr_chk_flat, stale: isStale(a[0]) });
     }
     const rd = SP.ROAD?.s;
     if (rd?.length) {
@@ -493,28 +504,30 @@ for (const lg of ['ja', 'en']) {
 
   // CIS / Central Asia weekly briefing (curated in src/cis-weekly.json, rendered at build time)
   const cisHtml = CIS ? (() => {
+    const cl = CIS.headline[lg] ? lg : 'en';   // the curated briefing is written in ja and en only
     const cisd = s => dfmt(s, lg);
     const a = new Date(CIS.week.start), b = new Date(CIS.week.end);
     const period = lg === 'ja'
       ? `${a.getUTCFullYear()}年${a.getUTCMonth() + 1}月${a.getUTCDate()}日〜${b.getUTCMonth() + 1}月${b.getUTCDate()}日`
-      : `${a.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })} ${a.getUTCDate()}–${b.getUTCDate()}, ${b.getUTCFullYear()}`;
-    const metrics = CIS.metrics.map(m => `<div><small>${esc(m.label[lg])}</small><b>${esc(m.value)}<span class="u">${esc(m.unit)}</span></b><span class="c">${esc(m.change[lg])} · ${esc(t.cis_asof)} ${cisd(m.asof)}<br><a href="${esc(m.src.url)}" target="_blank" rel="noopener nofollow">${esc(m.src.name)}</a></span></div>`).join('');
+      : `${a.toLocaleDateString(LOC[lg], { month: 'short', day: 'numeric', timeZone: 'UTC' })} – ${b.toLocaleDateString(LOC[lg], { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`;
+    const metrics = CIS.metrics.map(m => `<div><small>${esc(m.label[cl])}</small><b>${esc(m.value)}<span class="u">${esc(m.unit)}</span></b><span class="c">${esc(m.change[cl])} · ${esc(t.cis_asof)} ${cisd(m.asof)}<br><a href="${esc(m.src.url)}" target="_blank" rel="noopener nofollow">${esc(m.src.name)}</a></span></div>`).join('');
     const items = CIS.items.map(it => `<article>
-<div class="meta"><span class="cat">${esc(it.cat[lg])}</span><span>${cisd(it.date)}</span></div>
-<h3>${esc(it.title[lg])}</h3>
-<p>${esc(it.body[lg])}</p>
-<p class="chk"><b>${esc(t.cis_check)}</b>${esc(it.check[lg])}</p>
+<div class="meta"><span class="cat">${esc(it.cat[cl])}</span><span>${cisd(it.date)}</span></div>
+<h3>${esc(it.title[cl])}</h3>
+<p>${esc(it.body[cl])}</p>
+<p class="chk"><b>${esc(t.cis_check)}</b>${esc(it.check[cl])}</p>
 <p class="src">${esc(t.cis_src)}: ${it.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.name)}</a> ${cisd(s.date)}`).join(' / ')}</p>
 </article>`).join('');
     return `<section class="band t cis" id="cis-weekly" aria-labelledby="cisH"><div class="wrap">
 <p class="kick">${esc(t.cis_kick)}</p>
 <div class="cish"><h2 id="cisH">${esc(t.cis_h2)}</h2><span class="cisw">${esc(period)}</span></div>
 <p class="lead" style="margin-top:10px">${esc(t.cis_lead)}</p>
-<p class="cishl">${esc(CIS.headline[lg])}</p>
-<ul class="cissum">${CIS.summary[lg].map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+<p class="cishl">${esc(CIS.headline[cl])}</p>
+<ul class="cissum">${CIS.summary[cl].map(s => `<li>${esc(s)}</li>`).join('')}</ul>
 <div class="cism" aria-label="${esc(t.cis_metric_h)}">${metrics}</div>
 <div class="cislist">${items}</div>
-<p class="note" style="margin-top:20px">${esc(CIS.note[lg])} ${esc(t.cis_next(CIS.next_update))}</p>
+<p class="note" style="margin-top:20px">${esc(CIS.note[cl])} ${esc(t.cis_next(CIS.next_update))}</p>
+${cl !== lg ? `<p class="note">${esc(t.cisLangNote)}</p>` : ''}
 </div></section>`;
   })() : '';
 
@@ -547,11 +560,10 @@ for (const lg of ['ja', 'en']) {
   }).join('');
   const jp6Chart = jp6 ? { s: jp6.s.map(x => [x[0], x[1]]), yoy: jp6.s.map(x => x[2]) } : null;
   const SRCNAME = s => {
-    const k = lg === 'ja' ? 0 : 1;
-    if (/해양수산부|수출입컨테이너/.test(s)) return ['韓国 海洋水産部（輸出入コンテナ処理実績）', 'Korea Ministry of Oceans and Fisheries (container throughput)'][k];
-    if (/臺灣港務|Taiwan International Ports/.test(s)) return ['台湾港務公司', 'Taiwan International Ports Corporation'][k];
-    if (/Hong Kong Maritime/.test(s)) return ['香港海事及港口局', 'Hong Kong Maritime and Port Board'][k];
-    if (/国土交通省/.test(s)) return ['国土交通省 港湾統計', 'MLIT Port Statistics, Japan'][k];
+    if (/해양수산부|수출입컨테이너/.test(s)) return lbl(['', '韓国 海洋水産部（輸出入コンテナ処理実績）', 'Korea Ministry of Oceans and Fisheries (container throughput)'], lg);
+    if (/臺灣港務|Taiwan International Ports/.test(s)) return lbl(['', '台湾港務公司', 'Taiwan International Ports Corporation'], lg);
+    if (/Hong Kong Maritime/.test(s)) return lbl(['', '香港海事及港口局', 'Hong Kong Maritime and Port Board'], lg);
+    if (/国土交通省/.test(s)) return lbl(['', '国土交通省 港湾統計', 'MLIT Port Statistics, Japan'], lg);
     return s;
   };
   const portSrc = [...new Set(Object.values(P).map(o => o.source).filter(Boolean).map(SRCNAME))];
@@ -562,7 +574,7 @@ for (const lg of ['ja', 'en']) {
 
   // Rail
   const rail = sec('rail').data;
-  const cn = c => (COUNTRY[c] ? COUNTRY[c][lg === 'ja' ? 0 : 1] : c);
+  const cn = c => (COUNTRY[c] ? lbl2(COUNTRY[c], lg) : nm(c, lg));
   const periodLabel = p => {
     if (!p) return '—';
     const [a, b] = p.split('-');
@@ -573,7 +585,7 @@ for (const lg of ['ja', 'en']) {
   const eraiKpi = ['ERAI', 'ERAI_TRANSIT_DAYS'].map(c => {
     const o = ix[c]; if (!o?.s?.length) return '';
     const [a, b] = last2(o.s);
-    return `<div><small>${esc(IDX[c][lg])} · ${dfmt(a[0].slice(0, 7), lg)}${staleTag(a[0], lg, true)}</small><b>${c === 'ERAI' ? vfmt(a[1]) + ' <small style="display:inline;font:500 12px var(--fb)">USD/40ft</small>' : nf(a[1], 1) + (lg === 'ja' ? ' 日' : ' days')}</b>${c === 'ERAI' ? chgHtml(change(a, b)) : ''}</div>`;
+    return `<div><small>${esc(idxName(c, lg))} · ${dfmt(a[0].slice(0, 7), lg)}${staleTag(a[0], lg, true)}</small><b>${c === 'ERAI' ? vfmt(a[1]) + ' <small style="display:inline;font:500 12px var(--fb)">USD/40ft</small>' : nf(a[1], 1) + (lg === 'ja' ? ' 日' : nm(' days', lg))}</b>${c === 'ERAI' ? chgHtml(change(a, b)) : ''}</div>`;
   }).join('');
 
   // Trade
@@ -581,18 +593,21 @@ for (const lg of ['ja', 'en']) {
   const latestTrade = Object.values(TR).flatMap(o => o.s.map(x => x[0])).sort().at(-1);
   const tradeRows = Object.keys(REGION).filter(k => TR[k]).map(k => {
     const a = TR[k].s.find(x => x[0] === latestTrade); if (!a) return '';
-    const name = REGION[k][lg === 'ja' ? 0 : 1];
+    const name = lbl2(REGION[k], lg);
     return `<tr${k === 'Grand Total' ? ' style="font-weight:700"' : ''}><td data-l="${esc(t.region)}">${esc(name)}</td><td class="r" data-l="${esc(t.ex)}">${nf(a[1])}</td><td class="r" data-l="${esc(t.ex_yoy)}">${chgHtml(a[3])}</td><td class="r" data-l="${esc(t.im)}">${nf(a[2])}</td><td class="r" data-l="${esc(t.im_yoy)}">${chgHtml(a[4])}</td></tr>`;
   }).join('');
   const tradeChart = TR['Grand Total'] ? TR['Grand Total'].s.map(x => [x[0], x[1], x[2]]) : null;
 
   // News
-  const news = (sec('news').data || {})[lg] || [];
+  const news = (sec('news').data || {})[lg] || (sec('news').data || {}).en || [];
   const newsList = news.length ? `<ul class="news">${news.slice(0, 10).map(n => `<li><a href="${esc(n.u)}" target="_blank" rel="noopener nofollow">${esc(n.t)}</a><small>${esc(n.s)} · ${dfmt(n.d.slice(0, 10), lg)}</small></li>`).join('')}</ul>` : `<p class="note">${esc(t.nw_empty)}</p>`;
 
   const srcLine = codes => [...new Set(codes.map(c => IDX[c] && `<a href="${esc(IDX[c].url)}" target="_blank" rel="noopener">${esc(IDX[c].pub)}</a>`).filter(Boolean))].join('、');
 
-  const alt = `<link rel="alternate" hreflang="ja" href="${BASE}${T.ja.path}"><link rel="alternate" hreflang="en" href="${BASE}${T.en.path}"><link rel="alternate" hreflang="x-default" href="${BASE}${T.en.path}">`;
+  const HREL = { ja: 'ja', en: 'en', zh: 'zh-Hans', ko: 'ko', ru: 'ru' };
+  const INTLANGS = ['ja', 'en', 'zh', 'ko', 'ru'];
+  const alt = INTLANGS.map(l => `<link rel="alternate" hreflang="${HREL[l]}" href="${BASE}${T[l].path}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${BASE}${T.en.path}">`;
+  const lswHtml = `<nav class="lsw" aria-label="Language">${INTLANGS.map(l => `<a href="${T[l].path}" hreflang="${HREL[l]}" lang="${HREL[l]}"${l === lg ? ' aria-current="page"' : ''}>${T[l].name || { ja: '日本語', en: 'English', zh: '中文', ko: '한국어', ru: 'Русский' }[l]}</a>`).join('')}</nav>`;
   const jsonld = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'MTL JAPAN', item: BASE + t.home },
@@ -630,8 +645,8 @@ ${extra}
 <body>
 <header><div class="hd">
 <a class="logo" href="${t.home}" aria-label="${esc(t.logoAria)}"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>${esc(t.logoSub)}</small></span></a>
-<nav class="mn" aria-label="${lg === 'ja' ? 'メイン' : 'Main'}">${t.nav.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}</nav>
-<nav class="lsw" aria-label="Language"><a href="${T.ja.path}" hreflang="ja" lang="ja"${lg === 'ja' ? ' aria-current="page"' : ''}>日本語</a><a href="${T.en.path}" hreflang="en" lang="en"${lg === 'en' ? ' aria-current="page"' : ''}>English</a></nav>
+<nav class="mn" aria-label="${lg === 'ja' ? 'メイン' : nm('Main', lg)}">${t.nav.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}</nav>
+${lswHtml}
 <a class="btn pri" href="${t.contactHref}">${esc(t.contact)}</a>
 </div></header>
 <main>
@@ -641,14 +656,14 @@ ${extra}
 <h1>${esc(t.h1)}</h1>
 <p class="lead">${esc(t.lead)}</p>
 <p class="upd"><span>${esc(t.upd)}: <b>${esc(genStr)}</b></span><span>${esc(t.updNote)}</span></p>
-<nav class="toc" aria-label="${lg === 'ja' ? 'ページ内目次' : 'On this page'}">${t.toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('')}</nav>
+<nav class="toc" aria-label="${lg === 'ja' ? 'ページ内目次' : nm('On this page', lg)}">${t.toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('')}</nav>
 </div></section>
 
 ${cisHtml}
 
 ${pointsHtml}
 
-<section class="facts ix" aria-label="${lg === 'ja' ? '主要指標' : 'Key indicators'}"><div class="wrap">${['SPPI_OCEAN', 'SPPI_AIR'].map(tickCell).join('')}${jp6cell}${['SCFI', 'CCFI', 'WCI', 'FBX', 'ERAI'].map(tickCell).join('')}</div></section>
+<section class="facts ix" aria-label="${lg === 'ja' ? '主要指標' : nm('Key indicators', lg)}"><div class="wrap">${['SPPI_OCEAN', 'SPPI_AIR'].map(tickCell).join('')}${jp6cell}${['SCFI', 'CCFI', 'WCI', 'FBX', 'ERAI'].map(tickCell).join('')}</div></section>
 
 <section class="band t" id="inland"><div class="wrap">
 <p class="kick">${t.in_kick}</p>
@@ -657,7 +672,7 @@ ${pointsHtml}
 ${failBox('sppi', lg)}
 <div class="kpi4" style="margin-top:24px">${inlandCards}</div>
 <div class="panel" style="margin-top:20px"><h3>${esc(t.in_chart)}</h3><div class="chart s" id="inChart" role="img" aria-label="${esc(t.in_chart)}"><p class="nofig">${esc(t.chartFail)}</p></div>
-<p class="note">${esc(t.in_note)} ${t.src}: ${lg === 'ja' ? '日本銀行「企業向けサービス価格指数」' : 'Bank of Japan, Services Producer Price Index'}</p></div>
+<p class="note">${esc(t.in_note)} ${t.src}: ${lg === 'ja' ? '日本銀行「企業向けサービス価格指数」' : nm('Bank of Japan, Services Producer Price Index', lg)}</p></div>
 </div></section>
 
 <section class="band t" id="congestion" style="background:var(--soft)"><div class="wrap">
@@ -676,7 +691,7 @@ ${failBox('yard', lg)}
 ${failBox('mjpi', lg)}
 ${mjCards ? `<div class="kpi4" style="margin-top:24px">${mjCards}</div>
 <div class="panel" style="margin-top:20px"><h3>${esc(t.mj_chart)}</h3><div class="chart s" id="mjChart" role="img" aria-label="${esc(t.mj_chart)}"><p class="nofig">${esc(t.chartFail)}</p></div>
-<p class="note">${esc(t.mj_note)} ${t.src}: <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch</a>${lg === 'ja' ? '（MTL JAPAN算出）' : ' (calculated by MTL JAPAN)'}</p></div>` : ''}
+<p class="note">${esc(t.mj_note)} ${t.src}: <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch</a>${lg === 'ja' ? '（MTL JAPAN算出）' : nm(' (calculated by MTL JAPAN)', lg)}</p></div>` : ''}
 </div></section>
 
 <section class="band t" id="freight" style="background:var(--soft)"><div class="wrap">
@@ -686,8 +701,8 @@ ${mjCards ? `<div class="kpi4" style="margin-top:24px">${mjCards}</div>
 ${failBox('indices', lg)}
 <div class="ig">
 <div class="panel">
-<div class="ctrl"><div class="chips" role="group" aria-label="${lg === 'ja' ? '指数' : 'Index'}" id="fxChips">${chartCodes.map((c, i) => `<button type="button" class="chip" data-c="${c}" aria-pressed="${i === 0}">${CHIP[c] ? CHIP[c][lg === 'ja' ? 0 : 1] : c}</button>`).join('')}</div>
-<div class="pd" role="group" aria-label="${lg === 'ja' ? '期間' : 'Period'}" id="fxPd">${t.periods.map(([k, n]) => `<button type="button" data-p="${k}" aria-pressed="${k === '1y'}">${n}</button>`).join('')}</div></div>
+<div class="ctrl"><div class="chips" role="group" aria-label="${lg === 'ja' ? '指数' : nm('Index', lg)}" id="fxChips">${chartCodes.map((c, i) => `<button type="button" class="chip" data-c="${c}" aria-pressed="${i === 0}">${chipName(c, lg)}</button>`).join('')}</div>
+<div class="pd" role="group" aria-label="${lg === 'ja' ? '期間' : nm('Period', lg)}" id="fxPd">${t.periods.map(([k, n]) => `<button type="button" data-p="${k}" aria-pressed="${k === '1y'}">${n}</button>`).join('')}</div></div>
 <div class="chart" id="fxChart" role="img" aria-label="${esc(t.fr_h2)}"><p class="nofig">${esc(t.chartFail)}</p></div>
 <p class="cmeta" id="fxMeta"></p>
 </div>
@@ -697,7 +712,7 @@ ${failBox('indices', lg)}
 <div class="panel" style="margin-top:20px"><h3>${esc(t.sppi_h3)} <small class="note" style="font-weight:500">${SP.OCEAN?.s?.length ? dfmt(SP.OCEAN.s.at(-1)[0], lg) : ''}</small></h3>
 ${failBox('sppi', lg)}
 <table><thead><tr><th>${t.cat}</th><th class="r">2020=100</th><th class="r">${t.mom}</th><th class="r">${t.yoy}</th></tr></thead><tbody>${sppiRows}</tbody></table>
-<p class="note">${esc(t.sppi_note)}<br>${t.src}: ${lg === 'ja' ? '日本銀行「企業向けサービス価格指数」' : 'Bank of Japan, Services Producer Price Index'}</p></div>
+<p class="note">${esc(t.sppi_note)}<br>${t.src}: ${lg === 'ja' ? '日本銀行「企業向けサービス価格指数」' : nm('Bank of Japan, Services Producer Price Index', lg)}</p></div>
 </div>
 </div>
 <div class="ig2">
@@ -706,9 +721,9 @@ ${failBox('blank', lg)}
 <p class="note" style="padding:12px 16px 0;margin:0">${esc(t.blank_lead)}</p>
 <table><thead><tr><th>${t.week}</th><th class="r">${t.blanked}</th><th class="r">${t.planned}</th><th class="r">${t.rate}</th></tr></thead><tbody>${blankRows}</tbody></table>
 <p class="note">${t.src}: Drewry Cancelled Sailings Tracker</p></div>
-<div class="panel"><h3>${lg === 'ja' ? '指数一覧' : 'Index overview'}</h3>
-<table><thead><tr><th>${lg === 'ja' ? '指数' : 'Index'}</th><th>${t.unit}</th><th class="r">${t.asof}</th><th>${t.pubd}</th></tr></thead><tbody>
-${['SCFI', 'CCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'].filter(c => ix[c]?.s?.length).map(c => `<tr><td data-l="${lg === 'ja' ? '指数' : 'Index'}"><b>${CHIP[c] ? CHIP[c][lg === 'ja' ? 0 : 1] : c}</b> ${esc(IDX[c][lg])}</td><td data-l="${t.unit}">${IDX[c].unit}</td><td class="r" data-l="${t.asof}">${dlab(c, ix[c].s.at(-1)[0])}${staleTag(ix[c].s.at(-1)[0], lg, isMonthly(c))}</td><td data-l="${t.pubd}">${esc(IDX[c].when ? IDX[c].when[lg === 'ja' ? 0 : 1] : (lg === 'ja' ? '月次' : 'Monthly'))}</td></tr>`).join('')}
+<div class="panel"><h3>${lg === 'ja' ? '指数一覧' : nm('Index overview', lg)}</h3>
+<table><thead><tr><th>${lg === 'ja' ? '指数' : nm('Index', lg)}</th><th>${t.unit}</th><th class="r">${t.asof}</th><th>${t.pubd}</th></tr></thead><tbody>
+${['SCFI', 'CCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'].filter(c => ix[c]?.s?.length).map(c => `<tr><td data-l="${lg === 'ja' ? '指数' : nm('Index', lg)}"><b>${chipName(c, lg)}</b> ${esc(idxName(c, lg))}</td><td data-l="${t.unit}">${IDX[c].unit}</td><td class="r" data-l="${t.asof}">${dlab(c, ix[c].s.at(-1)[0])}${staleTag(ix[c].s.at(-1)[0], lg, isMonthly(c))}</td><td data-l="${t.pubd}">${esc(IDX[c].when ? lbl2(IDX[c].when, lg) : (lg === 'ja' ? '月次' : nm('Monthly', lg)))}</td></tr>`).join('')}
 </tbody></table>
 <p class="note">${t.src}: ${srcLine(['SCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'])}</p></div>
 </div>
@@ -735,7 +750,7 @@ ${cgBox}
 <p class="lead">${esc(t.ra_lead)}</p>
 ${failBox('rail', lg)}
 <div class="ig">
-<div class="panel"><h3>${esc(lg === 'ja' ? '国別の輸送実績' : 'Volumes by country')} <small class="note" style="font-weight:500">${t.period}: ${periodLabel(rail?.period)}</small></h3>
+<div class="panel"><h3>${esc(lg === 'ja' ? '国別の輸送実績' : nm('Volumes by country', lg))} <small class="note" style="font-weight:500">${t.period}: ${periodLabel(rail?.period)}</small></h3>
 <table><thead><tr><th>${t.from}</th><th>${t.to}</th><th class="r">${t.vol}</th><th class="r">${t.vol_yoy}</th><th class="r">${t.days}</th></tr></thead><tbody>${railRows}</tbody></table>
 <p class="note">${t.src}: <a href="https://index1520.com/en/" target="_blank" rel="noopener">UTLC ERA (index1520)</a></p></div>
 <div>
@@ -756,7 +771,7 @@ ${failBox('trade', lg)}
 <div class="ig">
 <div class="panel"><h3>${latestTrade ? dfmt(latestTrade, lg) : '—'}${latestTrade ? staleTag(latestTrade, lg, true) : ''}</h3>
 <table><thead><tr><th>${t.region}</th><th class="r">${t.ex}</th><th class="r">${t.ex_yoy}</th><th class="r">${t.im}</th><th class="r">${t.im_yoy}</th></tr></thead><tbody>${tradeRows}</tbody></table>
-<p class="note">${t.src}: ${lg === 'ja' ? '財務省貿易統計' : 'Ministry of Finance, Trade Statistics of Japan'}</p></div>
+<p class="note">${t.src}: ${lg === 'ja' ? '財務省貿易統計' : nm('Ministry of Finance, Trade Statistics of Japan', lg)}</p></div>
 <div class="panel"><h3>${esc(t.tr_chart)}</h3><div class="chart s" id="trChart" role="img" aria-label="${esc(t.tr_chart)}"><p class="nofig">${esc(t.chartFail)}</p></div></div>
 </div>
 </div></section>
@@ -788,7 +803,7 @@ ${lg === 'ja' ? ctabIn(`<h2>${esc(t.cta_h2)}</h2>
 </main>
 <footer class="band"><div class="wrap">
 <div>${t.foot}</div>
-<div><nav class="lsw" aria-label="Language"><a href="/">日本語</a><a href="/en/">English</a><a href="/zh/">中文</a><a href="/ko/">한국어</a><a href="/ru/">Русский</a></nav>© MTL JAPAN CO., LTD.</div>
+<div>${`<nav class="lsw" aria-label="Language">${INTLANGS.map(l => `<a href="${T[l].path}" hreflang="${HREL[l]}" lang="${HREL[l]}"${l === lg ? ' aria-current="page"' : ''}>${{ ja: '日本語', en: 'English', zh: '中文', ko: '한국어', ru: 'Русский' }[l]}</a>`).join('')}</nav>`}© MTL JAPAN CO., LTD.</div>
 </div></footer>
 <script type="application/json" id="intelData">${JSON.stringify({ lg, fx: chartData, jp: jp6Chart, tr: tradeChart, inl: inlandChart, mj: mjChart, l: { exL: t.exL, imL: t.imL, yoy: t.yoy, teu: 'TEU' } }).replace(/</g, '\\u003c')}</script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>

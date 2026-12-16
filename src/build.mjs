@@ -7,6 +7,8 @@ import { GUIDES } from './guide.mjs';
 import { CROSS_PAGES } from './cross.mjs';
 import { GOODS_PAGES } from './goods.mjs';
 import { MYAKU_CTA } from './page-shell.mjs';
+const I18N = {};
+for (const l of ['en', 'zh', 'ko', 'ru']) I18N[l] = await import('./i18n/' + l + '.mjs');
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(here, '..');
@@ -17,15 +19,19 @@ const BASE = 'https://jpn.mtlship.com';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const today = new Date().toISOString().slice(0, 10);
+
+// Every non-Academy route exists in all five languages under the same slug, so the sitemap lists
+// each language version with the full hreflang cluster (ja / en / zh-Hans / ko / ru / x-default).
+const SITE_LANGS = [['ja', '', 'ja'], ['en', '/en', 'en'], ['zh', '/zh', 'zh-Hans'], ['ko', '/ko', 'ko'], ['ru', '/ru', 'ru']];
+const ROUTES = ['', 'intelligence', 'small-lot', 'partner-lcl', 'kazakhstan', 'kyrgyzstan', 'uzbekistan',
+  'mongolia', 'russia', 'central-asia-truck-vs-rail', 'used-cars-machinery', 'soc-container'];
+const routePath = (lang, slug) => (lang === 'ja' ? '' : '/' + lang) + '/' + (slug ? slug + '/' : '');
+const altCluster = slug => SITE_LANGS.map(([l, , hl]) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${BASE}${routePath(l, slug)}"/>`).join('') +
+  `<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}${routePath('en', slug)}"/>`;
 fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-  LANGS.map(l => `<url><loc>${BASE}${META[l].path}</loc><lastmod>${today}</lastmod>` + LANGS.map(a => `<xhtml:link rel="alternate" hreflang="${META[a].html}" href="${BASE}${META[a].path}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/"/></url>`).join('\n') + '\n' +
-  DEST_PAGES.map(p => `<url><loc>${BASE}/${p.slug}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
-  ['/guide/', ...GUIDES.map(g => `/guide/${g.slug}/`), '/guide/mock-exam/', '/guide/tsukanshi/', '/guide/tsukanshi/gyoho/', '/guide/tsukanshi/gyoho/matome/', '/guide/tsukanshi/gyoho/mondai/', '/guide/tsukanshi/kanzei/', '/guide/tsukanshi/kanzei/matome/', '/guide/tsukanshi/kanzei/mondai/', ...(await import('./exam/tsukanshi/gyoho-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/gyoho/${c.id}/`), ...(await import('./exam/tsukanshi/kanzei-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/kanzei/${c.id}/`)].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
-  ['/small-lot/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
-  CROSS_PAGES.map(s => `<url><loc>${BASE}/${s}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
-  GOODS_PAGES.map(s => `<url><loc>${BASE}/${s}/</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
+  ROUTES.flatMap(slug => SITE_LANGS.map(([l]) => `<url><loc>${BASE}${routePath(l, slug)}</loc><lastmod>${today}</lastmod>${slug === 'intelligence' ? '<changefreq>daily</changefreq>' : ''}${altCluster(slug)}</url>`)).join('\n') + '\n' +
+  ['/guide/', ...GUIDES.map(g => `/guide/${g.slug}/`), '/guide/mock-exam/', '/guide/tsukanshi/', '/guide/tsukanshi/gyoho/', '/guide/tsukanshi/gyoho/matome/', '/guide/tsukanshi/gyoho/mondai/', '/guide/tsukanshi/kanzei/', '/guide/tsukanshi/kanzei/matome/', '/guide/tsukanshi/kanzei/mondai/', ...(await import('./exam/tsukanshi/gyoho-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/gyoho/${c.id}/`), ...(await import('./exam/tsukanshi/kanzei-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/kanzei/${c.id}/`)].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${BASE}${u}"/></url>`).join('\n') + '\n' +
   ['/ru/sea-freight/', '/ru/air-freight/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="ru" href="${BASE}${u}"/></url>`).join('\n') + '\n' +
-  ['/intelligence/', '/en/intelligence/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><xhtml:link rel="alternate" hreflang="ja" href="${BASE}/intelligence/"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}/en/intelligence/"/><xhtml:link rel="alternate" hreflang="x-default" href="${BASE}/en/intelligence/"/></url>`).join('\n') + '\n' +
   '</urlset>\n');
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
 fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n\n' + AI_BOTS.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n') + '\nSitemap: ' + BASE + '/sitemap.xml\n');
@@ -65,13 +71,31 @@ ${css}
 `;
   // Related links under the coverage cards. Each group is a <details> so mobile can fold it;
   // all <a href> stay in the HTML for crawlers. Desktop keeps the inline label + pill row.
+  // Home-page internal links. From 2026-12 every non-Academy page exists in all five languages,
+  // so a home page links to its own language's sub-pages instead of the Japanese ones.
+  const HOMET = {
+    ja: { moreDest: '仕向地別のご案内', moreLcl: '中央アジア小口輸送（混載）', moreGoods: '品目・コンテナ', lclMore: '小口貨物の送り方・費用の目安を見る', lclNote: 'コンテナ1本に満たない荷物を、航空便・混載便・鉄道の4つの方法で比べたページです。', socMore: ' 詳しく見る', intel: '物流マーケット情報', usedCars: '中古車・中古部品の輸出', soc: 'SOCコンテナの販売・調達', partner: 'フォワーダー様向けLCL', compare: '鉄道とトラックの比較', lcl: '小口貨物の国際輸送', small: '中央アジア小口輸送（混載）' },
+    en: { moreDest: 'By destination', moreLcl: 'Central Asia small lots (LCL)', moreGoods: 'Commodities and containers', lclMore: 'How to ship small lots, and what it costs', lclNote: 'A page comparing air, LCL consolidation, FCL and rail for cargo that fills less than a container.', socMore: ' Details', intel: 'Market intelligence', usedCars: 'Used cars and used parts', soc: 'SOC container sales', partner: 'LCL for forwarders', compare: 'Rail compared with truck', lcl: 'International small-lot cargo', small: 'Central Asia small lots (LCL)' },
+    zh: { moreDest: '按目的地', moreLcl: '中亚小批量（拼箱）', moreGoods: '品目・集装箱', lclMore: '小批量货物的发运方式与费用参考', lclNote: '比较空运、拼箱、整箱、铁路四种方式，针对不足一个集装箱的货物。', socMore: ' 查看详情', intel: '物流市场情报', usedCars: '二手车・二手零部件出口', soc: 'SOC 集装箱销售', partner: '面向货代的拼箱', compare: '铁路与卡车的比较', lcl: '小批量货物国际运输', small: '中亚小批量（拼箱）' },
+    ko: { moreDest: '목적지별 안내', moreLcl: '중앙아시아 소량(혼재)', moreGoods: '품목·컨테이너', lclMore: '소량화물 보내는 방법과 비용 기준 보기', lclNote: '컨테이너 1본에 못 미치는 화물을 항공·혼재·철도 4가지 방법으로 비교한 페이지입니다.', socMore: ' 자세히 보기', intel: '물류 마켓 인텔리전스', usedCars: '중고차·중고 부품 수출', soc: 'SOC 컨테이너 판매', partner: '포워더용 LCL', compare: '철도와 트럭 비교', lcl: '소량화물 국제운송', small: '중앙아시아 소량(혼재)' },
+    ru: { moreDest: 'По направлениям', moreLcl: 'Малые партии ЦА (LCL)', moreGoods: 'Грузы и контейнеры', lclMore: 'Как отправить малую партию и сколько это стоит', lclNote: 'Страница сравнивает авиа, сборный груз, FCL и железную дорогу для груза меньше контейнера.', socMore: ' Подробнее', intel: 'Аналитика рынка', usedCars: 'Машины с пробегом и запчасти', soc: 'Продажа SOC-контейнеров', partner: 'LCL для экспедиторов', compare: 'Железная дорога и авто', lcl: 'Малые партии груза', small: 'Малые партии ЦА (LCL)' },
+  };
+  const px = lg === 'ja' ? '' : '/' + lg;
+  const hg = HOMET[lg];
   const relg = (label, links) => `<details class="relg" open><summary><span>${label}</span></summary><div class="rel">${links}</div></details>`;
-  const dest = lg === 'ja' ? `<nav class="relnav" aria-label="関連リンク">` +
-    relg('仕向地別のご案内', DEST_PAGES.map(p => `<a href="/${p.slug}/">${p.nav}向け輸送</a>`).join('')) +
-    relg('実務ガイド', GUIDES.map(g => `<a href="/guide/${g.slug}/">${g.nav}</a>`).join('') + `<a href="/guide/mock-exam/">貿易実務 模擬試験</a><a href="/guide/tsukanshi/">通関士試験 学習ガイド</a>`) +
-    relg('中央アジア小口輸送（混載）', `<a href="/small-lot/">小口貨物の国際輸送</a><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a>`) +
-    relg('品目・コンテナ', `<a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a>`) +
-    `</nav>` : '';
+  const dest = `<nav class="relnav" aria-label="${lg === 'ja' ? '関連リンク' : 'Related pages'}">` +
+    (lg === 'ja'
+      ? relg('仕向地別のご案内', DEST_PAGES.map(p => `<a href="/${p.slug}/">${p.nav}向け輸送</a>`).join('')) +
+        relg('実務ガイド', GUIDES.map(g => `<a href="/guide/${g.slug}/">${g.nav}</a>`).join('') + `<a href="/guide/mock-exam/">貿易実務 模擬試験</a><a href="/guide/tsukanshi/">通関士試験 学習ガイド</a>`) +
+        relg('中央アジア小口輸送（混載）', `<a href="/small-lot/">小口貨物の国際輸送</a><a href="/partner-lcl/">フォワーダー様向けLCL</a><a href="/central-asia-truck-vs-rail/">鉄道とトラックの比較</a>`) +
+        relg('品目・コンテナ', `<a href="/used-cars-machinery/">中古車・中古部品の輸出</a><a href="/soc-container/">SOCコンテナの販売・調達</a>`)
+      : (() => {
+          const I = I18N[lg];
+          return relg(HOMET[lg].moreDest, Object.values(I.DEST).map(p => `<a href="${px}/${p.slug}/">${esc(p.nav)}</a>`).join('')) +
+            relg(HOMET[lg].moreLcl, `<a href="${px}/small-lot/">${esc(HOMET[lg].lcl)}</a><a href="${px}/partner-lcl/">${esc(HOMET[lg].partner)}</a><a href="${px}/central-asia-truck-vs-rail/">${esc(HOMET[lg].compare)}</a>`) +
+            relg(HOMET[lg].moreGoods, `<a href="${px}/used-cars-machinery/">${esc(HOMET[lg].usedCars)}</a><a href="${px}/soc-container/">${esc(HOMET[lg].soc)}</a>`);
+        })() +
+    `</nav>`);
   const MK = {
   ja: { nav: '市況データ', h2: '公的統計で見る、物流コストの相場', p: 'グループで運営する物流市況メディア「Logisight Japan」では、日本銀行・国土交通省・財務省の公的統計をもとに、運賃・港湾・貿易の動きを毎月まとめています。お見積りの前の相場確認にご活用ください。', items: ['運賃の動き（企業向けサービス価格指数）', '港湾統計・貿易統計', '物流ニュース・月次レポート'], btn: 'Logisight Japan を見る', note: '無料・日本語' },
   en: { nav: 'Market data', h2: 'Check Japan’s logistics costs with public statistics', p: 'Logisight Japan, a logistics market publication run within our group, compiles freight, port and trade figures every month from Bank of Japan, MLIT and Ministry of Finance statistics. Use it to check the market before you request a quote.', items: ['Freight cost trends (BOJ Services Producer Price Index)', 'Port and trade statistics', 'Logistics news and monthly reports'], btn: 'Visit Logisight Japan', note: 'Free · in Japanese' },
@@ -85,9 +109,8 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
   const mkt = `<section class="band mkt" id="market"><div class="wrap"><div class="mk-card"><div><p class="kick">MARKET DATA · Logisight Japan</p><h2>${esc(k.h2)}</h2><p class="lead">${esc(k.p)}</p><a class="btn pri" href="https://jpn.logisight.net/" target="_blank" rel="noopener">${esc(k.btn)} ↗</a> <span class="mk-note">${esc(k.note)}</span></div><ul>${k.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></div></section>`;
   const mknav = `<a class="mk" href="https://jpn.logisight.net/" target="_blank" rel="noopener">${esc(k.nav)}↗</a>`;
   const ja = lg === 'ja';
-  // Hero button to the market intelligence page (ja/en only), opens in a new tab
-  const INTEL = { ja: ['/intelligence/', '物流マーケット情報'], en: ['/en/intelligence/', 'Market intelligence'] };
-  const intel = INTEL[lg] ? `<a class="btn sec" href="${INTEL[lg][0]}" target="_blank" rel="noopener">${esc(INTEL[lg][1])} <span aria-hidden="true">↗</span><span class="hp">${lg === 'ja' ? '（新しいタブで開きます）' : ' (opens in a new tab)'}</span></a>` : '';
+  // Hero button to the market intelligence page (now in all five languages), opens in a new tab
+  const intel = `<a class="btn sec" href="${px}/intelligence/" target="_blank" rel="noopener">${esc(hg.intel)} <span aria-hidden="true">↗</span><span class="hp">${lg === 'ja' ? '（新しいタブで開きます）' : lg === 'zh' ? '（在新标签页打开）' : lg === 'ko' ? ' (새 탭에서 열립니다)' : lg === 'ru' ? ' (откроется в новой вкладке)' : ' (opens in a new tab)'}</span></a>`;
   // MYAKU（ミャック）— 日本語ページのお問い合わせフォームに、質問を歓迎する案内役として置く。
   const ctMipu = ja ? `<aside class="ct-guide"><picture><source srcset="/mipu-question.webp" type="image/webp"><img src="/mipu-question.png" alt="MTL公式マスコット ミャック（MYAKU）" width="88" height="122" loading="lazy" decoding="async"></picture>
 <p><b>何から書けばいいか迷ったら。</b>出発地・仕向地・品名の3つだけで大丈夫です。まずはご相談だけでも。</p></aside>` : '';
@@ -99,11 +122,9 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
     md_air: '<p><a href="/ru/air-freight/" style="color:var(--acc-ink)"><b>Подробнее: авиаперевозки →</b></a></p>',
     relmodes: '<div class="rel"><a href="/ru/sea-freight/">Морские перевозки из Японии</a><a href="/ru/air-freight/">Авиаперевозки из Японии</a></div>',
   } : { md_sea: '', md_air: '', relmodes: '' };
-  // JA home sends its LCL nav entry to the new shipper page /small-lot/ and offers the same link
-  // under the LCL schedule table. Other languages keep the anchor: that page is Japanese only.
-  const lclmore = ja ? `<p class="more"><a href="/small-lot/"><b>小口貨物の送り方・費用の目安を見る</b> <span aria-hidden="true">→</span></a><br><span class="note">コンテナ1本に満たない荷物を、航空便・混載便・鉄道の4つの方法で比べたページです。</span></p>` : '';
-  const vals = { ...d, ...ruModes, lclhref: ja ? '/small-lot/' : '#lcl', lclmore, ctmipu: ctMipu, ctmyaku: ctMyaku, home: m.path, langs, dest, ptlink: ja ? '/partner-lcl/' : '#contact', lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
-    soclink: ja ? '/soc-container/' : '#soc', socmore: ja ? ' <a href="/soc-container/">詳しく見る</a>' : '' };
+  const lclmore = `<p class="more"><a href="${px}/small-lot/"><b>${esc(hg.lclMore)}</b> <span aria-hidden="true">→</span></a><br><span class="note">${esc(hg.lclNote)}</span></p>`;
+  const vals = { ...d, ...ruModes, lclhref: `${px}/small-lot/`, lclmore, ctmipu: ctMipu, ctmyaku: ctMyaku, home: m.path, langs, dest, ptlink: `${px}/partner-lcl/`, lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
+    soclink: `${px}/soc-container/`, socmore: `<a href="${px}/soc-container/">${esc(hg.socMore.trim())}</a>` };
   let html = body.replace(/\{\{(\w+)\}\}/g, (all, k) => {
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
     return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'socmore', 'ctmipu', 'ctmyaku', 'md_sea', 'md_air', 'relmodes', 'lclmore'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
@@ -120,6 +141,7 @@ await import('./build-guide.mjs');
 await import('./build-cross.mjs');
 await import('./build-small-lot.mjs');
 await import('./build-goods.mjs');
+await import('./build-i18n.mjs');
 // Russian service pages are built before build-intel.mjs, whose own run ends with the
 // mobile menu / sticky CTA passes — so those pages always get both.
 await import('./build-ru-modes.mjs');

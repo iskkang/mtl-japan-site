@@ -28,7 +28,9 @@ for (const f of walk(out)) {
   if (h.includes('class="mcta"')) continue;
   if (!h.includes('</body>')) continue;
   const lang = (h.match(/<html lang="([^"]+)"/) || [, 'ja'])[1];
-  const href = h.includes('id="contact"') ? '#contact' : '/#contact';
+  // Land the quote button on the contact form of the page's own language.
+  const home = { ja: '', en: '/en', zh: '/zh', ko: '/ko', ru: '/ru' }[(lang === 'zh-Hans' ? 'zh' : lang)] ?? '';
+  const href = h.includes('id="contact"') ? '#contact' : `${home}/#contact`;
   h = h.replace('</body>', mctaHtml(lang, href) + '\n</body>');
   fs.writeFileSync(f, h); n++;
 }

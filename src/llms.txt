@@ -46,6 +46,19 @@
 - [通関士試験 学習ガイド](https://jpn.mtlship.com/guide/tsukanshi/): free study guide for Japan's Registered Customs Specialist exam — exam outline, and for the Customs Business Act subject a 5-chapter textbook with article references, a summary of figures, recent question trends, and a practice test in the official format (word bank, multiple-select, single choice; 17 questions, 45 points, 50 minutes), and the same set for the Customs Act etc. subject (11 chapters; 28 questions, 60 points, 100 minutes) (Japanese)
 - [国際物流マーケット・インテリジェンス](https://jpn.mtlship.com/intelligence/): ocean freight indices (SCFI, CCFI, WCI, FBX, KCCI, BDI), Japan major-port container volumes, China–Europe rail (ERAI), Japan trade by region; refreshed daily with sources and reference dates
 - [Logistics Market Intelligence (English)](https://jpn.mtlship.com/en/intelligence/)
+- [Логистика: аналитика рынка (RU)](https://jpn.mtlship.com/ru/intelligence/)
+- [国际物流市场情报（中文）](https://jpn.mtlship.com/zh/intelligence/)
+- [국제물류 마켓 인텔리전스 (한국어)](https://jpn.mtlship.com/ko/intelligence/)
+
+## Translations
+Every non-Academy page above exists in all five languages under the same slug — Japanese at the root (e.g. /small-lot/), and English, Simplified Chinese, Korean and Russian under /en/, /zh/, /ko/ and /ru/. The Academy (/guide/) is Japanese only.
+- Small lots (LCL): /en/small-lot/ · /zh/small-lot/ · /ko/small-lot/ · /ru/small-lot/
+- Forwarder LCL: /en/partner-lcl/ · /zh/partner-lcl/ · /ko/partner-lcl/ · /ru/partner-lcl/
+- Destinations: /{lang}/kazakhstan/ · /{lang}/kyrgyzstan/ · /{lang}/uzbekistan/ · /{lang}/mongolia/ · /{lang}/russia/
+- Rail vs truck: /en/central-asia-truck-vs-rail/ · /zh/… · /ko/… · /ru/…
+- Used cars and parts: /en/used-cars-machinery/ · /zh/… · /ko/… · /ru/…
+- SOC containers: /en/soc-container/ · /zh/… · /ko/… · /ru/…
+Same facts as the Japanese source pages: Central Asia LCL departs twice a month, about 30–40 days (Almaty about 30, Bishkek about 35, Tashkent about 40); no freight amounts are published anywhere — rates are quoted after the cargo details are known.
 
 ## Related
 - [Logisight Japan](https://jpn.logisight.net/): logistics market data for Japan (freight, ports, trade statistics), operated by the MTL group
