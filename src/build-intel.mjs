@@ -723,7 +723,7 @@ ${failBox('blank', lg)}
 <p class="note">${t.src}: Drewry Cancelled Sailings Tracker</p></div>
 <div class="panel"><h3>${lg === 'ja' ? '指数一覧' : nm('Index overview', lg)}</h3>
 <table><thead><tr><th>${lg === 'ja' ? '指数' : nm('Index', lg)}</th><th>${t.unit}</th><th class="r">${t.asof}</th><th>${t.pubd}</th></tr></thead><tbody>
-${['SCFI', 'CCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'].filter(c => ix[c]?.s?.length).map(c => `<tr><td data-l="${lg === 'ja' ? '指数' : nm('Index', lg)}"><b>${chipName(c, lg)}</b> ${esc(idxName(c, lg))}</td><td data-l="${t.unit}">${IDX[c].unit}</td><td class="r" data-l="${t.asof}">${dlab(c, ix[c].s.at(-1)[0])}${staleTag(ix[c].s.at(-1)[0], lg, isMonthly(c))}</td><td data-l="${t.pubd}">${esc(IDX[c].when ? IDX[c].when[lg === 'ja' ? 0 : 1] : (lg === 'ja' ? '月次' : 'Monthly'))}</td></tr>`).join('')}
+${['SCFI', 'CCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'].filter(c => ix[c]?.s?.length).map(c => `<tr><td data-l="${lg === 'ja' ? '指数' : nm('Index', lg)}"><b>${chipName(c, lg)}</b> ${esc(idxName(c, lg))}</td><td data-l="${t.unit}">${IDX[c].unit}</td><td class="r" data-l="${t.asof}">${dlab(c, ix[c].s.at(-1)[0])}${staleTag(ix[c].s.at(-1)[0], lg, isMonthly(c))}</td><td data-l="${t.pubd}">${esc(IDX[c].when ? lbl2(IDX[c].when, lg) : (lg === 'ja' ? '月次' : nm('Monthly', lg)))}</td></tr>`).join('')}
 </tbody></table>
 <p class="note">${t.src}: ${srcLine(['SCFI', 'WCI', 'FBX', 'SPPI_OCEAN', 'BDI'])}</p></div>
 </div>
