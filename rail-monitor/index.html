@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>中国経由の中央アジア鉄道輸送｜国境の推移とアルマティ・タシケントの所要日数｜MTL JAPAN</title><meta name="description" content="ドスティクとアルティンコリの集計推移、青島・連雲港発の鉄道輸送実績を紹介。日本発LCLの目安とは区別して掲載しています。"><link rel="canonical" href="https://jpn.mtlship.com/rail-monitor/"><link rel="icon" href="/favicon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CF86XEKJY"></script>
+<title>日本発の中央アジア輸送日数｜鉄道・トラック別の月次実績と国境滞留｜MTL JAPAN</title><meta name="description" content="ドスティクとアルティンコリの集計推移、青島・連雲港発の鉄道輸送実績を紹介。日本発LCLの目安とは区別して掲載しています。"><link rel="canonical" href="https://jpn.mtlship.com/rail-monitor/"><link rel="icon" href="/favicon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-5CF86XEKJY"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-5CF86XEKJY');</script>
 <style>
 :root{--fb:"Noto Sans JP",system-ui,sans-serif;--fh:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
@@ -406,12 +406,38 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <a class="btn pri" href="/#contact">お問い合わせ</a>
 <details class="mmenu"><summary aria-label="メイン"><span></span><span></span><span></span></summary><nav aria-label="メイン" onclick="if(event.target.closest('a'))this.parentNode.open=false"><a href="/#services">サービス</a><a href="/#areas">対応エリア</a><a href="/#routes">輸送ルート</a><a href="/small-lot/">中央アジア小口輸送（混載）</a><a href="/#strength">強み</a><a href="/#company">会社概要</a><a href="/guide/">アカデミー</a><a class="mk" href="https://jpn.logisight.net/" target="_blank" rel="noopener">市況データ↗</a><a class="mm-ct" href="/#contact">お問い合わせ</a></nav></details></div></header>
 
-<main><section class="band" id="rail-monitor" hidden aria-label="中国・カザフスタン国境モニター">
+<main><section class="band" id="rail-monitor" hidden aria-label="中央アジア輸送日数">
 <div class="wrap">
-<p class="kick"><a href="/">MTL JAPAN</a>　/　中央アジア鉄道輸送</p>
-<h1>中国・カザフスタン国境モニター</h1>
-<p class="rm-sub">鉄道輸送の現地報告です。日本発のトラック混載便とは、経路・計測区間が異なります。</p>
-<div id="rm-border" hidden>
+<p class="kick"><a href="/">MTL JAPAN</a>　/　中央アジア輸送</p><div id="journey">
+<h1>日本発・中央アジア向けの輸送日数</h1>
+<p>日本の港を実際に出た日から、目的駅・指定ターミナルの到着日まで。輸送方法を選んでください。</p>
+<div class="mode"><button id="railMode" aria-pressed="true" type="button">鉄道（TCR）</button><button id="truckMode" aria-pressed="false" type="button">トラック</button></div>
+<div id="summaryJP"></div>
+<div id="months"></div>
+<div id="borderDays"></div>
+</div>
+<style>
+#journey{margin-bottom:40px}
+#journey .mode{display:flex;gap:6px;border-radius:12px;padding:5px;background:#edf2f5;max-width:460px;margin:22px 0}
+#journey button{border:0;background:transparent;padding:13px 8px;color:#28435a;border-radius:9px;font:inherit;font-weight:bold;flex:1;cursor:pointer}
+#journey button[aria-pressed=true]{background:#103451;color:white}
+#journey #truckMode[aria-pressed=true]{background:#7e4015}
+#journey h2{font-size:clamp(20px,2vw,26px);line-height:1.5;margin:30px 0 8px}
+#journey .journey-box{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,28px);margin:14px 0}
+#journey .journey-box h2{margin-top:0}
+#journey .delay{background:#fff4e9;color:#813609;padding:14px 18px;border-radius:10px;margin:15px 0}
+#journey .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:12px 0}
+#journey .metric{background:#edf6f6;border-radius:12px;padding:18px}
+#journey .metric strong{display:block;color:#075864;font-size:23px;line-height:1.55}
+#journey .byMonth{display:flex;overflow:auto;gap:6px;padding:14px 0 8px}
+#journey .period{flex:1 0 105px;border-radius:8px;background:#f3f6f8;padding:12px;font-size:13px;color:#44586a}
+#journey .period b{display:block;font-size:19px;color:#11334e}
+#journey .bar{height:5px;background:#dce4e9;border-radius:4px;margin:8px 0}
+#journey .bar i{display:block;background:#087884;border-radius:4px;height:100%}
+#journey .small{color:#4b6071;font-size:13px;line-height:1.75}
+#journey .change{color:#7d410f;font-size:13px}
+#rail-monitor.truck #rm-transit,#rail-monitor.truck #rm-border,#rail-monitor.truck #rm-field,#rail-monitor.truck .rail-only,#rail-monitor.truck ~ .rail-only{display:none!important}
+</style><h2 class="rail-only" style="margin:36px 0 10px">鉄道｜中国・カザフスタン国境モニター</h2><div id="rm-border" hidden>
 <div class="rm-head"><strong>国境駅別の集計推移</strong><span id="rm-date"></span></div>
 <div id="rm-stations"></div>
 <div class="rm-box">
@@ -422,7 +448,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 </div></div>
 <p id="rm-field" hidden></p>
 <div id="rm-transit" hidden>
-<div class="rm-head"><strong>仕向地別の鉄道輸送実績</strong><span id="rm-asof"></span></div>
+<div class="rm-head"><strong>鉄道｜中国発車後の直近90日実績</strong><span id="rm-asof"></span></div>
 <div id="rm-routes"></div>
 <p class="rm-note">MTL取扱分。直近90日間に到着したコンテナを対象に、中国側の実出発日（ATD）から目的駅の実到着日（ATA）までの暦日差を平均。平均は3本以上の区間のみ掲載。日本発の海上区間・到着後の配送は含みません。所要日数は過去の実績で、納期を保証するものではありません。</p>
 </div>
@@ -495,7 +521,47 @@ function border(rows){
  buttons.forEach(btn=>btn.onclick=()=>{period=parseInt(btn.textContent,10);buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));draw()})
  draw();window.addEventListener('resize',draw)
 }
-fetch('/rail-monitor.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(({border:rows,tracing:t,field:f})=>{
+function showPerformance(p){
+ const root=document.getElementById('rail-monitor'),id=x=>document.getElementById(x)
+ const origins={LYG:'連雲港',HD:'青島・黄島',QD:'青島',DG:'青島・大港',TAO:'青島',JZ:'膠州',YT:'煙台',XIAN:'西安',INC:'仁川',JP:'日本',YOK:'横浜',KOBE:'神戸',NGO:'名古屋',TYO:'東京',OSA:'大阪',HGH:'杭州'}
+ const dest={...names,BURUNDAI:'アルマティ（Burundai）',CHUKURSAY:'チュクルサイ',SERGELI:'セルゲリ'}
+ const monthOk=m=>/^20\d\d-(0[1-9]|1[012])$/.test(m),avg=(s,n)=>(s/n).toFixed(1),num=x=>Number.isSafeInteger(x)&&x>=0,has=(obj,k)=>Object.hasOwn(obj,k)
+ const periods=Array.from({length:6},(_,i)=>{let d=new Date(p.asOf);d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-5+i);return d.toISOString().slice(0,7)})
+ function render(mode){
+ const rail=mode==='rail',label=rail?'鉄道':'トラック',depart=rail?'発車':'出発'
+ root.classList.toggle('truck',!rail)
+ id('railMode').setAttribute('aria-pressed',String(rail));id('truckMode').setAttribute('aria-pressed',String(!rail))
+ const monthly=p.monthly.filter(([m,k,o,d,t,n,s])=>m===mode&&has(origins,o)&&has(dest,d)&&periods.includes(t)&&num(n)&&n>0&&num(s)&&s>=n&&s<=730*n)
+ const waits=p.wait.filter(([m,o,t,n,s])=>m===mode&&has(origins,o)&&periods.includes(t)&&num(n)&&n>0&&num(s)&&s<=730*n).sort((a,b)=>b[2].localeCompare(a[2]))
+ function routes(kind){
+ let groups=new Map()
+ for(const [,k,o,d,t,n,s] of monthly)if(k===kind){let key=origins[o]+' → '+dest[d];if(!groups.has(key))groups.set(key,{});groups.get(key)[t]=[n,s]}
+ return Array.from(groups,([route,g])=>{
+ const max=Math.max(...Object.values(g).map(([n,s])=>s/n))
+ return '<div class="journey-box"><b>'+route+'</b><div class="byMonth">'+periods.map((t,i)=>{
+ const a=g[t],b=g[periods[i-1]],head='<div class="period">'+t.replace('-','.')+(i===5?' 時点':'')
+ if(!a)return head+'<b>—</b>実績なし</div>'
+ const [n,s]=a,value=s/n,diff=b?Number((value-b[1]/b[0]).toFixed(1)):null
+ return head+'<b>'+avg(s,n)+'日</b><div class="bar"><i style="width:'+Math.round(value/max*100)+'%"></i></div>'+n+'本'+(n<3?'・参考':'')+'<div class="change">'+(diff===null?'':('前月比 '+(diff>0?'+':'')+diff+'日'))+'</div></div>'
+ }).join('')+'</div></div>'
+ }).join('')
+ }
+ const total=routes('jp'),leg=routes('cn')
+ id('summaryJP').innerHTML='<div class="journey-box"><div class="small">'+label+'　／　'+stamp(p.asOf)+'</div><h2>日本出港 → 目的地到着｜総所要日数</h2><b>海上輸送 ＋ 中国での'+depart+'待ち ＋ '+label+'輸送（国境滞留を含む）</b>'+
+ (total||'<p>日本の実出港日と目的地の実到着日を同じ貨物で確認できる記録を集計中です。</p>')+
+ (rail?'<div class="delay"><b>青島・連雲港経由の鉄道輸送をご検討の方へ</b><br>中国到着後、列車の発車までに2か月以上かかる場合があります。発車後の日数だけで納期を決めず、最新の出発枠をご確認ください。</div>':'<p>日本発の定期混載便の目安は<a href="/#lcl">混載便のご案内</a>をご覧ください。鉄道の発車待ちは含みません。</p>')+
+ '<h2>中国の港に到着 → '+label+depart+'まで</h2><div class="metrics">'+(waits.map(([,o,t,n,s])=>'<div class="metric">'+origins[o]+'　'+t.replace('-','.')+' '+depart+'分<strong>'+avg(s,n)+'日</strong>日本発 '+n+'本'+(n<3?'・参考例':'・平均')+'</div>').join('')||'実到着・実出発の両方を確認できる記録がありません。')+'</div><div class="small">予定日、未出発の貨物は除外。未掲載の港は実績未確認です。別の貨物の平均を足して総所要日数にはしていません。</div></div>'
+ id('months').innerHTML='<h2>'+label+'｜中国'+depart+'後の月別所要日数</h2><div class="small">目的地到着月別の平均（暦日）。日本以外の出発地も含みます。海上輸送と中国での'+depart+'待ちは含みません。3本未満は参考値。今月は集計日まで、前月比は連続する月のみ表示します。</div>'+(leg||'<p>該当区間の到着実績を確認中です。</p>')
+ const borderNames={KHORGOS:'ホルゴス → アルティンコリ',ALASHANKOU:'阿拉山口 → ドスティク'}
+ id('borderDays').innerHTML='<h2>'+label+'｜国境別の平均滞留日数</h2><div class="metrics">'+Object.entries(borderNames).map(([key,name])=>{
+ let z=p.dwell.find(([m,b,n,s,k])=>m===mode&&b===key&&n>0&&num(n)&&num(s)&&s<=n*365&&(k===null||num(k)&&k<=s))
+ return '<div class="metric">'+name+(z?'<strong>'+avg(z[3],z[2])+'日</strong>'+z[2]+'本'+(z[2]<3?'・参考':'')+(z[4]===null?'':'　うちカザフスタン側 '+avg(z[4],z[2])+'日'):'<strong>—</strong>国境到着・出発日の記録不足')+'</div>'
+ }).join('')+'</div><div class="small">直近90日間にカザフスタン側を出発した貨物の中国側国境到着からカザフスタン側国境出発まで。現地日付の差で計算し、同日出発は0日。輸送日数に含まれるため、加算は不要です。</div>'
+ document.querySelectorAll('.past-rail').forEach(x=>x.hidden=!rail)
+ }
+ id('railMode').onclick=()=>render('rail');id('truckMode').onclick=()=>render('truck');render('rail')
+}
+fetch('/rail-monitor.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(({border:rows,tracing:t,field:f,performance:p})=>{
  const root=document.getElementById('rail-monitor');root.hidden=false
  if(t&&valid(t.date)&&Array.isArray(t.routes)){
  for(const [o,d,n,total,min,max] of t.routes){
@@ -505,12 +571,12 @@ fetch('/rail-monitor.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();r
  if(f&&valid(f.date)&&Array.isArray(f.waiting)&&Date.now()-Date.parse(f.date)<4*day){
  const found=jp.filter((_,i)=>f.waiting.includes(stations[i]))
  if(found.length){$('field').hidden=false;$('field').textContent='MTL 現地報告　'+stamp(f.date)+'　'+found.join('・')+'で当社取扱貨物の一部が積み替え待ち。駅全体の状況とは異なる場合があります。'}}
- border(rows);root.hidden=$('border').hidden&&$('transit').hidden;if(location.hash==='#rail-monitor')root.scrollIntoView()
+ border(rows);if(p&&valid(p.asOf))showPerformance(p);root.hidden=!p&&$('border').hidden&&$('transit').hidden;if(location.hash==='#rail-monitor')root.scrollIntoView()
 }).catch(()=>{document.getElementById('rail-monitor').hidden=true})
 })()
 </script>
-<section class="band" style="background:var(--soft)"><div class="wrap"><p class="kick">TASHKENT　/　過去の輸送例</p><h2>連雲港 → タシケント（ウズベキスタン）</h2><p>2026年7月到着分では、連雲港からタシケントまで鉄道で14日でした。同じ日に出発したコンテナ2本の実績です。直近90日間の平均には含めていません。</p><p><a href="/uzbekistan/">日本発タシケント向け混載輸送の条件を見る →</a></p></div></section><section class="band"><div class="wrap">
+<section class="band past-rail" style="background:var(--soft)"><div class="wrap"><p class="kick">TASHKENT　/　過去の輸送例</p><h2>連雲港 → タシケント（ウズベキスタン）</h2><p>2026年7月到着分では、連雲港からタシケントまで鉄道で14日でした。同じ日に出発したコンテナ2本の実績です。直近90日間の平均には含めていません。</p><p><a href="/uzbekistan/">日本発タシケント向け混載輸送の条件を見る →</a></p></div></section><section class="band"><div class="wrap">
 <p class="kick">ROUTE GUIDE</p><h2>日本から中央アジアへ運ぶ場合</h2>
-<p>鉄道実績の起点は中国側の出発日です。日本からの集荷、船積み、中国での積み替えに要する時間は別に見込む必要があります。小口混載便は仁川を経由し、中国からトラックで輸送します。</p>
+<p>「中国発車後」の鉄道実績は中国側の出発日が起点です。日本からの集荷、船積み、中国での積み替えに要する時間は別に見込む必要があります。小口混載便は仁川を経由し、中国からトラックで輸送します。</p>
 <p><a href="/kazakhstan/">アルマティ向けLCL（約30日）</a>　／　<a href="/uzbekistan/">タシケント向け混載（約40日）</a>　／　<a href="/central-asia-truck-vs-rail/">中国経由の鉄道・トラック比較</a></p>
 <p>国境駅の集計数には他地域向けの貨物も含まれます。数値の増加だけで自社貨物の遅延を判断せず、出発予定日・目的駅・貨物の内容を添えてご相談ください。</p></div></section></main></body></html>
