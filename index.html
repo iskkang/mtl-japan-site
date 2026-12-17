@@ -509,6 +509,109 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 </div>
 </section>
 
+<section class="band" id="rail-monitor" hidden aria-label="中国・カザフスタン国境モニター">
+<div class="wrap">
+<p class="kick">MTL CENTRAL ASIA RAIL</p>
+<h2>中国・カザフスタン国境モニター</h2>
+<p class="rm-sub">鉄道輸送の現地報告です。上記の日本発トラック混載便とは、経路・計測区間が異なります。</p>
+<div id="rm-border" hidden>
+<div class="rm-head"><strong>国境駅別の集計推移</strong><span id="rm-date"></span></div>
+<div id="rm-stations"></div>
+<div class="rm-box">
+<div class="rm-head"><output id="rm-read"></output><div id="rm-tools"><button type="button">7日</button><button type="button" aria-pressed="true">14日</button><button type="button">30日</button></div></div>
+<svg id="rm-chart" viewBox="0 0 900 210" role="img" aria-label="ドスティクとアルティンコリの報告値の推移"></svg>
+<input id="rm-pick" type="range" min="0" aria-label="報告日を選択">
+<div class="rm-note">グラフまたはスライダーで報告日を選択。報告日の値のみを線で結んでいます。出典：MTL Kazakhstan（各駅の Total）。集計値は遅延日数を示すものではありません。</div>
+</div></div>
+<p id="rm-field" hidden></p>
+<div id="rm-transit" hidden>
+<div class="rm-head"><strong>目的駅別の鉄道輸送実績</strong><span id="rm-asof"></span></div>
+<div id="rm-routes"></div>
+<p class="rm-note">MTL取扱分。直近90日間に到着したコンテナを対象に、中国側の実出発日（ATD）から目的駅の実到着日（ATA）までの暦日差を平均。3本以上の区間のみ掲載。日本発の海上区間・到着後の配送は含みません。所要日数は過去の実績で、納期を保証するものではありません。</p>
+</div>
+<a class="btn pri" href="#contact">中央アジア向けの輸送を相談する</a>
+</div></section>
+<style>
+#rail-monitor [hidden],#rail-monitor[hidden]{display:none!important}
+#rail-monitor{--rmblue:#1066ae;--rmorange:#ca570b}
+#rail-monitor .rm-sub{margin:12px 0;color:var(--mute)}
+#rail-monitor .rm-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:26px 0 12px}
+#rail-monitor .rm-head strong{font-size:20px}
+#rail-monitor .rm-head span,#rail-monitor .rm-note{font-size:13px;color:var(--mute);line-height:1.8}
+#rm-stations,#rm-routes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#rail-monitor .rm-box{border:1px solid var(--line);border-radius:14px;padding:20px;background:white;min-width:0}
+#rail-monitor .rm-box .rm-head{margin:0 0 10px}
+#rm-stations{margin-bottom:14px}
+#rail-monitor .rm-stat{font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums}
+#rail-monitor .rm-name{font-weight:700;font-size:16px}
+#rm-tools{display:flex;gap:3px}
+#rm-tools button{font:inherit;font-size:14px;cursor:pointer;border:none;border-radius:6px;background:var(--soft);color:var(--ink);padding:6px 13px}
+#rm-tools button[aria-pressed=true]{background:#103455;color:white}
+#rm-chart{width:100%;display:block;touch-action:pan-y}
+#rm-pick{display:block;width:100%;accent-color:var(--deep);margin:5px 0 12px}
+#rm-read{font-size:14px;font-weight:700}
+#rm-field{padding:16px;border-left:4px solid var(--deep);background:var(--deep2);margin-top:18px;font-size:14px}
+#rm-routes .rm-box{background:#f1f7f8}
+#rm-transit p{margin:12px 0}
+#rail-monitor .btn{margin-top:18px}
+@media(max-width:650px){#rail-monitor .rm-box{padding:12px}#rm-stations{gap:8px}#rm-routes{grid-template-columns:1fr}#rail-monitor .rm-name{font-size:14px}#rm-read{font-size:12px}#rail-monitor .rm-head strong{font-size:17px}}
+</style>
+<script>
+(()=>{
+const $=s=>document.getElementById('rm-'+s),fmt=n=>n.toLocaleString('ja-JP'),day=86400000,
+valid=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().startsWith(s),
+stamp=s=>s.replaceAll('-','.')+' 時点'+(Date.now()-Date.parse(s)>4*day?'（過去の報告）':''),
+names={BURUNDAI:'ブルンダイ（カザフスタン）',ALAMEDIN:'アラメディン（キルギス）',ALMATY:'アルマティ',TASHKENT:'タシケント',BISHKEK:'ビシュケク',ASTANA:'アスタナ',SHYMKENT:'シムケント'},
+stations=['Dostyk','Altynkol'],jp=['ドスティク','アルティンコリ'],colors=['#1066ae','#ca570b']
+function card(parent,title,stat,detail,color){
+ const box=document.createElement('div');box.className='rm-box'
+ for(const [k,v] of [['name',title],['stat',stat],['note',detail]]){
+ const p=document.createElement('div');p.className='rm-'+k;p.textContent=v;if(k==='stat')p.style.color=color;box.append(p)}
+ $(parent).append(box)
+}
+function border(rows){
+ if(!Array.isArray(rows)||rows.length<2||!rows.every(([s,a,b],i)=>valid(s)&&(!i||s>rows[i-1][0])&&[a,b].every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e7)))return
+ const last=rows.at(-1),end=Date.parse(last[0]),prev=rows.find(a=>end-Date.parse(a[0])===7*day)
+ $('date').textContent=stamp(last[0])
+ stations.forEach((name,i)=>{const j=i+1,v=prev&&prev[j]?100*(last[j]/prev[j]-1):null
+ card('stations',jp[i]+' / '+name,fmt(last[j]),v===null?'前週同日データなし':'前週同日比 '+(v>0?'+':'')+v.toFixed(1)+'%　（'+fmt(prev[j])+'）',colors[i])})
+ $('border').hidden=false
+ const svg=$('chart'),pick=$('pick'),buttons=[...$('tools').querySelectorAll('button')]
+ let period=14
+ function draw(){
+ const list=rows.filter(r=>end-Date.parse(r[0])<period*day),vals=list.flatMap(r=>r.slice(1)),W=Math.max(300,Math.round(svg.clientWidth)),H=210,
+ lo=Math.max(0,Math.floor((Math.min(...vals)-1)/500)*500),hi=Math.ceil((Math.max(...vals)+1)/500)*500,
+ start=Date.parse(list[0][0]),x=r=>list.length===1?W/2:53+(W-76)*(Date.parse(r[0])-start)/(end-start),y=v=>14+160*(hi-v)/(hi-lo)
+ svg.setAttribute('viewBox','0 0 '+W+' '+H)
+ let html=''
+ for(let k=0;k<=4;k++){let v=lo+(hi-lo)*k/4
+ html+='<path stroke="#dbe4ea" d="M48 '+y(v)+'H'+(W-16)+'"/><text x="0" y="'+(y(v)+4)+'" font-size="11" fill="#526574">'+fmt(v)+'</text>'}
+ let prior=-99
+ list.forEach((r,i)=>{if(i===list.length-1||x(r)-prior>50&&x(r)<W-70){html+='<text x="'+x(r)+'" y="199" text-anchor="middle" font-size="11" fill="#526574">'+r[0].slice(5).replace('-','/')+'</text>';prior=x(r)}})
+ colors.forEach((c,i)=>{html+='<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+list.map(r=>x(r)+','+y(r[i+1])).join(' ')+'"/>'+list.map(r=>'<circle cx="'+x(r)+'" cy="'+y(r[i+1])+'" r="3.5" fill="'+c+'"/>').join('')})
+ svg.innerHTML=html+'<path id="rm-line" stroke="#526574" stroke-dasharray="3 4" d="M0 4V180"/>'
+ pick.max=list.length-1
+ function show(i){let r=list[i];pick.value=i;$('line').setAttribute('transform','translate('+x(r)+' 0)');$('read').textContent=r[0].slice(5).replace('-','/')+'　Dostyk '+fmt(r[1])+'　Altynkol '+fmt(r[2])}
+ show(list.length-1);pick.oninput=()=>show(+pick.value)
+ svg.onpointerdown=svg.onpointermove=e=>{const px=e.clientX-svg.getBoundingClientRect().left;show(list.reduce((a,r,i)=>Math.abs(x(r)-px)<Math.abs(x(list[a])-px)?i:a,0))}
+ }
+ buttons.forEach(btn=>btn.onclick=()=>{period=parseInt(btn.textContent,10);buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));draw()})
+ draw();window.addEventListener('resize',draw)
+}
+fetch('/rail-monitor.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(({border:rows,tracing:t,field:f})=>{
+ const root=document.getElementById('rail-monitor');root.hidden=false
+ if(t&&valid(t.date)&&Array.isArray(t.routes)){
+ for(const [o,d,n,total,min,max] of t.routes){
+ if(!['LYG','DG','HD','YT','TAO','HGH','XIAN'].includes(o)||!Object.hasOwn(names,d)||![n,total,min,max].every(Number.isSafeInteger)||n<3||min<1||max>120||min*n>total||max*n<total)continue
+ card('routes',(o==='LYG'?'連雲港（LYG）':o)+' → '+names[d],'平均 '+(total/n).toFixed(1)+'日',min+'〜'+max+'日　｜　到着済み '+n+'本','#0b6b7a')}
+ $('asof').textContent=stamp(t.date);$('transit').hidden=!$('routes').childElementCount}
+ if(f&&valid(f.date)&&Array.isArray(f.waiting)&&Date.now()-Date.parse(f.date)<4*day){
+ const found=jp.filter((_,i)=>f.waiting.includes(stations[i]))
+ if(found.length){$('field').hidden=false;$('field').textContent='MTL 現地報告　'+stamp(f.date)+'　'+found.join('・')+'で当社取扱貨物の一部が積み替え待ち。駅全体の状況とは異なる場合があります。'}}
+ border(rows);root.hidden=$('border').hidden&&$('transit').hidden;if(location.hash==='#rail-monitor')root.scrollIntoView()
+}).catch(()=>{document.getElementById('rail-monitor').hidden=true})
+})()
+</script>
 <section class="band mkt" id="market"><div class="wrap"><div class="mk-card"><div><p class="kick">MARKET DATA · Logisight Japan</p><h2>公的統計で見る、物流コストの相場</h2><p class="lead">グループで運営する物流市況メディア「Logisight Japan」では、日本銀行・国土交通省・財務省の公的統計をもとに、運賃・港湾・貿易の動きを毎月まとめています。お見積りの前の相場確認にご活用ください。</p><a class="btn pri" href="https://jpn.logisight.net/" target="_blank" rel="noopener">Logisight Japan を見る ↗</a> <span class="mk-note">無料・日本語</span></div><ul><li>運賃の動き（企業向けサービス価格指数）</li><li>港湾統計・貿易統計</li><li>物流ニュース・月次レポート</li></ul></div></div></section>
 
 <section class="band" id="strength">
