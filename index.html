@@ -509,16 +509,9 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 </div>
 </section>
 
-<section id="rail-monitor" aria-label="中央アジア鉄道輸送の実績" style="padding:24px max(5vw,16px);scroll-margin-top:100px"><div class="wrap" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:24px;border-radius:16px;background:#103451;color:#fff"><div><p style="margin:0 0 5px;color:#ffb575;font-size:12px;font-weight:700;letter-spacing:.12em">MTL CENTRAL ASIA RAIL</p><h2 style="font-size:22px">中国・カザフスタン国境と鉄道輸送の実績</h2>
-<p id="rail-summary" style="margin:8px 0 0;font-size:14px">国境駅の推移と中国発の鉄道所要日数を確認できます。</p></div>
-<a href="/rail-monitor/" class="btn pri">国境グラフ・所要日数を見る →</a></div></section>
-<script>
-fetch('/rail-monitor.json',{cache:'no-store'}).then(r=>r.json()).then(({tracing:t})=>{
-const names={BURUNDAI:'アルマティ',ALAMEDIN:'アラメディン',TASHKENT:'タシケント',ALMATY:'アルマティ'},orig={LYG:'連雲港',DG:'青島・大港',QD:'青島'}
-const lines=t.routes.filter(([o,d,n,sum])=>Object.hasOwn(names,d)&&Object.hasOwn(orig,o)&&n>=3&&sum>0&&sum<=120*n).slice(0,3).map(([o,d,n,sum])=>orig[o]+'→'+names[d]+' '+(sum/n).toFixed(1)+'日')
-if(lines.length)document.getElementById('rail-summary').textContent=t.date+' 時点｜中国発・直近90日平均　'+lines.join(' ／ ')
-}).catch(()=>{})
-</script>
+<section id="rail-monitor" aria-label="中央アジア鉄道輸送の実績" style="padding:24px max(5vw,16px);scroll-margin-top:100px"><div class="wrap" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:24px;border-radius:16px;background:#103451;color:#fff"><div><p style="margin:0 0 5px;color:#ffb575;font-size:12px;font-weight:700;letter-spacing:.12em">MTL CENTRAL ASIA</p><h2 style="font-size:22px">鉄道・トラック別の輸送日数と国境状況</h2>
+<p style="margin:8px 0 0;font-size:14px">鉄道は中国到着後、発車までに2か月以上かかる場合があります。上記のトラック混載便とは異なります。</p></div>
+<a href="/rail-monitor/" class="btn pri">月別実績・発車待ち・国境滞留を見る →</a></div></section>
 <section class="band mkt" id="market"><div class="wrap"><div class="mk-card"><div><p class="kick">MARKET DATA · Logisight Japan</p><h2>公的統計で見る、物流コストの相場</h2><p class="lead">グループで運営する物流市況メディア「Logisight Japan」では、日本銀行・国土交通省・財務省の公的統計をもとに、運賃・港湾・貿易の動きを毎月まとめています。お見積りの前の相場確認にご活用ください。</p><a class="btn pri" href="https://jpn.logisight.net/" target="_blank" rel="noopener">Logisight Japan を見る ↗</a> <span class="mk-note">無料・日本語</span></div><ul><li>運賃の動き（企業向けサービス価格指数）</li><li>港湾統計・貿易統計</li><li>物流ニュース・月次レポート</li></ul></div></div></section>
 
 <section class="band" id="strength">
