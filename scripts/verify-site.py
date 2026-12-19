@@ -18,7 +18,9 @@ GA = 'G-5CF86XEKJY'
 LANGS = [('ja', ''), ('en', '/en'), ('zh', '/zh'), ('ko', '/ko'), ('ru', '/ru')]
 HLANG = {'ja': 'ja', 'en': 'en', 'zh': 'zh-Hans', 'ko': 'ko', 'ru': 'ru'}
 ROUTES = ['', 'intelligence', 'small-lot', 'partner-lcl', 'kazakhstan', 'kyrgyzstan', 'uzbekistan',
-          'mongolia', 'russia', 'central-asia-truck-vs-rail', 'used-cars-machinery', 'soc-container']
+          'mongolia', 'russia', 'central-asia-truck-vs-rail', 'used-cars-machinery', 'soc-container', 'insights']
+# /insights/ category hubs exist in all five languages under the same slug.
+INSIGHTS_CATS = ['stats', 'cis-logistics', 'practice']
 
 ACADEMY = os.path.join(ROOT, 'guide')
 
@@ -58,7 +60,10 @@ def main():
         # 404.html and the two Russian-only service pages sit outside the five-language cluster.
         if rel == '404.html':
             continue
-        single_lang = rel in ('ru/sea-freight/index.html', 'ru/air-freight/index.html')
+        single_lang = rel in ('ru/sea-freight/index.html', 'ru/air-freight/index.html', 'rail-monitor/index.html')
+        # /insights/{slug}/ articles exist only in the languages published (PR-1: Japanese original only).
+        parts = rel.split(os.sep)
+        insight_article = len(parts) == 3 and parts[0] == 'insights' and parts[1] not in INSIGHTS_CATS
 
         # GA4 tag
         if s.count(GA) != 2:
@@ -75,6 +80,19 @@ def main():
         lang_dir = rel.split(os.sep)[0]
         if single_lang:
             warnings.append(f'{rel}: Russian-only page, no five-language hreflang cluster')
+        elif insight_article:
+            # Only the languages the article is actually published in, plus x-default.
+            lang = parts[1]
+            if 'ja' not in alts or 'x-default' not in alts:
+                errors.append(f'{rel}: article missing ja or x-default hreflang')
+            for hl, href in alts.items():
+                if hl == 'x-default':
+                    continue
+                tf = target_file(urlparse(href).path)
+                if tf and not os.path.exists(tf):
+                    errors.append(f'{rel}: hreflang {hl} points to a missing page {href}')
+            if canon and alts and canon.group(1) != alts.get('ja'):
+                errors.append(f'{rel}: canonical {canon.group(1)} != ja hreflang {alts.get("ja")}')
         else:
             for hl in ['ja', 'en', 'zh-Hans', 'ko', 'ru', 'x-default']:
                 if hl not in alts:
@@ -107,6 +125,24 @@ def main():
             tf = os.path.join(ROOT, path.lstrip('/'), 'index.html')
             if not os.path.exists(tf):
                 errors.append(f'missing route: {path}')
+        for cat in INSIGHTS_CATS:
+            path = f'{prefix}/insights/{cat}/'
+            tf = os.path.join(ROOT, path.lstrip('/'), 'index.html')
+            if not os.path.exists(tf):
+                errors.append(f'missing insights category route: {path}')
+    # article pages under /insights/{slug}/ must exist for the languages their page advertises
+    ins_dir = os.path.join(ROOT, 'insights')
+    if os.path.isdir(ins_dir):
+        for name in sorted(os.listdir(ins_dir)):
+            if name in INSIGHTS_CATS or not os.path.isdir(os.path.join(ins_dir, name)):
+                continue
+            page = open(os.path.join(ins_dir, name, 'index.html'), encoding='utf-8').read()
+            for hl, href in re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', page):
+                if hl == 'x-default':
+                    continue
+                tf = target_file(urlparse(href).path)
+                if tf and not os.path.exists(tf):
+                    errors.append(f'insights/{name}: hreflang {hl} points to a missing page {href}')
 
     # sitemap
     sm_path = os.path.join(ROOT, 'sitemap.xml')
@@ -126,6 +162,16 @@ def main():
                 want = BASE + prefix + '/' + (route + '/' if route else '')
                 if want not in locs:
                     errors.append(f'sitemap.xml missing {want}')
+            for cat in INSIGHTS_CATS:
+                want = f'{BASE}{prefix}/insights/{cat}/'
+                if want not in locs:
+                    errors.append(f'sitemap.xml missing {want}')
+        for loc in locs:
+            if not loc.startswith(BASE):
+                continue
+            tf = target_file(urlparse(loc).path)
+            if tf and not os.path.exists(tf):
+                errors.append(f'sitemap.xml lists a missing page: {loc}')
 
     print(f'HTML files checked (Academy excluded): {len(files)}')
     print(f'internal links/assets checked: {checked_links}')

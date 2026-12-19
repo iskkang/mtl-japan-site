@@ -7,6 +7,9 @@ import { GUIDES } from './guide.mjs';
 import { CROSS_PAGES } from './cross.mjs';
 import { GOODS_PAGES } from './goods.mjs';
 import { MYAKU_CTA } from './page-shell.mjs';
+import { CATS as INSIGHTS_CATS, CAT_BY_SLUG } from './insights/categories.mjs';
+import { ARTICLES } from './insights/articles.mjs';
+import { HUB_I18N } from './insights/i18n.mjs';
 const I18N = {};
 for (const l of ['en', 'zh', 'ko', 'ru']) I18N[l] = await import('./i18n/' + l + '.mjs');
 
@@ -20,18 +23,36 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 
 const today = new Date().toISOString().slice(0, 10);
 
+// The rail performance band on the Japanese home page (its own page is /rail-monitor/, a static page
+// published directly). Kept here so rebuilding the home page does not drop it.
+const RAIL_MONITOR_BAND = `<section id="rail-monitor" aria-label="中央アジア鉄道輸送の実績" style="padding:24px max(5vw,16px);scroll-margin-top:100px"><div class="wrap" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:24px;border-radius:16px;background:#103451;color:#fff"><div><p style="margin:0 0 5px;color:#ffb575;font-size:12px;font-weight:700;letter-spacing:.12em">MTL CENTRAL ASIA</p><h2 style="font-size:22px">鉄道・トラック別の輸送日数と国境状況</h2>
+<p style="margin:8px 0 0;font-size:14px">鉄道は中国到着後、発車までに2か月以上かかる場合があります。上記のトラック混載便とは異なります。</p></div>
+<a href="/rail-monitor/" class="btn pri">月別実績・発車待ち・国境滞留を見る →</a></div></section>`;
+
 // Every non-Academy route exists in all five languages under the same slug, so the sitemap lists
 // each language version with the full hreflang cluster (ja / en / zh-Hans / ko / ru / x-default).
 const SITE_LANGS = [['ja', '', 'ja'], ['en', '/en', 'en'], ['zh', '/zh', 'zh-Hans'], ['ko', '/ko', 'ko'], ['ru', '/ru', 'ru']];
 const ROUTES = ['', 'intelligence', 'small-lot', 'partner-lcl', 'kazakhstan', 'kyrgyzstan', 'uzbekistan',
-  'mongolia', 'russia', 'central-asia-truck-vs-rail', 'used-cars-machinery', 'soc-container'];
+  'mongolia', 'russia', 'central-asia-truck-vs-rail', 'used-cars-machinery', 'soc-container', 'insights'];
 const routePath = (lang, slug) => (lang === 'ja' ? '' : '/' + lang) + '/' + (slug ? slug + '/' : '');
 const altCluster = slug => SITE_LANGS.map(([l, , hl]) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${BASE}${routePath(l, slug)}"/>`).join('') +
   `<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}${routePath('en', slug)}"/>`;
+// hreflang for a page that exists only in some languages (an article). English is x-default when present.
+const altClusterSubset = (slug, langs) => {
+  const present = SITE_LANGS.filter(([l]) => langs.includes(l));
+  const xdef = langs.includes('en') ? 'en' : langs[0];
+  return present.map(([l, , hl]) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${BASE}${routePath(l, slug)}"/>`).join('') +
+    `<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}${routePath(xdef, slug)}"/>`;
+};
+// Hub and category lastmod follow the newest article (fallback: build date).
+const INSIGHTS_LATEST = ARTICLES.map(a => a.modified || a.date).sort().pop() || today;
 fs.writeFileSync(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-  ROUTES.flatMap(slug => SITE_LANGS.map(([l]) => `<url><loc>${BASE}${routePath(l, slug)}</loc><lastmod>${today}</lastmod>${slug === 'intelligence' ? '<changefreq>daily</changefreq>' : ''}${altCluster(slug)}</url>`)).join('\n') + '\n' +
+  ROUTES.flatMap(slug => SITE_LANGS.map(([l]) => `<url><loc>${BASE}${routePath(l, slug)}</loc><lastmod>${slug === 'insights' ? INSIGHTS_LATEST : today}</lastmod>${slug === 'intelligence' ? '<changefreq>daily</changefreq>' : ''}${altCluster(slug)}</url>`)).join('\n') + '\n' +
+  INSIGHTS_CATS.flatMap(c => SITE_LANGS.map(([l]) => `<url><loc>${BASE}${routePath(l, 'insights/' + c.slug)}</loc><lastmod>${INSIGHTS_LATEST}</lastmod>${altCluster('insights/' + c.slug)}</url>`)).join('\n') + '\n' +
+  ARTICLES.flatMap(a => a.langs.map(l => `<url><loc>${BASE}${routePath(l, 'insights/' + a.slug)}</loc><lastmod>${a.modified || a.date}</lastmod>${altClusterSubset('insights/' + a.slug, a.langs)}</url>`)).join('\n') + (ARTICLES.length ? '\n' : '') +
   ['/guide/', ...GUIDES.map(g => `/guide/${g.slug}/`), '/guide/mock-exam/', '/guide/tsukanshi/', '/guide/tsukanshi/gyoho/', '/guide/tsukanshi/gyoho/matome/', '/guide/tsukanshi/gyoho/mondai/', '/guide/tsukanshi/kanzei/', '/guide/tsukanshi/kanzei/matome/', '/guide/tsukanshi/kanzei/mondai/', ...(await import('./exam/tsukanshi/gyoho-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/gyoho/${c.id}/`), ...(await import('./exam/tsukanshi/kanzei-text.mjs')).CHAPTERS.map(c => `/guide/tsukanshi/kanzei/${c.id}/`)].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${BASE}${u}"/></url>`).join('\n') + '\n' +
   ['/ru/sea-freight/', '/ru/air-freight/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="ru" href="${BASE}${u}"/></url>`).join('\n') + '\n' +
+  ['/rail-monitor/'].map(u => `<url><loc>${BASE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n' +
   '</urlset>\n');
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
 fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n\n' + AI_BOTS.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n') + '\nSitemap: ' + BASE + '/sitemap.xml\n');
@@ -83,6 +104,23 @@ ${css}
   const px = lg === 'ja' ? '' : '/' + lg;
   const hg = HOMET[lg];
   const relg = (label, links) => `<details class="relg" open><summary><span>${label}</span></summary><div class="rel">${links}</div></details>`;
+  // /insights/ (Market Insights): home band, relnav group and nav link. Articles exist only in the
+  // languages listed in a.langs; other language homes link to the Japanese original with a badge.
+  const insT = HUB_I18N[lg];
+  const insPx = lg === 'ja' ? '' : '/' + lg;
+  const insArts = [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
+  const artHref = a => (a.langs.includes(lg) ? `${insPx}/insights/${a.slug}/` : `/insights/${a.slug}/`);
+  const artLang = a => (a.langs.includes(lg) ? lg : a.langs[0]);
+  const insightsRelGroup = relg(insT.nav, insArts.slice(0, 3).map(a => `<a href="${artHref(a)}">${esc(a.title[artLang(a)])}</a>`).join('') + INSIGHTS_CATS.map(c => `<a href="${insPx}/insights/${c.slug}/">${esc(c.label[lg])}</a>`).join(''));
+  const insightsBand = `<section class="band" id="insights" style="background:var(--soft)"><div class="wrap">
+<p class="kick">${esc(insT.home.kick)}</p>
+<h2>${esc(insT.home.h2)}</h2>
+<p class="lead">${esc(insT.home.lead)}</p>
+<div class="grid3 ins-cats">${INSIGHTS_CATS.map(c => `<a class="card ins-cat" href="${insPx}/insights/${c.slug}/"><span class="tag">${esc(c.label[lg])}</span><p>${esc(c.desc[lg])}</p><span class="ins-more">${esc(insT.catMore)} →</span></a>`).join('')}</div>
+<h3 class="ins-latest-h">${esc(insT.home.latestH)}</h3>
+<div class="ins-cards">${insArts.slice(0, 3).map(a => `<article class="ins-card"><p class="ins-meta"><a class="ins-chip" href="${insPx}/insights/${a.cat}/">${esc(CAT_BY_SLUG[a.cat].label[lg])}</a><time datetime="${a.date}">${a.date.replace(/-/g, '.')}</time>${a.langs.includes(lg) ? '' : `<span class="ins-lang">${esc(insT.langBadge)}</span>`}</p><h3><a href="${artHref(a)}">${esc(a.title[artLang(a)])}</a></h3><p class="ins-desc">${esc(a.desc[artLang(a)])}</p></article>`).join('')}</div>
+<p class="more"><a href="${insPx}/insights/"><b>${esc(insT.home.all)} <span aria-hidden="true">→</span></b></a></p>
+</div></section>`;
   const dest = `<nav class="relnav" aria-label="${lg === 'ja' ? '関連リンク' : 'Related pages'}">` +
     (lg === 'ja'
       ? relg('仕向地別のご案内', DEST_PAGES.map(p => `<a href="/${p.slug}/">${p.nav}向け輸送</a>`).join('')) +
@@ -94,8 +132,9 @@ ${css}
           return relg(HOMET[lg].moreDest, Object.values(I.DEST).map(p => `<a href="${px}/${p.slug}/">${esc(p.nav)}</a>`).join('')) +
             relg(HOMET[lg].moreLcl, `<a href="${px}/small-lot/">${esc(HOMET[lg].lcl)}</a><a href="${px}/partner-lcl/">${esc(HOMET[lg].partner)}</a><a href="${px}/central-asia-truck-vs-rail/">${esc(HOMET[lg].compare)}</a>`) +
             relg(HOMET[lg].moreGoods, `<a href="${px}/used-cars-machinery/">${esc(HOMET[lg].usedCars)}</a><a href="${px}/soc-container/">${esc(HOMET[lg].soc)}</a>`);
-        })() +
-    `</nav>`);
+        })()) +
+    insightsRelGroup +
+    `</nav>`;
   const MK = {
   ja: { nav: '市況データ', h2: '公的統計で見る、物流コストの相場', p: 'グループで運営する物流市況メディア「Logisight Japan」では、日本銀行・国土交通省・財務省の公的統計をもとに、運賃・港湾・貿易の動きを毎月まとめています。お見積りの前の相場確認にご活用ください。', items: ['運賃の動き（企業向けサービス価格指数）', '港湾統計・貿易統計', '物流ニュース・月次レポート'], btn: 'Logisight Japan を見る', note: '無料・日本語' },
   en: { nav: 'Market data', h2: 'Check Japan’s logistics costs with public statistics', p: 'Logisight Japan, a logistics market publication run within our group, compiles freight, port and trade figures every month from Bank of Japan, MLIT and Ministry of Finance statistics. Use it to check the market before you request a quote.', items: ['Freight cost trends (BOJ Services Producer Price Index)', 'Port and trade statistics', 'Logistics news and monthly reports'], btn: 'Visit Logisight Japan', note: 'Free · in Japanese' },
@@ -124,10 +163,12 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
   } : { md_sea: '', md_air: '', relmodes: '' };
   const lclmore = `<p class="more"><a href="${px}/small-lot/"><b>${esc(hg.lclMore)}</b> <span aria-hidden="true">→</span></a><br><span class="note">${esc(hg.lclNote)}</span></p>`;
   const vals = { ...d, ...ruModes, lclhref: `${px}/small-lot/`, lclmore, ctmipu: ctMipu, ctmyaku: ctMyaku, home: m.path, langs, dest, ptlink: `${px}/partner-lcl/`, lgs: ja ? '<br>' + lgs : '', mkt: ja ? mkt : '', mknav: ja ? mknav : '', acad: ja ? '<a href="/guide/">アカデミー</a>' : '', intel, lang_name: m.name, ts_lang: m.ts_lang,
+    insights: ja ? '<a href="/insights/">市場レポート</a>' : `<a href="${px}/insights/">${esc(lg === 'en' ? 'Insights' : HUB_I18N[lg].nav)}</a>`,
+    insightsband: insightsBand, railmonitor: ja ? RAIL_MONITOR_BAND : '',
     soclink: `${px}/soc-container/`, socmore: `<a href="${px}/soc-container/">${esc(hg.socMore.trim())}</a>` };
   let html = body.replace(/\{\{(\w+)\}\}/g, (all, k) => {
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
-    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'socmore', 'ctmipu', 'ctmyaku', 'md_sea', 'md_air', 'relmodes', 'lclmore'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
+    return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'insights', 'insightsband', 'railmonitor', 'socmore', 'ctmipu', 'ctmyaku', 'md_sea', 'md_air', 'relmodes', 'lclmore'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
   });
   html = html.replace('__T__', JSON.stringify(d.js).replace(/</g, '\\u003c'));
   const dir = lg === 'ja' ? out : path.join(out, lg);
@@ -145,6 +186,7 @@ await import('./build-i18n.mjs');
 // Russian service pages are built before build-intel.mjs, whose own run ends with the
 // mobile menu / sticky CTA passes — so those pages always get both.
 await import('./build-ru-modes.mjs');
+await import('./build-insights.mjs');
 await import('./build-intel.mjs');
 await import('./post-mmenu.mjs');
 await import('./post-mcta.mjs');

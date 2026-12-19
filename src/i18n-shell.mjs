@@ -48,7 +48,7 @@ export const langMenu = (lang, slug) => `<details class="lang"><summary><svg vie
 export const UI = {
   en: {
     logoAria: 'MTL JAPAN home', logoSub: 'Freight forwarder, Tokyo',
-    navAria: 'Main', nav: [['#services', 'Services'], ['#routes', 'Routes'], ['/en/small-lot/', 'Central Asia small lots (LCL)'], ['#company', 'Company']],
+    navAria: 'Main', nav: [['#services', 'Services'], ['#routes', 'Routes'], ['/en/small-lot/', 'Central Asia small lots (LCL)'], ['#company', 'Company'], ['/en/insights/', 'Insights']],
     contact: 'Contact us', mail: 'sales_japan@mtlship.com', tel: '03-6284-4506',
     home: '/en/', lcl: '/en/small-lot/', lclLabel: 'Central Asia LCL',
     footAddr: '7F Kudanshita ASN Bldg., 1-4-4 Kudankita, Chiyoda-ku, Tokyo 102-0073, Japan',
@@ -61,7 +61,7 @@ export const UI = {
   },
   zh: {
     logoAria: 'MTL JAPAN 首页', logoSub: '东京国际货运代理',
-    navAria: '主菜单', nav: [['#services', '服务'], ['#routes', '运输线路'], ['/zh/small-lot/', '中亚小批量（拼箱）'], ['#company', '公司简介']],
+    navAria: '主菜单', nav: [['#services', '服务'], ['#routes', '运输线路'], ['/zh/small-lot/', '中亚小批量（拼箱）'], ['#company', '公司简介'], ['/zh/insights/', '市场报告']],
     contact: '联系我们', mail: 'sales_japan@mtlship.com', tel: '03-6284-4506',
     home: '/zh/', lcl: '/zh/small-lot/', lclLabel: '中亚拼箱',
     footAddr: '日本 102-0073 东京都千代田区九段北1-4-4 九段下ASN大厦7楼',
@@ -74,7 +74,7 @@ export const UI = {
   },
   ko: {
     logoAria: 'MTL JAPAN 홈', logoSub: '도쿄 국제 포워딩',
-    navAria: '주 메뉴', nav: [['#services', '서비스'], ['#routes', '운송 루트'], ['/ko/small-lot/', '중앙아시아 소량(혼재)'], ['#company', '회사 소개']],
+    navAria: '주 메뉴', nav: [['#services', '서비스'], ['#routes', '운송 루트'], ['/ko/small-lot/', '중앙아시아 소량(혼재)'], ['#company', '회사 소개'], ['/ko/insights/', '시장 리포트']],
     contact: '문의하기', mail: 'sales_japan@mtlship.com', tel: '03-6284-4506',
     home: '/ko/', lcl: '/ko/small-lot/', lclLabel: '중앙아시아 혼재',
     footAddr: '일본 102-0073 도쿄도 지요다구 구단키타 1-4-4 구단시타 ASN빌딩 7층',
@@ -87,7 +87,7 @@ export const UI = {
   },
   ru: {
     logoAria: 'MTL JAPAN — главная', logoSub: 'Экспедитор, Токио',
-    navAria: 'Главное меню', nav: [['#services', 'Услуги'], ['#routes', 'Маршруты'], ['/ru/small-lot/', 'Малые партии ЦА (LCL)'], ['#company', 'О компании']],
+    navAria: 'Главное меню', nav: [['#services', 'Услуги'], ['#routes', 'Маршруты'], ['/ru/small-lot/', 'Малые партии ЦА (LCL)'], ['#company', 'О компании'], ['/ru/insights/', 'Обзоры рынка']],
     contact: 'Связаться', mail: 'sales_japan@mtlship.com', tel: '03-6284-4506',
     home: '/ru/', lcl: '/ru/small-lot/', lclLabel: 'Сборные грузы ЦА',
     footAddr: 'Япония, 102-0073, Токио, Тиёда-ку, Куданкита 1-4-4, 7-й этаж, Kudanshita ASN Bldg.',
@@ -106,7 +106,7 @@ export const header = (lang, slug = '') => {
   const nav = t.nav.map(([h, n]) => {
     const isPage = h.startsWith('/');
     const href = isPage ? h : t.home + h;
-    const cur = (isPage && slug && h === pathFor(lang, slug)) || (!isPage && slug && marks[h] === slug) ? ' aria-current="page"' : '';
+    const cur = (isPage && slug && (h === pathFor(lang, slug) || (h.endsWith('/insights/') && slug.startsWith('insights')))) || (!isPage && slug && marks[h] === slug) ? ' aria-current="page"' : '';
     return `<a href="${href}"${cur}>${esc(n)}</a>`;
   }).join('');
   return `<header><div class="hd">
@@ -120,7 +120,7 @@ ${langMenu(lang, slug)}
 export const footer = (lang, slug = '') => {
   const t = UI[lang];
   return `<footer class="band"><div class="wrap">
-<div><b>MTL JAPAN CO., LTD. (株式会社脈日通運)</b><br>${esc(t.footAddr)}<br>TEL +81-3-6284-4506 ／ sales_japan@mtlship.com</div>
+<div><b>MTL JAPAN CO., LTD. (株式会社脈日通運)</b><br>${esc(t.footAddr)}<br>TEL +81-3-6284-4506 ／ sales_japan@mtlship.com<br><a href="${t.home}insights/">${{ en: 'Market Insights', zh: '市场报告', ko: '시장 리포트', ru: 'Обзоры рынка' }[lang]}</a></div>
 <div>${langSwitcher(lang, slug)}© MTL JAPAN CO., LTD.</div>
 </div></footer>`;
 };
