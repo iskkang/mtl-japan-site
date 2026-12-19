@@ -409,15 +409,119 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 .lcl .more a:hover{text-decoration:underline}
 .lcl .more .note{display:inline-block;margin-top:6px}
 
+/* ── Market Insights (/insights/) + home #insights band ───────────────────── */
+.ins-cats .ins-cat{background:var(--bg);border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+.ins-cats .ins-cat:hover{border-color:var(--deep);box-shadow:0 6px 22px rgba(10,30,40,.07)}
+.ins-cats .ins-cat .tag{font-size:13px;font-weight:700;color:var(--acc-ink)}
+.ins-cats .ins-cat p{margin:0;color:var(--mute);font-size:15px;line-height:1.7}
+.ins-more{margin-top:auto;font-size:14px;font-weight:700;color:var(--deep)}
+.ins-latest-h{margin:36px 0 0;font-size:20px}
+.ins-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}
+.ins-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ins-card h3{font-size:18px;line-height:1.45}
+.ins-card h3 a{text-decoration:none}
+.ins-card h3 a:hover{text-decoration:underline;color:var(--deep)}
+.ins-desc{margin:0;color:var(--mute);font-size:14.5px;line-height:1.7}
+.ins-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0;font-size:12.5px;color:var(--mute)}
+.ins-chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:var(--deep2);color:var(--deep);font-weight:700;font-size:12.5px;text-decoration:none;white-space:nowrap}
+.ins-chip:hover{background:#d7ecee}
+.ins-lang{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:12px;color:var(--mute);white-space:nowrap}
+section .more{margin-top:22px;font-size:15px}
+section .more a{color:var(--deep);text-decoration:none}
+section .more a:hover{text-decoration:underline}
+.ins-archive{margin-top:16px}
+.ins-archive summary{gap:12px}
+.ins-archive summary .ins-count{font-size:13px;font-weight:500;color:var(--mute);margin-left:auto}
+.ins-archive ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.ins-archive li{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:14.5px}
+.ins-archive li a{font-weight:500;text-decoration:none}
+.ins-archive li a:hover{text-decoration:underline;color:var(--deep)}
+.ins-archive li time{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.ins-archive li.ins-empty-item{color:var(--mute);font-size:13.5px}
+.ins-empty{background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mute)}
+.ins-empty p{margin:0}
+.ins-note-line{margin:6px 0 0}
+.ins-intro{max-width:78ch}
+
+/* article */
+.ins-art{max-width:960px;margin:0 auto}
+.ins-byline{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font-size:13px;color:var(--mute)}
+.ins-byline a{color:var(--deep);text-decoration:none;font-weight:700}
+.ins-points{background:var(--deep2);border:1px solid #cfe9ec;border-radius:14px;padding:20px 24px}
+.ins-points-k{margin:0 0 8px;font-weight:800;color:var(--deep);font-size:14px;letter-spacing:.02em}
+.ins-points ul{margin:0;padding-left:1.25em;display:grid;gap:6px;font-size:14.5px;line-height:1.75}
+.ins-body{margin-top:30px;font-size:16px}
+.ins-body p{margin:0 0 18px;line-height:1.95}
+.ins-body h2{margin:44px 0 16px;font-size:clamp(21px,2.4vw,27px);padding-top:18px;border-top:1px solid var(--line)}
+.ins-body h3{margin:30px 0 12px;font-size:19px;color:var(--deep)}
+.ins-body ol{margin:0 0 18px;padding-left:1.4em;display:grid;gap:8px;line-height:1.85}
+.ins-body .ins-note{margin:0 0 12px;padding:12px 16px;background:var(--soft);border-radius:10px;font-size:14.5px;line-height:1.8}
+.ins-body .ins-note b{color:var(--deep)}
+.ins-body .tipbox{margin:26px 0 8px}
+.ins-table{margin:24px 0 26px}
+.ins-tcap{margin:0 0 8px;font-weight:700;font-size:14.5px}
+.ins-scroll{overflow-x:auto}
+.ins-table table{margin-top:0;border:1px solid var(--line)}
+.ins-table th,.ins-table td{vertical-align:top}
+.ins-table th.r,.ins-table td.r{text-align:right;font-variant-numeric:tabular-nums}
+.ins-table td.r{white-space:nowrap}
+.ins-table tbody tr:last-child td{border-bottom:0}
+.ins-table .note{margin:8px 0 0;line-height:1.65}
+.ins-sh{font-size:22px;margin:0 0 16px}
+.ins-sources{margin:0;padding-left:1.25em;display:grid;gap:8px;font-size:13.5px;line-height:1.7;color:var(--ink);word-break:break-word}
+.ins-sources a{color:var(--deep)}
+.ins-rellist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ins-rellist li a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:500;font-size:15px;line-height:1.6}
+.ins-rellist li a:hover{border-color:var(--deep);color:var(--deep)}
+.ins-rellist li a span{flex:none;color:var(--deep)}
+
+@media(max-width:980px){.ins-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .ins-cards{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+  .ins-card{padding:18px;border-radius:12px}
+  .ins-card h3{font-size:17px}
+  .ins-latest-h{margin-top:26px;font-size:18px}
+  .ins-points{padding:16px 18px}
+  .ins-body{margin-top:22px;font-size:15.5px}
+  .ins-body h2{margin:32px 0 12px;padding-top:14px}
+  .ins-body p{line-height:1.9}
+  .ins-table{margin:18px 0 20px}
+  .ins-table table{border:0}
+  .ins-table tbody tr{padding:8px 0}
+  .ins-table td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;text-align:left!important;white-space:normal}
+  .ins-table td::before{content:attr(data-l);display:block;color:var(--mute);font-weight:500}
+  .ins-sources{font-size:13px}
+  .ins-rellist li a{font-size:14px;padding:12px 14px}
+  .ins-byline{gap:4px 12px}
+}
+
+/* ── GNB: keep the 9-item home header (8 visible + 市況データ↗) on one row on desktop ── */
+@media(min-width:1181px){
+  .hd{max-width:1400px;padding-left:max(2vw,16px);padding-right:max(2vw,16px)}
+}
+@media(min-width:1181px) and (max-width:1500px){
+  .hd{gap:8px}
+}
+@media(min-width:1361px){
+  nav.mn-long{gap:0}
+  nav.mn-long a{font-size:13px;padding:10px 6px}
+  nav.mn-long a[href="/guide/"]::after{margin-left:4px;padding:2px 5px}
+}
+@media(min-width:1181px) and (max-width:1360px){
+  nav.mn{gap:0}
+  nav.mn a{font-size:13px;padding:10px 5px}
+  nav.mn a[href="/guide/"]::after{margin-left:4px;padding:2px 5px}
+}
+
 </style>
 </head>
 <body>
 <header><div class="hd">
 <a class="logo" href="/zh/#top" aria-label="MTL JAPAN 首页"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>东京国际货运代理</small></span></a>
-<nav class="mn mn-long" aria-label="主菜单"><a href="#services">服务</a><a href="#areas">服务区域</a><a href="#routes">运输线路</a><a href="/zh/small-lot/">中亚小批量（拼箱）</a><a href="#strength">优势</a><a href="#company">公司简介</a></nav>
+<nav class="mn mn-long" aria-label="主菜单"><a href="#services">服务</a><a href="#areas">服务区域</a><a href="#routes">运输线路</a><a href="/zh/small-lot/">中亚小批量（拼箱）</a><a href="#strength">优势</a><a href="#company">公司简介</a><a href="/zh/insights/">市场报告</a></nav>
 <details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>中文</span></summary><nav aria-label="Language"><a href="/" hreflang="ja" lang="ja">日本語</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a></nav></details>
 <a class="btn pri" href="#contact">联系我们</a>
-<details class="mmenu"><summary aria-label="主菜单"><span></span><span></span><span></span></summary><nav aria-label="主菜单" onclick="if(event.target.closest('a'))this.parentNode.open=false"><a href="#services">服务</a><a href="#areas">服务区域</a><a href="#routes">运输线路</a><a href="/zh/small-lot/">中亚小批量（拼箱）</a><a href="#strength">优势</a><a href="#company">公司简介</a><a class="mm-ct" href="#contact">联系我们</a></nav></details></div></header>
+<details class="mmenu"><summary aria-label="主菜单"><span></span><span></span><span></span></summary><nav aria-label="主菜单" onclick="if(event.target.closest('a'))this.parentNode.open=false"><a href="#services">服务</a><a href="#areas">服务区域</a><a href="#routes">运输线路</a><a href="/zh/small-lot/">中亚小批量（拼箱）</a><a href="#strength">优势</a><a href="#company">公司简介</a><a href="/zh/insights/">市场报告</a><a class="mm-ct" href="#contact">联系我们</a></nav></details></div></header>
 
 <main id="top">
 <section class="hero" aria-label="MTL JAPAN 简介">
@@ -489,7 +593,7 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 <div><h3>蒙古</h3><p>凭借日本至蒙古的运输经验，从日本端开始全程对接。</p></div>
 <div><h3>中东</h3><p>安排发往以迪拜（杰贝阿里）为首的中东主要港口的海运及空运货物。二手车、汽车零部件、SOC集装箱运输也可咨询。</p></div>
 </div>
-<nav class="relnav" aria-label="Related pages"><details class="relg" open><summary><span>按目的地</span></summary><div class="rel"><a href="/zh/kazakhstan/">哈萨克斯坦</a><a href="/zh/kyrgyzstan/">吉尔吉斯斯坦</a><a href="/zh/uzbekistan/">乌兹别克斯坦</a><a href="/zh/mongolia/">蒙古</a><a href="/zh/russia/">俄罗斯（符拉迪沃斯托克）</a></div></details><details class="relg" open><summary><span>中亚小批量（拼箱）</span></summary><div class="rel"><a href="/zh/small-lot/">小批量货物国际运输</a><a href="/zh/partner-lcl/">面向货代的拼箱</a><a href="/zh/central-asia-truck-vs-rail/">铁路与卡车的比较</a></div></details><details class="relg" open><summary><span>品目・集装箱</span></summary><div class="rel"><a href="/zh/used-cars-machinery/">二手车・二手零部件出口</a><a href="/zh/soc-container/">SOC 集装箱销售</a></div></details></nav></div>
+<nav class="relnav" aria-label="Related pages"><details class="relg" open><summary><span>按目的地</span></summary><div class="rel"><a href="/zh/kazakhstan/">哈萨克斯坦</a><a href="/zh/kyrgyzstan/">吉尔吉斯斯坦</a><a href="/zh/uzbekistan/">乌兹别克斯坦</a><a href="/zh/mongolia/">蒙古</a><a href="/zh/russia/">俄罗斯（符拉迪沃斯托克）</a></div></details><details class="relg" open><summary><span>中亚小批量（拼箱）</span></summary><div class="rel"><a href="/zh/small-lot/">小批量货物国际运输</a><a href="/zh/partner-lcl/">面向货代的拼箱</a><a href="/zh/central-asia-truck-vs-rail/">铁路与卡车的比较</a></div></details><details class="relg" open><summary><span>品目・集装箱</span></summary><div class="rel"><a href="/zh/used-cars-machinery/">二手车・二手零部件出口</a><a href="/zh/soc-container/">SOC 集装箱销售</a></div></details><details class="relg" open><summary><span>市场报告</span></summary><div class="rel"><a href="/insights/2025-used-car-export-annual/">2025年の中古車輸出「171万台」を読み解く――3つの統計のズレと、2026年に動いた仕向地</a><a href="/zh/insights/stats/">月度出口统计</a><a href="/zh/insights/cis-logistics/">独联体·中亚物流动态</a><a href="/zh/insights/practice/">出口实务·线路分析</a></div></details></nav></div>
 </section>
 
 <section class="band lcl" id="lcl" style="background:var(--soft)">
@@ -510,6 +614,17 @@ nav.mn a[href="/guide/"]::after{content:'無料';margin-left:5px;font:800 10px v
 </section>
 
 
+
+
+<section class="band" id="insights" style="background:var(--soft)"><div class="wrap">
+<p class="kick">MARKET INSIGHTS</p>
+<h2>用数字读懂出口统计与物流</h2>
+<p class="lead">刊登基于财务省贸易统计与国土交通省数据的月度报告、独联体与中亚物流动态，以及出口实务的线路分析。</p>
+<div class="grid3 ins-cats"><a class="card ins-cat" href="/zh/insights/stats/"><span class="tag">月度出口统计</span><p>基于财务省贸易统计，按月度与年度解读二手车、工程机械及汽车零部件的出口：数量、金额、单价与目的地。</p><span class="ins-more">查看文章 →</span></a><a class="card ins-cat" href="/zh/insights/cis-logistics/"><span class="tag">独联体·中亚物流动态</span><p>解读俄罗斯与中亚的铁路、卡车、通关、边境与港口形势。每日行情数据见 Logisight Japan，背景解读在这里。</p><span class="ins-more">查看文章 →</span></a><a class="card ins-cat" href="/zh/insights/practice/"><span class="tag">出口实务·线路分析</span><p>40尺集装箱短缺时的绕行、拼箱与整箱的盈亏平衡、RoRo、装箱与报关单证等出口实务与线路选择，按条件、比例与判断标准整理。</p><span class="ins-more">查看文章 →</span></a></div>
+<h3 class="ins-latest-h">最新文章</h3>
+<div class="ins-cards"><article class="ins-card"><p class="ins-meta"><a class="ins-chip" href="/zh/insights/stats/">月度出口统计</a><time datetime="2026-12-19">2026.12.19</time><span class="ins-lang">日语</span></p><h3><a href="/insights/2025-used-car-export-annual/">2025年の中古車輸出「171万台」を読み解く――3つの統計のズレと、2026年に動いた仕向地</a></h3><p class="ins-desc">2025年の中古車輸出は171万台と過去最高。財務省貿易統計・iATA・JUMVEAで数字が異なる理由と、2026年に仕向地が入れ替わった背景を、輸出事業者・荷主向けに読み解きます。</p></article></div>
+<p class="more"><a href="/zh/insights/"><b>查看全部市场报告 <span aria-hidden="true">→</span></b></a></p>
+</div></section>
 
 <section class="band" id="strength">
 <div class="wrap">

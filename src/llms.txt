@@ -50,6 +50,14 @@
 - [国际物流市场情报（中文）](https://jpn.mtlship.com/zh/intelligence/)
 - [국제물류 마켓 인텔리전스 (한국어)](https://jpn.mtlship.com/ko/intelligence/)
 
+## Market insights (市場レポート)
+- [市場レポート (Market Insights)](https://jpn.mtlship.com/insights/): editorial reports for exporters and shippers — monthly export statistics from Ministry of Finance trade statistics, CIS & Central Asia logistics trends, and export practice / route analysis. Hub in five languages: /en/insights/, /zh/insights/, /ko/insights/, /ru/insights/
+- [月次統計レポート (Monthly Export Statistics)](https://jpn.mtlship.com/insights/stats/): monthly and annual volumes, values, unit prices and destinations for used cars (HS 8702/8703/8704), construction machinery (8429) and auto parts (8708 etc.); notes on preliminary vs final figures and the 200,000-yen small-lot exclusion
+- [CIS・中央アジア物流動向 (CIS & Central Asia Logistics)](https://jpn.mtlship.com/insights/cis-logistics/): rail (TCR) and truck routes, customs (EAEU rules, vehicle age limits), border waiting and port congestion for Russia and Central Asia; daily market data is on Logisight Japan, the analysis behind it is here
+- [輸出実務・ルート分析 (Export Practice & Route Analysis)](https://jpn.mtlship.com/insights/practice/): detours when 40ft containers are short, LCL vs FCL break-even, RoRo, vanning and customs paperwork — conditions, ratios and criteria; no freight amounts are published
+- Category hubs also exist in all five languages under the same slug (e.g. /en/insights/stats/, /zh/insights/cis-logistics/, /ko/insights/practice/, /ru/insights/stats/)
+- [2025年の中古車輸出「171万台」を読み解く――3つの統計のズレと、2026年に動いた仕向地](https://jpn.mtlship.com/insights/2025-used-car-export-annual/): 2025 used car exports reached 1.71 million units (JUMVEA, record volume, value and unit price); why Ministry of Finance trade statistics, iATA and JUMVEA give different numbers; how destinations shifted in 2026 after UAE shipments fell (Japanese original; other languages not yet translated)
+
 ## Translations
 Every non-Academy page above exists in all five languages under the same slug — Japanese at the root (e.g. /small-lot/), and English, Simplified Chinese, Korean and Russian under /en/, /zh/, /ko/ and /ru/. The Academy (/guide/) is Japanese only.
 - Small lots (LCL): /en/small-lot/ · /zh/small-lot/ · /ko/small-lot/ · /ru/small-lot/
@@ -58,6 +66,7 @@ Every non-Academy page above exists in all five languages under the same slug �
 - Rail vs truck: /en/central-asia-truck-vs-rail/ · /zh/… · /ko/… · /ru/…
 - Used cars and parts: /en/used-cars-machinery/ · /zh/… · /ko/… · /ru/…
 - SOC containers: /en/soc-container/ · /zh/… · /ko/… · /ru/…
+- Market Insights hub and category hubs: /en/insights/ · /zh/insights/ · /ko/insights/ · /ru/insights/ (and /{lang}/insights/stats/, /{lang}/insights/cis-logistics/, /{lang}/insights/practice/). Articles are listed with a language badge and published in the languages available (currently the Japanese original only).
 Same facts as the Japanese source pages: Central Asia LCL departs twice a month, about 30–40 days (Almaty about 30, Bishkek about 35, Tashkent about 40); no freight amounts are published anywhere — rates are quoted after the cargo details are known.
 
 ## Related

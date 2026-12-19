@@ -66,22 +66,36 @@ const langMenu = (lang, slug) => `<details class="lang"><summary><svg viewBox="0
 const altTags = slug => SITE_LANGS.map(([l]) => `<link rel="alternate" hreflang="${HL[l]}" href="${BASE}${pathOf(l, slug)}">`).join('') +
   `<link rel="alternate" hreflang="x-default" href="${BASE}${pathOf('en', slug)}">`;
 
+// hreflang links for a page that exists only in some languages (e.g. a Japanese-only article).
+// x-default points to English when English exists, otherwise to the first available language.
+export const altTagsSubset = (slug, langs) => {
+  const present = SITE_LANGS.filter(([l]) => langs.includes(l));
+  const xdef = langs.includes('en') ? 'en' : langs[0];
+  return present.map(([l]) => `<link rel="alternate" hreflang="${HL[l]}" href="${BASE}${pathOf(l, slug)}">`).join('') +
+    `<link rel="alternate" hreflang="x-default" href="${BASE}${pathOf(xdef, slug)}">`;
+};
+// Language switcher for a subset page: languages without the page fall back to that language's hub.
+export const langNavSubset = (lang, slug, langs, fallback = 'insights') => `<nav class="lsw" aria-label="Language">${SITE_LANGS.map(([l, , name]) =>
+  `<a href="${langs.includes(l) ? pathOf(l, slug) : pathOf(l, fallback)}" hreflang="${HL[l]}" lang="${HL[l]}"${l === lang ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`;
+export const langMenuSubset = (lang, slug, langs, fallback = 'insights') => `<details class="lang"><summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>日本語</span></summary><nav aria-label="Language">${SITE_LANGS.map(([l, , name]) =>
+  `<a href="${langs.includes(l) ? pathOf(l, slug) : pathOf(l, fallback)}" hreflang="${HL[l]}" lang="${HL[l]}"${l === lang ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav></details>`;
+
 export const HEADER = `<header><div class="hd">
 <a class="logo" href="/" aria-label="MTL JAPAN トップ"><img src="/logo.png" alt="MTL" width="124" height="35"><span><b>MTL JAPAN</b><small>株式会社脈日通運</small></span></a>
-<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/small-lot/">中央アジア小口輸送（混載）</a><a href="/#company">会社概要</a><a href="/guide/">アカデミー</a></nav>
+<nav class="mn" aria-label="メイン"><a href="/#services">サービス</a><a href="/#routes">輸送ルート</a><a href="/small-lot/">中央アジア小口輸送（混載）</a><a href="/#company">会社概要</a><a href="/guide/">アカデミー</a><a href="/insights/">市場レポート</a></nav>
 <a class="btn pri" href="/#contact">お問い合わせ</a>
 </div></header>`;
 
 export const FOOTER = `<footer class="band"><div class="wrap">
-<div><b>株式会社脈日通運（MTL JAPAN CO., LTD.）</b><br>〒102-0073 東京都千代田区九段北1-4-4 九段下ASNビル7F<br>TEL 03-6284-4506 ／ sales_japan@mtlship.com<br>物流市況データ: <a href="https://jpn.logisight.net/" target="_blank" rel="noopener">Logisight Japan</a></div>
+<div><b>株式会社脈日通運（MTL JAPAN CO., LTD.）</b><br>〒102-0073 東京都千代田区九段北1-4-4 九段下ASNビル7F<br>TEL 03-6284-4506 ／ sales_japan@mtlship.com<br>市場レポート: <a href="/insights/">/insights/</a><br>物流市況データ: <a href="https://jpn.logisight.net/" target="_blank" rel="noopener">Logisight Japan</a></div>
 <div><nav class="lsw" aria-label="Language"><a href="/">日本語</a><a href="/en/">English</a><a href="/zh/">中文</a><a href="/ko/">한국어</a><a href="/ru/">Русский</a></nav>© MTL JAPAN CO., LTD.</div>
 </div></footer>`;
 
 // Builds a complete Japanese landing page. `main` is the inner HTML of <main>.
-export function pageHtml({ title, desc, url, main, jsonld = [], ogType = 'article', image = DEFAULT_IMAGE, extraCss = '' }) {
+export function pageHtml({ title, desc, url, main, jsonld = [], ogType = 'article', image = DEFAULT_IMAGE, extraCss = '', altHtml = null, langMenuHtml = null, footerLangHtml = null }) {
   const slug = slugOf(url);
-  const HEADER_HTML = HEADER.replace('<a class="btn pri" href="/#contact">', langMenu('ja', slug) + '<a class="btn pri" href="/#contact">');
-  const FOOTER_HTML = FOOTER.replace(/<nav class="lsw"[^>]*>[\s\S]*?<\/nav>/, langNav('ja', slug));
+  const HEADER_HTML = HEADER.replace('<a class="btn pri" href="/#contact">', (langMenuHtml ?? langMenu('ja', slug)) + '<a class="btn pri" href="/#contact">');
+  const FOOTER_HTML = FOOTER.replace(/<nav class="lsw"[^>]*>[\s\S]*?<\/nav>/, footerLangHtml ?? langNav('ja', slug));
   return `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -91,7 +105,7 @@ export function pageHtml({ title, desc, url, main, jsonld = [], ogType = 'articl
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="canonical" href="${url}">
-${altTags(slug)}
+${altHtml ?? altTags(slug)}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="${ogType}"><meta property="og:url" content="${url}"><meta property="og:locale" content="ja_JP">
