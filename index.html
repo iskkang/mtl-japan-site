@@ -513,6 +513,18 @@ section .more a:hover{text-decoration:underline}
   nav.mn a[href="/guide/"]::after{margin-left:4px;padding:2px 5px}
 }
 
+
+/* Company news */
+.news-band{padding-top:clamp(28px,3.5vw,50px);padding-bottom:clamp(28px,3.5vw,50px);background:var(--soft)}
+.news-band h2{font-size:clamp(23px,2.7vw,32px);margin-bottom:16px}
+.news-card{display:grid;grid-template-columns:minmax(0,275px) minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:center;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;transition:border-color .2s}
+.news-card:hover{border-color:var(--deep)}
+.news-card img{display:block;width:100%;height:auto;border-radius:9px}
+.news-card h3{font-size:clamp(18px,2.1vw,23px);line-height:1.45;margin:8px 0}
+.news-card p{margin:0;color:var(--mute);font-size:14px;line-height:1.65}
+.news-card time{font-size:13px;color:var(--mute)}
+.news-card .news-more{display:inline-block;margin-top:10px;color:var(--acc-ink);font-weight:700}
+@media(max-width:600px){.news-card{grid-template-columns:minmax(0,1fr);gap:14px}.news-card img{width:100%}}
 </style>
 </head>
 <body>
@@ -545,6 +557,13 @@ section .more a:hover{text-decoration:underline}
 <a class="f" href="#local"><small>03 / LOCAL SOLUTIONS</small><b>国内輸送・通関</b><span>Drayage / Customs Clearance</span><i class="fgo" aria-hidden="true">→</i></a>
 <a class="f" href="/soc-container/"><small>04 / CONTAINER SOLUTIONS</small><b>コンテナ販売・SOC</b><span>20GP・40GP・40HC / Major Ports in Japan</span><i class="fgo" aria-hidden="true">→</i></a>
 </div></section>
+
+<section class="band news-band" id="news"><div class="wrap">
+<h2>お知らせ</h2>
+<a class="news-card" href="/news/note-money-pickup-20261220/">
+<img src="/news/note-money-pickup-20261220/banner.webp" alt="noteマネー ピックアップ掲載　中古車輸出市場分析レポート" width="1672" height="941" loading="lazy" decoding="async">
+<div><time datetime="2026-12-21">2026.12.21</time><h3>当社の中古車輸出市場分析レポートが「noteマネー」にピックアップされました</h3><p>2026年12月20日、MTL Japanの中古車輸出市場分析記事が掲載されました。2025年の輸出動向と2026年の仕向地の変化を解説しています。</p><span class="news-more">詳しく見る <span aria-hidden="true">→</span></span></div>
+</a></div></section>
 
 <section class="band" id="routes">
 <div class="wrap">
