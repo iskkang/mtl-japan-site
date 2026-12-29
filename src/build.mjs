@@ -1,6 +1,7 @@
 // Builds /index.html (ja) and /en/ /zh/ /ko/ /ru/ pages plus a shared /map.js into ../site
 import fs from 'fs';
 import path from 'path';
+import { createHash } from 'crypto';
 import { LANGS, META, D } from './dict.mjs';
 import { DEST_PAGES } from './dest.mjs';
 import { GUIDES } from './guide.mjs';
@@ -58,6 +59,8 @@ const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude
 fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n\n' + AI_BOTS.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n') + '\nSitemap: ' + BASE + '/sitemap.xml\n');
 fs.copyFileSync(path.join(here, 'llms.txt'), path.join(out, 'llms.txt'));
 fs.writeFileSync(path.join(out, 'map.js'), 'window.MTL_MAP=' + map + ';\n');
+// map.js is cached for hours by browsers; the hash keeps a page from running with older map data.
+const mapVer = createHash('sha256').update(map).digest('hex').slice(0, 8);
 
 for (const lg of LANGS) {
   const m = META[lg], d = D[lg];
@@ -170,6 +173,7 @@ const LG = { ja: '物流市況データ', en: 'Logistics market data', zh: '物�
     if (!(k in vals)) throw new Error(`${lg}: missing key ${k}`);
     return ['langs', 'dest', 'lgs', 'mkt', 'mknav', 'intel', 'acad', 'insights', 'insightsband', 'railmonitor', 'socmore', 'ctmipu', 'ctmyaku', 'md_sea', 'md_air', 'relmodes', 'lclmore'].includes(k) ? vals[k] : (k === 'home' ? vals[k] : esc(vals[k]));
   });
+  html = html.replace('src="/map.js"', `src="/map.js?v=${mapVer}"`);
   html = html.replace('__T__', JSON.stringify(d.js).replace(/</g, '\\u003c'));
   const dir = lg === 'ja' ? out : path.join(out, lg);
   fs.mkdirSync(dir, { recursive: true });
