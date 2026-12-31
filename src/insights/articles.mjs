@@ -5,11 +5,14 @@
 // hreflang links are built from that list (see altClusterSubset in build.mjs and altTagsSubset in
 // page-shell.mjs), so a JA-only article never advertises /en/ or /zh/ versions.
 //
-// Body blocks: { t: 'p' | 'h2' | 'h3' | 'ol' | 'table' | 'tip' }
+// Body blocks: { t: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'table' | 'img' | 'tip' }
 //   p/h2/h3 : { t, h }           h may contain inline HTML (already authored here)
-//   ol      : { t, items: [html] }
+//   ul/ol   : { t, items: [html] }
 //   table   : { t, caption, head: [..], right: [col indexes], rows: [[..]], note }
+//   img     : { t, src, alt, caption?, w?, h? }  figure with a caption under the image
 //   tip     : { t }               rendered as the MYAKU tip box from the article's `tip`
+
+import { ARTICLE_2026_KAZAKHSTAN } from './article-2026-kazakhstan.mjs';
 
 export const ARTICLES = [
   {
@@ -217,6 +220,7 @@ export const ARTICLES = [
       ],
     },
   },
+  ARTICLE_2026_KAZAKHSTAN,
 ];
 
 // Newest first.
