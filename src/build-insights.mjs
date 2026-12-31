@@ -148,6 +148,8 @@ function renderBlock(b, a) {
   if (b.t === 'h2') return `<h2>${b.h}</h2>`;
   if (b.t === 'h3') return `<h3>${b.h}</h3>`;
   if (b.t === 'ol') return `<ol>${b.items.map(i => `<li>${i}</li>`).join('')}</ol>`;
+  if (b.t === 'ul') return `<ul>${b.items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+  if (b.t === 'img') return `<figure class="ins-fig"><img src="${esc(b.src)}" alt="${esc(b.alt)}"${b.w ? ` width="${b.w}"` : ''}${b.h ? ` height="${b.h}"` : ''} loading="lazy" decoding="async">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
   if (b.t === 'tip') {
     const tip = a.tip.ja;
     return tipbox({ text: tip.text, link: tip.link });
@@ -259,7 +261,7 @@ function articleJsonLd(a) {
       author: { '@type': 'Organization', name: 'MTL JAPAN 編集部' },
       publisher: { '@type': 'Organization', name: 'MTL JAPAN CO., LTD.', url: BASE + '/', logo: { '@type': 'ImageObject', url: BASE + '/logo.png' } },
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-      url, image: DEFAULT_IMAGE,
+      url, image: a.image || DEFAULT_IMAGE,
     },
     crumbsLd([['MTL JAPAN', BASE + '/'], [t.hubCrumb, BASE + '/insights/'], [cat.label.ja, BASE + catPath('ja', cat.slug)], [a.title.ja, url]]),
   ];
@@ -299,6 +301,7 @@ for (const a of ARTICLES) {
   const slug = 'insights/' + a.slug;
   writeJa(slug, jaPageHtml({
     title: a.title.ja, desc: a.desc.ja, url, main: articleMain(a), jsonld: articleJsonLd(a), ogType: 'article',
+    image: a.image,
     altHtml: altTagsSubset(slug, a.langs),
     langMenuHtml: langMenuSubset('ja', slug, a.langs),
     footerLangHtml: langNavSubset('ja', slug, a.langs),
