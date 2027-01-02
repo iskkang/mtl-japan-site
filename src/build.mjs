@@ -71,7 +71,8 @@ for (const lg of LANGS) {
 <html lang="${m.html}">
 <head>
 <meta charset="utf-8">
-<script defer src="/lead-source.js"></script>
+<meta name="yandex-verification" content="cc40da5684cb527f" />
+<script defer src="/mtl-analytics-v2.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(d.title)}</title>
 <meta name="description" content="${esc(d.desc)}">
