@@ -684,7 +684,7 @@ section .more a:hover{text-decoration:underline}
 
 <form id="qf" novalidate>
 <p class="fs">Cargo and route</p>
-<label><span>Mode</span><select name="mode"><option>No preference</option><option>Ocean FCL</option><option>Ocean LCL / consolidation</option><option>Air</option><option>Rail (Express)</option><option>Rail (Normal)</option></select></label>
+<label><span>Mode</span><select name="mode"><option value="No preference">No preference</option><option value="Ocean FCL">Ocean FCL</option><option value="Ocean LCL / consolidation">Ocean LCL / consolidation</option><option value="Air">Air</option><option value="Rail (Express)">Rail (Express)</option><option value="Rail (Normal)">Rail (Normal)</option></select></label>
 <label><span>Origin <span class="req">Required</span></span><input name="from" required placeholder="e.g. Koto-ku, Tokyo"></label>
 <label><span>Destination <span class="req">Required</span></span><input name="to" required list="dests" placeholder="e.g. Almaty, Shanghai, Dubai"><datalist id="dests"><option value="Almaty (Kazakhstan)"><option value="Bishkek (Kyrgyzstan)"><option value="Tashkent (Uzbekistan)"><option value="Ulaanbaatar (Mongolia)"><option value="Vladivostok (Russia)"><option value="China"><option value="Southeast Asia"><option value="Middle East"></datalist></label>
 <label><span>Commodity <span class="req">Required</span></span><input name="item" required placeholder="e.g. auto parts"></label>
@@ -771,19 +771,19 @@ const L=T.L;
 try{const s=JSON.parse(localStorage.getItem('mtljp-q')||'{}');for(const k in s)if(f.elements.namedItem(k)&&k!=='agree'&&k!=='mode')f.elements.namedItem(k).value=s[k]}catch(e){}
 f.addEventListener('input',()=>{try{const o={};for(const k in L)o[k]=f.elements.namedItem(k).value;localStorage.setItem('mtljp-q',JSON.stringify(o))}catch(e){}});
 const GAS='https://script.google.com/macros/s/AKfycbxXoAfDhu4LmwEertLf4fRS-s0JIvJ84Y6dygIhjnM8vD-E8XpPEOnSfkeWaDREiBw54w/exec';const sendBtn=document.getElementById('send'),okm=document.getElementById('okmsg');
-const fallback=(body)=>{body+=window.mtlSource?.()||'';txt.textContent=body;mail.href='mailto:sales_japan@mtlship.com?subject='+encodeURIComponent(T.subj.replace('{to}',f.elements.to.value).replace('{mode}',f.elements.mode.value))+'&body='+encodeURIComponent(body);document.getElementById('outt').textContent=T.send_fail;out.classList.add('show');out.scrollIntoView({block:'nearest'})};
+const fallback=(body)=>{txt.textContent=body;mail.href='mailto:sales_japan@mtlship.com?subject='+encodeURIComponent(T.subj.replace('{to}',f.elements.to.value).replace('{mode}',f.elements.mode.value))+'&body='+encodeURIComponent(body);document.getElementById('outt').textContent=T.send_fail;out.classList.add('show');out.scrollIntoView({block:'nearest'})};
 f.addEventListener('submit',async e=>{e.preventDefault();const miss=[...f.querySelectorAll('[required]')].filter(x=>x.type==='checkbox'?!x.checked:!x.value.trim());
  if(miss.length){err.textContent=T.err_missing+miss.map(x=>x.name==='agree'?T.agree_name:L[x.name]).join(T.sep);miss[0].focus();out.classList.remove('show');return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.elements.email.value)){err.textContent=T.err_email;f.elements.email.focus();return}
  const token=(window.turnstile&&turnstile.getResponse())||(f.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
  if(!token){if(window.__tsErr){err.textContent='';fallback(Object.keys(L).map(k=>`${L[k]}${T.colon}${f.elements.namedItem(k).value||'-'}`).join('\n'));return}err.textContent=T.captcha_wait;return}
  err.textContent='';out.classList.remove('show');const body=Object.keys(L).map(k=>`${L[k]}${T.colon}${f.elements.namedItem(k).value||'-'}`).join('\n');
- const data={lang:document.documentElement.lang.slice(0,2),f:{},labels:L,token,hp:f.elements.website.value};for(const k in L)data.f[k]=f.elements.namedItem(k).value;
- data.f.msg=(data.f.msg||'')+(window.mtlSource?.()||'');
+ const data={pagePath:location.pathname,lang:location.pathname.match(/^\/(ru|en|zh|ko)(?:\/|$)/)?.[1]||'ja',f:{},labels:L,token,hp:f.elements.website.value};for(const k in L)data.f[k]=f.elements.namedItem(k).value;
+ data.attribution=window.mtlSource?.()||'';
  sendBtn.disabled=true;const lbl=sendBtn.textContent;sendBtn.textContent=T.sending;
  try{const r=await fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();
   if(!j.ok)throw new Error(j.err||'fail');
-  try{window.mtlGoal?.()}catch(_){}try{gtag('event','generate_lead',{form:'contact',language:document.documentElement.lang})}catch(_){}const dlg=document.getElementById('done');document.getElementById('doneT').textContent=T.sent_title;document.getElementById('doneP').textContent=T.sent_ok;document.getElementById('doneOk').textContent=T.ok_btn;if(dlg.showModal)dlg.showModal();else{okm.textContent=T.sent_ok;okm.hidden=false};f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){}}
+  if(!j.dup){try{window.mtlGoal?.()}catch(_){}try{gtag('event','generate_lead',{form:'contact',language:data.lang})}catch(_){}}const dlg=document.getElementById('done');document.getElementById('doneT').textContent=T.sent_title;document.getElementById('doneP').textContent=T.sent_ok;document.getElementById('doneOk').textContent=T.ok_btn;if(dlg.showModal)dlg.showModal();else{okm.textContent=T.sent_ok;okm.hidden=false};f.querySelectorAll('input:not([type=checkbox]):not([name=website]),textarea').forEach(x=>x.value='');f.elements.agree.checked=false;try{localStorage.removeItem('mtljp-q')}catch(_){}}
  catch(x){err.textContent='['+(x instanceof TypeError?'NETWORK':x instanceof SyntaxError?'RESPONSE':/^[A-Za-z0-9_-]{1,36}$/.test(x.message)?x.message:'REJECTED')+']';fallback(body)}
  finally{sendBtn.disabled=false;sendBtn.textContent=lbl;try{window.turnstile&&turnstile.reset()}catch(_){}}});
 document.getElementById('doneOk').addEventListener('click',()=>{document.getElementById('done').close();location.href=location.pathname});
