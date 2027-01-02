@@ -179,6 +179,7 @@ const shell = ({ url, title, desc, jsonld, crumb, kick, h1, lead, main, nav }) =
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script defer src="/lead-source.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">

@@ -100,6 +100,7 @@ export function pageHtml({ title, desc, url, main, jsonld = [], ogType = 'articl
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script defer src="/lead-source.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">

@@ -620,6 +620,7 @@ ${cl !== lg ? `<p class="note">${esc(t.cisLangNote)}</p>` : ''}
 <html lang="${m.html}">
 <head>
 <meta charset="utf-8">
+<script defer src="/lead-source.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">

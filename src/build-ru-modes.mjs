@@ -48,6 +48,7 @@ const head = p => {
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script defer src="/lead-source.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
